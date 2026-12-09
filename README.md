@@ -66,7 +66,7 @@ Die Sudoku soll dem Spieler folgende Hilfsmittel anbieten:
 * Farbige Hervorhebung gleicher Ziffern (optional nur gesetzte Ziffern oder der gesetzten Ziffern und der Kandidaten)
 * Farbiges Hervorhebung der Bereiche in der die ausgewählte Ziffer nicht mehr gesetzt werden kann.
 * Kandidaten, in einer verkleinerten 3x3 Matrix oder mittig und rechts oben
-* Zellenweises Einfärbung (maximal bis zu 4 Farben pro Zelle)
+* Zellenweise Einfärbung (maximal 2 Farben pro Zelle)
 * Automatische Ermittlung der Kandidaten
 * Schrittweise Hilfe zur Eliminierung des nächsten Kandidaten
     * Nennung des Algorithmus
