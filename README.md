@@ -2,14 +2,19 @@
 
 ## Ziel
 
-Das ist ein Sudoku in HTML, das sowohl auf dem Desktop als auch auf dem Handy gespielt werden kann (werbefrei).
+Das ist ein Sudoku, das sowohl auf dem Desktop als auch auf dem Handy gespielt werden kann (werbefrei).
 Die Rätsel sind liegen in verschiedenen Schwierigkeitsgraden vor.
 Je höher der Schwierigkeitsgrad desto fortgeschrittenere Lösungsstrategien müssen angewendet werden.
 Das Sudoku bietet dem Spieler verschiedene Hilfsmittel zur Lösung an.
 
-## Spielfeld
+## Spielbeschreibung
 
-### Definition
+Ein Sudoku ist ein Rätselspiel, bei dem in jeder Zeile, Spalte oder Block die Zahl 1-9 genau einmal vorkommt.
+Im Rätsel sind einige Zellen leer, die vom Spieler gefüllt werden müssen, um die vorige Bedingung zu erfüllen.
+
+### Spielfeld
+
+#### Definition
 
 Das Spielfeld besteht aus einem Raster von 81 Zellen, 9 Zeilen x 9 Spalten.
 Die Zeilen werden mit 1-9 und die Spalten A-I bezeichnet.
@@ -34,11 +39,12 @@ Das Raster kann weiter unterteilt werden:
 * 9 Spalten mit jeweils 9 Zellen A1:A9, B1:B9, C1:C9, D1:D9, E1:E9, F1:F9, G1:G9, H1:H9, I1:I9
 * 9 Blöcke mit jeweils 9 Zellen A1:C3, D1:F3, G1:I3, A4:C6, D4:F6, G4:I6, A7:C9, D7:F9, G7:I9
 * 81 Zellen A1, A2, ..., A9, B1, ..., I9
+* Jede Zelle hat Kandidaten 1-9.
 
 Anmerkungen:
 * Der Überbegriff für Zeilen, Spalten und Blöcke ist Haus.
 
-### Im- / Export
+#### Im- / Export
 
 Für Im-/Export eines Sudokus kann ein komplettes Spielfeld wie folgt in Kurzschreibweise geschrieben werden.
 Es werden dazu alle Zellen zeilweise aneinander geschrieben.
@@ -52,7 +58,7 @@ Schreibweise mit '0':
 
     300967001040302080020000070070000090000873000500010003004705100905000207800621004
 
-## Lösungsstrategien
+### Lösungsstrategien
 
 Es werden folgende Lösungsstrategien implementiert:
 1. [Singles](https://www.sudokuwiki.org/Getting_Started)
@@ -105,19 +111,47 @@ Die Lösungsstrategien sind nach Schwierigkeitsgrad sortiert:
 * Extrem: 27-41
 * Letzter Ausweg: 42
 
-## Hilfsmittel
+## GUI
+
+Das GUI soll in HTML, CSS und Typescript implementiert werden.
+Das GUI ist das UI für den Spieler zum Lösen von Sudokus.
+
+### Features
+
+* Timer
+* Rückgängig
+* Visuelle und spielerische Hilfsmittel (siehe unten)
+* Speicherung des Spielstands
+* Bisherige Spiele
+* Offline-Fähigkeit
+
+### Implementierungshinweise
+
+Die Implementierung der Lösungsstrategien in Typescript soll auch außerhalb vom Brower testbar sein.
+
+### Releases
+
+* Ein Release pro Monat mit Rätseln für jeden Tag des Monats in den verschiedenen Schwierigkeitsgraden.
+
+### Hilfsmittel
 
 Die Sudoku soll dem Spieler folgende Hilfsmittel anbieten:
 * Farbige Hervorhebung gleicher Ziffern (optional nur gesetzte Ziffern oder der gesetzten Ziffern und der Kandidaten)
 * Farbiges Hervorhebung der Bereiche in der die ausgewählte Ziffer nicht mehr gesetzt werden kann.
-* Kandidaten, in einer verkleinerten 3x3 Matrix oder mittig und rechts oben
+* Kandidaten, in einem verkleinerten 3x3 Raster oder mittig und rechts oben
 * Zellenweise Einfärbung (maximal 2 Farben pro Zelle)
 * Automatische Ermittlung der Kandidaten
 * Schrittweise Hilfe zur Eliminierung des nächsten Kandidaten
-    * Nennung des Algorithmus
+    * Nennung der Lösungsstrategie
     * Nennung des Zeile, Spalte oder Haus
     * Nennung des Werts
     * Setzen des nächsten Wert
+
+## Backend in Rust
+
+Das Backend ist für die Generierung von Rätseln zuständig.
+Typescript / Javascript, das im UI genutzt wird, ist für die aufwändige Generierung zu langsam, daher soll die Generierung in Rust implementiert werden.
+Das Backend implementiert dieselben Lösungsstrategien wie das UI.
 
 ## Referenzen
 
