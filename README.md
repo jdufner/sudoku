@@ -7,6 +7,51 @@ Die Rätsel sind liegen in verschiedenen Schwierigkeitsgraden vor.
 Je höher der Schwierigkeitsgrad desto fortgeschrittenere Lösungsstrategien müssen angewendet werden.
 Das Sudoku bietet dem Spieler verschiedene Hilfsmittel zur Lösung an.
 
+## Spielfeld
+
+### Definition
+
+Das Spielfeld besteht aus einem Raster von 81 Zellen, 9 Zeilen x 9 Spalten.
+Die Zeilen werden mit 1-9 und die Spalten A-I bezeichnet.
+
+|   | A | B | C | D | E | F | G | H | I |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 |   |   |   |   |   |   |   |   |   |
+| 2 |   |   |   |   |   |   |   |   |   |
+| 3 |   |   |   |   |   |   |   |   |   |
+| 4 |   |   |   |   |   |   |   |   |   |
+| 5 |   |   |   |   |   |   |   |   |   |
+| 6 |   |   |   |   |   |   |   |   |   |
+| 7 |   |   |   |   |   |   |   |   |   |
+| 8 |   |   |   |   |   |   |   |   |   |
+| 9 |   |   |   |   |   |   |   |   |   |
+
+Das Raster kann weiter unterteilt werden:
+* 1 Raster mit 81 Zellen A1:I9
+* 3 Türme mit jeweils 27 Zellen A1:C9, D1:F9, G1:I9
+* 3 Etage mit jeweils 27 Zellen A1:I3, A4:I6, A7:I9
+* 9 Zeilen mit jeweils 9 Zellen A1:I1, A2:I2, A3:I3, A4:I4, A5:I5, A6:I6, A7:I7, A8:I8, A9:I9 
+* 9 Spalten mit jeweils 9 Zellen A1:A9, B1:B9, C1:C9, D1:D9, E1:E9, F1:F9, G1:G9, H1:H9, I1:I9
+* 9 Blöcke mit jeweils 9 Zellen A1:C3, D1:F3, G1:I3, A4:C6, D4:F6, G4:I6, A7:C9, D7:F9, G7:I9
+* 81 Zellen A1, A2, ..., A9, B1, ..., I9
+
+Anmerkungen:
+* Der Überbegriff für Zeilen, Spalten und Blöcke ist Haus.
+
+### Im- / Export
+
+Für Im-/Export eines Sudokus kann ein komplettes Spielfeld wie folgt in Kurzschreibweise geschrieben werden.
+Es werden dazu alle Zellen zeilweise aneinander geschrieben.
+Leere Zellen werden durch einen '.' oder '0' repräsentiert, wobei '.' bevorzugt wird.
+
+Schreibweise mit '.':
+
+    3..967..1.4.3.2.8..2.....7..7.....9....873...5...1...3..47.51..9.5...2.78..621..4
+
+Schreibweise mit '0':
+
+    300967001040302080020000070070000090000873000500010003004705100905000207800621004
+
 ## Lösungsstrategien
 
 Es werden folgende Lösungsstrategien implementiert:
