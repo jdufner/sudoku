@@ -20,7 +20,7 @@ Gleiche Ziffern werden farbig hervorgehoben.
 ## Siehe auch
 
 - [EPIC-02 Hilfsmittel](epics/epic-02-hilfsmittel.md)
-- [OPL-0006](../../ingest/2_in-process/opl/opl-0006-hervorhebungen-schaltbar.md) Hervorhebungen schaltbar
+- [OPL-0006](../../ingest/3_processed/opl/opl-0006-hervorhebungen-schaltbar.md) Hervorhebungen schaltbar
 
 ## Quellen
 

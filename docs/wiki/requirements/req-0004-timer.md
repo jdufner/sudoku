@@ -22,7 +22,7 @@ Das Spiel misst die Zeit, die der Spieler für ein Rätsel benötigt.
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0026 Aufbau der Spieloberfläche](req-0026-aufbau-der-spieloberflaeche.md)
-- [OPL-0014](../../ingest/2_in-process/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
+- [OPL-0014](../../ingest/3_processed/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 
 ## Quellen
 

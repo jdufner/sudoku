@@ -16,7 +16,7 @@ Was ist mit der Darstellung der Kandidaten „mittig und rechts oben“ gemeint?
 
 ## Kontext
 
-[Sudoku.md](../../3_processed/Sudoku.md), Abschnitt „Hilfsmittel“:
+[Sudoku.md](../Sudoku.md), Abschnitt „Hilfsmittel“:
 
 > Kandidaten, in einem verkleinerten 3x3 Raster oder mittig und rechts oben
 

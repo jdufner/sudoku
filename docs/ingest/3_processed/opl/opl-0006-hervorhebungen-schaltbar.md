@@ -16,7 +16,7 @@ Sollen die Hervorhebungen fest eingebaut oder einzeln schaltbar sein?
 
 ## Kontext
 
-Variante A hob Zeile, Spalte und Block der Auswahl, gleiche Ziffern und gesperrte Bereiche immer hervor. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+Variante A hob Zeile, Spalte und Block der Auswahl, gleiche Ziffern und gesperrte Bereiche immer hervor. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 

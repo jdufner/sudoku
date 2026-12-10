@@ -57,7 +57,7 @@ Einzelne Strategien haben noch keine eigene Seite; sie entstehen, sobald Quellen
 | 41 | Quad Forcing Chains | Extrem | [Quad_Forcing_Chains](https://www.sudokuwiki.org/Quad_Forcing_Chains) |
 | 42 | Bowman's Bingo | Letzter Ausweg | [Bowmans_Bingo](https://www.sudokuwiki.org/Bowmans_Bingo) |
 
-Die Links zu Nr. 2, 14 und 41 weichen von der Quelle ab. Dort verwiesen sie auf falsche Seiten oder Anker; korrigiert gemäß [OPL-0003](../../ingest/2_in-process/opl/opl-0003-links-in-strategieliste.md).
+Die Links zu Nr. 2, 14 und 41 weichen von der Quelle ab. Dort verwiesen sie auf falsche Seiten oder Anker; korrigiert gemäß [OPL-0003](../../ingest/3_processed/opl/opl-0003-links-in-strategieliste.md).
 
 ## Siehe auch
 

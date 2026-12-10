@@ -16,7 +16,7 @@ Wie sind Spielfeld, Eingabe und weitere Funktionen angeordnet?
 
 ## Kontext
 
-In Variante A standen alle Bereiche in einer Seitenleiste rechts. Der Spieler wünschte Änderungen: Eingabe und Ziffernblock zusammenfassen, alle Bereiche außer dem Ziffernblock einklappbar, einheitliche Überschriften, Eingabe unter das Spielfeld, Kontrollknöpfe zur Seite. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+In Variante A standen alle Bereiche in einer Seitenleiste rechts. Der Spieler wünschte Änderungen: Eingabe und Ziffernblock zusammenfassen, alle Bereiche außer dem Ziffernblock einklappbar, einheitliche Überschriften, Eingabe unter das Spielfeld, Kontrollknöpfe zur Seite. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 

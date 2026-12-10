@@ -16,7 +16,7 @@ Was unterscheidet Löschen von Rückgängig, und welche Funktionen zum Zurückse
 
 ## Kontext
 
-Der Spieler fragte nach dem Unterschied zwischen Rückgängig und Löschen und forderte zwei Reset-Funktionen. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+Der Spieler fragte nach dem Unterschied zwischen Rückgängig und Löschen und forderte zwei Reset-Funktionen. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 

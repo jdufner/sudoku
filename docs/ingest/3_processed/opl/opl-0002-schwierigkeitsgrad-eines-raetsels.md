@@ -16,7 +16,7 @@ Wie wird der Schwierigkeitsgrad eines einzelnen Rätsels bestimmt?
 
 ## Kontext
 
-[Sudoku.md](../../3_processed/Sudoku.md) ordnet die Lösungsstrategien Schwierigkeitsgraden zu („Leicht: 1-5“ usw.) und sagt: „Je höher der Schwierigkeitsgrad desto fortgeschrittenere Lösungsstrategien müssen angewendet werden.“ Wie daraus der Grad eines Rätsels folgt, steht nicht da.
+[Sudoku.md](../Sudoku.md) ordnet die Lösungsstrategien Schwierigkeitsgraden zu („Leicht: 1-5“ usw.) und sagt: „Je höher der Schwierigkeitsgrad desto fortgeschrittenere Lösungsstrategien müssen angewendet werden.“ Wie daraus der Grad eines Rätsels folgt, steht nicht da.
 
 ## Optionen
 

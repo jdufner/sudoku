@@ -20,7 +20,7 @@ Rätsel werden in fünf Schwierigkeitsgraden angeboten. Je höher der Grad, dest
 
 ## Schwierigkeitsgrad eines Rätsels
 
-Der Grad eines Rätsels ist der Grad der schwierigsten Strategie, die zur Lösung nötig ist. Dabei wird immer die einfachste anwendbare Strategie zuerst angewendet. Wie oft schwierige Strategien angewendet werden, spielt keine Rolle (Entscheidung aus [OPL-0002](../../ingest/2_in-process/opl/opl-0002-schwierigkeitsgrad-eines-raetsels.md)).
+Der Grad eines Rätsels ist der Grad der schwierigsten Strategie, die zur Lösung nötig ist. Dabei wird immer die einfachste anwendbare Strategie zuerst angewendet. Wie oft schwierige Strategien angewendet werden, spielt keine Rolle (Entscheidung aus [OPL-0002](../../ingest/3_processed/opl/opl-0002-schwierigkeitsgrad-eines-raetsels.md)).
 
 ## Siehe auch
 

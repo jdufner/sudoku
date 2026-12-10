@@ -40,3 +40,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0012 (Handy: Variante H3 Reiter unten, ohne Anzahl der verbleibenden Positionen)
 - Quellen abgeschlossen: [gui-prototyp.html](../ingest/3_processed/gui-prototyp.html) und [handy-prototyp.html](../ingest/3_processed/handy-prototyp.html) liegen in `3_processed`
+
+## [2026-12-10] opl | Geklärte Punkte verschoben
+
+- Prozess geändert: Geklärte offene Punkte werden nach `docs/ingest/3_processed/opl` verschoben und erscheinen nicht mehr in `_OPL_.md` ([SCHEMA.md](../SCHEMA.md))
+- Verschoben: OPL-0001 bis OPL-0015 nach `3_processed/opl`, Links umgestellt

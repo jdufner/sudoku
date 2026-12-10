@@ -16,7 +16,7 @@ Entsprechen GUI und Backend aus der Quelle den Komponenten `solver` und `generat
 
 ## Kontext
 
-[Sudoku.md](../../3_processed/Sudoku.md) spricht von „GUI“ (HTML, CSS, TypeScript) und „Backend in Rust“. Das Repository hat die Verzeichnisse `solver` und `generator`. Das monatliche Release mit Tagesrätseln steht im Abschnitt „GUI“, die Generierung ist aber Aufgabe des Backends.
+[Sudoku.md](../Sudoku.md) spricht von „GUI“ (HTML, CSS, TypeScript) und „Backend in Rust“. Das Repository hat die Verzeichnisse `solver` und `generator`. Das monatliche Release mit Tagesrätseln steht im Abschnitt „GUI“, die Generierung ist aber Aufgabe des Backends.
 
 ## Optionen
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Erzeugt docs/ingest/2_in-process/_OPL_.md aus den OPL-Dateien in opl/.
+"""Erzeugt docs/ingest/2_in-process/_OPL_.md aus den offenen Punkten in opl/.
 
 Liest das YAML-Frontmatter jeder Datei opl/opl-*.md (einfache `schluessel: wert`-Zeilen)
-und schreibt eine Übersichtstabelle. Schreibt nur, wenn sich der Inhalt ändert.
+und schreibt eine Tabelle der Punkte mit `status: offen`. Geklärte Punkte liegen in
+docs/ingest/3_processed/opl und erscheinen nicht. Schreibt nur, wenn sich der Inhalt ändert.
 """
 import os
 import sys
@@ -37,27 +38,27 @@ def render() -> str:
     rows = []
     for path in sorted(OPL_DIR.glob("opl-*.md")):
         fm = frontmatter(path)
+        if fm.get("status") != "offen":
+            continue
         rows.append(
-            "| [{id}](opl/{file}) | {titel} | {status} | {quelle} | {erstellt} |".format(
+            "| [{id}](opl/{file}) | {titel} | {quelle} | {erstellt} |".format(
                 id=cell(fm.get("id", path.stem)),
                 file=path.name,
                 titel=cell(fm.get("titel", "")),
-                status=cell(fm.get("status", "")),
                 quelle=cell(fm.get("quelle", "")),
                 erstellt=cell(fm.get("erstellt", "")),
             )
         )
-    offen = sum(1 for r in rows if "| offen |" in r)
     return "\n".join(
         [
             "# Offene Punkte",
             "",
             "<!-- Automatisch erzeugt von .claude/hooks/opl_uebersicht.py. Nicht von Hand bearbeiten. -->",
             "",
-            f"Offen: {offen} von {len(rows)}",
+            f"Offen: {len(rows)}",
             "",
-            "| ID | Titel | Status | Quelle | Erstellt |",
-            "|----|-------|--------|--------|----------|",
+            "| ID | Titel | Quelle | Erstellt |",
+            "|----|-------|--------|----------|",
             *rows,
             "",
         ]
@@ -65,7 +66,7 @@ def render() -> str:
 
 
 def main() -> int:
-    if not OPL_DIR.is_dir():
+    if not IN_PROCESS.is_dir():
         return 0
     content = render()
     if not TARGET.exists() or TARGET.read_text(encoding="utf-8") != content:

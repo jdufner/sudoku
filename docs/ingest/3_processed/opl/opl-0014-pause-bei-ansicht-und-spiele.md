@@ -16,7 +16,7 @@ Was passiert mit Spielfeld und Timer, wenn auf dem Handy die Reiter „Ansicht�
 
 ## Kontext
 
-In H3 bleibt das Spielfeld immer sichtbar; für Einstellungen und Listen ist darunter wenig Platz. Quelle: [handy-prototyp.html](../../3_processed/handy-prototyp.html), Variante H3.
+In H3 bleibt das Spielfeld immer sichtbar; für Einstellungen und Listen ist darunter wenig Platz. Quelle: [handy-prototyp.html](../handy-prototyp.html), Variante H3.
 
 ## Optionen
 

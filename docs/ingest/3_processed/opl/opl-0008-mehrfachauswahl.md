@@ -16,7 +16,7 @@ Wie markiert der Spieler mehrere Zellen, um z. B. eine Farbe oder einen Kandidat
 
 ## Kontext
 
-Der Spieler wünschte eine Möglichkeit, Zellen zu markieren und gleichzeitig z. B. eine Farbe oder einen Kandidaten zu setzen. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+Der Spieler wünschte eine Möglichkeit, Zellen zu markieren und gleichzeitig z. B. eine Farbe oder einen Kandidaten zu setzen. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 

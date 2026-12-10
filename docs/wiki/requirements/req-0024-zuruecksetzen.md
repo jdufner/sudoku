@@ -24,8 +24,8 @@ Der Spieler kann Kandidaten, Kandidaten und gesetzte Ziffern oder Farben auf ein
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0012 Zellen einfärben](req-0012-zellen-einfaerben.md)
-- [OPL-0010](../../ingest/2_in-process/opl/opl-0010-loeschen-und-zuruecksetzen.md) Löschen und Zurücksetzen
-- [OPL-0013](../../ingest/2_in-process/opl/opl-0013-farben-beim-zuruecksetzen.md) Farben beim Zurücksetzen (geklärt)
+- [OPL-0010](../../ingest/3_processed/opl/opl-0010-loeschen-und-zuruecksetzen.md) Löschen und Zurücksetzen
+- [OPL-0013](../../ingest/3_processed/opl/opl-0013-farben-beim-zuruecksetzen.md) Farben beim Zurücksetzen (geklärt)
 
 ## Quellen
 

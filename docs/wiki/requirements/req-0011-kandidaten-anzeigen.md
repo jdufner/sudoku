@@ -19,14 +19,14 @@ Der Spieler kann Kandidaten in Zellen notieren und anzeigen.
 - Die Kandidaten im 3x3-Raster und rechts oben sind dieselben; beim Umschalten wandern sie zwischen beiden Darstellungen
 - Die Kandidaten mittig sind eine zusätzliche Gruppe; im 3x3-Raster sind sie ausgeblendet, bleiben aber erhalten
 - Automatisch ermittelte Kandidaten erscheinen im 3x3-Raster bzw. rechts oben
-- Präzisiert [OPL-0001](../../ingest/2_in-process/opl/opl-0001-kandidaten-anzeige.md) durch [OPL-0011](../../ingest/2_in-process/opl/opl-0011-darstellung-der-kandidaten.md): Raster und Center-/Corner-Notation sind keine drei unabhängigen Darstellungen
+- Präzisiert [OPL-0001](../../ingest/3_processed/opl/opl-0001-kandidaten-anzeige.md) durch [OPL-0011](../../ingest/3_processed/opl/opl-0011-darstellung-der-kandidaten.md): Raster und Center-/Corner-Notation sind keine drei unabhängigen Darstellungen
 
 ## Siehe auch
 
 - [EPIC-02 Hilfsmittel](epics/epic-02-hilfsmittel.md)
 - [Kandidat](../articles/kandidat.md)
-- [OPL-0001](../../ingest/2_in-process/opl/opl-0001-kandidaten-anzeige.md) Bedeutung von „mittig und rechts oben“ (geklärt)
-- [OPL-0011](../../ingest/2_in-process/opl/opl-0011-darstellung-der-kandidaten.md) Darstellung der Kandidaten (geklärt)
+- [OPL-0001](../../ingest/3_processed/opl/opl-0001-kandidaten-anzeige.md) Bedeutung von „mittig und rechts oben“ (geklärt)
+- [OPL-0011](../../ingest/3_processed/opl/opl-0011-darstellung-der-kandidaten.md) Darstellung der Kandidaten (geklärt)
 
 ## Quellen
 

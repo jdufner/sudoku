@@ -28,7 +28,7 @@ Der Spieler markiert mehrere Zellen und setzt eine Ziffer, einen Kandidaten oder
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0005 Rückgängig](req-0005-rueckgaengig.md)
 - [REQ-0012 Zellen einfärben](req-0012-zellen-einfaerben.md)
-- [OPL-0008](../../ingest/2_in-process/opl/opl-0008-mehrfachauswahl.md) Mehrfachauswahl
+- [OPL-0008](../../ingest/3_processed/opl/opl-0008-mehrfachauswahl.md) Mehrfachauswahl
 
 ## Quellen
 

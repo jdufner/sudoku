@@ -16,7 +16,7 @@ Wird zuerst die Zelle und dann die Ziffer gewählt oder umgekehrt?
 
 ## Kontext
 
-Variante A nutzte „Zelle zuerst“, Variante B „Ziffer zuerst“. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+Variante A nutzte „Zelle zuerst“, Variante B „Ziffer zuerst“. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 

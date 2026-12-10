@@ -16,7 +16,7 @@ Mechanische Prüfungen per Shell, z. B.:
 - `index.md` gegen die vorhandenen Dateien abgleichen (fehlende und überzählige Einträge).
 - Frontmatter: Pflichtfelder je Seitentyp laut SCHEMA.md, gültige Werte für `typ`, `status`, `komponente`.
 - Anforderungen ohne gültiges `epic`, Epics ohne Anforderungen.
-- OPL-Dateien: Pflichtfelder im Frontmatter, gültiger `status`, eindeutige IDs.
+- OPL-Dateien: Pflichtfelder im Frontmatter, gültiger `status`, eindeutige IDs über `2_in-process/opl` und `3_processed/opl`, `offen` nur in `2_in-process/opl`, `geklaert` nur in `3_processed/opl`.
 - Quellen in `docs/ingest/2_in-process` ohne offenen Punkt.
 
 Inhaltliche Prüfungen durch Lesen der Seiten:
@@ -32,7 +32,7 @@ Bericht nach Befundart gruppiert. Je Befund: betroffene Seite als Markdown-Link,
 
 ## 3. Beheben (nur nach Zustimmung)
 
-- Mechanische Befunde direkt beheben: Links, `index.md`, Frontmatter, Abschluss von Quellen ohne offene Punkte (gemäß SCHEMA.md, Ingest Schritt 7).
+- Mechanische Befunde direkt beheben: Links, `index.md`, Frontmatter, Verschieben geklärter OPL-Dateien, Abschluss von Quellen ohne offene Punkte (gemäß SCHEMA.md, Ingest Schritt 7).
 - Inhaltliche Befunde, die der Benutzer nicht sofort entscheidet, als offene Punkte in `docs/ingest/2_in-process/opl` anlegen. `_OPL_.md` wird automatisch erzeugt.
 - `aktualisiert` in jeder geänderten Seite setzen.
 

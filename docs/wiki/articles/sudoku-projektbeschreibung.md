@@ -29,10 +29,10 @@ Projektbeschreibung des Sudoku-Projekts: Ziel, Spielregeln, Spielfeld, Im-/Expor
 
 ## Geklärte Punkte
 
-- [OPL-0001](../../ingest/2_in-process/opl/opl-0001-kandidaten-anzeige.md) Kandidaten-Anzeige „mittig und rechts oben“: Center- und Corner-Notation (geklärt)
-- [OPL-0002](../../ingest/2_in-process/opl/opl-0002-schwierigkeitsgrad-eines-raetsels.md) Schwierigkeitsgrad eines Rätsels: schwierigste nötige Strategie (geklärt)
-- [OPL-0003](../../ingest/2_in-process/opl/opl-0003-links-in-strategieliste.md) Fehlerhafte Links in der Strategieliste: korrigiert, Nr. 41 bleibt (geklärt)
-- [OPL-0004](../../ingest/2_in-process/opl/opl-0004-komponenten-zuordnung.md) Zuordnung GUI/Backend zu solver/generator: GUI = `solver`, Backend = `generator` (geklärt)
+- [OPL-0001](../../ingest/3_processed/opl/opl-0001-kandidaten-anzeige.md) Kandidaten-Anzeige „mittig und rechts oben“: Center- und Corner-Notation (geklärt)
+- [OPL-0002](../../ingest/3_processed/opl/opl-0002-schwierigkeitsgrad-eines-raetsels.md) Schwierigkeitsgrad eines Rätsels: schwierigste nötige Strategie (geklärt)
+- [OPL-0003](../../ingest/3_processed/opl/opl-0003-links-in-strategieliste.md) Fehlerhafte Links in der Strategieliste: korrigiert, Nr. 41 bleibt (geklärt)
+- [OPL-0004](../../ingest/3_processed/opl/opl-0004-komponenten-zuordnung.md) Zuordnung GUI/Backend zu solver/generator: GUI = `solver`, Backend = `generator` (geklärt)
 
 ## Externe Referenzen der Quelle
 

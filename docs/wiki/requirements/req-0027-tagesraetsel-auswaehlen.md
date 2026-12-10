@@ -26,7 +26,7 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 - [REQ-0020 Monatliches Release mit Tagesrätseln](req-0020-monatliches-release.md)
 - [REQ-0007 Bisherige Spiele](req-0007-bisherige-spiele.md)
 - [Schwierigkeitsgrade](../articles/schwierigkeitsgrade.md)
-- [OPL-0015](../../ingest/2_in-process/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
+- [OPL-0015](../../ingest/3_processed/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
 
 ## Quellen
 

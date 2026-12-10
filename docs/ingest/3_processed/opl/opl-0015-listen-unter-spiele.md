@@ -16,7 +16,7 @@ Wie viele Einträge zeigen Tagesrätsel und Bisherige Spiele, und wie kommt der 
 
 ## Kontext
 
-Im Reiter „Spiele“ stehen Tagesrätsel, Bisherige Spiele und Import / Export untereinander. Quelle: [handy-prototyp.html](../../3_processed/handy-prototyp.html), Variante H3.
+Im Reiter „Spiele“ stehen Tagesrätsel, Bisherige Spiele und Import / Export untereinander. Quelle: [handy-prototyp.html](../handy-prototyp.html), Variante H3.
 
 ## Optionen
 

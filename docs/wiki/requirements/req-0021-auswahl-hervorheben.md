@@ -21,7 +21,7 @@ Zeile, Spalte und Block der ausgewählten Zelle werden hervorgehoben.
 
 - [EPIC-02 Hilfsmittel](epics/epic-02-hilfsmittel.md)
 - [Haus](../articles/haus.md)
-- [OPL-0006](../../ingest/2_in-process/opl/opl-0006-hervorhebungen-schaltbar.md) Hervorhebungen schaltbar
+- [OPL-0006](../../ingest/3_processed/opl/opl-0006-hervorhebungen-schaltbar.md) Hervorhebungen schaltbar
 
 ## Quellen
 

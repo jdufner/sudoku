@@ -16,7 +16,7 @@ Welche Strategien bzw. Links sind gemeint?
 
 ## Kontext
 
-In [Sudoku.md](../../3_processed/Sudoku.md), Abschnitt „Lösungsstrategien“:
+In [Sudoku.md](../Sudoku.md), Abschnitt „Lösungsstrategien“:
 
 1. Nr. 41 „Quad Forcing Chains“ verlinkt auf `Cell_Forcing_Chains`, denselben Link wie Nr. 38.
 2. Nr. 2 „Hidden Pairs“ und Nr. 14 „Hidden Quads“ verlinken beide auf `Hidden_Candidates#NP`; Nr. 5 „Hidden Triples“ nutzt dagegen `#HT`.

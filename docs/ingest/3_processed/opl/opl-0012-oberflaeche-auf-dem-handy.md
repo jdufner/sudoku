@@ -16,7 +16,7 @@ Wie sieht die gewählte Variante A auf dem Handy aus?
 
 ## Kontext
 
-REQ-0001 fordert die Bedienung per Touch auf dem Handy. Variante A ist für den Desktop entworfen; Variante B zeigte einen Aufbau für das Handy. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+REQ-0001 fordert die Bedienung per Touch auf dem Handy. Variante A ist für den Desktop entworfen; Variante B zeigte einen Aufbau für das Handy. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 
@@ -32,4 +32,4 @@ Entschieden ist Option 3: Vor der Festlegung wird ein eigener Prototyp für das 
 
 ## Entscheidung
 
-Auf Basis des [Handy-Prototyps](../../3_processed/handy-prototyp.html) (Varianten H1 Variante A gestapelt, H2 Kompakt mit Schublade, H3 Reiter unten) gilt Variante **H3 Reiter unten**, auf dem Handy getestet: Spielfeld oben, darunter ein Bereich, der per Reiterleiste unten zwischen Eingabe, Hilfe, Ansicht und Spiele wechselt. Der Ziffernblock zeigt nicht an, wie oft eine Ziffer noch fehlt. Weitere Anpassungen: [OPL-0014](opl-0014-pause-bei-ansicht-und-spiele.md) und [OPL-0015](opl-0015-listen-unter-spiele.md).
+Auf Basis des [Handy-Prototyps](../handy-prototyp.html) (Varianten H1 Variante A gestapelt, H2 Kompakt mit Schublade, H3 Reiter unten) gilt Variante **H3 Reiter unten**, auf dem Handy getestet: Spielfeld oben, darunter ein Bereich, der per Reiterleiste unten zwischen Eingabe, Hilfe, Ansicht und Spiele wechselt. Der Ziffernblock zeigt nicht an, wie oft eine Ziffer noch fehlt. Weitere Anpassungen: [OPL-0014](opl-0014-pause-bei-ansicht-und-spiele.md) und [OPL-0015](opl-0015-listen-unter-spiele.md).

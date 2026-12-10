@@ -20,4 +20,4 @@ Der generator erzeugt schnell neue Rätsel in allen Schwierigkeitsgraden und lie
 ## Siehe auch
 
 - [Sudoku-Projektbeschreibung](../../articles/sudoku-projektbeschreibung.md)
-- [OPL-0004](../../../ingest/2_in-process/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten: GUI = `solver`, Backend = `generator` (geklärt)
+- [OPL-0004](../../../ingest/3_processed/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten: GUI = `solver`, Backend = `generator` (geklärt)

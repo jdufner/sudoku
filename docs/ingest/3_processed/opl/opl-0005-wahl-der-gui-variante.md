@@ -16,7 +16,7 @@ Welche der drei Varianten des GUI-Prototyps wird Grundlage der Spieloberfläche?
 
 ## Kontext
 
-Der Prototyp zeigt drei Varianten: A Desktop mit Seitenleiste, B Handy mit Ziffer zuerst, C Fokus mit Lösungsweg. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
+Der Prototyp zeigt drei Varianten: A Desktop mit Seitenleiste, B Handy mit Ziffer zuerst, C Fokus mit Lösungsweg. Quelle: [gui-prototyp.html](../gui-prototyp.html).
 
 ## Optionen
 

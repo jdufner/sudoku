@@ -22,7 +22,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0027 Tagesrätsel auswählen](req-0027-tagesraetsel-auswaehlen.md)
-- [OPL-0015](../../ingest/2_in-process/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
+- [OPL-0015](../../ingest/3_processed/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
 
 ## Quellen
 

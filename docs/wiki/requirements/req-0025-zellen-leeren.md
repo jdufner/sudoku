@@ -22,7 +22,7 @@ Der Spieler leert die markierten Zellen. Anders als „Rückgängig“, das den 
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0005 Rückgängig](req-0005-rueckgaengig.md)
-- [OPL-0010](../../ingest/2_in-process/opl/opl-0010-loeschen-und-zuruecksetzen.md) Löschen und Zurücksetzen
+- [OPL-0010](../../ingest/3_processed/opl/opl-0010-loeschen-und-zuruecksetzen.md) Löschen und Zurücksetzen
 
 ## Quellen
 

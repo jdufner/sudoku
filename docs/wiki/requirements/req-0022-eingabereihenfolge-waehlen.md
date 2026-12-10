@@ -24,7 +24,7 @@ Der Spieler stellt ein, ob er zuerst die Zelle und dann die Ziffer wählt oder u
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0023 Mehrere Zellen markieren](req-0023-mehrere-zellen-markieren.md)
-- [OPL-0007](../../ingest/2_in-process/opl/opl-0007-eingabereihenfolge.md) Reihenfolge der Eingabe
+- [OPL-0007](../../ingest/3_processed/opl/opl-0007-eingabereihenfolge.md) Reihenfolge der Eingabe
 
 ## Quellen
 

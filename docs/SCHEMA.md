@@ -39,7 +39,7 @@ Quellen werden einzeln verarbeitet, der Mensch bleibt beteiligt.
 6. **Index und Log:** `docs/wiki/index.md` aktualisieren und einen Eintrag an `docs/wiki/log.md` anhängen.
 7. **Abschließen:** Gibt es zur Quelle keine offenen Punkte mehr, wird sie nach `docs/ingest/3_processed` verschoben. Alle Links auf `2_in-process/<datei>` werden auf `3_processed/<datei>` umgestellt. Bleiben offene Punkte, bleibt die Quelle in `2_in-process`.
 
-**Offene Punkte klären:** Wird `wiki-ingest` ohne neue Quelle aufgerufen und gibt es offene Punkte, arbeitet das LLM diese mit dem Menschen ab, setzt sie auf `geklaert`, überträgt die Entscheidung in die betroffenen Seiten und schließt anschließend die Quelle gemäß Schritt 7 ab.
+**Offene Punkte klären:** Wird `wiki-ingest` ohne neue Quelle aufgerufen und gibt es offene Punkte, arbeitet das LLM diese mit dem Menschen ab, setzt sie auf `geklaert`, überträgt die Entscheidung in die betroffenen Seiten, verschiebt sie nach `docs/ingest/3_processed/opl` (siehe [Offene Punkte](#offene-punkte-opl)) und schließt anschließend die Quelle gemäß Schritt 7 ab.
 
 ### Query
 
@@ -67,7 +67,7 @@ Ziel: Die Gesundheit des Wikis wird geprüft und Mängel werden behoben.
    * Abweichungen zwischen `index.md` und den vorhandenen Seiten
    * fehlendes oder unvollständiges Frontmatter
    * Anforderungen ohne Epic, Epics ohne Anforderungen
-   * OPL-Dateien mit fehlendem oder ungültigem Frontmatter
+   * OPL-Dateien mit fehlendem oder ungültigem Frontmatter oder im falschen Verzeichnis (`offen` in `2_in-process/opl`, `geklaert` in `3_processed/opl`)
    * Quellen in `2_in-process` ohne offene Punkte
    * Datenlücken, die durch eine Recherche geschlossen werden könnten
 2. **Berichten:** Das LLM legt einen Bericht vor, gruppiert nach Befundart, mit Links auf die betroffenen Seiten und einem Vorschlag je Befund.
@@ -82,6 +82,7 @@ Ziel: Die Gesundheit des Wikis wird geprüft und Mängel werden behoben.
 /docs/ingest/2_in-process/opl           Enthält je offener Frage eine Datei mit einem passenden YAML-Frontmatter.
 /docs/ingest/2_in-process/_OPL_.md      Enthält eine Übersicht über die offenen Punkte (automatisch erzeugt).
 /docs/ingest/3_processed                Enthält die verarbeiteten Quellen.
+/docs/ingest/3_processed/opl            Enthält die geklärten offenen Punkte.
 /docs/wiki/articles                     Enthält die Wissensartikel: Begriffe, Regeln, Strategien, Quellenzusammenfassungen, Analysen.
 /docs/wiki/requirements                 Enthält je Anforderung an solver oder generator eine Datei.
 /docs/wiki/requirements/epics           Enthält je Epic eine Datei, die zusammengehörige Anforderungen bündelt.
@@ -155,7 +156,7 @@ Aufbau: Ziel des Epics, Liste der zugehörigen Anforderungen als Links.
 
 ### Offene Punkte (OPL)
 
-Datei: `docs/ingest/2_in-process/opl/opl-<nnnn>-<name>.md`
+Datei: `docs/ingest/2_in-process/opl/opl-<nnnn>-<name>.md`, nach der Klärung `docs/ingest/3_processed/opl/opl-<nnnn>-<name>.md`
 
 ```yaml
 ---
@@ -171,17 +172,19 @@ geklaert: 2026-12-12        # nur bei status: geklaert
 
 Aufbau: Frage, Kontext (Zitat oder Fundstelle), Optionen mit Empfehlung, nach Klärung die Entscheidung.
 
-`_OPL_.md` enthält eine Tabelle aller offenen Punkte.
+Klären: Entscheidung festhalten, `status: geklaert` und Datum `geklaert` setzen, die Datei mit `git mv` nach `docs/ingest/3_processed/opl` verschieben. Danach die relativen Links in der Datei an den neuen Ort anpassen und alle Links auf `2_in-process/opl/<datei>` auf `3_processed/opl/<datei>` umstellen (`grep -rl` über `docs/wiki` und `docs/ingest`).
+
+`_OPL_.md` enthält eine Tabelle der offenen Punkte in `2_in-process/opl`; geklärte Punkte stehen dort nicht mehr.
 Sie wird vom Skript `.claude/hooks/opl_uebersicht.py` aus dem Frontmatter der OPL-Dateien erzeugt, das ein `Stop`-Hook in `.claude/settings.json` nach jeder Antwort des LLM ausführt.
 `_OPL_.md` wird nie von Hand bearbeitet. Zum sofortigen Aktualisieren: `python3 .claude/hooks/opl_uebersicht.py`.
 
 ```markdown
-| ID | Titel | Status | Quelle | Erstellt |
-|----|-------|--------|--------|----------|
-| [OPL-0001](opl/opl-0001-etage.md) | Widersprüchliche Definition von "Etage" | offen | datei.pdf | 2026-12-10 |
+| ID | Titel | Quelle | Erstellt |
+|----|-------|--------|----------|
+| [OPL-0001](opl/opl-0001-etage.md) | Widersprüchliche Definition von "Etage" | datei.pdf | 2026-12-10 |
 ```
 
-IDs werden fortlaufend vergeben und nie wiederverwendet.
+IDs werden fortlaufend über `2_in-process/opl` und `3_processed/opl` hinweg vergeben und nie wiederverwendet.
 
 ### index.md
 

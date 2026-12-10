@@ -38,10 +38,10 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0001 Spielbar auf Desktop und Handy](req-0001-desktop-und-handy.md)
-- [OPL-0005](../../ingest/2_in-process/opl/opl-0005-wahl-der-gui-variante.md) Wahl der GUI-Variante
-- [OPL-0009](../../ingest/2_in-process/opl/opl-0009-aufbau-der-oberflaeche.md) Aufbau der Oberfläche
-- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Oberfläche auf dem Handy (geklärt)
-- [OPL-0014](../../ingest/2_in-process/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
+- [OPL-0005](../../ingest/3_processed/opl/opl-0005-wahl-der-gui-variante.md) Wahl der GUI-Variante
+- [OPL-0009](../../ingest/3_processed/opl/opl-0009-aufbau-der-oberflaeche.md) Aufbau der Oberfläche
+- [OPL-0012](../../ingest/3_processed/opl/opl-0012-oberflaeche-auf-dem-handy.md) Oberfläche auf dem Handy (geklärt)
+- [OPL-0014](../../ingest/3_processed/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 
 ## Quellen
 
