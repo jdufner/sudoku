@@ -1,0 +1,57 @@
+# Index
+
+Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
+
+## Begriffe
+
+- [Haus](articles/haus.md) — Ein Haus ist der Oberbegriff für eine Zeile, eine Spalte oder einen Block.
+- [Kandidat](articles/kandidat.md) — Ein Kandidat ist eine Ziffer, die in einer leeren Zelle noch stehen kann.
+- [Schwierigkeitsgrade](articles/schwierigkeitsgrade.md) — Rätsel werden in fünf Schwierigkeitsgraden angeboten.
+- [Spielfeld](articles/spielfeld.md) — Das Spielfeld ist ein Raster aus 81 Zellen in 9 Zeilen und 9 Spalten.
+
+## Regeln
+
+- [Kurzschreibweise](articles/kurzschreibweise.md) — Format zum Im- und Export eines vollständigen Spielfelds.
+- [Spielregeln](articles/spielregeln.md) — Ein Sudoku ist ein Rätsel, bei dem in jeder Zeile, Spalte und jedem Block jede Ziffer von 1 bis 9 genau einmal vorkommt.
+
+## Strategien
+
+- [Lösungsstrategien](articles/loesungsstrategien.md) — Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit.
+
+## Analysen
+
+- (keine)
+
+## Quellen
+
+- [Sudoku-Projektbeschreibung](articles/sudoku-projektbeschreibung.md) — Projektbeschreibung des Sudoku-Projekts: Ziel, Spielregeln, Spielfeld, Im-/Export-Format, Liste der Lösungsstrategien, Anforderungen an GUI und Backend.
+
+## Epics
+
+- [EPIC-01 Spielen](requirements/epics/epic-01-spielen.md) — solver
+- [EPIC-02 Hilfsmittel](requirements/epics/epic-02-hilfsmittel.md) — solver
+- [EPIC-03 Lösungsstrategien](requirements/epics/epic-03-loesungsstrategien.md) — beide
+- [EPIC-04 Rätselgenerierung](requirements/epics/epic-04-raetselgenerierung.md) — generator
+
+## Anforderungen
+
+- [REQ-0001 Spielbar auf Desktop und Handy](requirements/req-0001-desktop-und-handy.md) — EPIC-01, solver, entwurf
+- [REQ-0002 Werbefreiheit](requirements/req-0002-werbefrei.md) — EPIC-01, solver, entwurf
+- [REQ-0003 Offline-Fähigkeit](requirements/req-0003-offline-faehigkeit.md) — EPIC-01, solver, entwurf
+- [REQ-0004 Timer](requirements/req-0004-timer.md) — EPIC-01, solver, entwurf
+- [REQ-0005 Rückgängig](requirements/req-0005-rueckgaengig.md) — EPIC-01, solver, entwurf
+- [REQ-0006 Spielstand speichern](requirements/req-0006-spielstand-speichern.md) — EPIC-01, solver, entwurf
+- [REQ-0007 Bisherige Spiele](requirements/req-0007-bisherige-spiele.md) — EPIC-01, solver, entwurf
+- [REQ-0008 Import und Export](requirements/req-0008-import-export.md) — EPIC-01, solver, entwurf
+- [REQ-0009 Gleiche Ziffern hervorheben](requirements/req-0009-gleiche-ziffern-hervorheben.md) — EPIC-02, solver, entwurf
+- [REQ-0010 Gesperrte Bereiche hervorheben](requirements/req-0010-gesperrte-bereiche-hervorheben.md) — EPIC-02, solver, entwurf
+- [REQ-0011 Kandidaten anzeigen](requirements/req-0011-kandidaten-anzeigen.md) — EPIC-02, solver, entwurf
+- [REQ-0012 Zellen einfärben](requirements/req-0012-zellen-einfaerben.md) — EPIC-02, solver, entwurf
+- [REQ-0013 Kandidaten automatisch ermitteln](requirements/req-0013-kandidaten-automatisch-ermitteln.md) — EPIC-02, solver, entwurf
+- [REQ-0014 Schrittweise Lösungshilfe](requirements/req-0014-schrittweise-hilfe.md) — EPIC-02, solver, entwurf
+- [REQ-0015 Lösungsstrategien implementieren](requirements/req-0015-loesungsstrategien-implementieren.md) — EPIC-03, beide, entwurf
+- [REQ-0016 Gleiche Strategien in solver und generator](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) — EPIC-03, beide, entwurf
+- [REQ-0017 Strategien außerhalb des Browsers testbar](requirements/req-0017-strategien-ausserhalb-browser-testbar.md) — EPIC-03, solver, entwurf
+- [REQ-0018 Rätselgenerierung in Rust](requirements/req-0018-generierung-in-rust.md) — EPIC-04, generator, entwurf
+- [REQ-0019 Rätsel in Schwierigkeitsgraden](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md) — EPIC-04, generator, entwurf
+- [REQ-0020 Monatliches Release mit Tagesrätseln](requirements/req-0020-monatliches-release.md) — EPIC-04, beide, entwurf

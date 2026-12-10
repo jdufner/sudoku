@@ -1,0 +1,28 @@
+---
+id: EPIC-01
+titel: Spielen
+komponente: solver
+aktualisiert: 2026-12-10
+---
+
+# EPIC-01: Spielen
+
+## Ziel
+
+Der Spieler kann Sudokus auf Desktop und Handy werbefrei und offline lösen, mit komfortablen Grundfunktionen.
+
+## Anforderungen
+
+- [REQ-0001 Spielbar auf Desktop und Handy](../req-0001-desktop-und-handy.md)
+- [REQ-0002 Werbefreiheit](../req-0002-werbefrei.md)
+- [REQ-0003 Offline-Fähigkeit](../req-0003-offline-faehigkeit.md)
+- [REQ-0004 Timer](../req-0004-timer.md)
+- [REQ-0005 Rückgängig](../req-0005-rueckgaengig.md)
+- [REQ-0006 Spielstand speichern](../req-0006-spielstand-speichern.md)
+- [REQ-0007 Bisherige Spiele](../req-0007-bisherige-spiele.md)
+- [REQ-0008 Import und Export](../req-0008-import-export.md)
+
+## Siehe auch
+
+- [Sudoku-Projektbeschreibung](../../articles/sudoku-projektbeschreibung.md)
+- [OPL-0004](../../../ingest/2_in-process/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten: GUI = `solver`, Backend = `generator` (geklärt)
