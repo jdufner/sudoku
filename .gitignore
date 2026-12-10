@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+bin/
+lib/
+include/
+
+# IDEs and Editors
+.idea/
+.obsidian/
+.vscode/
+*.swp
+*.swo
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Lock files from Open Office
+.~lock.*
+
+# Project-specific artifacts
+.claude/.*.lock
+*.log
+*.db
+*.db-shm
+*.db-wal
+
+# Added by cargo
+/target
+mutants.out/
+fuzz/target/
+fuzz/corpus/
