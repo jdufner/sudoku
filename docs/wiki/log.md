@@ -21,3 +21,10 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Neu: [GUI-Prototyp](articles/gui-prototyp.md), REQ-0021 bis REQ-0026 (Status `entwurf`)
 - Geändert: [Kandidat](articles/kandidat.md), [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0005](requirements/req-0005-rueckgaengig.md), [REQ-0009](requirements/req-0009-gleiche-ziffern-hervorheben.md), [REQ-0010](requirements/req-0010-gesperrte-bereiche-hervorheben.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [EPIC-01](requirements/epics/epic-01-spielen.md), [EPIC-02](requirements/epics/epic-02-hilfsmittel.md), [Index](index.md)
 - Offene Punkte: OPL-0005 bis OPL-0011 (geklärt), OPL-0012, OPL-0013 (offen)
+
+## [2026-12-10] opl | GUI-Prototyp
+
+- Geklärt: OPL-0013 (dritte Reset-Funktion „Alle Farben löschen“)
+- Zwischenstand: OPL-0012 bleibt offen, zuerst wird ein Prototyp für das Handy gebaut
+- Geändert: [REQ-0024](requirements/req-0024-zuruecksetzen.md), [GUI-Prototyp](articles/gui-prototyp.md)
+- Quelle verbleibt in `2_in-process` (OPL-0012 offen)

@@ -26,4 +26,4 @@ Der Spieler fragte nach dem Unterschied zwischen Rückgängig und Löschen und f
 
 ## Entscheidung
 
-Option 1. Reset 1 löscht alle Kandidaten, Reset 2 alle Kandidaten und alle selbst gesetzten Ziffern. Vorgegebene Ziffern bleiben. Beide sind ein Schritt für „Rückgängig“, daher ohne Sicherheitsabfrage. Ob Farben mitgelöscht werden, ist offen: OPL-0013.
+Option 1. Reset 1 löscht alle Kandidaten, Reset 2 alle Kandidaten und alle selbst gesetzten Ziffern. Vorgegebene Ziffern bleiben. Beide sind ein Schritt für „Rückgängig“, daher ohne Sicherheitsabfrage. Farben bleiben dabei erhalten; für sie gibt es eine dritte Funktion (OPL-0013).

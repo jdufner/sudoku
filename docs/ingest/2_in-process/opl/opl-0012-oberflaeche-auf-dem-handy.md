@@ -24,3 +24,7 @@ REQ-0001 fordert die Bedienung per Touch auf dem Handy. Variante A ist für den 
 3. Eigener Prototyp für das Handy
 
 **Empfehlung:** Option 3, weil das Handy die meisten Spieler betrifft und im Prototyp nicht geprüft wurde.
+
+## Zwischenstand (2026-12-10)
+
+Entschieden ist Option 3: Vor der Festlegung wird ein eigener Prototyp für das Handy (Hochformat, Touch) gebaut. Der Punkt bleibt offen, bis auf dessen Basis entschieden ist.

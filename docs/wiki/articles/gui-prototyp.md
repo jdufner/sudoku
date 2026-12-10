@@ -28,13 +28,13 @@ Gewählt wurde Variante A ([OPL-0005](../../ingest/2_in-process/opl/opl-0005-wah
 - Eingabereihenfolge „Zelle → Ziffer“ oder „Ziffer → Zelle“ einstellbar ([OPL-0007](../../ingest/2_in-process/opl/opl-0007-eingabereihenfolge.md))
 - Mehrere Zellen markieren und gleichzeitig bearbeiten ([OPL-0008](../../ingest/2_in-process/opl/opl-0008-mehrfachauswahl.md))
 - Eingabe unter dem Spielfeld, Kontrollknöpfe seitlich, übrige Bereiche einklappbar mit einheitlichen Überschriften ([OPL-0009](../../ingest/2_in-process/opl/opl-0009-aufbau-der-oberflaeche.md))
-- Löschen leert markierte Zellen; zwei Reset-Funktionen ([OPL-0010](../../ingest/2_in-process/opl/opl-0010-loeschen-und-zuruecksetzen.md))
+- Löschen leert markierte Zellen; zwei Reset-Funktionen für Kandidaten und Ziffern ([OPL-0010](../../ingest/2_in-process/opl/opl-0010-loeschen-und-zuruecksetzen.md))
+- Dritte Reset-Funktion „Alle Farben löschen“; die anderen lassen Farben stehen ([OPL-0013](../../ingest/2_in-process/opl/opl-0013-farben-beim-zuruecksetzen.md)). Im Prototyp noch nicht enthalten.
 - Kandidaten im 3x3-Raster oder mittig und rechts oben gleichzeitig; Raster und rechts oben sind dieselben Kandidaten ([OPL-0011](../../ingest/2_in-process/opl/opl-0011-darstellung-der-kandidaten.md))
 
 ## Offene Punkte
 
-- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Aufbau der Oberfläche auf dem Handy
-- [OPL-0013](../../ingest/2_in-process/opl/opl-0013-farben-beim-zuruecksetzen.md) Farben beim Zurücksetzen
+- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Aufbau der Oberfläche auf dem Handy: Zuerst wird ein eigener Prototyp für das Handy gebaut
 
 ## Abgeleitete Seiten
 

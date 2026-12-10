@@ -19,6 +19,7 @@ Der Spieler kann Zellen farbig markieren.
 ## Siehe auch
 
 - [EPIC-02 Hilfsmittel](epics/epic-02-hilfsmittel.md)
+- [REQ-0024 Zurücksetzen](req-0024-zuruecksetzen.md) Alle Farben löschen
 
 ## Quellen
 

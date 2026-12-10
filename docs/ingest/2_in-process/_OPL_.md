@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt von .claude/hooks/opl_uebersicht.py. Nicht von Hand bearbeiten. -->
 
-Offen: 2 von 13
+Offen: 1 von 13
 
 | ID | Titel | Status | Quelle | Erstellt |
 |----|-------|--------|--------|----------|
@@ -18,4 +18,4 @@ Offen: 2 von 13
 | [OPL-0010](opl/opl-0010-loeschen-und-zuruecksetzen.md) | Löschen, Rückgängig und Zurücksetzen | geklaert | gui-prototyp.html | 2026-12-10 |
 | [OPL-0011](opl/opl-0011-darstellung-der-kandidaten.md) | Darstellung der Kandidaten | geklaert | gui-prototyp.html | 2026-12-10 |
 | [OPL-0012](opl/opl-0012-oberflaeche-auf-dem-handy.md) | Aufbau der Oberfläche auf dem Handy | offen | gui-prototyp.html | 2026-12-10 |
-| [OPL-0013](opl/opl-0013-farben-beim-zuruecksetzen.md) | Farben beim Zurücksetzen | offen | gui-prototyp.html | 2026-12-10 |
+| [OPL-0013](opl/opl-0013-farben-beim-zuruecksetzen.md) | Farben beim Zurücksetzen | geklaert | gui-prototyp.html | 2026-12-10 |
