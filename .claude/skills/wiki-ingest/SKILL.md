@@ -10,7 +10,7 @@ Lies zuerst [docs/SCHEMA.md](../../../docs/SCHEMA.md). Es ist verbindlich für A
 ## Modus bestimmen
 
 - Nennt der Benutzer eine Quelle oder liegen Dateien in `docs/ingest/1_raw`: **Neue Quelle einarbeiten**.
-- Sonst, wenn `docs/ingest/2_in-process/_OPL_.md` Punkte mit Status `offen` enthält: **Offene Punkte klären**.
+- Sonst, wenn OPL-Dateien in `docs/ingest/2_in-process/opl` den Status `offen` haben: **Offene Punkte klären**.
 - Sonst: Melden, dass nichts zu tun ist.
 
 Liegen mehrere Quellen in `1_raw` und hat der Benutzer keine genannt, liste sie auf und frage, welche verarbeitet werden soll. Verarbeite immer nur eine Quelle pro Durchlauf.
@@ -21,7 +21,7 @@ Liegen mehrere Quellen in `1_raw` und hat der Benutzer keine genannt, liste sie 
 2. Quelle vollständig lesen. Bei Bildern in der Quelle: erst den Text lesen, dann relevante Bilder einzeln ansehen.
 3. `docs/wiki/index.md` lesen und die thematisch berührten Seiten lesen.
 4. Dem Benutzer die wichtigsten Erkenntnisse kurz vorstellen und angeben, welche Seiten neu entstehen oder geändert werden sollen. **Auf Rückmeldung warten**, bevor Wiki-Seiten geschrieben werden.
-5. Unklarheiten, Widersprüche zu bestehenden Seiten und Entscheidungen des Benutzers als OPL-Dateien anlegen und in `_OPL_.md` eintragen. Nächste freie ID aus den vorhandenen OPL-Dateien ermitteln.
+5. Unklarheiten, Widersprüche zu bestehenden Seiten und Entscheidungen des Benutzers immer als OPL-Dateien anlegen, auch wenn der Benutzer sie sofort beantworten könnte. Nächste freie ID aus den vorhandenen OPL-Dateien ermitteln. `_OPL_.md` nicht bearbeiten, sie wird automatisch erzeugt.
 6. Wiki aktualisieren:
    - Quellenseite (`typ: quelle`) in `docs/wiki/articles` anlegen.
    - Artikel ergänzen oder anlegen; Widersprüche sichtbar machen statt überschreiben.
@@ -32,8 +32,8 @@ Liegen mehrere Quellen in `1_raw` und hat der Benutzer keine genannt, liste sie 
 
 ## Offene Punkte klären
 
-1. Offene Punkte aus `_OPL_.md` einzeln vorlegen: Frage, Kontext, Optionen, Empfehlung. Jeweils auf die Entscheidung warten.
-2. Entscheidung in der OPL-Datei festhalten, `status: geklaert` und Datum `geklaert` setzen, `_OPL_.md` aktualisieren.
+1. Offene Punkte einzeln vorlegen: Frage, Kontext, Optionen, Empfehlung. Jeweils auf die Entscheidung warten.
+2. Entscheidung in der OPL-Datei festhalten, `status: geklaert` und Datum `geklaert` setzen.
 3. Entscheidung in die betroffenen Wiki-Seiten übertragen.
 4. Eintrag `opl` an `docs/wiki/log.md` anhängen.
 5. Hat eine Quelle in `2_in-process` danach keine offenen Punkte mehr, sie gemäß Schritt 8 oben abschließen.

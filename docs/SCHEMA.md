@@ -30,7 +30,7 @@ Quellen werden einzeln verarbeitet, der Mensch bleibt beteiligt.
 1. **Quelle wählen:** Der Mensch legt eine Quelle in `docs/ingest/1_raw` ab und nennt sie. Nennt er keine, listet das LLM die Dateien in `1_raw` auf und fragt nach.
 2. **In Verarbeitung nehmen:** Die Quelle wird nach `docs/ingest/2_in-process` verschoben (`git mv`, falls versioniert, sonst `mv`).
 3. **Lesen und besprechen:** Das LLM liest die Quelle vollständig und stellt dem Menschen die wichtigsten Erkenntnisse kurz vor. Der Mensch kann Schwerpunkte setzen oder Inhalte ausschließen.
-4. **Offene Punkte erfassen:** Unklarheiten, Widersprüche zu bestehenden Wiki-Seiten oder Entscheidungen, die der Mensch treffen muss, werden als offener Punkt in `docs/ingest/2_in-process/opl` angelegt und in `_OPL_.md` eingetragen (siehe [Offene Punkte](#offene-punkte-opl)).
+4. **Offene Punkte erfassen:** Unklarheiten, Widersprüche zu bestehenden Wiki-Seiten oder Entscheidungen, die der Mensch treffen muss, werden immer als offener Punkt in `docs/ingest/2_in-process/opl` angelegt, auch wenn der Mensch sie sofort beantworten könnte (siehe [Offene Punkte](#offene-punkte-opl)).
 5. **Wiki aktualisieren:**
    * Eine Quellenseite (`typ: quelle`) in `docs/wiki/articles` mit Zusammenfassung der Quelle anlegen.
    * Bestehende Artikel ergänzen oder neue Artikel anlegen. Widersprüche zu bisherigen Aussagen werden im Artikel sichtbar gemacht, nicht stillschweigend überschrieben.
@@ -67,7 +67,7 @@ Ziel: Die Gesundheit des Wikis wird geprüft und Mängel werden behoben.
    * Abweichungen zwischen `index.md` und den vorhandenen Seiten
    * fehlendes oder unvollständiges Frontmatter
    * Anforderungen ohne Epic, Epics ohne Anforderungen
-   * offene Punkte, die in `_OPL_.md` fehlen oder dort einen falschen Status haben
+   * OPL-Dateien mit fehlendem oder ungültigem Frontmatter
    * Quellen in `2_in-process` ohne offene Punkte
    * Datenlücken, die durch eine Recherche geschlossen werden könnten
 2. **Berichten:** Das LLM legt einen Bericht vor, gruppiert nach Befundart, mit Links auf die betroffenen Seiten und einem Vorschlag je Befund.
@@ -80,7 +80,7 @@ Ziel: Die Gesundheit des Wikis wird geprüft und Mängel werden behoben.
 /docs/ingest/1_raw                      Enthält die rohen Quellen, die zu verarbeiten sind.
 /docs/ingest/2_in-process               Enthält die rohen Quellen, die sich in Verarbeitung befinden.
 /docs/ingest/2_in-process/opl           Enthält je offener Frage eine Datei mit einem passenden YAML-Frontmatter.
-/docs/ingest/2_in-process/_OPL_.md      Enthält eine Übersicht über die offenen Punkte.
+/docs/ingest/2_in-process/_OPL_.md      Enthält eine Übersicht über die offenen Punkte (automatisch erzeugt).
 /docs/ingest/3_processed                Enthält die verarbeiteten Quellen.
 /docs/wiki/articles                     Enthält die Wissensartikel: Begriffe, Regeln, Strategien, Quellenzusammenfassungen, Analysen.
 /docs/wiki/requirements                 Enthält je Anforderung an solver oder generator eine Datei.
@@ -99,7 +99,7 @@ Fehlende Verzeichnisse und Dateien legt der jeweilige Skill bei Bedarf an.
 * Quellen sind unveränderlich. Das LLM verschiebt sie, ändert aber nie ihren Inhalt.
 * Dateinamen in kebab-case, nur Kleinbuchstaben, Ziffern und Bindestriche; Umlaute werden umschrieben (ä → ae, ö → oe, ü → ue, ß → ss).
 * Links sind relative Markdown-Links, z. B. `[X-Wing](x-wing.md)` oder `[Quelle](../../ingest/3_processed/datei.pdf)`. Obsidian-Links (`[[...]]`) sind nicht erlaubt.
-* Zellen, Zeilen, Spalten und Blöcke werden wie in [Sudoku.md](Sudoku.md) bezeichnet (Spalten A-I, Zeilen 1-9, z. B. `C7`).
+* Zellen, Zeilen, Spalten und Blöcke werden wie in [Spielfeld](wiki/articles/spielfeld.md) bezeichnet (Spalten A-I, Zeilen 1-9, z. B. `C7`).
 * Datumsangaben im Format `JJJJ-MM-TT`.
 
 ### Artikel
@@ -171,7 +171,9 @@ geklaert: 2026-12-12        # nur bei status: geklaert
 
 Aufbau: Frage, Kontext (Zitat oder Fundstelle), Optionen mit Empfehlung, nach Klärung die Entscheidung.
 
-`_OPL_.md` enthält eine Tabelle aller offenen Punkte:
+`_OPL_.md` enthält eine Tabelle aller offenen Punkte.
+Sie wird vom Skript `.claude/hooks/opl_uebersicht.py` aus dem Frontmatter der OPL-Dateien erzeugt, das ein `Stop`-Hook in `.claude/settings.json` nach jeder Antwort des LLM ausführt.
+`_OPL_.md` wird nie von Hand bearbeitet. Zum sofortigen Aktualisieren: `python3 .claude/hooks/opl_uebersicht.py`.
 
 ```markdown
 | ID | Titel | Status | Quelle | Erstellt |
