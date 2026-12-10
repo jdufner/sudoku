@@ -14,3 +14,10 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0001 (Center- und Corner-Notation), OPL-0002 (Grad = schwierigste nötige Strategie), OPL-0003 (Links korrigiert, Nr. 41 bleibt), OPL-0004 (GUI = `solver`, Backend = `generator`, Release = beide)
 - Geändert: [Schwierigkeitsgrade](articles/schwierigkeitsgrade.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Sudoku-Projektbeschreibung](articles/sudoku-projektbeschreibung.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [EPIC-01](requirements/epics/epic-01-spielen.md), [EPIC-04](requirements/epics/epic-04-raetselgenerierung.md)
 - Quelle abgeschlossen: [Sudoku.md](../ingest/3_processed/Sudoku.md)
+
+## [2026-12-10] ingest | GUI-Prototyp
+
+- Quelle: [gui-prototyp.html](../ingest/2_in-process/gui-prototyp.html), verbleibt in `2_in-process` (offene Punkte); Entstehung auf Branch `prototype/gui-varianten`
+- Neu: [GUI-Prototyp](articles/gui-prototyp.md), REQ-0021 bis REQ-0026 (Status `entwurf`)
+- Geändert: [Kandidat](articles/kandidat.md), [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0005](requirements/req-0005-rueckgaengig.md), [REQ-0009](requirements/req-0009-gleiche-ziffern-hervorheben.md), [REQ-0010](requirements/req-0010-gesperrte-bereiche-hervorheben.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [EPIC-01](requirements/epics/epic-01-spielen.md), [EPIC-02](requirements/epics/epic-02-hilfsmittel.md), [Index](index.md)
+- Offene Punkte: OPL-0005 bis OPL-0011 (geklärt), OPL-0012, OPL-0013 (offen)

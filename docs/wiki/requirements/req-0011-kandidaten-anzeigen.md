@@ -4,7 +4,7 @@ titel: Kandidaten anzeigen
 epic: EPIC-02
 komponente: solver
 status: entwurf
-quellen: [sudoku-projektbeschreibung]
+quellen: [sudoku-projektbeschreibung, gui-prototyp]
 aktualisiert: 2026-12-10
 ---
 
@@ -14,16 +14,21 @@ Der Spieler kann Kandidaten in Zellen notieren und anzeigen.
 
 ## Akzeptanzkriterien
 
-- Darstellung in einem verkleinerten 3x3-Raster
-- Alternativ Kandidaten mittig in der Zelle (Center-Notation)
-- Alternativ Kandidaten rechts oben bzw. in den Ecken der Zelle (Corner-Notation)
+- Zwei umschaltbare Darstellungen: „3x3-Raster“ oder „Mittig / Rechts oben“
+- Bei „Mittig / Rechts oben“ sind Kandidaten mittig in der Zelle (Center-Notation) und rechts oben (Corner-Notation) gleichzeitig sichtbar und farblich unterschieden
+- Die Kandidaten im 3x3-Raster und rechts oben sind dieselben; beim Umschalten wandern sie zwischen beiden Darstellungen
+- Die Kandidaten mittig sind eine zusätzliche Gruppe; im 3x3-Raster sind sie ausgeblendet, bleiben aber erhalten
+- Automatisch ermittelte Kandidaten erscheinen im 3x3-Raster bzw. rechts oben
+- Präzisiert [OPL-0001](../../ingest/2_in-process/opl/opl-0001-kandidaten-anzeige.md) durch [OPL-0011](../../ingest/2_in-process/opl/opl-0011-darstellung-der-kandidaten.md): Raster und Center-/Corner-Notation sind keine drei unabhängigen Darstellungen
 
 ## Siehe auch
 
 - [EPIC-02 Hilfsmittel](epics/epic-02-hilfsmittel.md)
 - [Kandidat](../articles/kandidat.md)
 - [OPL-0001](../../ingest/2_in-process/opl/opl-0001-kandidaten-anzeige.md) Bedeutung von „mittig und rechts oben“ (geklärt)
+- [OPL-0011](../../ingest/2_in-process/opl/opl-0011-darstellung-der-kandidaten.md) Darstellung der Kandidaten (geklärt)
 
 ## Quellen
 
 - [Sudoku-Projektbeschreibung](../articles/sudoku-projektbeschreibung.md)
+- [GUI-Prototyp](../articles/gui-prototyp.md)

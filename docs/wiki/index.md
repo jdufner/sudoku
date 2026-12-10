@@ -26,6 +26,8 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 
 - [Sudoku-Projektbeschreibung](articles/sudoku-projektbeschreibung.md) — Projektbeschreibung des Sudoku-Projekts: Ziel, Spielregeln, Spielfeld, Im-/Export-Format, Liste der Lösungsstrategien, Anforderungen an GUI und Backend.
 
+- [GUI-Prototyp](articles/gui-prototyp.md) — Wegwerf-Prototyp der Spieloberfläche mit drei Varianten; Variante A wurde gewählt.
+
 ## Epics
 
 - [EPIC-01 Spielen](requirements/epics/epic-01-spielen.md) — solver
@@ -55,3 +57,9 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [REQ-0018 Rätselgenerierung in Rust](requirements/req-0018-generierung-in-rust.md) — EPIC-04, generator, entwurf
 - [REQ-0019 Rätsel in Schwierigkeitsgraden](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md) — EPIC-04, generator, entwurf
 - [REQ-0020 Monatliches Release mit Tagesrätseln](requirements/req-0020-monatliches-release.md) — EPIC-04, beide, entwurf
+- [REQ-0021 Auswahl hervorheben](requirements/req-0021-auswahl-hervorheben.md) — EPIC-02, solver, entwurf
+- [REQ-0022 Eingabereihenfolge wählen](requirements/req-0022-eingabereihenfolge-waehlen.md) — EPIC-01, solver, entwurf
+- [REQ-0023 Mehrere Zellen markieren](requirements/req-0023-mehrere-zellen-markieren.md) — EPIC-01, solver, entwurf
+- [REQ-0024 Zurücksetzen](requirements/req-0024-zuruecksetzen.md) — EPIC-01, solver, entwurf
+- [REQ-0025 Zellen leeren](requirements/req-0025-zellen-leeren.md) — EPIC-01, solver, entwurf
+- [REQ-0026 Aufbau der Spieloberfläche](requirements/req-0026-aufbau-der-spieloberflaeche.md) — EPIC-01, solver, entwurf

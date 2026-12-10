@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYP – Wegwerf-Code, nicht für die Produktion.
+  Frage: Wie soll die Spieloberfläche des solver aussehen?
+  Plan: Drei grundverschiedene Varianten auf einer Seite, umschaltbar über ?variant=A|B|C
+        und die schwebende Leiste unten (oder Bild↑/Bild↓).
+    A  Desktop mit Seitenleiste  – erst Zelle, dann Ziffer; alles sichtbar in einer Leiste
+    B  Handy, Ziffer zuerst      – erst Ziffer, dann Zellen tippen; Reiter unten
+    C  Fokus mit Lösungsweg      – tastaturgesteuert, Hinweise in Stufen, Zugliste als Zeitachse
+  Entscheidung 2026-12-10: Variante A, ergänzt um schaltbare Hervorhebungen, wählbare Eingabereihenfolge,
+  Mehrfachauswahl von Zellen, einklappbare Bereiche, zwei Reset-Funktionen und Kandidaten
+  wahlweise im 3x3-Raster oder mittig und rechts oben gleichzeitig. Raster und rechts oben sind
+  dieselben Kandidaten, mittig ist eine zusätzliche Gruppe.
+  Bewusst ohne Build: einfaches JavaScript statt TypeScript, keine Speicherung, Hinweise nur für Singles.
+  Starten: Datei im Browser öffnen oder `python3 -m http.server -d solver/prototype` und
+           http://localhost:8000/gui-prototyp.html?variant=A aufrufen.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku – GUI-Prototyp</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f3f4f6; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ---------- Spielfeld (gemeinsam) ---------- */
+  .board { --size: min(88vw, 540px); width: var(--size); height: var(--size);
+    display: grid; grid-template-columns: repeat(9, 1fr); border: 2px solid var(--line, #111);
+    background: var(--cell, #fff); user-select: none; touch-action: none; }
+  .cell { position: relative; border-right: 1px solid var(--thin, #cbd5e1); border-bottom: 1px solid var(--thin, #cbd5e1);
+    display: flex; align-items: center; justify-content: center; font-size: calc(var(--size) / 15);
+    color: var(--user, #2563eb); cursor: pointer; }
+  .cell.c2, .cell.c5 { border-right: 2px solid var(--line, #111); }
+  .cell.r2, .cell.r5 { border-bottom: 2px solid var(--line, #111); }
+  .cell.c8 { border-right: none; } .cell.r8 { border-bottom: none; }
+  .cell.given { color: var(--given, #111); font-weight: 600; }
+  .cell.peer { background-color: var(--peer, #eef2f7); }
+  .cell.blocked { background-color: var(--blocked, #fde2e2); }
+  .cell.same { background-color: var(--same, #c7d2fe); }
+  .cell.hhouse { box-shadow: inset 0 0 0 2px var(--hint, #f59e0b); }
+  .cell.hcell { background-color: var(--hintcell, #fde68a); }
+  .cell.sel { box-shadow: inset 0 0 0 3px var(--sel, #2563eb); }
+  .cell.conflict { color: #dc2626; }
+  .cands { position: absolute; inset: 0; font-size: calc(var(--size) / 36); color: var(--cand, #475569); }
+  .cands.raster { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px; }
+  .cands.raster span { display: flex; align-items: center; justify-content: center; }
+  .cands.mitte { display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px;
+    font-size: calc(var(--size) / 32); word-break: break-all; }
+  .cands.ecke { display: flex; justify-content: flex-end; align-items: flex-start; padding: 1px 3px; letter-spacing: 1px; }
+  .cands.mitte { color: var(--center, #b45309); }
+  .cands .on { color: var(--candhl, #1d4ed8); font-weight: 700; background: var(--candbg, #c7d2fe); border-radius: 3px; }
+  .coords { display: inline-grid; grid-template-columns: 1.4em auto; grid-template-rows: 1.4em auto; }
+  .coords .ch { display: grid; grid-template-columns: repeat(9, 1fr); text-align: center; font-size: 12px; color: var(--muted, #6b7280); }
+  .coords .rh { display: grid; grid-template-rows: repeat(9, 1fr); align-items: center; font-size: 12px; color: var(--muted, #6b7280); }
+
+  /* ---------- Umschaltleiste (nicht Teil des Designs) ---------- */
+  #switcher { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 100;
+    display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 999px;
+    background: #ff00aa; color: #fff; font: 600 13px/1 monospace; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+  #switcher button { background: rgba(255,255,255,.2); color: #fff; border: 0; border-radius: 999px; width: 28px; height: 28px; }
+  #switcher small { opacity: .75; font-weight: 400; }
+
+  /* ---------- Variante A: Desktop mit Seitenleiste ---------- */
+  .vA header { display: flex; align-items: baseline; gap: 16px; padding: 12px 24px; background: #1e3a8a; color: #fff; }
+  .vA header h1 { margin: 0; font-size: 22px; }
+  .vA header .meta { opacity: .8; }
+  .vA header .timer { margin-left: auto; font: 600 20px monospace; }
+  .vA main { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; justify-content: center; align-items: flex-start; }
+  .vA section { display: flex; flex-direction: column; gap: 12px; }
+  .vA .input .segs { display: flex; gap: 8px; }
+  .vA .input .segs .seg:first-child { flex: 2; } .vA .input .segs .seg:last-child { flex: 3; }
+  .vA .inputrow { display: flex; gap: 12px; }
+  .vA .inputrow .pad { flex: 1; }
+  .vA .controls { width: 170px; display: flex; flex-direction: column; gap: 6px; }
+  .vA .controls button { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; }
+  .vA .controls button.on { background: #dbeafe; border-color: #1e3a8a; }
+  .vA aside { width: 320px; display: flex; flex-direction: column; gap: 12px; }
+  .vA .panel { background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .vA .ph { display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em; color: #1e3a8a; list-style: none; }
+  .vA .ph::-webkit-details-marker { display: none; }
+  .vA summary.ph { cursor: pointer; }
+  .vA summary.ph::after { content: '▸'; color: #6b7280; }
+  .vA details[open] > summary.ph::after { content: '▾'; }
+  .vA .panel > h3.ph, .vA details[open] > summary.ph { margin-bottom: 10px; }
+  .vA .lbl { font-size: 12px; color: #6b7280; margin: 8px 0 4px; }
+  .vA .seg { display: flex; border: 1px solid #1e3a8a; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+  .vA .seg button { flex: 1; padding: 6px; border: 0; background: #fff; }
+  .vA .seg button.on { background: #1e3a8a; color: #fff; }
+  .vA .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .vA .pad button { padding: 12px 0; font-size: 20px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; }
+  .vA .pad button.on { border-color: #1e3a8a; background: #dbeafe; }
+  .vA .row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .vA .row button { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; }
+  .vA .row button.on { background: #dbeafe; border-color: #1e3a8a; }
+  .vA .tip { margin: 8px 0 0; font-size: 12px; color: #6b7280; }
+  .vA .check { display: block; padding: 3px 0; font-size: 14px; cursor: pointer; }
+  .vA .check.sub { padding-left: 22px; }
+  .vA .row button.warn { border-color: #fca5a5; color: #b91c1c; }
+  .vA .hint { margin-top: 8px; padding: 8px; background: #fffbeb; border-left: 3px solid #f59e0b; font-size: 14px; }
+  .vA textarea { width: 100%; height: 60px; font: 12px monospace; }
+  .vA table { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .vA td { padding: 3px 0; border-bottom: 1px solid #eee; }
+  .vA .msg { text-align: center; padding: 0 24px 70px; color: #1e3a8a; }
+
+  /* ---------- Variante B: Handy, Ziffer zuerst ---------- */
+  .vB { display: flex; justify-content: center; padding: 12px 0 64px; }
+  .vB .phone { width: min(100vw, 420px); min-height: 760px; background: #fff; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15); display: flex; flex-direction: column; position: relative; }
+  .vB .appbar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #eee; }
+  .vB .appbar div { flex: 1; display: flex; flex-direction: column; }
+  .vB .appbar small { color: #6b7280; }
+  .vB .appbar .timer { font: 600 16px monospace; color: #059669; }
+  .vB .content { flex: 1; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; overflow-y: auto; }
+  .vB .board { --size: min(92vw, 396px); --same: #a7f3d0; --sel: #059669; --blocked: #f1f5f9; --peer: #fff; --user: #059669; }
+  .vB .tools { display: flex; justify-content: space-around; width: 100%; }
+  .vB .tools button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; font-size: 22px; color: #374151; padding: 4px 8px; border-radius: 10px; }
+  .vB .tools button small { font-size: 11px; }
+  .vB .tools button.on { background: #d1fae5; color: #065f46; }
+  .vB .digits { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: 100%; }
+  .vB .digits button { border: 0; background: #f3f4f6; border-radius: 10px; padding: 8px 0 4px; font-size: 26px; color: #059669; display: flex; flex-direction: column; align-items: center; }
+  .vB .digits button small { font-size: 10px; color: #6b7280; }
+  .vB .digits button.on { background: #059669; color: #fff; } .vB .digits button.on small { color: #d1fae5; }
+  .vB .digits button:disabled { opacity: .3; }
+  .vB .swatch { height: 44px; border-radius: 10px !important; border: 2px solid transparent !important; }
+  .vB .swatch.on { border-color: #111 !important; }
+  .vB nav { display: flex; border-top: 1px solid #eee; }
+  .vB nav button { flex: 1; border: 0; background: #fff; padding: 10px 0; font-size: 12px; color: #6b7280; display: flex; flex-direction: column; align-items: center; }
+  .vB nav button b { font-size: 20px; font-weight: 400; }
+  .vB nav button.on { color: #059669; }
+  .vB .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 20px 20px 0 0; padding: 16px 20px 24px;
+    box-shadow: 0 -6px 24px rgba(0,0,0,.2); }
+  .vB .sheet h3 { margin: 0 0 8px; }
+  .vB .sheet dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+  .vB .sheet dt { color: #6b7280; }
+  .vB .big { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #059669; color: #fff; font-size: 16px; margin-top: 6px; }
+  .vB .big.ghost { background: #f3f4f6; color: #374151; }
+  .vB .list { width: 100%; }
+  .vB .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; }
+  .vB .chip { display: inline-block; padding: 3px 8px; margin: 2px; border-radius: 999px; background: #f3f4f6; font-size: 12px; border: 0; }
+  .vB .chip.done { background: #d1fae5; color: #065f46; }
+  .vB .msg { color: #059669; font-size: 14px; min-height: 1em; text-align: center; }
+  .vB textarea { width: 100%; height: 70px; font: 12px monospace; }
+
+  /* ---------- Variante C: Fokus mit Lösungsweg ---------- */
+  .vC { --line: #94a3b8; --thin: #334155; --cell: #0f172a; --given: #e2e8f0; --user: #38bdf8; --cand: #94a3b8;
+    --peer: #131c31; --blocked: #3b1d2a; --same: #1e3a5f; --sel: #38bdf8; --hint: #fbbf24; --hintcell: #4a3a10;
+    --candhl: #fbbf24; --candbg: transparent; --muted: #64748b;
+    min-height: 100vh; background: #020617; color: #cbd5e1; display: grid; grid-template-columns: 240px 1fr 300px; }
+  .vC aside { padding: 20px; border-color: #1e293b; border-style: solid; border-width: 0 1px; overflow-y: auto; max-height: 100vh; }
+  .vC h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #64748b; margin: 0 0 12px; }
+  .vC .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 24px; }
+  .vC .cal span { font-size: 10px; color: #475569; text-align: center; }
+  .vC .day { background: #0f172a; border: 1px solid #1e293b; border-radius: 4px; color: #cbd5e1; padding: 4px 0; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .vC .day.today { border-color: #38bdf8; }
+  .vC .dots { display: flex; gap: 1px; } .vC .dots i { width: 4px; height: 4px; border-radius: 50%; background: #334155; }
+  .vC .dots i.ok { background: #22c55e; }
+  .vC .past { font-size: 12px; display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #1e293b; }
+  .vC main { display: flex; flex-direction: column; align-items: center; padding: 20px; gap: 14px; }
+  .vC .strip { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .vC .timer { font: 300 36px monospace; color: #e2e8f0; margin-right: 12px; }
+  .vC .pill { background: #0f172a; border: 1px solid #334155; color: #94a3b8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .vC .pill.on { border-color: #38bdf8; color: #38bdf8; }
+  .vC kbd { font: 11px monospace; background: #1e293b; border-radius: 3px; padding: 1px 4px; color: #94a3b8; }
+  .vC .nums { display: flex; gap: 4px; }
+  .vC .nums button { width: 36px; height: 36px; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; border-radius: 6px; }
+  .vC .keys { font-size: 12px; color: #64748b; text-align: center; max-width: 560px; line-height: 2; padding-bottom: 50px; }
+  .vC .coach { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; margin-bottom: 24px; font-size: 14px; }
+  .vC .step { padding: 6px 0; border-bottom: 1px dashed #1e293b; } .vC .step b { color: #fbbf24; }
+  .vC .act { width: 100%; margin-top: 8px; padding: 8px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; }
+  .vC .act.primary { background: #0369a1; border-color: #0369a1; }
+  .vC ol { padding-left: 22px; margin: 0 0 24px; font: 12px monospace; }
+  .vC ol li { padding: 2px 0; cursor: pointer; } .vC ol li:hover { color: #38bdf8; }
+  .vC ol li:hover::after { content: '  ↶ bis hier'; color: #64748b; }
+  .vC input { width: 100%; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 4px; padding: 6px; font: 11px monospace; }
+  .vC .msg { color: #38bdf8; font-size: 13px; min-height: 1em; }
+  @media (max-width: 1000px) { .vC { grid-template-columns: 1fr; } .vC aside { max-height: none; border-width: 1px 0; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="switcher"></div>
+<script>
+// ===================== Spielzustand (gemeinsam, nur im Speicher) =====================
+const PUZZLE = '3..967..1.4.3.2.8..2.....7..7.....9....873...5...1...3..47.51..9.5...2.78..621..4';
+const COLS = 'ABCDEFGHI';
+const COLORS = ['#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#fed7aa', '#ddd6fe'];
+const VARIANTS = { A: 'Desktop mit Seitenleiste', B: 'Handy, Ziffer zuerst', C: 'Fokus mit Lösungsweg' };
+const MODES = { wert: 'Ziffer', kandidat: 'Kandidat', farbe: 'Farbe' };
+// Kandidaten im 3x3-Raster und rechts oben sind dieselben (cands); mittig ist eine zusätzliche Gruppe (center),
+// die nur in der Darstellung „Mittig / Rechts oben“ sichtbar ist. Beim Umschalten wandern Raster ↔ Rechts oben.
+const modes = () => S.candStyle === 'raster' ? MODES : { wert: 'Ziffer', mitte: 'Mittig', kandidat: 'Rechts oben', farbe: 'Farbe' };
+const STYLES = { raster: '3×3-Raster', 'mitte-ecke': 'Mittig / Rechts oben' };
+const PAST = [
+  { datum: '2026-12-09', grad: 'Schwierig', zeit: '12:41', status: 'gelöst' },
+  { datum: '2026-12-08', grad: 'Teuflisch', zeit: '31:05', status: 'begonnen' },
+  { datum: '2026-12-07', grad: 'Leicht', zeit: '04:12', status: 'gelöst' },
+  { datum: '2026-12-05', grad: 'Extrem', zeit: '58:20', status: 'begonnen' },
+];
+const GRADES = ['Leicht', 'Schwierig', 'Teuflisch', 'Extrem', 'Letzter Ausweg'];
+
+const name = i => COLS[i % 9] + (Math.floor(i / 9) + 1);
+const rowOf = i => Math.floor(i / 9), colOf = i => i % 9;
+const boxOf = i => Math.floor(rowOf(i) / 3) * 3 + Math.floor(colOf(i) / 3);
+const HOUSES = [];
+for (let k = 0; k < 9; k++) {
+  HOUSES.push({ name: 'Zeile ' + (k + 1), cells: [...Array(9)].map((_, j) => k * 9 + j) });
+  HOUSES.push({ name: 'Spalte ' + COLS[k], cells: [...Array(9)].map((_, j) => j * 9 + k) });
+  const r0 = Math.floor(k / 3) * 3, c0 = (k % 3) * 3;
+  const cells = [...Array(9)].map((_, j) => (r0 + Math.floor(j / 3)) * 9 + c0 + j % 3);
+  HOUSES.push({ name: `Block ${name(cells[0])}:${name(cells[8])}`, cells });
+}
+const PEERS = [...Array(81)].map((_, i) => [...Array(81).keys()].filter(j => j !== i &&
+  (rowOf(j) === rowOf(i) || colOf(j) === colOf(i) || boxOf(j) === boxOf(i))));
+
+let V = new URLSearchParams(location.search).get('variant') || 'A';
+if (!VARIANTS[V]) V = 'A';
+const S = { sel: 40, marked: [40], multi: false, batch: null, drag: null,
+  open: { hilfe: true, darstellung: true, hervorhebung: true, reset: false, io: false, bisherige: false },
+  digit: null, mode: 'wert', brush: 1, candStyle: 'raster', order: 'zelle',
+  hl: { peer: true, same: true, cands: true, blocked: true },
+  hint: null, hintStage: 0, view: 'spielen', msg: '', importText: '' };
+
+function load(str) {
+  str = str.trim();
+  if (!/^[0-9.]{81}$/.test(str)) { S.msg = 'Ungültig: Es werden genau 81 Zeichen aus 1–9, . oder 0 erwartet.'; return false; }
+  S.values = [...str].map(ch => ch === '.' ? 0 : +ch);
+  S.givens = S.values.map(v => v > 0);
+  S.cands = Array(81).fill(0); S.center = Array(81).fill(0); S.colors = [...Array(81)].map(() => []);
+  S.history = []; S.startedAt = Date.now(); S.hint = null; S.solved = false;
+  S.msg = 'Rätsel geladen.'; return true;
+}
+const exportStr = () => S.values.map(v => v || '.').join('');
+const possible = i => S.values[i] ? [] :
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => !PEERS[i].some(j => S.values[j] === d));
+const conflict = i => S.values[i] && PEERS[i].some(j => S.values[j] === S.values[i]);
+const blocked = (i, d) => S.values[i] ? S.values[i] !== d : PEERS[i].some(j => S.values[j] === d);
+const digitFirst = () => V === 'B' || S.order === 'ziffer';
+const remaining = d => 9 - S.values.filter(v => v === d).length;
+
+function commit(label, fn) {
+  if (S.batch && S.batch.entry) S.batch.n++;
+  else {
+    const entry = { label, snap: JSON.stringify([S.values, S.cands, S.center, S.colors]) };
+    S.history.push(entry);
+    if (S.batch) { S.batch.entry = entry; S.batch.n = 1; }
+  }
+  fn(); S.hint = null; S.hintStage = 0;
+  if (S.values.every((v, i) => v && !conflict(i)) && !S.solved) { S.solved = true; S.msg = 'Gelöst in ' + fmt(Date.now() - S.startedAt) + '!'; }
+  if (!S.batch) render();
+}
+// Mehrere Änderungen als ein Zug (ein Schritt für Rückgängig)
+function startBatch() { S.batch = {}; }
+function endBatch() {
+  const b = S.batch; S.batch = null;
+  if (b && b.entry && b.n > 1) b.entry.label += ` (+${b.n - 1} weitere Zellen)`;
+  render();
+}
+const batch = fn => { startBatch(); fn(); endBatch(); };
+const targets = () => S.marked.length ? S.marked : (S.sel != null ? [S.sel] : []);
+function undoTo(n) {
+  if (n < 0 || n >= S.history.length) return;
+  [S.values, S.cands, S.center, S.colors] = JSON.parse(S.history[n].snap);
+  S.history.length = n; S.hint = null; render();
+}
+const undo = () => undoTo(S.history.length - 1);
+function setValue(i, d) {
+  if (i == null || S.givens[i]) return;
+  const clear = S.values[i] === d;
+  commit(clear ? `${name(i)} gelöscht` : `${name(i)} = ${d}`, () => {
+    S.values[i] = clear ? 0 : d;
+    if (!clear) { S.cands[i] = 0; S.center[i] = 0; PEERS[i].forEach(j => { S.cands[j] &= ~(1 << d); S.center[j] &= ~(1 << d); }); }
+  });
+}
+function toggleCand(i, d) {
+  if (i == null || S.values[i]) return;
+  const on = S.cands[i] & (1 << d);
+  commit(`${name(i)} Kandidat ${on ? '−' : '+'}${d}`, () => S.cands[i] ^= (1 << d));
+}
+function toggleCenter(i, d) {
+  if (i == null || S.values[i]) return;
+  const on = S.center[i] & (1 << d);
+  commit(`${name(i)} Kandidat mittig ${on ? '−' : '+'}${d}`, () => S.center[i] ^= (1 << d));
+}
+// Zurücksetzen (beide rückgängig machbar, Farben bleiben)
+const resetCands = () => commit('Alle Kandidaten gelöscht', () => { S.cands.fill(0); S.center.fill(0); });
+const resetAll = () => commit('Alle Kandidaten und gesetzten Ziffern gelöscht', () => {
+  S.cands.fill(0); S.center.fill(0); S.values = S.values.map((v, i) => S.givens[i] ? v : 0); S.solved = false;
+});
+function toggleColor(i, k) {
+  if (i == null) return;
+  commit(`${name(i)} Farbe ${k}`, () => {
+    const c = S.colors[i];
+    if (c.includes(k)) c.splice(c.indexOf(k), 1); else { c.push(k); if (c.length > 2) c.shift(); }
+  });
+}
+function erase(i) {
+  if (i == null || (S.givens[i] && !S.colors[i].length)) return;
+  commit(`${name(i)} geleert`, () => { if (!S.givens[i]) S.values[i] = 0; S.cands[i] = 0; S.center[i] = 0; S.colors[i] = []; });
+}
+const autoCands = () => commit('Kandidaten ermittelt', () => {
+  for (let i = 0; i < 81; i++) S.cands[i] = possible(i).reduce((m, d) => m | (1 << d), 0);
+});
+function applyDigit(i, d) {
+  if (S.mode === 'wert') setValue(i, d);
+  else if (S.mode === 'kandidat') toggleCand(i, d);
+  else if (S.mode === 'mitte') toggleCenter(i, d);
+  else if (d <= COLORS.length) toggleColor(i, d);
+}
+// Ist d (Ziffer, Kandidat oder Farbe je nach Modus) in Zelle i gesetzt?
+const has = (i, d) => S.mode === 'wert' ? S.values[i] === d : S.mode === 'kandidat' ? !!(S.cands[i] & (1 << d))
+  : S.mode === 'mitte' ? !!(S.center[i] & (1 << d)) : S.colors[i].includes(d);
+// Auf alle Zellen anwenden: Haben alle es schon, wird es entfernt, sonst überall gesetzt
+function applyToTargets(d, ts = targets()) {
+  if (S.mode === 'wert') ts = ts.filter(i => !S.givens[i]);
+  if (S.mode === 'kandidat' || S.mode === 'mitte') ts = ts.filter(i => !S.values[i]);
+  if (!ts.length) return render();
+  if (ts.length === 1) return applyDigit(ts[0], d);
+  const add = !ts.every(i => has(i, d));
+  batch(() => ts.forEach(i => { if (has(i, d) !== add) applyDigit(i, d); }));
+}
+const eraseTargets = () => batch(() => targets().forEach(erase));
+
+// Schrittweise Hilfe – im Prototyp nur Naked und Hidden Single
+function findHint() {
+  for (let i = 0; i < 81; i++) {
+    const p = possible(i);
+    if (!S.values[i] && p.length === 1)
+      return { strategy: 'Naked Single', house: 'Zelle ' + name(i), cells: [i], cell: i, value: p[0],
+        text: `In ${name(i)} ist nur noch die ${p[0]} möglich.` };
+  }
+  for (const h of HOUSES) for (let d = 1; d <= 9; d++) {
+    if (h.cells.some(i => S.values[i] === d)) continue;
+    const spots = h.cells.filter(i => possible(i).includes(d));
+    if (spots.length === 1)
+      return { strategy: 'Hidden Single', house: h.name, cells: h.cells, cell: spots[0], value: d,
+        text: `In ${h.name} kann die ${d} nur in ${name(spots[0])} stehen.` };
+  }
+  return null;
+}
+function askHint() {
+  S.hint = findHint(); S.hintStage = 1;
+  if (!S.hint) S.msg = 'Prototyp: Keine Single gefunden – weitere Strategien sind nicht eingebaut.';
+  render();
+}
+function applyHint() {
+  const h = S.hint; if (!h) return;
+  commit(`Hinweis ${h.strategy}: ${name(h.cell)} = ${h.value}`, () => {
+    S.values[h.cell] = h.value; S.cands[h.cell] = 0; S.center[h.cell] = 0;
+    PEERS[h.cell].forEach(j => { S.cands[j] &= ~(1 << h.value); S.center[j] &= ~(1 << h.value); });
+  });
+}
+
+const fmt = ms => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+
+// ===================== Spielfeld-Darstellung (gemeinsam) =====================
+function boardHTML(coords) {
+  const d = S.digit;
+  const showHouse = S.hint && (V !== 'C' || S.hintStage >= 2);
+  const showCell = S.hint && (V !== 'C' || S.hintStage >= 3);
+  let html = '<div class="board">';
+  for (let i = 0; i < 81; i++) {
+    const cls = ['cell', 'c' + colOf(i), 'r' + rowOf(i)];
+    if (S.givens[i]) cls.push('given');
+    if (conflict(i)) cls.push('conflict');
+    if (S.hl.peer && S.sel != null && V !== 'B' && PEERS[S.sel].includes(i)) cls.push('peer');
+    if (S.hl.blocked && d && blocked(i, d)) cls.push('blocked');
+    if (S.hl.same && d && S.values[i] === d) cls.push('same');
+    if (showHouse && S.hint.cells.includes(i)) cls.push('hhouse');
+    if (showCell && S.hint.cell === i) cls.push('hcell');
+    if (S.marked.includes(i) || S.sel === i) cls.push('sel');
+    const k = S.colors[i].map(n => COLORS[n - 1]);
+    const bg = k.length === 1 ? `background:${k[0]}` : k.length === 2 ? `background:linear-gradient(135deg,${k[0]} 50%,${k[1]} 50%)` : '';
+    let inner = '';
+    if (S.values[i]) inner = S.values[i];
+    else {
+      const bits = m => [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => m & (1 << n));
+      const span = n => `<span class="${S.hl.same && S.hl.cands && n === d ? 'on' : ''}">${n}</span>`;
+      if (S.candStyle === 'raster') {
+        if (S.cands[i]) inner = '<div class="cands raster">' +
+          [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => S.cands[i] & (1 << n) ? span(n) : '<span></span>').join('') + '</div>';
+      } else {
+        if (S.center[i]) inner += `<div class="cands mitte">${bits(S.center[i]).map(span).join('')}</div>`;
+        if (S.cands[i]) inner += `<div class="cands ecke">${bits(S.cands[i]).map(span).join('')}</div>`;
+      }
+    }
+    html += `<div class="${cls.join(' ')}" style="${bg}" data-i="${i}">${inner}</div>`;
+  }
+  html += '</div>';
+  if (!coords) return html;
+  return `<div class="coords"><span></span><div class="ch">${[...COLS].map(c => `<span>${c}</span>`).join('')}</div>
+    <div class="rh">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(r => `<span>${r}</span>`).join('')}</div>${html}</div>`;
+}
+const on = b => b ? 'on' : '';
+
+// ===================== Variante A: Desktop mit Seitenleiste =====================
+function renderA() {
+  const h = S.hint;
+  const df = digitFirst();
+  const pad = S.mode === 'farbe'
+    ? COLORS.map((c, n) => `<button class="${on(df && S.brush === n + 1)}" data-act="color:${n + 1}" style="background:${c}">${n + 1}</button>`).join('')
+    : [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="${on(S.digit === n)}" data-act="digit:${n}">${n}</button>`).join('');
+  const tip = df
+    ? (S.mode === 'farbe' ? 'Farbe wählen, dann Zellen anklicken oder überstreichen.' : `${modes()[S.mode]} wählen, dann Zellen anklicken oder überstreichen.`)
+    : `${S.marked.length > 1 ? S.marked.length + ' Zellen markiert. ' : ''}Zellen markieren (Ziehen, Strg+Klick, ⇧+Pfeil), dann ${S.mode === 'farbe' ? 'Farbe' : 'Ziffer'} wählen.`;
+  const panel = (key, title, body) =>
+    `<details class="panel" data-panel="${key}" ${S.open[key] ? 'open' : ''}><summary class="ph">${title}</summary>${body}</details>`;
+  return `<div class="vA">
+  <header><h1>Sudoku</h1><span class="meta">Tagesrätsel 10.12.2026 · Schwierig</span><span class="timer" id="timer"></span></header>
+  <main>
+    <section>
+      ${boardHTML(true)}
+      <div class="panel input"><h3 class="ph">Eingabe</h3>
+        <div>
+          <div class="segs">
+            <div class="seg"><button class="${on(S.order === 'zelle')}" data-act="order:zelle">Zelle → Ziffer</button><button class="${on(S.order === 'ziffer')}" data-act="order:ziffer">Ziffer → Zelle</button></div>
+            <div class="seg">${Object.entries(modes()).map(([m, l]) => `<button class="${on(S.mode === m)}" data-act="mode:${m}">${l}</button>`).join('')}</div>
+          </div>
+          <div class="inputrow">
+            <div class="pad">${pad}</div>
+            <div class="controls">
+              <button data-act="undo" title="Nimmt den letzten Zug zurück (Strg+Z)">↶ Rückgängig</button>
+              <button data-act="erase" title="Leert die markierten Zellen: Ziffer, Kandidaten und Farben (Entf)">⌫ Löschen</button>
+              ${df ? '' : `<button class="${on(S.multi)}" data-act="multi" title="Antippen fügt Zellen zur Markierung hinzu (für Touch)">⊞ Mehrfachauswahl</button>`}
+            </div>
+          </div>
+          <p class="tip">${tip}</p>
+        </div>
+      </div>
+    </section>
+    <aside>
+      ${panel('hilfe', 'Hilfe', `
+        <div class="row"><button data-act="auto">Kandidaten ermitteln</button><button data-act="hint">Nächster Schritt</button></div>
+        ${h ? `<div class="hint"><b>${h.strategy}</b> in <b>${h.house}</b>: Wert <b>${h.value}</b> in ${name(h.cell)}<br>${h.text}
+          <div class="row"><button data-act="apply">Setzen</button><button data-act="nohint">Verwerfen</button></div></div>` : ''}`)}
+      ${panel('darstellung', 'Darstellung', `
+        <div class="lbl">Kandidaten</div>
+        <div class="row">${Object.entries(STYLES).map(([k, l]) => `<button class="${on(S.candStyle === k)}" data-act="style:${k}">${l}</button>`).join('')}</div>`)}
+      ${panel('hervorhebung', 'Hervorhebung',
+        [['peer', 'Zeile, Spalte und Block der Auswahl'], ['same', 'Gleiche Ziffern'], ['cands', '… auch in den Kandidaten'], ['blocked', 'Gesperrte Bereiche der Ziffer']]
+          .map(([k, l]) => `<label class="check ${k === 'cands' ? 'sub' : ''}"><input type="checkbox" data-act="hl:${k}" ${S.hl[k] ? 'checked' : ''} ${k === 'cands' && !S.hl.same ? 'disabled' : ''}> ${l}</label>`).join(''))}
+      ${panel('reset', 'Zurücksetzen', `
+        <div class="row">
+          <button class="warn" data-act="resetCands" title="Löscht alle Kandidaten (mittig und rechts oben). Rückgängig machbar.">Alle Kandidaten löschen</button>
+          <button class="warn" data-act="resetAll" title="Löscht alle Kandidaten und alle selbst gesetzten Ziffern. Vorgaben und Farben bleiben. Rückgängig machbar.">Kandidaten und gesetzte Ziffern löschen</button>
+        </div>`)}
+      ${panel('io', 'Import / Export', `
+        <textarea data-input="import" placeholder="81 Zeichen, leere Zellen als . oder 0">${S.importText}</textarea>
+        <div class="row"><button data-act="import">Importieren</button><button data-act="export">Exportieren</button><button data-act="save">Speichern</button></div>`)}
+      ${panel('bisherige', 'Bisherige Spiele', `
+        <table>${PAST.map(p => `<tr><td>${p.datum}</td><td>${p.grad}</td><td>${p.zeit}</td><td>${p.status}</td></tr>`).join('')}</table>`)}
+    </aside>
+  </main>
+  <div class="msg">${S.msg}</div>
+</div>`;
+}
+
+// ===================== Variante B: Handy, Ziffer zuerst =====================
+function renderB() {
+  let body = '';
+  if (S.view === 'spielen') {
+    const row = S.mode === 'farbe'
+      ? COLORS.map((c, n) => `<button class="swatch ${on(S.brush === n + 1)}" style="background:${c}" data-act="brush:${n + 1}"></button>`).join('')
+      : [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="${on(S.digit === n)}" data-act="digit:${n}" ${remaining(n) ? '' : 'disabled'}>${n}<small>${remaining(n)}</small></button>`).join('');
+    body = `${boardHTML(false)}
+      <div class="msg">${S.msg}</div>
+      <div class="tools">
+        <button data-act="undo">↶<small>Zurück</small></button>
+        <button class="${on(S.mode === 'kandidat')}" data-act="toggle:kandidat">✎<small>Notiz</small></button>
+        <button class="${on(S.mode === 'farbe')}" data-act="toggle:farbe">◐<small>Farbe</small></button>
+        <button data-act="erase">⌫<small>Löschen</small></button>
+        <button data-act="hint">💡<small>Hinweis</small></button>
+      </div>
+      <div class="digits">${row}</div>`;
+  } else if (S.view === 'tage') {
+    body = `<div class="list"><h3>Tagesrätsel Dezember 2026</h3>${[...Array(10)].map((_, k) => 10 - k).map(t =>
+      `<div class="item"><b>${t}.12.</b><span>${GRADES.map((g, n) => `<button class="chip ${t < 10 && n < 2 ? 'done' : ''}" data-act="load">${g}</button>`).join('')}</span></div>`).join('')}</div>`;
+  } else if (S.view === 'bisherige') {
+    body = `<div class="list"><h3>Bisherige Spiele</h3>${PAST.map(p =>
+      `<div class="item"><span><b>${p.datum}</b><br><small>${p.grad} · ${p.zeit}</small></span><span class="chip ${p.status === 'gelöst' ? 'done' : ''}">${p.status}</span></div>`).join('')}</div>`;
+  } else {
+    body = `<div class="list"><h3>Einstellungen</h3>
+      <p>Kandidaten-Darstellung</p>${Object.entries(STYLES).map(([k, l]) => `<button class="chip ${S.candStyle === k ? 'done' : ''}" data-act="style:${k}">${l}</button>`).join('')}
+      <p>Hervorhebung</p><button class="chip ${S.hl.cands ? 'done' : ''}" data-act="hl">Auch Kandidaten hervorheben</button>
+      <p>Hilfen</p><button class="big ghost" data-act="auto">Kandidaten automatisch ermitteln</button>
+      <h3>Import / Export</h3><textarea data-input="import" placeholder="81 Zeichen">${S.importText}</textarea>
+      <button class="big" data-act="import">Importieren</button><button class="big ghost" data-act="export">Exportieren</button>
+      <div class="msg">${S.msg}</div></div>`;
+  }
+  const h = S.hint && S.view === 'spielen' ? `<div class="sheet"><h3>💡 Nächster Schritt</h3>
+    <dl><dt>Strategie</dt><dd>${S.hint.strategy}</dd><dt>Haus</dt><dd>${S.hint.house}</dd><dt>Wert</dt><dd>${S.hint.value} in ${name(S.hint.cell)}</dd></dl>
+    <button class="big" data-act="apply">Setzen</button><button class="big ghost" data-act="nohint">Schließen</button></div>` : '';
+  const tabs = [['spielen', '▦', 'Spielen'], ['tage', '📅', 'Tagesrätsel'], ['bisherige', '☰', 'Bisherige'], ['mehr', '⚙', 'Mehr']];
+  return `<div class="vB"><div class="phone">
+    <div class="appbar"><div><b>Tagesrätsel</b><small>10.12. · Schwierig · Modus ${modes()[S.mode]}</small></div><span class="timer" id="timer"></span></div>
+    <div class="content">${body}</div>${h}
+    <nav>${tabs.map(([v, i, l]) => `<button class="${on(S.view === v)}" data-act="view:${v}"><b>${i}</b>${l}</button>`).join('')}</nav>
+  </div></div>`;
+}
+
+// ===================== Variante C: Fokus mit Lösungsweg =====================
+function renderC() {
+  const h = S.hint;
+  const firstDow = (new Date(2026, 11, 1).getDay() + 6) % 7;
+  const cal = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<span>${d}</span>`).join('') +
+    '<span></span>'.repeat(firstDow) +
+    [...Array(31)].map((_, k) => k + 1).map(t => `<button class="day ${t === 10 ? 'today' : ''}" data-act="load" title="Tagesrätsel ${t}.12.">${t}
+      <span class="dots">${GRADES.map((_, n) => `<i class="${t < 10 && n <= (t % 4) ? 'ok' : ''}"></i>`).join('')}</span></button>`).join('');
+  let coach = `<button class="act primary" data-act="hint">Hinweis anfordern <kbd>H</kbd></button><button class="act" data-act="auto">Kandidaten ermitteln</button>`;
+  if (h) {
+    coach = `<div class="step">1. Strategie: <b>${h.strategy}</b></div>` +
+      (S.hintStage >= 2 ? `<div class="step">2. Haus: <b>${h.house}</b> (markiert)</div>` : '') +
+      (S.hintStage >= 3 ? `<div class="step">3. Wert: <b>${h.value}</b> in <b>${name(h.cell)}</b><br><small>${h.text}</small></div>` : '') +
+      (S.hintStage < 3 ? `<button class="act" data-act="more">Mehr zeigen <kbd>H</kbd></button>` : `<button class="act primary" data-act="apply">Setzen <kbd>H</kbd></button>`) +
+      `<button class="act" data-act="nohint">Verwerfen <kbd>Esc</kbd></button>`;
+  }
+  return `<div class="vC">
+  <aside><h2>Dezember 2026</h2><div class="cal">${cal}</div>
+    <h2>Bisherige Spiele</h2>${PAST.map(p => `<div class="past"><span>${p.datum.slice(5)} ${p.grad}</span><span>${p.status === 'gelöst' ? '✓ ' + p.zeit : '…'}</span></div>`).join('')}
+  </aside>
+  <main>
+    <div class="strip"><span class="timer" id="timer"></span>
+      ${Object.entries(modes()).map(([m, l]) => `<button class="pill ${on(S.mode === m)}" data-act="mode:${m}">${l} <kbd>${{ wert: 'W', kandidat: 'N', mitte: 'M', farbe: 'F' }[m]}</kbd></button>`).join('')}
+      <button class="pill" data-act="style:${S.candStyle === 'raster' ? 'mitte-ecke' : 'raster'}">Kandidaten: ${STYLES[S.candStyle]} <kbd>D</kbd></button>
+      <button class="pill ${on(S.hl.cands)}" data-act="hl">Kand. hervorheben</button>
+    </div>
+    ${boardHTML(true)}
+    <div class="nums">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="digit:${n}" ${S.mode === 'farbe' && n <= 6 ? `style="background:${COLORS[n - 1]};color:#111"` : ''}>${n}</button>`).join('')}</div>
+    <div class="msg">${S.msg}</div>
+    <div class="keys"><kbd>1</kbd>–<kbd>9</kbd> setzen · <kbd>⇧</kbd>+<kbd>1</kbd>–<kbd>9</kbd> Kandidat · <kbd>W</kbd>/<kbd>N</kbd>/<kbd>F</kbd> Modus ·
+      <kbd>←↑→↓</kbd> bewegen · <kbd>Entf</kbd> löschen · <kbd>Strg</kbd>+<kbd>Z</kbd> zurück · <kbd>H</kbd> Hinweis · <kbd>A</kbd> Kandidaten ermitteln</div>
+  </main>
+  <aside><h2>Lösungshilfe</h2><div class="coach">${coach}</div>
+    <h2>Lösungsweg (${S.history.length} Züge)</h2>
+    <ol>${S.history.map((e, n) => `<li data-act="undoTo:${n}">${e.label}</li>`).join('') || '<li>Noch keine Züge</li>'}</ol>
+    <h2>Import / Export</h2><input data-input="import" placeholder="81 Zeichen" value="${S.importText}">
+    <button class="act" data-act="import">Importieren</button><button class="act" data-act="export">Exportieren</button>
+  </aside>
+</div>`;
+}
+
+// ===================== Ereignisse =====================
+function render() {
+  document.getElementById('app').innerHTML = { A: renderA, B: renderB, C: renderC }[V]();
+  document.getElementById('switcher').innerHTML =
+    `<button data-sw="-1">‹</button><span>${V} · ${VARIANTS[V]} <small>Bild↑/Bild↓</small></span><button data-sw="1">›</button>`;
+  tick();
+}
+function tick() { const t = document.getElementById('timer'); if (t) t.textContent = fmt(Date.now() - S.startedAt); }
+setInterval(tick, 1000);
+
+function switchVariant(step) {
+  const keys = Object.keys(VARIANTS);
+  V = keys[(keys.indexOf(V) + step + keys.length) % keys.length];
+  S.digit = null; S.hint = null; S.msg = ''; S.marked = [S.sel];
+  try { history.replaceState(null, '', '?variant=' + V); } catch (e) { location.search = '?variant=' + V; return; }
+  render();
+}
+
+// Zelle angeklickt oder beim Ziehen überstrichen (first = Beginn des Ziehens)
+function onCell(i, first = true, additive = false) {
+  S.sel = i; S.msg = '';
+  if (digitFirst()) {
+    const d = S.mode === 'farbe' ? S.brush : S.digit;
+    if (d) {
+      if (first) S.drag.add = !has(i, d);
+      if (has(i, d) !== S.drag.add) applyDigit(i, d);
+      return;
+    }
+    S.marked = [i];
+    if (!S.digit) S.digit = S.values[i] || null;
+    return render();
+  }
+  if (first && !additive) S.marked = [i];
+  else if (first && S.marked.includes(i)) S.marked = S.marked.filter(j => j !== i);
+  else if (!S.marked.includes(i)) S.marked.push(i);
+  S.digit = S.values[i] || S.digit;
+  render();
+}
+// Mausbedienung und Touch: Klicken, Ziehen, Strg+Klick
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest('[data-i]'); if (!c) return;
+  if (e.target.hasPointerCapture?.(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+  e.preventDefault();
+  S.drag = { last: +c.dataset.i };
+  if (digitFirst()) startBatch();
+  onCell(+c.dataset.i, true, e.ctrlKey || e.metaKey || S.multi);
+  if (S.batch) render();
+});
+document.addEventListener('pointermove', e => {
+  if (!S.drag) return;
+  const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-i]');
+  if (!c || +c.dataset.i === S.drag.last) return;
+  S.drag.last = +c.dataset.i;
+  onCell(S.drag.last, false);
+  if (S.batch) render();
+});
+document.addEventListener('pointerup', () => { if (!S.drag) return; S.drag = null; if (S.batch) endBatch(); });
+document.addEventListener('toggle', e => { const p = e.target.dataset && e.target.dataset.panel; if (p) S.open[p] = e.target.open; }, true);
+
+function act(a) {
+  const [k, v] = a.split(':'); const n = +v;
+  S.msg = '';
+  switch (k) {
+    case 'digit':
+      if (digitFirst()) { S.digit = S.digit === n ? null : n; return render(); }
+      S.digit = n; return applyToTargets(n);
+    case 'color': if (digitFirst()) { S.brush = n; return render(); } return applyToTargets(n);
+    case 'brush': S.brush = n; return render();
+    case 'mode': S.mode = v; if (v === 'farbe' && digitFirst()) S.digit = null; return render();
+    case 'toggle': S.mode = S.mode === v ? 'wert' : v; return render();
+    case 'undo': return undo();
+    case 'undoTo': return undoTo(n);
+    case 'erase': return eraseTargets();
+    case 'multi': S.multi = !S.multi; return render();
+    case 'auto': return autoCands();
+    case 'hint': S.open.hilfe = true; return askHint();
+    case 'more': S.hintStage++; return render();
+    case 'apply': return applyHint();
+    case 'nohint': S.hint = null; return render();
+    case 'style': S.candStyle = v; if (!modes()[S.mode]) S.mode = 'kandidat'; return render();
+    case 'resetCands': return resetCands();
+    case 'resetAll': return resetAll();
+    case 'hl': { const h = v || 'cands'; S.hl[h] = !S.hl[h]; return render(); }
+    case 'order': S.order = v; S.digit = null; S.marked = S.sel != null ? [S.sel] : []; return render();
+    case 'view': S.view = v; return render();
+    case 'import': load(S.importText) && (S.importText = ''); return render();
+    case 'export': S.importText = exportStr(); S.msg = 'Exportiert in das Textfeld.'; return render();
+    case 'save': S.msg = 'Prototyp: Speichern ist nicht eingebaut.'; return render();
+    case 'load': load(PUZZLE); S.view = 'spielen'; S.msg = 'Prototyp: Es gibt nur ein Beispielrätsel.'; return render();
+  }
+}
+
+document.addEventListener('click', e => {
+  const sw = e.target.closest('[data-sw]'); if (sw) return switchVariant(+sw.dataset.sw);
+  const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b.dataset.act);
+});
+document.addEventListener('input', e => { if (e.target.dataset.input === 'import') S.importText = e.target.value; });
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, [contenteditable]')) return;
+  if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); return switchVariant(e.key === 'PageUp' ? -1 : 1); }
+  const mv = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[e.key];
+  if (mv) { e.preventDefault(); const s = S.sel ?? 40; const t = s + mv;
+    if (t < 0 || t >= 81 || (Math.abs(mv) === 1 && rowOf(t) !== rowOf(s))) return;
+    S.sel = t;
+    if (e.shiftKey && !digitFirst()) { if (!S.marked.includes(t)) S.marked.push(t); }
+    else { S.marked = [t]; if (!digitFirst()) S.digit = S.values[t] || S.digit; }
+    return render(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+  const m = e.code.match(/^(Digit|Numpad)([1-9])$/);
+  if (m) {
+    const d = +m[2];
+    if (digitFirst()) return act('digit:' + d);
+    if (e.shiftKey) { const m0 = S.mode; S.mode = 'kandidat'; S.digit = d; applyToTargets(d); S.mode = m0; return render(); }
+    return act('digit:' + d);
+  }
+  if ((e.key === ' ' || e.key === 'Enter') && digitFirst() && S.sel != null) { e.preventDefault(); S.drag = {}; onCell(S.sel); S.drag = null; return; }
+  const key = e.key.toLowerCase();
+  if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') return eraseTargets();
+  if (e.key === 'Escape') { S.hint = null; S.digit = null; S.marked = S.sel != null ? [S.sel] : []; return render(); }
+  if (key === 'w') return act('mode:wert');
+  if (key === 'n') return act('mode:kandidat');
+  if (key === 'f') return act('mode:farbe');
+  if (key === 'a') return autoCands();
+  if (key === 'd') return act('style:' + (S.candStyle === 'raster' ? 'mitte-ecke' : 'raster'));
+  if (key === 'm' && modes().mitte) return act('mode:mitte');
+  if (key === 'h') { if (!S.hint) return askHint(); if (V === 'C' && S.hintStage < 3) return act('more'); return applyHint(); }
+});
+
+load(PUZZLE); S.msg = '';
+render();
+</script>
+</body>
+</html>

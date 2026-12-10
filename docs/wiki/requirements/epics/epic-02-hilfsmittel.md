@@ -19,7 +19,9 @@ Der Spieler erhält visuelle und spielerische Hilfsmittel, bis hin zur schrittwe
 - [REQ-0012 Zellen einfärben](../req-0012-zellen-einfaerben.md)
 - [REQ-0013 Kandidaten automatisch ermitteln](../req-0013-kandidaten-automatisch-ermitteln.md)
 - [REQ-0014 Schrittweise Lösungshilfe](../req-0014-schrittweise-hilfe.md)
+- [REQ-0021 Auswahl hervorheben](../req-0021-auswahl-hervorheben.md)
 
 ## Siehe auch
 
 - [Sudoku-Projektbeschreibung](../../articles/sudoku-projektbeschreibung.md)
+- [GUI-Prototyp](../../articles/gui-prototyp.md)
