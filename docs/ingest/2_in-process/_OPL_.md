@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt von .claude/hooks/opl_uebersicht.py. Nicht von Hand bearbeiten. -->
 
-Offen: 1 von 13
+Offen: 0 von 15
 
 | ID | Titel | Status | Quelle | Erstellt |
 |----|-------|--------|--------|----------|
@@ -17,5 +17,7 @@ Offen: 1 von 13
 | [OPL-0009](opl/opl-0009-aufbau-der-oberflaeche.md) | Aufbau der Oberfläche | geklaert | gui-prototyp.html | 2026-12-10 |
 | [OPL-0010](opl/opl-0010-loeschen-und-zuruecksetzen.md) | Löschen, Rückgängig und Zurücksetzen | geklaert | gui-prototyp.html | 2026-12-10 |
 | [OPL-0011](opl/opl-0011-darstellung-der-kandidaten.md) | Darstellung der Kandidaten | geklaert | gui-prototyp.html | 2026-12-10 |
-| [OPL-0012](opl/opl-0012-oberflaeche-auf-dem-handy.md) | Aufbau der Oberfläche auf dem Handy | offen | gui-prototyp.html | 2026-12-10 |
+| [OPL-0012](opl/opl-0012-oberflaeche-auf-dem-handy.md) | Aufbau der Oberfläche auf dem Handy | geklaert | gui-prototyp.html | 2026-12-10 |
 | [OPL-0013](opl/opl-0013-farben-beim-zuruecksetzen.md) | Farben beim Zurücksetzen | geklaert | gui-prototyp.html | 2026-12-10 |
+| [OPL-0014](opl/opl-0014-pause-bei-ansicht-und-spiele.md) | Pause bei Ansicht und Spiele | geklaert | handy-prototyp.html | 2026-12-10 |
+| [OPL-0015](opl/opl-0015-listen-unter-spiele.md) | Listen unter Spiele | geklaert | handy-prototyp.html | 2026-12-10 |

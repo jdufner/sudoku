@@ -16,7 +16,7 @@ Wie werden Kandidaten dargestellt, und wie hängen 3x3-Raster, Mittig und Rechts
 
 ## Kontext
 
-OPL-0001 legte Center- und Corner-Notation neben dem 3x3-Raster fest. Im Prototyp waren zunächst drei sich ausschließende Darstellungen wählbar. Quelle: [gui-prototyp.html](../gui-prototyp.html).
+OPL-0001 legte Center- und Corner-Notation neben dem 3x3-Raster fest. Im Prototyp waren zunächst drei sich ausschließende Darstellungen wählbar. Quelle: [gui-prototyp.html](../../3_processed/gui-prototyp.html).
 
 ## Optionen
 

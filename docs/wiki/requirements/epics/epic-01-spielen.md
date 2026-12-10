@@ -26,9 +26,11 @@ Der Spieler kann Sudokus auf Desktop und Handy werbefrei und offline lösen, mit
 - [REQ-0024 Zurücksetzen](../req-0024-zuruecksetzen.md)
 - [REQ-0025 Zellen leeren](../req-0025-zellen-leeren.md)
 - [REQ-0026 Aufbau der Spieloberfläche](../req-0026-aufbau-der-spieloberflaeche.md)
+- [REQ-0027 Tagesrätsel auswählen](../req-0027-tagesraetsel-auswaehlen.md)
 
 ## Siehe auch
 
 - [Sudoku-Projektbeschreibung](../../articles/sudoku-projektbeschreibung.md)
 - [GUI-Prototyp](../../articles/gui-prototyp.md)
+- [Handy-Prototyp](../../articles/handy-prototyp.md)
 - [OPL-0004](../../../ingest/2_in-process/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten: GUI = `solver`, Backend = `generator` (geklärt)

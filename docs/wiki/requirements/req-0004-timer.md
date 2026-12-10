@@ -4,7 +4,7 @@ titel: Timer
 epic: EPIC-01
 komponente: solver
 status: entwurf
-quellen: [sudoku-projektbeschreibung]
+quellen: [sudoku-projektbeschreibung, handy-prototyp]
 aktualisiert: 2026-12-10
 ---
 
@@ -16,11 +16,15 @@ Das Spiel misst die Zeit, die der Spieler für ein Rätsel benötigt.
 
 - Die Spielzeit wird angezeigt
 - Die Spielzeit wird mit dem Spielstand gespeichert
+- Auf dem Handy pausiert der Timer, solange die Reiter „Ansicht“ oder „Spiele“ offen sind; die Pause wird angezeigt
 
 ## Siehe auch
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
+- [REQ-0026 Aufbau der Spieloberfläche](req-0026-aufbau-der-spieloberflaeche.md)
+- [OPL-0014](../../ingest/2_in-process/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 
 ## Quellen
 
 - [Sudoku-Projektbeschreibung](../articles/sudoku-projektbeschreibung.md)
+- [Handy-Prototyp](../articles/handy-prototyp.md)

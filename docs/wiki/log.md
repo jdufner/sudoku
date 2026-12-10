@@ -17,7 +17,7 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 ## [2026-12-10] ingest | GUI-Prototyp
 
-- Quelle: [gui-prototyp.html](../ingest/2_in-process/gui-prototyp.html), verbleibt in `2_in-process` (offene Punkte); Entstehung auf Branch `prototype/gui-varianten`
+- Quelle: [gui-prototyp.html](../ingest/3_processed/gui-prototyp.html), verbleibt in `2_in-process` (offene Punkte); Entstehung auf Branch `prototype/gui-varianten`
 - Neu: [GUI-Prototyp](articles/gui-prototyp.md), REQ-0021 bis REQ-0026 (Status `entwurf`)
 - Geändert: [Kandidat](articles/kandidat.md), [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0005](requirements/req-0005-rueckgaengig.md), [REQ-0009](requirements/req-0009-gleiche-ziffern-hervorheben.md), [REQ-0010](requirements/req-0010-gesperrte-bereiche-hervorheben.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [EPIC-01](requirements/epics/epic-01-spielen.md), [EPIC-02](requirements/epics/epic-02-hilfsmittel.md), [Index](index.md)
 - Offene Punkte: OPL-0005 bis OPL-0011 (geklärt), OPL-0012, OPL-0013 (offen)
@@ -28,3 +28,15 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Zwischenstand: OPL-0012 bleibt offen, zuerst wird ein Prototyp für das Handy gebaut
 - Geändert: [REQ-0024](requirements/req-0024-zuruecksetzen.md), [GUI-Prototyp](articles/gui-prototyp.md)
 - Quelle verbleibt in `2_in-process` (OPL-0012 offen)
+
+## [2026-12-10] ingest | Handy-Prototyp
+
+- Quelle: [handy-prototyp.html](../ingest/3_processed/handy-prototyp.html); Entstehung auf Branch `prototype/gui-handy`
+- Neu: [Handy-Prototyp](articles/handy-prototyp.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md) (Status `entwurf`)
+- Geändert: [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0004](requirements/req-0004-timer.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [EPIC-01](requirements/epics/epic-01-spielen.md), [GUI-Prototyp](articles/gui-prototyp.md), [Index](index.md)
+- Offene Punkte: OPL-0014, OPL-0015 (geklärt)
+
+## [2026-12-10] opl | GUI-Prototyp
+
+- Geklärt: OPL-0012 (Handy: Variante H3 Reiter unten, ohne Anzahl der verbleibenden Positionen)
+- Quellen abgeschlossen: [gui-prototyp.html](../ingest/3_processed/gui-prototyp.html) und [handy-prototyp.html](../ingest/3_processed/handy-prototyp.html) liegen in `3_processed`

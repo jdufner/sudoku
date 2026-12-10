@@ -27,6 +27,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Sudoku-Projektbeschreibung](articles/sudoku-projektbeschreibung.md) — Projektbeschreibung des Sudoku-Projekts: Ziel, Spielregeln, Spielfeld, Im-/Export-Format, Liste der Lösungsstrategien, Anforderungen an GUI und Backend.
 
 - [GUI-Prototyp](articles/gui-prototyp.md) — Wegwerf-Prototyp der Spieloberfläche mit drei Varianten; Variante A wurde gewählt.
+- [Handy-Prototyp](articles/handy-prototyp.md) — Wegwerf-Prototyp der Spieloberfläche im Hochformat mit drei Varianten; Variante H3 wurde gewählt.
 
 ## Epics
 
@@ -63,3 +64,4 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [REQ-0024 Zurücksetzen](requirements/req-0024-zuruecksetzen.md) — EPIC-01, solver, entwurf
 - [REQ-0025 Zellen leeren](requirements/req-0025-zellen-leeren.md) — EPIC-01, solver, entwurf
 - [REQ-0026 Aufbau der Spieloberfläche](requirements/req-0026-aufbau-der-spieloberflaeche.md) — EPIC-01, solver, entwurf
+- [REQ-0027 Tagesrätsel auswählen](requirements/req-0027-tagesraetsel-auswaehlen.md) — EPIC-01, solver, entwurf

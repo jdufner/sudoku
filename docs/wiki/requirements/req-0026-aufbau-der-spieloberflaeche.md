@@ -4,15 +4,15 @@ titel: Aufbau der Spieloberfläche
 epic: EPIC-01
 komponente: solver
 status: entwurf
-quellen: [gui-prototyp]
+quellen: [gui-prototyp, handy-prototyp]
 aktualisiert: 2026-12-10
 ---
 
 # REQ-0026: Aufbau der Spieloberfläche
 
-Die Spieloberfläche folgt Variante A des GUI-Prototyps (Desktop mit Seitenleiste) mit den beschlossenen Änderungen.
+Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop mit Seitenleiste) und auf dem Handy Variante H3 des Handy-Prototyps (Reiter unten), jeweils mit den beschlossenen Änderungen.
 
-## Akzeptanzkriterien
+## Akzeptanzkriterien Desktop
 
 - Kopfzeile mit Titel, Rätsel (Tagesrätsel, Schwierigkeitsgrad) und Timer
 - Spielfeld mit Koordinaten (Spalten A–I, Zeilen 1–9); Konflikte werden rot angezeigt
@@ -22,7 +22,17 @@ Die Spieloberfläche folgt Variante A des GUI-Prototyps (Desktop mit Seitenleist
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
 - Alle Bereiche haben denselben Überschriftenstil
 - Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Strg+Z
-- Aufbau auf dem Handy offen, siehe OPL-0012
+
+## Akzeptanzkriterien Handy
+
+- Hochformat: Kopfzeile mit Titel, Rätsel und Timer; darunter das Spielfeld ohne Koordinaten
+- Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
+- Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe), 3x3-Ziffernblock ohne Anzahl der verbleibenden Positionen, seitlich die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl, Hinweis zur Bedienung
+- Hilfe: Kandidaten ermitteln, Nächster Schritt, Zurücksetzen
+- Ansicht: Eingabereihenfolge, Darstellung, Hervorhebung
+- Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
+- Bei Ansicht und Spiele ist das Spielfeld ausgeblendet und der Timer pausiert ([REQ-0004](req-0004-timer.md))
+- Bedienung per Touch, Markieren mehrerer Zellen durch Ziehen ([REQ-0023](req-0023-mehrere-zellen-markieren.md))
 
 ## Siehe auch
 
@@ -30,8 +40,10 @@ Die Spieloberfläche folgt Variante A des GUI-Prototyps (Desktop mit Seitenleist
 - [REQ-0001 Spielbar auf Desktop und Handy](req-0001-desktop-und-handy.md)
 - [OPL-0005](../../ingest/2_in-process/opl/opl-0005-wahl-der-gui-variante.md) Wahl der GUI-Variante
 - [OPL-0009](../../ingest/2_in-process/opl/opl-0009-aufbau-der-oberflaeche.md) Aufbau der Oberfläche
-- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Oberfläche auf dem Handy (offen)
+- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Oberfläche auf dem Handy (geklärt)
+- [OPL-0014](../../ingest/2_in-process/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 
 ## Quellen
 
 - [GUI-Prototyp](../articles/gui-prototyp.md)
+- [Handy-Prototyp](../articles/handy-prototyp.md)

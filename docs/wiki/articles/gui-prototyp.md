@@ -10,7 +10,7 @@ aktualisiert: 2026-12-10
 
 Wegwerf-Prototyp der Spieloberfläche des `solver` als einzelne HTML-Datei. Er beantwortet die Frage, wie die Oberfläche aussehen soll, und enthält drei grundverschiedene Varianten, umschaltbar über `?variant=A|B|C`. Hinweise auf den nächsten Schritt kennt er nur für Naked und Hidden Single; nichts wird gespeichert.
 
-**Rohquelle:** [gui-prototyp.html](../../ingest/2_in-process/gui-prototyp.html) (im Browser öffnen). Die Entstehung ist auf dem Branch `prototype/gui-varianten` nachvollziehbar.
+**Rohquelle:** [gui-prototyp.html](../../ingest/3_processed/gui-prototyp.html) (im Browser öffnen). Die Entstehung ist auf dem Branch `prototype/gui-varianten` nachvollziehbar.
 
 ## Varianten
 
@@ -32,9 +32,9 @@ Gewählt wurde Variante A ([OPL-0005](../../ingest/2_in-process/opl/opl-0005-wah
 - Dritte Reset-Funktion „Alle Farben löschen“; die anderen lassen Farben stehen ([OPL-0013](../../ingest/2_in-process/opl/opl-0013-farben-beim-zuruecksetzen.md)). Im Prototyp noch nicht enthalten.
 - Kandidaten im 3x3-Raster oder mittig und rechts oben gleichzeitig; Raster und rechts oben sind dieselben Kandidaten ([OPL-0011](../../ingest/2_in-process/opl/opl-0011-darstellung-der-kandidaten.md))
 
-## Offene Punkte
+## Geklärte Punkte
 
-- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Aufbau der Oberfläche auf dem Handy: Zuerst wird ein eigener Prototyp für das Handy gebaut
+- [OPL-0012](../../ingest/2_in-process/opl/opl-0012-oberflaeche-auf-dem-handy.md) Aufbau der Oberfläche auf dem Handy: entschieden mit dem [Handy-Prototyp](handy-prototyp.md) (Variante H3)
 
 ## Abgeleitete Seiten
 
@@ -44,9 +44,10 @@ Gewählt wurde Variante A ([OPL-0005](../../ingest/2_in-process/opl/opl-0005-wah
 ## Siehe auch
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
+- [Handy-Prototyp](handy-prototyp.md)
 - [EPIC-01 Spielen](../requirements/epics/epic-01-spielen.md)
 - [EPIC-02 Hilfsmittel](../requirements/epics/epic-02-hilfsmittel.md)
 
 ## Quellen
 
-- [gui-prototyp.html](../../ingest/2_in-process/gui-prototyp.html)
+- [gui-prototyp.html](../../ingest/3_processed/gui-prototyp.html)
