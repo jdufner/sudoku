@@ -6,7 +6,7 @@ Dieses Projekt stellt ein Sudokuspiel mit Lösungshilfe und einen Sudokugenerato
 
 Das Sudokuspiel bringt eigene Rätsel in unterschiedlichen Schwierigkeitsgraden mit, kann aber auch Rätsel vom Benutzer importieren.
 Es bietet verschiedene Hilfsmittel wie Kandidaten, Hervorhebungen und Einfärbungen sowie Lösungstipps an.
-Die Anwendung ist HTML, CSS und Typescript implementiert.
+Die Anwendung ist HTML, CSS und TypeScript implementiert.
 Sie funktioniert auch offline und ist werbefrei.
 
 Der Sudokugenerator erstellt neue Rätsel in unterschiedlichen Schwierigkeitsgraden.
