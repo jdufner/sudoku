@@ -163,7 +163,7 @@ Datei: `docs/ingest/2_in-process/opl/opl-<nnnn>-<name>.md`, nach der Klärung `d
 id: OPL-0001
 titel: Widersprüchliche Definition von "Etage"
 status: offen | geklaert
-quelle: datei-in-2_in-process.pdf
+quelle: datei-in-2_in-process.pdf  # "-" bei Punkten ohne Quelle, z. B. aus Lint oder einer Prüfung der Anforderungen
 betrifft: [../../../wiki/articles/etage.md]
 erstellt: 2026-12-10
 geklaert: 2026-12-12        # nur bei status: geklaert

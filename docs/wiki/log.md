@@ -45,3 +45,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Prozess geändert: Geklärte offene Punkte werden nach `docs/ingest/3_processed/opl` verschoben und erscheinen nicht mehr in `_OPL_.md` ([SCHEMA.md](../SCHEMA.md))
 - Verschoben: OPL-0001 bis OPL-0015 nach `3_processed/opl`, Links umgestellt
+
+## [2026-12-11] lint | Anforderungen vor der Implementierung des solver
+
+- Geprüft: alle Anforderungen auf Vollständigkeit für den Beginn der Implementierung
+- Befunde: 12 Lücken (Technik, Lösungsschritt, Lösungshilfe, Strategien, Rätsel-Daten, Speicherung, Offline, Prüfungen, Farben, Tastenkürzel, Zielgeräte)
+- Offene Punkte: OPL-0016 bis OPL-0027 (`quelle: "-"`, Regel in [SCHEMA.md](../SCHEMA.md) ergänzt)
