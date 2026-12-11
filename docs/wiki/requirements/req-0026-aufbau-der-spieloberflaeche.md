@@ -12,6 +12,10 @@ aktualisiert: 2026-12-11
 
 Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop mit Seitenleiste) und auf dem Handy Variante H3 des Handy-Prototyps (Reiter unten), jeweils mit den beschlossenen Änderungen.
 
+## Akzeptanzkriterien Spielfeld
+
+- Die Zellen der Blöcke D1:F3, A4:C6, G4:I6 und D7:F9 sind sehr hellgrau hinterlegt
+
 ## Akzeptanzkriterien Desktop
 
 - Kopfzeile mit Titel, Rätsel (Tagesrätsel, Schwierigkeitsgrad) und Timer
@@ -44,6 +48,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0014](../../ingest/3_processed/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 - [OPL-0023](../../ingest/3_processed/opl/opl-0023-eingaben-gegen-loesung-pruefen.md) Prüfung von Eingaben gegen die Lösung
 - [OPL-0026](../../ingest/3_processed/opl/opl-0026-tastenkuerzel.md) Umfang der Tastenkürzel
+- [OPL-0032](../../ingest/3_processed/opl/opl-0032-hintergrund-der-bloecke.md) Hintergrund der Blöcke
 
 ## Quellen
 

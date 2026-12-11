@@ -62,3 +62,15 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0028 (GitHub Pages, Repository öffentlich auf GitHub gespiegelt, Build per GitHub Actions)
 - Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
+
+## [2026-12-11] opl | Rückmeldungen zur Darstellung des Spielfelds
+
+- Geklärt: OPL-0029 (Ränder eingefärbter Zellen bleiben sichtbar), OPL-0031 (Ziffernblock bei „Zelle → Ziffer“ nur kurz blau), OPL-0032 (Blöcke D1:F3, A4:C6, G4:I6, D7:F9 sehr hellgrau)
+- Geändert: [REQ-0010](requirements/req-0010-gesperrte-bereiche-hervorheben.md) (Farbe einstellbar, heller als die Farben zum Einfärben), [REQ-0012](requirements/req-0012-zellen-einfaerben.md), [REQ-0022](requirements/req-0022-eingabereihenfolge-waehlen.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
+- Offene Punkte: OPL-0030 (gesperrte Bereiche als Farbe oder X)
+
+## [2026-12-11] opl | Darstellung gesperrter Bereiche
+
+- Geklärt: OPL-0030 (gesperrte Zellen werden durch ein dünnes, helles X markiert, nur in leeren Zellen; die einstellbare Hintergrundfarbe entfällt)
+- Geändert: [REQ-0010](requirements/req-0010-gesperrte-bereiche-hervorheben.md)
+- Verschoben: OPL-0030 nach `3_processed/opl`
