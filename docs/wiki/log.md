@@ -57,3 +57,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0016 bis OPL-0027 (Technik, Lösungsschritt, mehrstufige Lösungshilfe, Strategie-Artikel und Ausbaustufen, Rätsel-Daten, localStorage, PWA mit späterem Hosting, nur Regelkonflikte, Import mit Eindeutigkeitsprüfung, 9 Farben, Tastenkürzel des Prototyps, Zielgeräte)
 - Geändert: [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0003](requirements/req-0003-offline-faehigkeit.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0012](requirements/req-0012-zellen-einfaerben.md), [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0015](requirements/req-0015-loesungsstrategien-implementieren.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0017](requirements/req-0017-strategien-ausserhalb-browser-testbar.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [Lösungsstrategien](articles/loesungsstrategien.md)
 - Verschoben: OPL-0016 bis OPL-0027 nach `3_processed/opl`
+
+## [2026-12-11] opl | Hoster des solver
+
+- Geklärt: OPL-0028 (GitHub Pages, Repository öffentlich auf GitHub gespiegelt, Build per GitHub Actions)
+- Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
