@@ -1,10 +1,11 @@
 ---
 id: OPL-0024
 titel: Prüfung beim Import
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0008-import-export.md, ../../../wiki/requirements/req-0019-raetsel-in-schwierigkeitsgraden.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0024: Prüfung beim Import
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Wie Option 1, mehrdeutige Rätsel aber mit Warnung zulassen.
 
 **Empfehlung:** Option 1. Lösungshilfe und Fehlerprüfung setzen eine eindeutige Lösung voraus.
+
+## Entscheidung
+
+Option 1. Format, Regelkonflikte und eindeutige Lösbarkeit prüfen; unlösbare oder mehrdeutige Rätsel abweisen. Grad mit den implementierten Strategien, sonst „unbekannt“.

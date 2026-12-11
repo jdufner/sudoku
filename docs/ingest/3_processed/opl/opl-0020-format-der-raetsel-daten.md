@@ -1,10 +1,11 @@
 ---
 id: OPL-0020
 titel: Format und Auslieferung der Rätsel-Daten
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0020-monatliches-release.md, ../../../wiki/requirements/req-0027-tagesraetsel-auswaehlen.md, ../../../wiki/requirements/req-0003-offline-faehigkeit.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0020: Format und Auslieferung der Rätsel-Daten
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Rätsel fest im Code der App.
 
 **Empfehlung:** Option 1. Sie entspricht REQ-0020 (ein Release je Monat) und ist am einfachsten offline verfügbar.
+
+## Entscheidung
+
+Option 1. Eine JSON-Datei je Monat mit je Tag und Grad Rätsel (Kurzschreibweise) und Lösung, mit dem App-Release ausgeliefert. Bis zum `generator` eine Beispieldatei.

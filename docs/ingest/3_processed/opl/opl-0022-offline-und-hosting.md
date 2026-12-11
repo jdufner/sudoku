@@ -1,10 +1,11 @@
 ---
 id: OPL-0022
 titel: Offline-Fähigkeit und Hosting
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0003-offline-faehigkeit.md, ../../../wiki/requirements/req-0020-monatliches-release.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0022: Offline-Fähigkeit und Hosting
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Ohne Service Worker; erfüllt REQ-0003 nicht.
 
 **Empfehlung:** Option 1, mit Nennung des Hosters. Bis zur Entscheidung kann lokal entwickelt werden (Option 2 als Zwischenschritt).
+
+## Entscheidung
+
+Option 2. Progressive Web App (Manifest und Service Worker); vorerst lokal betrieben, der Hoster wird später entschieden.

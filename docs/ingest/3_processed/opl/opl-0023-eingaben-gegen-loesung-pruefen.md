@@ -1,10 +1,11 @@
 ---
 id: OPL-0023
 titel: Prüfung von Eingaben gegen die Lösung
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0026-aufbau-der-spieloberflaeche.md, ../../../wiki/requirements/req-0014-schrittweise-hilfe.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0023: Prüfung von Eingaben gegen die Lösung
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Immer gegen die Lösung prüfen.
 
 **Empfehlung:** Option 1. Sie entspricht dem Prototyp; Option 2 lässt sich später ergänzen.
+
+## Entscheidung
+
+Option 1. Nur Regelkonflikte; Abweichungen von der Lösung meldet die Lösungshilfe.

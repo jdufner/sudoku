@@ -1,10 +1,11 @@
 ---
 id: OPL-0019
 titel: Definition und Umsetzungsreihenfolge der Strategien
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0015-loesungsstrategien-implementieren.md, ../../../wiki/articles/loesungsstrategien.md, ../../../wiki/articles/schwierigkeitsgrade.md, ../../../wiki/requirements/epics/epic-03-loesungsstrategien.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0019: Definition und Umsetzungsreihenfolge der Strategien
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Zuerst alle 42 Artikel, dann die Umsetzung.
 
 **Empfehlung:** Option 1. Jede Ausbaustufe ist für sich spielbar und testbar; das Wiki bleibt die Quelle für TypeScript und Rust.
+
+## Entscheidung
+
+Option 1. Je Strategie ein Wiki-Artikel mit Muster, Eliminierung, Testfall und Hilfestufen, angelegt vor der Umsetzung. Umsetzung in Ausbaustufen nach Schwierigkeitsgrad, zuerst Leicht (Nr. 1–5). Ein Backtracking-Löser liefert von Anfang an die Lösung.

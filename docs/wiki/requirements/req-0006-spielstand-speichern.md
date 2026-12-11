@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-11
 ---
 
 # REQ-0006: Spielstand speichern
@@ -15,10 +15,14 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 ## Akzeptanzkriterien
 
 - Nach Schließen und erneutem Öffnen kann das Rätsel fortgesetzt werden
+- Speicherung in localStorage als JSON: Einstellungen und je Spiel Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, Farben, Zeit, Status und Datum
+- Der Verlauf für „Rückgängig“ wird nicht gespeichert
+- Importierte Rätsel erscheinen gekennzeichnet unter „Bisherige Spiele“ ([REQ-0007](req-0007-bisherige-spiele.md))
 
 ## Siehe auch
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
+- [OPL-0021](../../ingest/3_processed/opl/opl-0021-speicherung-im-browser.md) Speicherung von Spielstand und Einstellungen
 
 ## Quellen
 

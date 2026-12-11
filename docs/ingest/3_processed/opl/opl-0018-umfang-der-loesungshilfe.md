@@ -1,10 +1,11 @@
 ---
 id: OPL-0018
 titel: Umfang der schrittweisen Lösungshilfe
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0014-schrittweise-hilfe.md, ../../../wiki/requirements/req-0013-kandidaten-automatisch-ermitteln.md, ../../../wiki/articles/gui-prototyp.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0018: Umfang der schrittweisen Lösungshilfe
@@ -29,3 +30,13 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Die Hilfe zeigt nur den Hinweis und wendet nie selbst an.
 
 **Empfehlung:** Option 1. Sie passt zum Ablauf im GUI-Prototyp und bleibt bei Fehlern des Spielers verlässlich.
+
+## Entscheidung
+
+Abweichend von den Optionen: mehrstufige Hilfe.
+
+1. Nur die Strategie nennen.
+2. Betroffene Häuser und Kandidat nennen (diese Stufe kann noch geteilt werden).
+3. Den Kandidaten eliminieren bzw. den Wert setzen.
+
+Die Stufen und ihre Darstellung werden je Strategie genauer erarbeitet (in den Strategie-Artikeln, OPL-0019). Grundlage sind die Kandidaten des Spielers; leere Zellen ohne Kandidaten werden vorher automatisch ermittelt. Weicht eine Ziffer von der Lösung ab oder fehlt ein richtiger Kandidat, meldet die Hilfe zuerst diesen Fehler.

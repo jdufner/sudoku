@@ -1,10 +1,11 @@
 ---
 id: OPL-0027
 titel: Zielgeräte, Bildschirmformate und Browser
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0001-desktop-und-handy.md, ../../../wiki/requirements/req-0026-aufbau-der-spieloberflaeche.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0027: Zielgeräte, Bildschirmformate und Browser
@@ -25,3 +26,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 2. Wie Option 1, aber mit eigenem Aufbau für das Handy im Querformat (Spielfeld links, Bereich rechts).
 
 **Empfehlung:** Option 1. Deckt die Prototypen ab; ein Querformat-Aufbau lässt sich später ergänzen.
+
+## Entscheidung
+
+Option 1. Unter 768 px Breite Handy-Aufbau, darüber Desktop-Aufbau; Handy im Querformat ohne eigenen Aufbau; aktuelle Chrome, Edge, Firefox und Safari (auch iOS).

@@ -1,10 +1,11 @@
 ---
 id: OPL-0021
 titel: Speicherung von Spielstand und Einstellungen
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0006-spielstand-speichern.md, ../../../wiki/requirements/req-0007-bisherige-spiele.md, ../../../wiki/requirements/req-0004-timer.md, ../../../wiki/requirements/req-0026-aufbau-der-spieloberflaeche.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0021: Speicherung von Spielstand und Einstellungen
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Wie Option 1, zusätzlich mit gespeichertem Verlauf für „Rückgängig“.
 
 **Empfehlung:** Option 1. Einfach und ausreichend groß; ein Wechsel zu IndexedDB bleibt möglich.
+
+## Entscheidung
+
+Option 1. localStorage mit JSON; Verlauf für „Rückgängig“ wird nicht gespeichert; importierte Rätsel erscheinen gekennzeichnet unter „Bisherige Spiele“.

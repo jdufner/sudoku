@@ -1,10 +1,11 @@
 ---
 id: OPL-0016
 titel: Technologie und Projektstruktur des solver
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0017-strategien-ausserhalb-browser-testbar.md, ../../../wiki/requirements/req-0001-desktop-und-handy.md, ../../../wiki/articles/sudoku-projektbeschreibung.md]
 erstellt: 2026-12-11
+geklaert: 2026-12-11
 ---
 
 # OPL-0016: Technologie und Projektstruktur des solver
@@ -26,3 +27,7 @@ Herkunft: Prüfung der Anforderungen vor Beginn der Implementierung des `solver`
 3. Ohne Bundler: nur `tsc`, Tests mit `node:test`.
 
 **Empfehlung:** Option 1. Die Prototypen zeigen, dass der Zustand ohne Framework beherrschbar ist. Vite liefert einen Dev-Server für Tests am Handy und ein Plugin für die Offline-Fähigkeit (OPL-0022); Vitest läuft auf der Kommandozeile.
+
+## Entscheidung
+
+Option 1. TypeScript ohne UI-Framework, Vite, Vitest, npm, aktuelle Node-LTS. Struktur: `solver/src/core` (ohne DOM) und `solver/src/ui`.

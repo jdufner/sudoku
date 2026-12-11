@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [gui-prototyp, handy-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-11
 ---
 
 # REQ-0026: Aufbau der Spieloberfläche
@@ -15,13 +15,13 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 ## Akzeptanzkriterien Desktop
 
 - Kopfzeile mit Titel, Rätsel (Tagesrätsel, Schwierigkeitsgrad) und Timer
-- Spielfeld mit Koordinaten (Spalten A–I, Zeilen 1–9); Konflikte werden rot angezeigt
+- Spielfeld mit Koordinaten (Spalten A–I, Zeilen 1–9); Regelkonflikte (gleiche Ziffer im selben Haus) werden rot angezeigt, ohne Abgleich mit der Lösung
 - Unter dem Spielfeld der Bereich „Eingabe“: oben Reihenfolge und Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe), darunter der 3x3-Ziffernblock, seitlich daneben die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl
 - Im Modus Farbe zeigt der Ziffernblock die Farben
 - Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Darstellung, Hervorhebung, Zurücksetzen, Import / Export und Bisherige Spiele
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
 - Alle Bereiche haben denselben Überschriftenstil
-- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Strg+Z
+- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis und Wahl verwerfen), W/N/F/M (Modus Ziffer, Kandidat, Farbe, Mittig), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
 
 ## Akzeptanzkriterien Handy
 
@@ -42,6 +42,8 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0009](../../ingest/3_processed/opl/opl-0009-aufbau-der-oberflaeche.md) Aufbau der Oberfläche
 - [OPL-0012](../../ingest/3_processed/opl/opl-0012-oberflaeche-auf-dem-handy.md) Oberfläche auf dem Handy (geklärt)
 - [OPL-0014](../../ingest/3_processed/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
+- [OPL-0023](../../ingest/3_processed/opl/opl-0023-eingaben-gegen-loesung-pruefen.md) Prüfung von Eingaben gegen die Lösung
+- [OPL-0026](../../ingest/3_processed/opl/opl-0026-tastenkuerzel.md) Umfang der Tastenkürzel
 
 ## Quellen
 
