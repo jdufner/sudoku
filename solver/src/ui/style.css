@@ -22,7 +22,7 @@ button { font: inherit; cursor: pointer; }
 .koord.spalten { grid-column: 2; grid-template-columns: repeat(9, 1fr); }
 .koord.zeilen { grid-row: 2; grid-template-rows: repeat(9, 1fr); align-items: center; }
 
-.feld { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);
+.feld { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
   border: 2px solid var(--blocklinie); }
 .zelle { display: flex; align-items: center; justify-content: center; font-size: calc(var(--groesse) / 16);
   border-right: 1px solid var(--linie); border-bottom: 1px solid var(--linie); background-color: #fff; user-select: none; }
@@ -42,12 +42,24 @@ button { font: inherit; cursor: pointer; }
     linear-gradient(to bottom right, transparent calc(50% - 1px), var(--x) 50%, transparent calc(50% + 1px));
 }
 
-.eingabe { display: flex; gap: 12px; width: var(--groesse); }
+/* Kandidaten (REQ-0011) */
+.raster, .gruppen { width: 100%; height: 100%; font-size: calc(var(--groesse) / 40); line-height: 1; color: #475569; }
+.raster { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; padding: 3px; }
+.gruppen { display: flex; flex-direction: column; padding: 1px 3px; overflow-wrap: anywhere; }
+.ecke { text-align: right; }
+.mitte { flex: 1; display: grid; place-items: center; text-align: center; color: #b45309; }
+
+.eingabe { display: flex; flex-wrap: wrap; gap: 12px; width: var(--groesse); }
+.umschalter { display: flex; flex: 1; border: 1px solid #1e3a8a; border-radius: 8px; overflow: hidden; }
+.umschalter button { flex: 1; min-height: 38px; padding: 2px 6px; border: 0; background: #fff; font-size: 14px; }
+.umschalter button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
+.eingabe .umschalter { flex-basis: 100%; }
+.darstellung { display: flex; align-items: center; gap: 12px; width: var(--groesse); font-size: 14px; }
 .ziffernblock { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ziffernblock button { min-height: 48px; font-size: 22px; border: 1px solid var(--linie); border-radius: 8px; background: #f8fafc;
   transition: background-color .25s, color .25s; }
 .ziffernblock button.blinkt { background: #1e3a8a; color: #fff; border-color: #1e3a8a; transition: none; }
-.ziffernblock button:disabled { opacity: .35; cursor: default; }
+.ziffernblock button:disabled, .kontrolle button:disabled { opacity: .35; cursor: default; }
 .kontrolle { display: flex; flex-direction: column; gap: 6px; }
 .kontrolle button { min-height: 48px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
 
