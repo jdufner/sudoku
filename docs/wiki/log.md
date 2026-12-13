@@ -103,3 +103,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0038 (Tagesrätsel auch in der Seitenleiste, Export nur mit Vorgaben, gelöste Spiele bleiben änderbar)
 - Geändert: [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
+
+## [2026-12-13] opl | Aktualisierung der installierten App
+
+- Geklärt: OPL-0039 (neue Version gilt beim nächsten Start)
+- Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
