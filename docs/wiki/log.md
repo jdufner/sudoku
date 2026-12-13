@@ -98,3 +98,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0037 (Ermitteln ersetzt die Kandidaten, mittige bleiben; eine dritte Farbe ersetzt die älteste)
 - Geändert: [REQ-0012](requirements/req-0012-zellen-einfaerben.md), [REQ-0013](requirements/req-0013-kandidaten-automatisch-ermitteln.md)
+
+## [2026-12-13] opl | Tagesrätsel auf dem Desktop, Export und gelöste Spiele
+
+- Geklärt: OPL-0038 (Tagesrätsel auch in der Seitenleiste, Export nur mit Vorgaben, gelöste Spiele bleiben änderbar)
+- Geändert: [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)

@@ -23,7 +23,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Unter dem Spielfeld der Bereich „Eingabe“: oben Reihenfolge und Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), darunter der 3x3-Ziffernblock, seitlich daneben die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl
 - Im Modus Farbe zeigt der Ziffernblock die Farben, im Modus Kandidatenfarbe zuerst die Ziffern und nach der Wahl des Kandidaten die Farben ([REQ-0029](req-0029-kandidaten-einfaerben.md))
 - Tasten vollständiger Ziffern sind deaktiviert ([REQ-0028](req-0028-vollstaendige-ziffern-deaktivieren.md)); beides gilt auch auf dem Handy
-- Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Darstellung, Hervorhebung, Zurücksetzen, Import / Export und Bisherige Spiele
+- Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Darstellung, Hervorhebung, Zurücksetzen, Tagesrätsel, Bisherige Spiele und Import / Export
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
 - Alle Bereiche haben denselben Überschriftenstil
 - Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis und Wahl verwerfen), W/N/F/M/K (Modus Ziffer, Kandidat, Farbe, Mittig, Kandidatenfarbe), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
@@ -51,6 +51,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0026](../../ingest/3_processed/opl/opl-0026-tastenkuerzel.md) Umfang der Tastenkürzel
 - [OPL-0035](../../ingest/3_processed/opl/opl-0035-tastenkuerzel-kandidatenfarbe.md) Tastenkürzel für den Modus „Kandidatenfarbe“
 - [OPL-0032](../../ingest/3_processed/opl/opl-0032-hintergrund-der-bloecke.md) Hintergrund der Blöcke
+- [OPL-0038](../../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md) Tagesrätsel auf dem Desktop, Export und gelöste Spiele
 
 ## Quellen
 
