@@ -93,3 +93,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0036 (gesetzte Ziffer entfernt sich aus den Kandidaten im selben Haus, erneute Eingabe entfernt sie)
 - Geändert: [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0022](requirements/req-0022-eingabereihenfolge-waehlen.md)
+
+## [2026-12-13] opl | Kandidaten ermitteln und dritte Farbe
+
+- Geklärt: OPL-0037 (Ermitteln ersetzt die Kandidaten, mittige bleiben; eine dritte Farbe ersetzt die älteste)
+- Geändert: [REQ-0012](requirements/req-0012-zellen-einfaerben.md), [REQ-0013](requirements/req-0013-kandidaten-automatisch-ermitteln.md)

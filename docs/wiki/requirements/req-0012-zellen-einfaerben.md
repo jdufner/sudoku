@@ -14,7 +14,7 @@ Der Spieler kann Zellen farbig markieren.
 
 ## Akzeptanzkriterien
 
-- Maximal 2 Farben pro Zelle
+- Maximal 2 Farben pro Zelle; eine dritte ersetzt die älteste
 - 9 Farben, je eine pro Feld des Ziffernblocks und Taste 1–9 (der Prototyp hatte 6)
 - Die Ränder zwischen den Zellen bleiben auch bei eingefärbten Zellen sichtbar
 
@@ -25,6 +25,7 @@ Der Spieler kann Zellen farbig markieren.
 - [REQ-0029 Kandidaten einfärben](req-0029-kandidaten-einfaerben.md)
 - [OPL-0025](../../ingest/3_processed/opl/opl-0025-anzahl-der-farben.md) Anzahl der Farben zum Einfärben
 - [OPL-0029](../../ingest/3_processed/opl/opl-0029-raender-eingefaerbter-zellen.md) Ränder eingefärbter Zellen
+- [OPL-0037](../../ingest/3_processed/opl/opl-0037-ermitteln-und-dritte-farbe.md) Kandidaten ermitteln und dritte Farbe
 
 ## Quellen
 
