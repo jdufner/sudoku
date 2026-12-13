@@ -2,10 +2,14 @@
   --linie: #cbd5e1;
   --blocklinie: #1f2937;
   --grau: #f4f5f7;      /* Hintergrund der Blöcke D1:F3, A4:C6, G4:I6, D7:F9 */
-  --x: #cbd5e1;         /* X für gesperrte Zellen */
+  --x: rgb(71 85 105 / .25);        /* X für gesperrte Zellen; durchscheinend, damit es auf jeder Farbe erkennbar ist */
+  --zellrand: rgb(71 85 105 / .35); /* ebenso die Ränder der Zellen */
   --auswahl: #2563eb;
   --konflikt: #dc2626;
   --groesse: min(92vw, 480px);
+  /* 9 Farben: hell für Zellen, kräftig für Kandidaten, damit sie sich auch von einer gleichfarbigen Zelle abheben. */
+  --hell-1: #fde68a; --hell-2: #bbf7d0; --hell-3: #bfdbfe; --hell-4: #fbcfe8; --hell-5: #fdba74; --hell-6: #ddd6fe; --hell-7: #a5f3fc; --hell-8: #fca5a5; --hell-9: #cbd5e1;
+  --kraeftig-1: #facc15; --kraeftig-2: #4ade80; --kraeftig-3: #60a5fa; --kraeftig-4: #f472b6; --kraeftig-5: #ea580c; --kraeftig-6: #a78bfa; --kraeftig-7: #22d3ee; --kraeftig-8: #ef4444; --kraeftig-9: #94a3b8;
 }
 
 * { box-sizing: border-box; }
@@ -23,9 +27,12 @@ button { font: inherit; cursor: pointer; }
 .koord.zeilen { grid-row: 2; grid-template-rows: repeat(9, 1fr); align-items: center; }
 
 .feld { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
-  border: 2px solid var(--blocklinie); }
+  border: 2px solid var(--blocklinie);
+  touch-action: none; /* Ziehen mit dem Finger markiert Zellen, statt zu scrollen */ }
 .zelle { display: flex; align-items: center; justify-content: center; font-size: calc(var(--groesse) / 16);
-  border-right: 1px solid var(--linie); border-bottom: 1px solid var(--linie); background-color: #fff; user-select: none; }
+  border-right: 1px solid var(--zellrand); border-bottom: 1px solid var(--zellrand); user-select: none;
+  background-color: #fff; background-image: var(--zellfarbe); background-origin: border-box; }
+.zelle * { pointer-events: none; }
 .zelle:nth-child(9n) { border-right: 0; }
 .zelle:nth-child(9n+3), .zelle:nth-child(9n+6) { border-right: 2px solid var(--blocklinie); }
 .zelle:nth-child(n+19):nth-child(-n+27), .zelle:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--blocklinie); }
@@ -39,29 +46,35 @@ button { font: inherit; cursor: pointer; }
 .zelle.gesperrt {
   background-image:
     linear-gradient(to top right, transparent calc(50% - 1px), var(--x) 50%, transparent calc(50% + 1px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--x) 50%, transparent calc(50% + 1px));
+    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--x) 50%, transparent calc(50% + 1px)),
+    var(--zellfarbe);
 }
 
 /* Kandidaten (REQ-0011) */
 .raster, .gruppen { width: 100%; height: 100%; font-size: calc(var(--groesse) / 40); line-height: 1; color: #475569; }
 .raster { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; padding: 3px; }
 .gruppen { display: flex; flex-direction: column; padding: 1px 3px; overflow-wrap: anywhere; }
+.raster .farbig { place-self: stretch; display: grid; place-items: center; }
+.farbig { display: inline-block; background: var(--farbe); color: #111827; border-radius: 2px; }
 .ecke { text-align: right; }
 .mitte { flex: 1; display: grid; place-items: center; text-align: center; color: #b45309; }
 
 .eingabe { display: flex; flex-wrap: wrap; gap: 12px; width: var(--groesse); }
 .umschalter { display: flex; flex: 1; border: 1px solid #1e3a8a; border-radius: 8px; overflow: hidden; }
-.umschalter button { flex: 1; min-height: 38px; padding: 2px 6px; border: 0; background: #fff; font-size: 14px; }
+.umschalter button { flex: 1 1 auto; min-height: 38px; padding: 2px 4px; border: 0; background: #fff; font-size: 14px; }
 .umschalter button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
 .eingabe .umschalter { flex-basis: 100%; }
 .darstellung { display: flex; align-items: center; gap: 12px; width: var(--groesse); font-size: 14px; }
+.darstellung > button { min-height: 40px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
 .ziffernblock { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.ziffernblock button { min-height: 48px; font-size: 22px; border: 1px solid var(--linie); border-radius: 8px; background: #f8fafc;
+.ziffernblock button { min-height: 48px; font-size: 22px; border: 1px solid var(--linie); border-radius: 8px; background: var(--taste, #f8fafc);
   transition: background-color .25s, color .25s; }
 .ziffernblock button.blinkt { background: #1e3a8a; color: #fff; border-color: #1e3a8a; transition: none; }
 .ziffernblock button:disabled, .kontrolle button:disabled { opacity: .35; cursor: default; }
 .kontrolle { display: flex; flex-direction: column; gap: 6px; }
-.kontrolle button { min-height: 48px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
+.kontrolle button { min-height: 48px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
+.kontrolle button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
+.hinweis { flex-basis: 100%; margin: 0; color: #6b7280; font-size: 14px; }
 
 .meldung { min-height: 1.2em; margin: 0; color: #6b7280; font-size: 14px; }
 

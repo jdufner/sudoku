@@ -1,4 +1,4 @@
-import { NACHBARN, ZELLEN, type Spielfeld } from './spielfeld';
+import { kandidaten as moeglich, NACHBARN, ZELLEN, type Spielfeld } from './spielfeld';
 
 /** Kandidaten je Zelle als Bitmaske: Bit d gesetzt = Ziffer d ist notiert. */
 export type Notizen = number[];
@@ -11,52 +11,127 @@ export interface Spiel {
   kandidaten: Notizen;
   /** Zusätzliche Kandidaten mittig in der Zelle (REQ-0011). */
   mittig: Notizen;
+  /** Je Zelle höchstens 2 Farben 1–9, die ältere zuerst (REQ-0012). */
+  farben: number[][];
+  /** Farbe 1–9 einzelner Kandidaten, Schlüssel siehe kandidatSchluessel (REQ-0029). */
+  kandidatenfarben: Record<number, number>;
 }
 
-export type Modus = 'ziffer' | 'kandidat' | 'mittig';
+/** Eine Eingabe; wert ist je nach Modus Ziffer, Kandidat oder Farbe. */
+export type Eingabe =
+  | { modus: 'ziffer' | 'kandidat' | 'mittig' | 'farbe'; wert: number }
+  | { modus: 'kandidatenfarbe'; wert: number; farbe: number };
+
+export type Modus = Eingabe['modus'];
+
+export const MAX_FARBEN = 2;
 
 const leer = (): number[] => Array(ZELLEN).fill(0);
 
 export function neuesSpiel(vorgaben: Spielfeld): Spiel {
-  return { vorgaben, werte: [...vorgaben], kandidaten: leer(), mittig: leer() };
+  return {
+    vorgaben, werte: [...vorgaben], kandidaten: leer(), mittig: leer(),
+    farben: leer().map(() => []), kandidatenfarben: {},
+  };
 }
 
 export const notiert = (notizen: Notizen, i: number): number[] =>
   [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => notizen[i] & (1 << d));
 
-/** Gibt Ziffer oder Kandidat je nach Modus ein; ist sie schon gesetzt, wird sie entfernt. */
-export function eingeben(spiel: Spiel, i: number, modus: Modus, ziffer: number): Spiel {
-  if (modus === 'ziffer') return setzeZiffer(spiel, i, spiel.werte[i] === ziffer ? 0 : ziffer);
-  if (spiel.werte[i] !== 0) return spiel;
-  const gruppe = modus === 'kandidat' ? 'kandidaten' : 'mittig';
-  return { ...spiel, [gruppe]: spiel[gruppe].with(i, spiel[gruppe][i] ^ (1 << ziffer)) };
+export const kandidatSchluessel = (i: number, ziffer: number) => i * 10 + ziffer;
+
+/**
+ * Wendet die Eingabe auf alle Zellen an, in denen sie möglich ist:
+ * Haben alle sie schon, wird sie entfernt, sonst überall gesetzt (REQ-0023).
+ */
+export function eingeben(spiel: Spiel, zellen: number[], eingabe: Eingabe): Spiel {
+  const ziele = zellen.filter(i => moeglichIn(spiel, i, eingabe));
+  if (ziele.length === 0) return spiel;
+  const entfernen = ziele.every(i => hat(spiel, i, eingabe));
+  return bereinigt(ziele
+    .filter(i => hat(spiel, i, eingabe) === entfernen)
+    .reduce((s, i) => umschalten(s, i, eingabe, entfernen), spiel));
+}
+
+function moeglichIn(s: Spiel, i: number, e: Eingabe): boolean {
+  switch (e.modus) {
+    case 'ziffer': return s.vorgaben[i] === 0;
+    case 'kandidat':
+    case 'mittig': return s.werte[i] === 0;
+    case 'farbe': return true;
+    case 'kandidatenfarbe': return istNotiert(s, i, e.wert);
+  }
+}
+
+function hat(s: Spiel, i: number, e: Eingabe): boolean {
+  switch (e.modus) {
+    case 'ziffer': return s.werte[i] === e.wert;
+    case 'kandidat': return (s.kandidaten[i] & (1 << e.wert)) !== 0;
+    case 'mittig': return (s.mittig[i] & (1 << e.wert)) !== 0;
+    case 'farbe': return s.farben[i].includes(e.wert);
+    case 'kandidatenfarbe': return s.kandidatenfarben[kandidatSchluessel(i, e.wert)] === e.farbe;
+  }
+}
+
+function umschalten(s: Spiel, i: number, e: Eingabe, entfernen: boolean): Spiel {
+  switch (e.modus) {
+    case 'ziffer': return setzeZiffer(s, i, entfernen ? 0 : e.wert);
+    case 'kandidat': return { ...s, kandidaten: s.kandidaten.with(i, s.kandidaten[i] ^ (1 << e.wert)) };
+    case 'mittig': return { ...s, mittig: s.mittig.with(i, s.mittig[i] ^ (1 << e.wert)) };
+    case 'farbe': {
+      const f = s.farben[i];
+      // Eine dritte Farbe ersetzt die älteste.
+      return { ...s, farben: s.farben.with(i, entfernen ? f.filter(x => x !== e.wert) : [...f, e.wert].slice(-MAX_FARBEN)) };
+    }
+    case 'kandidatenfarbe': {
+      const { [kandidatSchluessel(i, e.wert)]: _, ...rest } = s.kandidatenfarben;
+      return { ...s, kandidatenfarben: entfernen ? rest : { ...rest, [kandidatSchluessel(i, e.wert)]: e.farbe } };
+    }
+  }
 }
 
 /**
- * Setzt eine Ziffer (0 entfernt sie); vorgegebene Zellen bleiben unverändert.
- * Eine gesetzte Ziffer entfernt die Kandidaten der Zelle und sich selbst aus den Kandidaten der Nachbarn.
+ * Setzt eine Ziffer (0 entfernt sie). Eine gesetzte Ziffer entfernt die Kandidaten
+ * der Zelle und sich selbst aus den Kandidaten der Nachbarn (OPL-0036).
  */
 function setzeZiffer(spiel: Spiel, i: number, ziffer: number): Spiel {
-  if (spiel.vorgaben[i] !== 0) return spiel;
   const werte = spiel.werte.with(i, ziffer);
   if (ziffer === 0) return { ...spiel, werte };
-  const bereinigt = (notizen: Notizen) => {
+  const ohneZiffer = (notizen: Notizen) => {
     const n = notizen.with(i, 0);
     for (const j of NACHBARN[i]) n[j] &= ~(1 << ziffer);
     return n;
   };
-  return { ...spiel, werte, kandidaten: bereinigt(spiel.kandidaten), mittig: bereinigt(spiel.mittig) };
+  return { ...spiel, werte, kandidaten: ohneZiffer(spiel.kandidaten), mittig: ohneZiffer(spiel.mittig) };
 }
 
-/** Entfernt Ziffer und alle Kandidaten der Zelle (REQ-0025). */
-export function leeren(spiel: Spiel, i: number): Spiel {
-  if (spiel.vorgaben[i] !== 0 || (!spiel.werte[i] && !spiel.kandidaten[i] && !spiel.mittig[i])) return spiel;
-  return {
-    ...spiel,
-    werte: spiel.werte.with(i, 0),
-    kandidaten: spiel.kandidaten.with(i, 0),
-    mittig: spiel.mittig.with(i, 0),
-  };
+const istNotiert = (s: Spiel, i: number, ziffer: number) => ((s.kandidaten[i] | s.mittig[i]) & (1 << ziffer)) !== 0;
+
+/** Mit einem Kandidaten entfällt auch seine Farbe. */
+function bereinigt(spiel: Spiel): Spiel {
+  const alle = Object.entries(spiel.kandidatenfarben);
+  const gueltig = alle.filter(([k]) => istNotiert(spiel, Math.floor(Number(k) / 10), Number(k) % 10));
+  return gueltig.length === alle.length ? spiel : { ...spiel, kandidatenfarben: Object.fromEntries(gueltig) };
+}
+
+/** Entfernt Ziffer, Kandidaten und Farben der Zellen; vorgegebene Ziffern bleiben (REQ-0025). */
+export function leeren(spiel: Spiel, zellen: number[]): Spiel {
+  const ziele = zellen.filter(i =>
+    spiel.werte[i] !== spiel.vorgaben[i] || spiel.kandidaten[i] || spiel.mittig[i] || spiel.farben[i].length);
+  if (ziele.length === 0) return spiel;
+  return bereinigt(ziele.reduce((s, i) => ({
+    ...s,
+    werte: s.werte.with(i, s.vorgaben[i]),
+    kandidaten: s.kandidaten.with(i, 0),
+    mittig: s.mittig.with(i, 0),
+    farben: s.farben.with(i, []),
+  }), spiel));
+}
+
+/** Ersetzt die Kandidaten aller leeren Zellen durch die nach den Regeln möglichen; mittige bleiben (REQ-0013). */
+export function ermitteln(spiel: Spiel): Spiel {
+  const neu = spiel.werte.map((_, i) => moeglich(spiel.werte, i).reduce((m, d) => m | (1 << d), 0));
+  return neu.every((m, i) => m === spiel.kandidaten[i]) ? spiel : bereinigt({ ...spiel, kandidaten: neu });
 }
 
 /** Spielstand mit den früheren Ständen für „Rückgängig“ (REQ-0005). */
