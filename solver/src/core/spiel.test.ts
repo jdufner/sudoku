@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eingeben, ermitteln, kandidatSchluessel, leeren, neuesSpiel, notiert, rueckgaengig, ziehen, type Modus, type Partie, type Spiel } from './spiel';
+import { eingeben, ermitteln, kandidatSchluessel, leeren, neuesSpiel, notiert, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen, type Modus, type Partie, type Spiel } from './spiel';
 import { parse } from './spielfeld';
 
 // A1 = 3 ist vorgegeben; Index 1 = B1, 2 = C1 (Nachbarn), 80 = I9 (kein Nachbar von B1)
@@ -147,5 +147,37 @@ describe('Kandidaten ermitteln', () => {
     expect(notiert(e.mittig, 1)).toEqual([7]);
     expect(e.kandidatenfarben).toEqual({ [kandidatSchluessel(1, 5)]: 4 });
     expect(ermitteln(e)).toBe(e);
+  });
+});
+
+describe('Überstreichen', () => {
+  const e = { modus: 'ziffer', wert: 3 } as const;
+  it('lässt Zellen aus, für die die festgelegte Richtung nichts ändert', () => {
+    const s = eingeben(spiel, [80], e);
+    expect(eingeben(s, [80], e, false)).toBe(s);
+    expect(eingeben(s, [80], e, true).werte[80]).toBe(0);
+    expect(eingeben(spiel, [80], e, true)).toBe(spiel);
+  });
+  it('entscheidet nicht anhand vorgegebener Zellen', () => {
+    expect(wirdEntfernt(spiel, [0], e)).toBeNull(); // A1 ist als 3 vorgegeben
+    expect(wirdEntfernt(spiel, [80], e)).toBe(false);
+    expect(wirdEntfernt(eingeben(spiel, [80], e), [80], e)).toBe(true);
+  });
+});
+
+describe('Zurücksetzen', () => {
+  let s = ein(ein(ein(spiel, 80, 'ziffer', 5), 1, 'kandidat', 6), 2, 'mittig', 7);
+  s = eingeben(ein(s, 1, 'farbe', 1), [1], { modus: 'kandidatenfarbe', wert: 6, farbe: 4 });
+  it('löscht alle Kandidaten samt ihren Farben', () => {
+    expect(zuruecksetzen(s, 'kandidaten')).toEqual({ ...spiel, werte: s.werte, farben: s.farben });
+  });
+  it('löscht zusätzlich gesetzte Ziffern; Vorgaben und Zellfarben bleiben', () => {
+    expect(zuruecksetzen(s, 'kandidaten-und-ziffern')).toEqual({ ...spiel, farben: s.farben });
+  });
+  it('löscht die Farben von Zellen und Kandidaten', () => {
+    expect(zuruecksetzen(s, 'farben')).toEqual({ ...s, farben: spiel.farben, kandidatenfarben: {} });
+  });
+  it('ändert nichts, wenn es nichts zu löschen gibt', () => {
+    for (const was of ['kandidaten', 'kandidaten-und-ziffern', 'farben'] as const) expect(zuruecksetzen(spiel, was)).toBe(spiel);
   });
 });

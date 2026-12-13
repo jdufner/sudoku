@@ -1,6 +1,7 @@
 import { block, gesperrt, konflikte, vollstaendig, ZELLEN, zellname } from '../core/spielfeld';
 import {
-  eingeben, ermitteln, kandidatSchluessel, leeren, neuesSpiel, notiert, rueckgaengig, ziehen, type Modus, type Partie,
+  eingeben, ermitteln, kandidatSchluessel, leeren, neuesSpiel, notiert, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen,
+  type Eingabe, type Modus, type Partie, type Reset,
 } from '../core/spiel';
 import { geloest, laden, speichern } from '../core/spielstand';
 import { raetselAus, type Grad, type Monatsdatei } from '../core/raetsel';
@@ -20,6 +21,14 @@ const MODI: Record<Darstellung, Partial<Record<Modus, string>>> = {
   raster: { ziffer: 'Ziffer', kandidat: 'Kandidat', farbe: 'Farbe', kandidatenfarbe: 'Kandidaten\u00adfarbe' },
   gruppen: { ziffer: 'Ziffer', mittig: 'Mittig', kandidat: 'Rechts oben', farbe: 'Farbe', kandidatenfarbe: 'Kandidaten\u00adfarbe' },
 };
+/** Eingabereihenfolge (REQ-0022): was zuerst gewählt wird. */
+type Reihenfolge = 'zelle' | 'ziffer';
+const REIHENFOLGEN: Record<Reihenfolge, string> = { zelle: 'Zelle → Ziffer', ziffer: 'Ziffer → Zelle' };
+const RESETS: Record<Reset, string> = {
+  kandidaten: 'Alle Kandidaten löschen',
+  'kandidaten-und-ziffern': 'Kandidaten und gesetzte Ziffern löschen',
+  farben: 'Alle Farben löschen',
+};
 const MODUS_TASTEN: Record<string, Modus> = { w: 'ziffer', n: 'kandidat', m: 'mittig', f: 'farbe', k: 'kandidatenfarbe' };
 const FARBNAMEN = ['Gelb', 'Grün', 'Blau', 'Rosa', 'Orange', 'Violett', 'Türkis', 'Rot', 'Grau'];
 
@@ -36,6 +45,11 @@ let farbKandidat: number | null = null;
 let ziehtHinzu: boolean | null = null;
 let modus: Modus = 'ziffer';
 let darstellung: Darstellung = 'raster';
+let reihenfolge: Reihenfolge = 'zelle';
+/** Bei „Ziffer → Zelle“ die aktive Ziffer, der Kandidat oder die Farbe. */
+let wahl: number | null = null;
+/** Bei „Ziffer → Zelle“ das laufende Überstreichen; die erste mögliche Zelle entscheidet über Setzen oder Entfernen. */
+let strich: { vorher: Partie; eingabe: Eingabe; entfernen: boolean | null } | null = null;
 let speicherFehler = false;
 
 const zellen: HTMLElement[] = [];
@@ -64,7 +78,7 @@ function aufbauen() {
   }
   feld.addEventListener('pointerdown', markierenBeginnen);
   feld.addEventListener('pointermove', markierenZiehen);
-  for (const ende of ['pointerup', 'pointercancel']) document.addEventListener(ende, () => { ziehtHinzu = null; });
+  for (const ende of ['pointerup', 'pointercancel']) document.addEventListener(ende, () => { ziehtHinzu = null; strich = null; });
 
   for (let d = 1; d <= 9; d++) tasten.push(knopf(String(d), () => ziffernblock(d)));
   $('ziffernblock').append(...tasten);
@@ -72,7 +86,11 @@ function aufbauen() {
   $('loeschen').addEventListener('click', loeschen);
   $('mehrfach').addEventListener('click', () => { mehrfach = !mehrfach; zeichnen(); });
   $('ermitteln').addEventListener('click', kandidatenErmitteln);
+  $('zuruecksetzen').append(...(Object.keys(RESETS) as Reset[]).map(was =>
+    knopf(RESETS[was], () => uebernehmen(ziehen(partie, zuruecksetzen(partie.spiel, was))))));
   document.addEventListener('keydown', taste);
+  // Mausklicks geben Knöpfen keinen Fokus, damit Leertaste und Enter danach für das Spielfeld gelten.
+  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button')) e.preventDefault(); });
 }
 
 /** Zelle unter dem Zeiger; beim Ziehen mit dem Finger bleibt e.target die erste Zelle. */
@@ -81,6 +99,12 @@ const zelleUnter = (e: PointerEvent) => zellen.indexOf(document.elementFromPoint
 function markierenBeginnen(e: PointerEvent) {
   const i = zelleUnter(e);
   if (i < 0 || e.button !== 0 || !e.isPrimary) return;
+  const eingabe = aktiveEingabe();
+  if (eingabe) {
+    strich = { vorher: partie, eingabe, entfernen: null };
+    streichen(i);
+    return;
+  }
   if (mehrfach || e.ctrlKey || e.metaKey) {
     ziehtHinzu = !markiert.includes(i);
     markieren(i, ziehtHinzu);
@@ -92,9 +116,13 @@ function markierenBeginnen(e: PointerEvent) {
 }
 
 function markierenZiehen(e: PointerEvent) {
-  if (ziehtHinzu === null || !e.isPrimary) return;
+  if (ziehtHinzu === null && !strich || !e.isPrimary) return;
   const i = zelleUnter(e);
-  if (i < 0 || markiert.includes(i) === ziehtHinzu) return;
+  if (strich) {
+    if (i >= 0 && i !== markiert[0]) streichen(i);
+    return;
+  }
+  if (i < 0 || ziehtHinzu === null || markiert.includes(i) === ziehtHinzu) return;
   markieren(i, ziehtHinzu);
   zeichnen();
 }
@@ -106,22 +134,65 @@ function markieren(i: number, hinzu: boolean) {
   else if (andere.length) markiert = andere;
 }
 
+/** Die aktive Wahl bei „Ziffer → Zelle“ als Eingabe. */
+function aktiveEingabe(): Eingabe | null {
+  if (wahl === null) return null;
+  return modus === 'kandidatenfarbe' ? { modus, wert: farbKandidat!, farbe: wahl } : { modus, wert: wahl };
+}
+
+/** Setzt die aktive Wahl in die Zelle; das ganze Überstreichen ist ein Schritt für „Rückgängig“. */
+function streichen(i: number) {
+  const s = strich!;
+  markiert = [i];
+  const ziele = eingabeziele(markiert, s.eingabe);
+  s.entfernen ??= wirdEntfernt(partie.spiel, ziele, s.eingabe);
+  const neu = eingeben(partie.spiel, ziele, s.eingabe, s.entfernen);
+  if (neu !== partie.spiel) uebernehmen(ziehen(s.vorher, neu));
+  if (wahl === null) strich = null; // Die Ziffer ist jetzt vollständig.
+  zeichnen();
+}
+
+function eintragen(eingabe: Eingabe) {
+  uebernehmen(ziehen(partie, eingeben(partie.spiel, eingabeziele(markiert, eingabe), eingabe)));
+}
+
+/** Ausgeblendete Kandidaten werden nicht eingefärbt. */
+const eingabeziele = (auswahl: number[], e: Eingabe) =>
+  e.modus === 'kandidatenfarbe' ? auswahl.filter(i => sichtbareKandidaten(i).includes(e.wert)) : auswahl;
+
 /** Feld 1–9 des Ziffernblocks oder der Tastatur: je nach Modus Ziffer, Kandidat oder Farbe. */
-function ziffernblock(d: number, m: Modus = modus) {
-  if (zifferFertig(d, m)) return; // gilt auch für die Tastatur (REQ-0028)
+function ziffernblock(d: number) {
+  if (zifferFertig(d, modus)) return; // gilt auch für die Tastatur (REQ-0028)
+  if (reihenfolge === 'ziffer') {
+    waehlen(d);
+    return;
+  }
   blinken(tasten[d - 1]);
-  if (m !== 'kandidatenfarbe') {
-    uebernehmen(ziehen(partie, eingeben(partie.spiel, markiert, { modus: m, wert: d })));
+  if (modus !== 'kandidatenfarbe') {
+    eintragen({ modus, wert: d });
   } else if (farbKandidat === null) {
     farbKandidat = d;
     zeichnen();
   } else {
-    const ziele = markiert.filter(i => sichtbareKandidaten(i).includes(farbKandidat!));
-    const neu = ziehen(partie, eingeben(partie.spiel, ziele, { modus: m, wert: farbKandidat, farbe: d }));
+    eintragen({ modus, wert: farbKandidat, farbe: d });
     farbKandidat = null;
-    uebernehmen(neu);
     zeichnen();
   }
+}
+
+/** „Ziffer → Zelle“: Die Wahl bleibt aktiv, bis sie erneut gewählt wird. */
+function waehlen(d: number) {
+  if (modus === 'kandidatenfarbe' && farbKandidat === null) farbKandidat = d;
+  else if (wahl === d) wahl = farbKandidat = null;
+  else wahl = d;
+  zeichnen();
+}
+
+/** Umschalt+Ziffer: Kandidat direkt in die markierten Zellen, in jedem Modus und jeder Reihenfolge. */
+function kandidatDirekt(d: number) {
+  if (zifferFertig(d, 'kandidat')) return;
+  blinken(tasten[d - 1]);
+  eintragen({ modus: 'kandidat', wert: d });
 }
 
 /** Vollständige Ziffern sind nur gesperrt, wo der Ziffernblock Ziffern oder Kandidaten setzt. */
@@ -140,20 +211,31 @@ const zurueck = () => uebernehmen(rueckgaengig(partie));
 function uebernehmen(neu: Partie) {
   if (neu === partie) return;
   partie = neu;
+  if (wahl !== null && zifferFertig(wahl, modus)) wahl = null; // Vollständige Ziffer (REQ-0028)
   schreiben(SPIEL, speichern(partie.spiel, TAG, GRAD, new Date()));
   zeichnen();
 }
 
 function setzeModus(m: Modus) {
   if (m in MODI[darstellung]) modus = m;
-  farbKandidat = null;
+  wahl = farbKandidat = null;
   zeichnen();
 }
+
+function setzeReihenfolge(r: Reihenfolge) {
+  reihenfolge = r;
+  wahl = farbKandidat = null;
+  markiert = markiert.slice(-1);
+  speichereEinstellungen();
+  zeichnen();
+}
+
+const speichereEinstellungen = () => schreiben(EINSTELLUNGEN, JSON.stringify({ darstellung, reihenfolge }));
 
 function setzeDarstellung(d: Darstellung) {
   darstellung = d;
   if (!(modus in MODI[d])) modus = 'kandidat'; // „Mittig“ gibt es im Raster nicht
-  schreiben(EINSTELLUNGEN, JSON.stringify({ darstellung }));
+  speichereEinstellungen();
   zeichnen();
 }
 
@@ -174,11 +256,13 @@ function lesen(schluessel: string): string | null {
   }
 }
 
-function leseDarstellung(): Darstellung {
+function leseEinstellungen() {
   try {
-    return JSON.parse(lesen(EINSTELLUNGEN) ?? '{}').darstellung === 'gruppen' ? 'gruppen' : 'raster';
+    const e = JSON.parse(lesen(EINSTELLUNGEN) ?? '{}');
+    if (e.darstellung in DARSTELLUNGEN) darstellung = e.darstellung;
+    if (e.reihenfolge in REIHENFOLGEN) reihenfolge = e.reihenfolge;
   } catch {
-    return 'raster';
+    // Unlesbare Einstellungen: Es bleibt bei den Vorgaben.
   }
 }
 
@@ -209,11 +293,16 @@ function taste(e: KeyboardEvent) {
     }
     zeichnen();
   } else if (d) {
-    ziffernblock(d, e.shiftKey ? 'kandidat' : modus);
+    if (e.shiftKey) kandidatDirekt(d);
+    else ziffernblock(d);
+  } else if (e.key === ' ' || e.key === 'Enter') {
+    const eingabe = aktiveEingabe();
+    if (!eingabe || (e.target as Element).closest('button')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
+    eintragen(eingabe);
   } else if (e.key === 'Delete' || e.key === 'Backspace' || e.key === '0') {
     loeschen();
   } else if (e.key === 'Escape') {
-    farbKandidat = null;
+    wahl = farbKandidat = null;
     markiert = markiert.slice(-1);
     zeichnen();
   } else if (key === 'a') {
@@ -262,6 +351,16 @@ function zellfarbe(farben: number[]): string {
 }
 
 function hinweis(): string {
+  if (reihenfolge === 'ziffer') {
+    const was = modus === 'farbe' ? 'Farbe' : modus === 'ziffer' ? 'Ziffer' : 'Kandidat';
+    if (modus === 'kandidatenfarbe' && wahl === null) {
+      return farbKandidat === null ? 'Kandidat und Farbe wählen, dann Zellen antippen.' : `Farbe für Kandidat ${farbKandidat} wählen.`;
+    }
+    if (wahl === null) return `${was} wählen, dann Zellen antippen oder überstreichen.`;
+    const aktiv = modus === 'farbe' ? FARBNAMEN[wahl - 1]
+      : modus === 'kandidatenfarbe' ? `Kandidat ${farbKandidat} in ${FARBNAMEN[wahl - 1]}` : `${was} ${wahl}`;
+    return `${aktiv} ist aktiv: Zellen antippen oder überstreichen.`;
+  }
   const zelle = markiert.length > 1 ? `${markiert.length} Zellen markiert` : 'Zellen markieren';
   if (modus === 'farbe') return `${zelle}, dann Farbe wählen.`;
   if (modus !== 'kandidatenfarbe') return `${zelle}, dann ${modus === 'ziffer' ? 'Ziffer' : 'Kandidat'} wählen.`;
@@ -276,6 +375,9 @@ function zeichneZiffernblock() {
   tasten.forEach((t, n) => {
     t.disabled = zifferFertig(n + 1, modus);
     t.style.setProperty('--taste', palette && `var(--${palette}-${n + 1})`);
+    t.classList.toggle('palette', palette !== null);
+    if (reihenfolge === 'ziffer') t.setAttribute('aria-pressed', String(wahl === n + 1));
+    else t.removeAttribute('aria-pressed');
     if (palette) t.setAttribute('aria-label', `Farbe ${FARBNAMEN[n]}`);
     else t.removeAttribute('aria-label');
   });
@@ -284,7 +386,9 @@ function zeichneZiffernblock() {
 function zeichnen() {
   const { werte, vorgaben, farben } = partie.spiel;
   const fehler = konflikte(werte);
-  const gewaehlt = werte[markiert.at(-1)!]; // Ziffer der ausgewählten Zelle, deren gesperrte Bereiche gezeigt werden
+  // Ziffer, deren gesperrte Bereiche gezeigt werden: die aktive Wahl, sonst die der ausgewählten Zelle.
+  const aktiv = aktiveEingabe();
+  const gewaehlt = aktiv && aktiv.modus !== 'farbe' ? aktiv.wert : werte[markiert.at(-1)!];
   for (let i = 0; i < ZELLEN; i++) {
     const z = zellen[i];
     z.innerHTML = zellinhalt(i);
@@ -300,6 +404,7 @@ function zeichnen() {
   ($('rueckgaengig') as HTMLButtonElement).disabled = partie.verlauf.length === 0;
   $('mehrfach').setAttribute('aria-pressed', String(mehrfach));
   $('hinweis').textContent = hinweis();
+  umschalter('reihenfolge', REIHENFOLGEN, reihenfolge, setzeReihenfolge);
   umschalter('modus', MODI[darstellung], modus, setzeModus);
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);
   $('meldung').textContent = [geloest(werte) && 'Gelöst!', speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']
@@ -315,7 +420,7 @@ async function starten() {
   }
   $('raetsel').textContent = `Tagesrätsel ${new Date(TAG).toLocaleDateString('de-DE')} · ${GRAD[0].toUpperCase()}${GRAD.slice(1)}`;
   partie = { spiel: laden(lesen(SPIEL) ?? '', raetsel.vorgaben) ?? neuesSpiel(raetsel.vorgaben), verlauf: [] };
-  darstellung = leseDarstellung();
+  leseEinstellungen();
   aufbauen();
   zeichnen();
 }

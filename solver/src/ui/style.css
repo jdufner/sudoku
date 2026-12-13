@@ -65,10 +65,14 @@ button { font: inherit; cursor: pointer; }
 .umschalter button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
 .eingabe .umschalter { flex-basis: 100%; }
 .darstellung { display: flex; align-items: center; gap: 12px; width: var(--groesse); font-size: 14px; }
-.darstellung > button { min-height: 40px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
+.zuruecksetzen { display: flex; flex-wrap: wrap; gap: 6px; width: var(--groesse); font-size: 14px; }
+.zuruecksetzen button { flex: 1 1 auto; padding: 0 12px; }
+.darstellung > button, .zuruecksetzen button { min-height: 40px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
 .ziffernblock { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ziffernblock button { min-height: 48px; font-size: 22px; border: 1px solid var(--linie); border-radius: 8px; background: var(--taste, #f8fafc);
   transition: background-color .25s, color .25s; }
+.ziffernblock button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
+.ziffernblock button.palette[aria-pressed=true] { background: var(--taste); color: inherit; box-shadow: 0 0 0 3px var(--auswahl); }
 .ziffernblock button.blinkt { background: #1e3a8a; color: #fff; border-color: #1e3a8a; transition: none; }
 .ziffernblock button:disabled, .kontrolle button:disabled { opacity: .35; cursor: default; }
 .kontrolle { display: flex; flex-direction: column; gap: 6px; }

@@ -41,14 +41,19 @@ export const notiert = (notizen: Notizen, i: number): number[] =>
 export const kandidatSchluessel = (i: number, ziffer: number) => i * 10 + ziffer;
 
 /**
- * Wendet die Eingabe auf alle Zellen an, in denen sie möglich ist:
- * Haben alle sie schon, wird sie entfernt, sonst überall gesetzt (REQ-0023).
+ * Ob die Eingabe in den Zellen entfernt wird: Haben alle sie schon, wird sie entfernt,
+ * sonst überall gesetzt (REQ-0023). null, wenn sie in keiner Zelle möglich ist.
  */
-export function eingeben(spiel: Spiel, zellen: number[], eingabe: Eingabe): Spiel {
+export function wirdEntfernt(spiel: Spiel, zellen: number[], eingabe: Eingabe): boolean | null {
   const ziele = zellen.filter(i => moeglichIn(spiel, i, eingabe));
-  if (ziele.length === 0) return spiel;
-  const entfernen = ziele.every(i => hat(spiel, i, eingabe));
-  return bereinigt(ziele
+  return ziele.length === 0 ? null : ziele.every(i => hat(spiel, i, eingabe));
+}
+
+/** Setzt oder entfernt die Eingabe in allen Zellen, in denen sie möglich ist. */
+export function eingeben(spiel: Spiel, zellen: number[], eingabe: Eingabe, entfernen = wirdEntfernt(spiel, zellen, eingabe)): Spiel {
+  if (entfernen === null) return spiel;
+  return bereinigt(zellen
+    .filter(i => moeglichIn(spiel, i, eingabe))
     .filter(i => hat(spiel, i, eingabe) === entfernen)
     .reduce((s, i) => umschalten(s, i, eingabe, entfernen), spiel));
 }
@@ -132,6 +137,17 @@ export function leeren(spiel: Spiel, zellen: number[]): Spiel {
 export function ermitteln(spiel: Spiel): Spiel {
   const neu = spiel.werte.map((_, i) => moeglich(spiel.werte, i).reduce((m, d) => m | (1 << d), 0));
   return neu.every((m, i) => m === spiel.kandidaten[i]) ? spiel : bereinigt({ ...spiel, kandidaten: neu });
+}
+
+export type Reset = 'kandidaten' | 'kandidaten-und-ziffern' | 'farben';
+
+/** Löscht auf dem ganzen Spielfeld; vorgegebene Ziffern bleiben (REQ-0024). */
+export function zuruecksetzen(spiel: Spiel, was: Reset): Spiel {
+  const { farben, kandidatenfarben, kandidaten, mittig, werte } = neuesSpiel(spiel.vorgaben);
+  const neu: Spiel = was === 'farben'
+    ? { ...spiel, farben, kandidatenfarben }
+    : { ...spiel, kandidaten, mittig, kandidatenfarben, werte: was === 'kandidaten' ? spiel.werte : werte };
+  return JSON.stringify(neu) === JSON.stringify(spiel) ? spiel : neu;
 }
 
 /** Spielstand mit den früheren Ständen für „Rückgängig“ (REQ-0005). */
