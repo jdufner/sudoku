@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung, gui-prototyp, handy-prototyp]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0001: Spielbar auf Desktop und Handy
@@ -24,6 +24,7 @@ Das Spiel ist im Browser auf Desktop und Handy spielbar.
 ## Siehe auch
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
+- [REQ-0003 Offline-Fähigkeit](req-0003-offline-faehigkeit.md) Installation als eigene App
 - [OPL-0027](../../ingest/3_processed/opl/opl-0027-zielgeraete-und-browser.md) Zielgeräte, Bildschirmformate und Browser
 
 ## Quellen

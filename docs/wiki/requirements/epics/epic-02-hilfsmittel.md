@@ -2,7 +2,7 @@
 id: EPIC-02
 titel: Hilfsmittel
 komponente: solver
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-13
 ---
 
 # EPIC-02: Hilfsmittel
@@ -20,6 +20,8 @@ Der Spieler erhält visuelle und spielerische Hilfsmittel, bis hin zur schrittwe
 - [REQ-0013 Kandidaten automatisch ermitteln](../req-0013-kandidaten-automatisch-ermitteln.md)
 - [REQ-0014 Schrittweise Lösungshilfe](../req-0014-schrittweise-hilfe.md)
 - [REQ-0021 Auswahl hervorheben](../req-0021-auswahl-hervorheben.md)
+- [REQ-0028 Vollständige Ziffern deaktivieren](../req-0028-vollstaendige-ziffern-deaktivieren.md)
+- [REQ-0029 Kandidaten einfärben](../req-0029-kandidaten-einfaerben.md)
 
 ## Siehe auch
 

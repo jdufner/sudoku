@@ -5,7 +5,7 @@ epic: EPIC-02
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0011: Kandidaten anzeigen
@@ -25,6 +25,7 @@ Der Spieler kann Kandidaten in Zellen notieren und anzeigen.
 
 - [EPIC-02 Hilfsmittel](epics/epic-02-hilfsmittel.md)
 - [Kandidat](../articles/kandidat.md)
+- [REQ-0029 Kandidaten einfärben](req-0029-kandidaten-einfaerben.md)
 - [OPL-0001](../../ingest/3_processed/opl/opl-0001-kandidaten-anzeige.md) Bedeutung von „mittig und rechts oben“ (geklärt)
 - [OPL-0011](../../ingest/3_processed/opl/opl-0011-darstellung-der-kandidaten.md) Darstellung der Kandidaten (geklärt)
 

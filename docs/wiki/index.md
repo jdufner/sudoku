@@ -65,3 +65,5 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [REQ-0025 Zellen leeren](requirements/req-0025-zellen-leeren.md) — EPIC-01, solver, entwurf
 - [REQ-0026 Aufbau der Spieloberfläche](requirements/req-0026-aufbau-der-spieloberflaeche.md) — EPIC-01, solver, entwurf
 - [REQ-0027 Tagesrätsel auswählen](requirements/req-0027-tagesraetsel-auswaehlen.md) — EPIC-01, solver, entwurf
+- [REQ-0028 Vollständige Ziffern deaktivieren](requirements/req-0028-vollstaendige-ziffern-deaktivieren.md) — EPIC-02, solver, entwurf
+- [REQ-0029 Kandidaten einfärben](requirements/req-0029-kandidaten-einfaerben.md) — EPIC-02, solver, entwurf

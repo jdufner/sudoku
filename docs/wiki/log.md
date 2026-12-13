@@ -74,3 +74,17 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0030 (gesperrte Zellen werden durch ein dünnes, helles X markiert, nur in leeren Zellen; die einstellbare Hintergrundfarbe entfällt)
 - Geändert: [REQ-0010](requirements/req-0010-gesperrte-bereiche-hervorheben.md)
 - Verschoben: OPL-0030 nach `3_processed/opl`
+
+## [2026-12-13] opl | Neue Anforderungen des Menschen
+
+- Neu: [REQ-0028](requirements/req-0028-vollstaendige-ziffern-deaktivieren.md) (Tasten vollständiger Ziffern deaktivieren), [REQ-0029](requirements/req-0029-kandidaten-einfaerben.md) (Kandidaten einfärben), Status `entwurf`
+- Präzisiert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md) (Manifest, Start als eigene App auf dem Handy)
+- Geklärt: OPL-0033 (9-mal ohne Regelkonflikt, Modi Ziffer und Kandidat), OPL-0034 (Modus „Kandidatenfarbe“, eine Farbe je Kandidat)
+- Geändert: [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0005](requirements/req-0005-rueckgaengig.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0012](requirements/req-0012-zellen-einfaerben.md), [REQ-0022](requirements/req-0022-eingabereihenfolge-waehlen.md), [REQ-0023](requirements/req-0023-mehrere-zellen-markieren.md), [REQ-0024](requirements/req-0024-zuruecksetzen.md), [REQ-0025](requirements/req-0025-zellen-leeren.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [EPIC-02](requirements/epics/epic-02-hilfsmittel.md), [Kandidat](articles/kandidat.md), [Index](index.md)
+- Offene Punkte: OPL-0035 (Tastenkürzel für den Modus „Kandidatenfarbe“)
+
+## [2026-12-13] opl | Tastenkürzel für den Modus „Kandidatenfarbe“
+
+- Geklärt: OPL-0035 (Taste K)
+- Geändert: [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [REQ-0029](requirements/req-0029-kandidaten-einfaerben.md)
+- Verschoben: OPL-0035 nach `3_processed/opl`

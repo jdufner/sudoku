@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0023: Mehrere Zellen markieren
@@ -18,7 +18,7 @@ Der Spieler markiert mehrere Zellen und setzt eine Ziffer, einen Kandidaten oder
 - Strg+Klick fügt eine Zelle hinzu oder entfernt sie
 - Umschalt+Pfeiltaste erweitert die Markierung
 - Ein Schalter „Mehrfachauswahl“ lässt Antippen Zellen hinzufügen (Touch)
-- Die Eingabe wirkt auf alle markierten Zellen: Haben alle sie schon, wird sie entfernt, sonst überall gesetzt
+- Die Eingabe wirkt auf alle markierten Zellen: Haben alle sie schon, wird sie entfernt, sonst überall gesetzt; Ausnahme: vollständige Ziffern ([REQ-0028](req-0028-vollstaendige-ziffern-deaktivieren.md))
 - Vorgegebene Ziffern bleiben unverändert
 - Die Änderung an mehreren Zellen ist ein Schritt für „Rückgängig“
 - Bei „Ziffer → Zelle“ setzt Überstreichen die Eingabe in jede berührte Zelle; die erste Zelle entscheidet über Setzen oder Entfernen

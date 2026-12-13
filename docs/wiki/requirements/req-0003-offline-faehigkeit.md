@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0003: Offline-Fähigkeit
@@ -17,14 +17,19 @@ Das Spiel funktioniert ohne Netzwerkverbindung.
 - Nach dem ersten Laden ist das Spiel ohne Netzwerk nutzbar
 - Bereits geladene Rätsel sind offline spielbar
 - Umsetzung als Progressive Web App (Manifest und Service Worker), auf dem Handy installierbar
+- Das Web-App-Manifest enthält Name, Symbole, Farben, Startadresse und `display: standalone`
+- Vom Startbildschirm gestartet läuft das Spiel als eigene App ohne Adressleiste des Browsers, unter Android und iOS
+- Startadresse und Symbole funktionieren auch unter einem Unterpfad (GitHub Pages)
 - Hosting auf GitHub Pages; das Repository wird dazu öffentlich auf GitHub gespiegelt, GitHub Actions baut und veröffentlicht die App
 
 ## Siehe auch
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
+- [REQ-0001 Spielbar auf Desktop und Handy](req-0001-desktop-und-handy.md)
 - [OPL-0022](../../ingest/3_processed/opl/opl-0022-offline-und-hosting.md) Offline-Fähigkeit und Hosting
 - [OPL-0028](../../ingest/3_processed/opl/opl-0028-hoster-des-solver.md) Hoster des solver
 
 ## Quellen
 
 - [Sudoku-Projektbeschreibung](../articles/sudoku-projektbeschreibung.md)
+- Anforderung des Menschen vom 2026-12-13 (Manifest, Start als eigene App)

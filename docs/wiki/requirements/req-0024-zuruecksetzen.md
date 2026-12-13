@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0024: Zurücksetzen
@@ -14,16 +14,17 @@ Der Spieler kann Kandidaten, Kandidaten und gesetzte Ziffern oder Farben auf ein
 
 ## Akzeptanzkriterien
 
-- „Alle Kandidaten löschen“ entfernt alle Kandidaten (Raster bzw. rechts oben und mittig)
+- „Alle Kandidaten löschen“ entfernt alle Kandidaten (Raster bzw. rechts oben und mittig) samt ihren Farben
 - „Kandidaten und gesetzte Ziffern löschen“ entfernt zusätzlich alle selbst gesetzten Ziffern
-- „Alle Farben löschen“ entfernt alle Einfärbungen der Zellen
-- Vorgegebene Ziffern bleiben; die ersten beiden Funktionen lassen Farben stehen
+- „Alle Farben löschen“ entfernt alle Einfärbungen der Zellen und Kandidaten
+- Vorgegebene Ziffern bleiben; die ersten beiden Funktionen lassen die Farben der Zellen stehen
 - Alle drei Funktionen sind ein Schritt für „Rückgängig“ und brauchen keine Sicherheitsabfrage
 
 ## Siehe auch
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0012 Zellen einfärben](req-0012-zellen-einfaerben.md)
+- [REQ-0029 Kandidaten einfärben](req-0029-kandidaten-einfaerben.md)
 - [OPL-0010](../../ingest/3_processed/opl/opl-0010-loeschen-und-zuruecksetzen.md) Löschen und Zurücksetzen
 - [OPL-0013](../../ingest/3_processed/opl/opl-0013-farben-beim-zuruecksetzen.md) Farben beim Zurücksetzen (geklärt)
 

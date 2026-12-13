@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0025: Zellen leeren
@@ -22,6 +22,7 @@ Der Spieler leert die markierten Zellen. Anders als „Rückgängig“, das den 
 
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0005 Rückgängig](req-0005-rueckgaengig.md)
+- [REQ-0028 Vollständige Ziffern deaktivieren](req-0028-vollstaendige-ziffern-deaktivieren.md)
 - [OPL-0010](../../ingest/3_processed/opl/opl-0010-loeschen-und-zuruecksetzen.md) Löschen und Zurücksetzen
 
 ## Quellen

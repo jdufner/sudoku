@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [gui-prototyp, handy-prototyp]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-13
 ---
 
 # REQ-0026: Aufbau der Spieloberfläche
@@ -20,18 +20,19 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 
 - Kopfzeile mit Titel, Rätsel (Tagesrätsel, Schwierigkeitsgrad) und Timer
 - Spielfeld mit Koordinaten (Spalten A–I, Zeilen 1–9); Regelkonflikte (gleiche Ziffer im selben Haus) werden rot angezeigt, ohne Abgleich mit der Lösung
-- Unter dem Spielfeld der Bereich „Eingabe“: oben Reihenfolge und Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe), darunter der 3x3-Ziffernblock, seitlich daneben die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl
-- Im Modus Farbe zeigt der Ziffernblock die Farben
+- Unter dem Spielfeld der Bereich „Eingabe“: oben Reihenfolge und Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), darunter der 3x3-Ziffernblock, seitlich daneben die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl
+- Im Modus Farbe zeigt der Ziffernblock die Farben, im Modus Kandidatenfarbe zuerst die Ziffern und nach der Wahl des Kandidaten die Farben ([REQ-0029](req-0029-kandidaten-einfaerben.md))
+- Tasten vollständiger Ziffern sind deaktiviert ([REQ-0028](req-0028-vollstaendige-ziffern-deaktivieren.md)); beides gilt auch auf dem Handy
 - Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Darstellung, Hervorhebung, Zurücksetzen, Import / Export und Bisherige Spiele
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
 - Alle Bereiche haben denselben Überschriftenstil
-- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis und Wahl verwerfen), W/N/F/M (Modus Ziffer, Kandidat, Farbe, Mittig), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
+- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis und Wahl verwerfen), W/N/F/M/K (Modus Ziffer, Kandidat, Farbe, Mittig, Kandidatenfarbe), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
 
 ## Akzeptanzkriterien Handy
 
 - Hochformat: Kopfzeile mit Titel, Rätsel und Timer; darunter das Spielfeld ohne Koordinaten
 - Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
-- Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe), 3x3-Ziffernblock ohne Anzahl der verbleibenden Positionen, seitlich die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl, Hinweis zur Bedienung
+- Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), 3x3-Ziffernblock ohne Anzahl der verbleibenden Positionen, seitlich die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl, Hinweis zur Bedienung
 - Hilfe: Kandidaten ermitteln, Nächster Schritt, Zurücksetzen
 - Ansicht: Eingabereihenfolge, Darstellung, Hervorhebung
 - Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
@@ -48,6 +49,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0014](../../ingest/3_processed/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 - [OPL-0023](../../ingest/3_processed/opl/opl-0023-eingaben-gegen-loesung-pruefen.md) Prüfung von Eingaben gegen die Lösung
 - [OPL-0026](../../ingest/3_processed/opl/opl-0026-tastenkuerzel.md) Umfang der Tastenkürzel
+- [OPL-0035](../../ingest/3_processed/opl/opl-0035-tastenkuerzel-kandidatenfarbe.md) Tastenkürzel für den Modus „Kandidatenfarbe“
 - [OPL-0032](../../ingest/3_processed/opl/opl-0032-hintergrund-der-bloecke.md) Hintergrund der Blöcke
 
 ## Quellen

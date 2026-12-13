@@ -3,7 +3,7 @@ titel: Kandidat
 typ: begriff
 tags: [grundlagen, hilfsmittel]
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-13
 ---
 
 # Kandidat
@@ -15,6 +15,8 @@ Das Spiel soll Kandidaten anzeigen und automatisch ermitteln können, siehe [REQ
 ## Darstellung
 
 Im Spiel werden Kandidaten entweder im verkleinerten 3x3-Raster oder als zwei Gruppen gleichzeitig angezeigt: mittig in der Zelle (Center-Notation) und rechts oben (Corner-Notation). Raster und rechts oben zeigen dieselben Kandidaten; die mittigen sind eine zusätzliche Gruppe des Spielers. Details: [REQ-0011](../requirements/req-0011-kandidaten-anzeigen.md).
+
+Einzelne Kandidaten lassen sich einfärben, siehe [REQ-0029](../requirements/req-0029-kandidaten-einfaerben.md).
 
 ## Siehe auch
 
