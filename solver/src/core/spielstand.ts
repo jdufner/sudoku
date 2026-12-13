@@ -1,57 +1,104 @@
 import { format, konflikte, parse, ZELLEN, type Spielfeld } from './spielfeld';
 import { MAX_FARBEN, neuesSpiel, type Notizen, type Spiel } from './spiel';
-import type { Grad } from './raetsel';
+import { GRADE, type Grad, type Raetsel } from './raetsel';
 
-/** Gespeichertes Spiel (REQ-0006); der Verlauf für „Rückgängig“ gehört nicht dazu. */
-export interface Spielstand {
+/** Gespeichertes Spiel als JSON (REQ-0006); der Verlauf für „Rückgängig“ gehört nicht dazu. */
+interface Spielstand {
   raetsel: string;
-  herkunft: 'tagesraetsel';
-  tag: string;
-  grad: Grad;
+  herkunft: Raetsel['herkunft'];
+  /** Nur bei Tagesrätseln. */
+  tag?: string;
+  grad?: Grad;
   ziffern: string;
   kandidaten: Notizen;
   mittig: Notizen;
   farben: number[][];
   kandidatenfarben: Record<number, number>;
-  status: 'begonnen' | 'geloest';
+  /** Spielzeit in ganzen Sekunden (REQ-0004). */
+  zeit: number;
+  status: Status;
   /** Zeitpunkt der letzten Änderung, ISO 8601. */
+  datum: string;
+}
+
+export type Status = 'begonnen' | 'geloest';
+
+export interface Gespeichert {
+  raetsel: Raetsel;
+  spiel: Spiel;
+  zeit: number;
+  status: Status;
   datum: string;
 }
 
 /** Alle Zellen gesetzt und ohne Regelkonflikt. */
 export const geloest = (werte: Spielfeld) => werte.every(d => d !== 0) && konflikte(werte).size === 0;
 
-export function speichern(spiel: Spiel, tag: string, grad: Grad, datum: Date): string {
+/** Kennung, unter der das Spiel gespeichert wird; je Rätsel eine. */
+export const kennung = (r: Raetsel) => (r.herkunft === 'tagesraetsel' ? `${r.tag}.${r.grad}` : `import.${format(r.vorgaben)}`);
+
+export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, datum: Date): string {
+  const { vorgaben, ...herkunft } = raetsel;
   const stand: Spielstand = {
-    raetsel: format(spiel.vorgaben),
-    herkunft: 'tagesraetsel',
-    tag,
-    grad,
+    raetsel: format(vorgaben),
+    ...herkunft,
     ziffern: format(spiel.werte),
     kandidaten: spiel.kandidaten,
     mittig: spiel.mittig,
     farben: spiel.farben,
     kandidatenfarben: spiel.kandidatenfarben,
+    zeit: Math.floor(zeit),
     status: geloest(spiel.werte) ? 'geloest' : 'begonnen',
     datum: datum.toISOString(),
   };
   return JSON.stringify(stand);
 }
 
-/** Liest ein gespeichertes Spiel; null, wenn es unlesbar ist oder zu einem anderen Rätsel gehört. */
-export function laden(json: string, vorgaben: Spielfeld): Spiel | null {
+/** Liest ein gespeichertes Spiel; null, wenn es unlesbar ist. */
+export function laden(json: string): Gespeichert | null {
   try {
     const stand = JSON.parse(json) as Spielstand;
+    const vorgaben = parse(stand.raetsel);
     const werte = parse(stand.ziffern);
-    if (stand.raetsel !== format(vorgaben) || vorgaben.some((d, i) => d !== 0 && d !== werte[i])) return null;
+    if (vorgaben.some((d, i) => d !== 0 && d !== werte[i])) return null;
     if (!istNotizen(stand.kandidaten) || !istNotizen(stand.mittig)) return null;
-    // Stände aus der Zeit vor den Farben haben diese Felder nicht.
+    // Ältere Stände haben weder Farben noch Zeit.
     const { farben, kandidatenfarben } = { ...neuesSpiel(vorgaben), ...stand };
+    const zeit = stand.zeit ?? 0;
     if (!istFarben(farben) || !Object.values(kandidatenfarben).every(istFarbe)) return null;
-    return { vorgaben, werte, kandidaten: stand.kandidaten, mittig: stand.mittig, farben, kandidatenfarben };
+    if (!Number.isFinite(zeit) || zeit < 0 || Number.isNaN(Date.parse(stand.datum))) return null;
+    const raetsel = raetselVon(stand, vorgaben);
+    return raetsel && {
+      raetsel,
+      spiel: { vorgaben, werte, kandidaten: stand.kandidaten, mittig: stand.mittig, farben, kandidatenfarben },
+      zeit,
+      status: geloest(werte) ? 'geloest' : 'begonnen',
+      datum: stand.datum,
+    };
   } catch {
     return null;
   }
+}
+
+function raetselVon({ herkunft, tag, grad }: Spielstand, vorgaben: Spielfeld): Raetsel | null {
+  if (herkunft === 'import') return { herkunft, vorgaben };
+  if (herkunft !== 'tagesraetsel' || !/^\d{4}-\d\d-\d\d$/.test(tag!) || !GRADE.includes(grad!)) return null;
+  return { herkunft, tag: tag!, grad: grad!, vorgaben };
+}
+
+/** Anteil der vom Spieler gefüllten Zellen in Prozent, abgerundet. */
+export function fuellgrad({ vorgaben, werte }: Spiel): number {
+  const frei = vorgaben.filter(d => d === 0).length;
+  const offen = werte.filter(d => d === 0).length;
+  return frei === 0 ? 100 : Math.floor((100 * (frei - offen)) / frei);
+}
+
+/** Spielzeit als MM:SS, ab einer Stunde H:MM:SS. */
+export function formatZeit(sekunden: number): string {
+  const s = Math.floor(sekunden);
+  const zwei = (n: number) => String(n).padStart(2, '0');
+  const rest = `${zwei(Math.floor(s / 60) % 60)}:${zwei(s % 60)}`;
+  return s < 3600 ? rest : `${Math.floor(s / 3600)}:${rest}`;
 }
 
 const istNotizen = (n: unknown): n is Notizen =>

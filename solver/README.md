@@ -13,7 +13,7 @@ npm run build     # Typprüfung und Build nach dist/
 
 ## Aufbau
 
-- `src/core` – Spiellogik ohne DOM: Spielfeld und Kurzschreibweise, Regelkonflikte, Kandidaten, gesperrte Zellen, Backtracking-Löser, Rätsel-Daten, Eingaben mit „Rückgängig“, Format des Spielstands
-- `src/ui` – Oberfläche und Speicherung in localStorage (Schlüssel `sudoku.…`)
+- `src/core` – Spiellogik ohne DOM: Spielfeld und Kurzschreibweise, Regelkonflikte, Kandidaten, gesperrte Zellen, Backtracking-Löser, Rätsel-Daten und Import, Eingaben mit „Rückgängig“, Format des Spielstands
+- `src/ui` – Oberfläche: `main.ts` (Spielfeld, Eingabe, Timer), `spiele.ts` (Tagesrätsel, bisherige Spiele), `speicher.ts` (localStorage, Schlüssel `sudoku.…`)
 - `public/raetsel/JJJJ-MM.json` – Rätsel je Tag und Schwierigkeitsgrad; bis zum `generator` eine Beispieldatei ([OPL-0020](../docs/ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md))
 - `public/manifest.webmanifest` und `public/symbole` – Installation als eigene App ([REQ-0003](../docs/wiki/requirements/req-0003-offline-faehigkeit.md)); die PNG-Symbole entstehen aus `symbol.svg`: `rsvg-convert -w 512 -h 512 symbol.svg -o symbol-512.png` (ebenso 192 und 180)

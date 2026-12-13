@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loese } from './backtracking';
+import { loese, loesungen } from './backtracking';
 import { konflikte, parse } from './spielfeld';
 import { raetselAus, type Monatsdatei } from './raetsel';
 import beispiel from '../../public/raetsel/2026-12.json';
@@ -7,7 +7,7 @@ import beispiel from '../../public/raetsel/2026-12.json';
 describe('Backtracking', () => {
   it('löst das Beispielrätsel', () => {
     const r = raetselAus(beispiel as Monatsdatei, '2026-12-01', 'leicht')!;
-    expect(loese(r.vorgaben)).toEqual(r.loesung);
+    expect(loesungen(r.vorgaben, 2)).toEqual([parse(beispiel['2026-12-01'].leicht.loesung)]);
   });
   it('liefert eine vollständige, konfliktfreie Lösung, die die Vorgaben enthält', () => {
     const r = raetselAus(beispiel as Monatsdatei, '2026-12-01', 'leicht')!;
@@ -18,6 +18,11 @@ describe('Backtracking', () => {
   });
   it('löst ein leeres Spielfeld', () => {
     expect(konflikte(loese(parse('.'.repeat(81)))!).size).toBe(0);
+  });
+  it('findet bei mehrdeutigen Rätseln höchstens so viele Lösungen wie verlangt', () => {
+    const [a, b, ...rest] = loesungen(parse('.'.repeat(81)), 2);
+    expect(rest).toEqual([]);
+    expect(a).not.toEqual(b);
   });
   it('gibt null bei einem Regelkonflikt zurück', () => {
     expect(loese(parse('11' + '.'.repeat(79)))).toBeNull();

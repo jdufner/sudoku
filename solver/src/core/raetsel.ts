@@ -1,6 +1,8 @@
-import { parse, type Spielfeld } from './spielfeld';
+import { loesungen } from './backtracking';
+import { konflikte, parse, zellname, type Spielfeld } from './spielfeld';
 
-export type Grad = 'leicht' | 'schwierig' | 'teuflisch' | 'extrem' | 'letzter-ausweg';
+export const GRADE = ['leicht', 'schwierig', 'teuflisch', 'extrem', 'letzter-ausweg'] as const;
+export type Grad = (typeof GRADE)[number];
 
 /** Ein Eintrag der Monatsdatei, Rätsel und Lösung in Kurzschreibweise. */
 export interface RaetselEintrag {
@@ -11,15 +13,38 @@ export interface RaetselEintrag {
 /** Monatsdatei raetsel/JJJJ-MM.json: je Tag (JJJJ-MM-TT) und Grad ein Rätsel. */
 export type Monatsdatei = Record<string, Partial<Record<Grad, RaetselEintrag>>>;
 
-export interface Raetsel {
+export interface Tagesraetsel {
+  herkunft: 'tagesraetsel';
   tag: string;
   grad: Grad;
   vorgaben: Spielfeld;
-  loesung: Spielfeld;
 }
 
-export function raetselAus(datei: Monatsdatei, tag: string, grad: Grad): Raetsel | null {
+/** Vom Spieler importiert; der Grad bleibt unbekannt, bis Strategien ihn bestimmen können (REQ-0008). */
+export interface Importraetsel {
+  herkunft: 'import';
+  vorgaben: Spielfeld;
+}
+
+export type Raetsel = Tagesraetsel | Importraetsel;
+
+export function raetselAus(datei: Monatsdatei, tag: string, grad: Grad): Tagesraetsel | null {
   const eintrag = datei[tag]?.[grad];
-  if (!eintrag) return null;
-  return { tag, grad, vorgaben: parse(eintrag.raetsel), loesung: parse(eintrag.loesung) };
+  return eintrag ? { herkunft: 'tagesraetsel', tag, grad, vorgaben: parse(eintrag.raetsel) } : null;
+}
+
+/** Prüft ein Rätsel in Kurzschreibweise; Leerzeichen und Zeilenumbrüche sind erlaubt (REQ-0008). */
+export function importiere(text: string): Importraetsel | { fehler: string } {
+  let vorgaben: Spielfeld;
+  try {
+    vorgaben = parse(text.replace(/\s/g, ''));
+  } catch (e) {
+    return { fehler: (e as Error).message };
+  }
+  const doppelt = [...konflikte(vorgaben)];
+  if (doppelt.length) return { fehler: `Gleiche Ziffern im selben Haus: ${doppelt.map(zellname).join(', ')}.` };
+  const anzahl = loesungen(vorgaben, 2).length;
+  if (anzahl === 0) return { fehler: 'Das Rätsel ist nicht lösbar.' };
+  if (anzahl > 1) return { fehler: 'Das Rätsel hat mehrere Lösungen.' };
+  return { herkunft: 'import', vorgaben };
 }

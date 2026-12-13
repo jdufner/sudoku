@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { eingeben, neuesSpiel, type Modus, type Spiel } from './spiel';
-import { laden, speichern } from './spielstand';
-import { parse } from './spielfeld';
+import { formatZeit, fuellgrad, kennung, laden, speichern } from './spielstand';
+import type { Raetsel } from './raetsel';
+import { format, parse } from './spielfeld';
 
 const LOESUNG = '358967421741352689629184375173546892492873516586219743264795138915438267837621954';
 const vorgaben = parse('.' + LOESUNG.slice(1, 80) + '.');
+const tages: Raetsel = { herkunft: 'tagesraetsel', tag: '2026-12-01', grad: 'leicht', vorgaben };
 const datum = new Date('2026-12-13T10:00:00Z');
-const json = (s = neuesSpiel(vorgaben)) => speichern(s, '2026-12-01', 'leicht', datum);
+const json = (s = neuesSpiel(vorgaben), r: Raetsel = tages) => speichern(r, s, 75.9, datum);
+const mit = (felder: object) => JSON.stringify({ ...JSON.parse(json()), ...felder });
 
 const ein = (s: Spiel, i: number, modus: Exclude<Modus, 'kandidatenfarbe'>, wert: number) => eingeben(s, [i], { modus, wert });
 
@@ -16,26 +19,35 @@ describe('Spielstand', () => {
     s = ein(ein(s, 80, 'kandidat', 9), 80, 'mittig', 4);
     s = ein(ein(s, 0, 'farbe', 9), 0, 'farbe', 1);
     s = eingeben(s, [80], { modus: 'kandidatenfarbe', wert: 4, farbe: 7 });
-    expect(laden(json(s), vorgaben)).toEqual(s);
+    expect(laden(json(s))!.spiel).toEqual(s);
   });
-  it('hält Herkunft, Datum und Status fest', () => {
+  it('hält Rätsel, Zeit, Datum und Status fest', () => {
     const s = ein(neuesSpiel(vorgaben), 0, 'ziffer', 3);
-    expect(JSON.parse(json(s))).toMatchObject({
-      herkunft: 'tagesraetsel', tag: '2026-12-01', grad: 'leicht', status: 'begonnen', datum: '2026-12-13T10:00:00.000Z',
-    });
-    expect(JSON.parse(json(ein(s, 80, 'ziffer', 4))).status).toBe('geloest');
-    expect(JSON.parse(json(ein(s, 80, 'ziffer', 5))).status).toBe('begonnen');
+    expect(laden(json(s))).toMatchObject({ raetsel: tages, zeit: 75, status: 'begonnen', datum: '2026-12-13T10:00:00.000Z' });
+    expect(laden(json(ein(s, 80, 'ziffer', 4)))!.status).toBe('geloest');
+    expect(laden(json(ein(s, 80, 'ziffer', 5)))!.status).toBe('begonnen');
   });
-  it('liest Stände ohne Farben', () => {
-    const { farben: _, kandidatenfarben: __, ...alt } = JSON.parse(json());
-    expect(laden(JSON.stringify(alt), vorgaben)).toEqual(neuesSpiel(vorgaben));
+  it('speichert importierte Rätsel unter eigener Kennung', () => {
+    const r: Raetsel = { herkunft: 'import', vorgaben };
+    expect(laden(json(undefined, r))!.raetsel).toEqual(r);
+    expect(kennung(r)).toBe(`import.${format(vorgaben)}`);
+    expect(kennung(tages)).toBe('2026-12-01.leicht');
   });
-  it('verwirft Unlesbares und Stände anderer Rätsel', () => {
-    expect(laden('kaputt', vorgaben)).toBeNull();
-    expect(laden('null', vorgaben)).toBeNull();
-    expect(laden(json(), parse('.'.repeat(81)))).toBeNull();
-    expect(laden(JSON.stringify({ ...JSON.parse(json()), kandidaten: [1] }), vorgaben)).toBeNull();
-    expect(laden(JSON.stringify({ ...JSON.parse(json()), farben: Array(81).fill([1, 2, 3]) }), vorgaben)).toBeNull();
-    expect(laden(JSON.stringify({ ...JSON.parse(json()), ziffern: '.'.repeat(81) }), vorgaben)).toBeNull();
+  it('liest ältere Stände ohne Farben und Zeit', () => {
+    const { farben: _, kandidatenfarben: __, zeit: ___, ...alt } = JSON.parse(json());
+    expect(laden(JSON.stringify(alt))).toMatchObject({ spiel: neuesSpiel(vorgaben), zeit: 0 });
+  });
+  it('verwirft Unlesbares', () => {
+    for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),
+      mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' })]) {
+      expect(laden(kaputt)).toBeNull();
+    }
+  });
+  it('berechnet den Füllgrad aus den freien Zellen', () => {
+    expect(fuellgrad(neuesSpiel(vorgaben))).toBe(0);
+    expect(fuellgrad(ein(neuesSpiel(vorgaben), 0, 'ziffer', 3))).toBe(50);
+  });
+  it('formatiert die Zeit', () => {
+    expect([0, 59.9, 75, 3599, 3600, 36061].map(formatZeit)).toEqual(['00:00', '00:59', '01:15', '59:59', '1:00:00', '10:01:01']);
   });
 });

@@ -19,7 +19,8 @@ body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background
 button { font: inherit; cursor: pointer; }
 
 .kopf { display: flex; align-items: baseline; gap: 12px; padding: 8px 16px; background: #1e3a8a; color: #fff; }
-.kopf small { opacity: .8; }
+.kopf small { opacity: .8; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zeit { margin-left: auto; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .spiel { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; padding: 16px; }
 .haupt { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
@@ -27,12 +28,24 @@ button { font: inherit; cursor: pointer; }
 
 .bereich { padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
 .bereich h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #1e3a8a; }
-.bereich h2 button { display: flex; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; color: inherit;
+.bereich h2 button, .zeile { display: flex; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; color: inherit;
   font: inherit; letter-spacing: inherit; text-transform: inherit; }
-.bereich h2 button::after { content: '▾'; color: #6b7280; }
-.bereich h2 button[aria-expanded=false]::after { content: '▸'; }
+.bereich h2 .klappe::after { content: '▾'; color: #6b7280; }
+.bereich h2 .klappe[aria-expanded=false]::after { content: '▸'; }
 .knoepfe { display: flex; flex-direction: column; gap: 6px; }
 .knoepfe button { min-height: 40px; padding: 4px 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
+textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-radius: 8px; font: 14px monospace; resize: vertical; }
+/* Listen unter „Spiele“ */
+.bereich h2 small { color: #6b7280; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.eintraege { display: flex; flex-direction: column; }
+.zeile { align-items: center; gap: 8px; min-height: 36px; margin: 0; padding: 4px 0; border: 0; border-bottom: 1px solid #e5e7eb; background: none; font-size: 14px; text-align: left; }
+.spiel-eintrag small { display: block; color: #6b7280; }
+.spiel-eintrag button, .grade button { min-height: 40px; padding: 4px 10px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; padding: 8px 0 12px; }
+.grade button { display: flex; flex-direction: column; align-items: center; }
+.grade .geloest { background: #dcfce7; }
+.grade .begonnen { background: #fef9c3; }
+.mehr { margin-top: 8px; padding: 4px 0; border: 0; background: none; color: #1e3a8a; font-size: 14px; }
 .haken label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 14px; cursor: pointer; }
 .haken label:has(#hervorhebung-kandidaten) { padding-left: 22px; }
 .haken label:has(:disabled) { opacity: .45; cursor: default; }
@@ -104,6 +117,8 @@ button { font: inherit; cursor: pointer; }
   .nur-handy { display: none !important; }
   .zu h2 { margin: 0; }
   .zu .inhalt { display: none; }
+  .pause { display: none; }
+  .detail .eintraege { max-height: 480px; overflow-y: auto; }
 }
 
 /* Handy-Aufbau unter 768 px: ohne Koordinaten, Bereiche per Reiter (REQ-0001, REQ-0026). */
@@ -124,7 +139,11 @@ button { font: inherit; cursor: pointer; }
   .haken label { min-height: 40px; }
 
   [data-reiter=eingabe] .leiste, [data-reiter=hilfe] .eingabe, [data-reiter=ansicht] .haupt,
-  [data-reiter=hilfe] .bereich.ansicht, [data-reiter=ansicht] .bereich.hilfe { display: none; }
+  .bereich.spiele, [data-reiter=ansicht] .bereich.hilfe, [data-reiter=spiele] .haupt, [data-reiter=hilfe] .pause,
+  [data-reiter=hilfe] .bereich.ansicht, [data-reiter=spiele] .bereich:not(.spiele) { display: none; }
+  [data-reiter=spiele] .bereich.spiele { display: block; }
+  [data-reiter=spiele].mit-detail .bereich.spiele:not(.detail) { display: none; }
+  .pause { margin: 0; text-align: center; color: #6b7280; font-size: 14px; }
 
   .reiter { display: flex; flex: none; border-top: 1px solid var(--linie); }
   .reiter button { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0 6px; border: 0; background: #fff; color: #6b7280; font-size: 12px; }

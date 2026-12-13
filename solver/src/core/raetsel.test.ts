@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { importiere } from './raetsel';
+import { parse } from './spielfeld';
+
+const RAETSEL = '3..967..1.4.3.2.8..2.....7..7.....9....873...5...1...3..47.51..9.5...2.78..621..4';
+const fehler = (text: string) => (importiere(text) as { fehler: string }).fehler;
+
+describe('Import', () => {
+  it('nimmt ein eindeutiges Rätsel an, auch mit 0 und Zeilenumbrüchen', () => {
+    const erwartet = { herkunft: 'import', vorgaben: parse(RAETSEL) };
+    expect(importiere(RAETSEL)).toEqual(erwartet);
+    expect(importiere(` ${RAETSEL.replaceAll('.', '0').replace(/(.{9})/g, '$1\n')}`)).toEqual(erwartet);
+  });
+  it('weist falsches Format ab', () => {
+    expect(fehler('')).toContain('81 Zeichen');
+    expect(fehler(RAETSEL + '1')).toContain('81 Zeichen');
+    expect(fehler('x' + RAETSEL.slice(1))).toContain('81 Zeichen');
+  });
+  it('weist Regelkonflikte ab und nennt die Zellen', () => {
+    expect(fehler('33' + RAETSEL.slice(2))).toContain('A1, B1');
+  });
+  it('weist unlösbare und mehrdeutige Rätsel ab', () => {
+    expect(fehler('.12345678' + '9' + '.'.repeat(71))).toBe('Das Rätsel ist nicht lösbar.');
+    expect(fehler('.'.repeat(81))).toBe('Das Rätsel hat mehrere Lösungen.');
+  });
+});

@@ -1,18 +1,14 @@
-import { block, gesperrt, konflikte, NACHBARN, vollstaendig, ZELLEN, zellname } from '../core/spielfeld';
+import { block, format, gesperrt, konflikte, NACHBARN, vollstaendig, ZELLEN, zellname } from '../core/spielfeld';
 import {
   eingeben, ermitteln, kandidatSchluessel, leeren, neuesSpiel, notiert, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen,
   type Eingabe, type Modus, type Partie, type Reset,
 } from '../core/spiel';
-import { geloest, laden, speichern } from '../core/spielstand';
-import { raetselAus, type Grad, type Monatsdatei } from '../core/raetsel';
+import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
+import { GRADE, importiere, raetselAus, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { alleSpiele, EINSTELLUNGEN, lesen, schreiben, speicherFehler, spielSchluessel } from './speicher';
+import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
 
-const TAG = '2026-12-01';
-const GRAD: Grad = 'leicht';
 const GRAUE_BLOECKE = new Set([1, 3, 5, 7]); // D1:F3, A4:C6, G4:I6, D7:F9
-
-// Präfix „sudoku.“, weil sich auf GitHub Pages alle Seiten eines Kontos den Speicher teilen.
-const SPIEL = `sudoku.spiel.${TAG}.${GRAD}`;
-const EINSTELLUNGEN = 'sudoku.einstellungen';
 
 /** Darstellung der Kandidaten (REQ-0011): 3x3-Raster oder mittig und rechts oben. */
 type Darstellung = 'raster' | 'gruppen';
@@ -38,13 +34,20 @@ const HERVORHEBUNGEN = {
 };
 type Hervorhebung = keyof typeof HERVORHEBUNGEN;
 /** Reiter des Handy-Aufbaus; auf dem Desktop ohne Wirkung. */
-const REITER = { eingabe: ['✎', 'Eingabe'], hilfe: ['💡', 'Hilfe'], ansicht: ['◐', 'Ansicht'] };
+const REITER = { eingabe: ['✎', 'Eingabe'], hilfe: ['💡', 'Hilfe'], ansicht: ['◐', 'Ansicht'], spiele: ['☰', 'Spiele'] };
+const HANDY = matchMedia('(max-width: 767px)'); // wie in style.css
 const MODUS_TASTEN: Record<string, Modus> = { w: 'ziffer', n: 'kandidat', m: 'mittig', f: 'farbe', k: 'kandidatenfarbe' };
 const FARBNAMEN = ['Gelb', 'Grün', 'Blau', 'Rosa', 'Orange', 'Violett', 'Türkis', 'Rot', 'Grau'];
 
 const $ = (id: string) => document.getElementById(id)!;
 
+let raetsel: Raetsel;
 let partie: Partie;
+/** Spielzeit in Sekunden (REQ-0004). */
+let zeit = 0;
+let monat: Monatsdatei = {};
+/** Offene Detailansicht unter „Spiele“. */
+let detail: Liste | null = null;
 /** Markierte Zellen, nie leer; die letzte ist die ausgewählte Zelle, von der die Pfeiltasten ausgehen. */
 let markiert = [0];
 /** Schalter „Mehrfachauswahl“: Antippen fügt Zellen hinzu oder entfernt sie. */
@@ -63,7 +66,6 @@ let zugeklappt: string[] = ['zuruecksetzen'];
 let wahl: number | null = null;
 /** Bei „Ziffer → Zelle“ das laufende Überstreichen; die erste mögliche Zelle entscheidet über Setzen oder Entfernen. */
 let strich: { vorher: Partie; eingabe: Eingabe; entfernen: boolean | null } | null = null;
-let speicherFehler = false;
 
 const zellen: HTMLElement[] = [];
 const tasten: HTMLButtonElement[] = [];
@@ -110,6 +112,14 @@ function aufbauen() {
     $('reiter').append(r);
   }
   oeffneReiter('eingabe');
+  $('importieren').addEventListener('click', importieren);
+  $('exportieren').addEventListener('click', exportieren);
+  HANDY.addEventListener('change', zeichneZeit);
+  setInterval(ticken, 1000);
+  document.addEventListener('visibilitychange', () => {
+    ticken();
+    if (document.hidden) sichereZeit();
+  });
   document.addEventListener('keydown', taste);
   // Mausklicks geben Knöpfen keinen Fokus, damit Leertaste und Enter danach für das Spielfeld gelten.
   document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button, label')) e.preventDefault(); });
@@ -128,7 +138,7 @@ function bereichstitel(b: HTMLElement): HTMLElement {
     speichereEinstellungen();
     zeichnen();
   });
-  klappe.className = 'nur-desktop';
+  klappe.className = 'klappe nur-desktop';
   h.append(fest, klappe);
   return h;
 }
@@ -150,6 +160,88 @@ function schalter(h: Hervorhebung): HTMLElement {
 function oeffneReiter(name: string) {
   document.body.dataset.reiter = name;
   for (const r of $('reiter').children) r.setAttribute('aria-pressed', String((r as HTMLElement).dataset.reiter === name));
+  detail = null;
+  if (name === 'spiele') sichereZeit();
+  zeichneSpiele();
+  ticken();
+}
+
+/** Auf dem Handy ist bei „Ansicht“ und „Spiele“ das Spielfeld ausgeblendet und der Timer steht (OPL-0014). */
+const pausiert = () => HANDY.matches && ['ansicht', 'spiele'].includes(document.body.dataset.reiter!);
+
+let letzterTick = 0;
+/** Ob die Zeit seit dem letzten Aufruf von ticken lief. */
+let lief = false;
+
+/** Zählt die Zeit seit dem letzten Aufruf, außer das Spiel ist gelöst, pausiert oder nicht zu sehen. */
+function ticken() {
+  const jetzt = performance.now();
+  // Höchstens 2 Sekunden je Aufruf, damit z. B. ein Ruhezustand des Geräts nicht mitzählt.
+  const vergangen = Math.min(jetzt - letzterTick, 2000) / 1000;
+  letzterTick = jetzt;
+  if (lief && !geloest(partie.spiel.werte)) zeit += vergangen;
+  lief = !pausiert() && !document.hidden;
+  zeichneZeit();
+}
+
+function zeichneZeit() {
+  $('zeit').textContent = `${pausiert() ? '⏸ ' : ''}${formatZeit(zeit)}`;
+}
+
+const sichern = () => schreiben(spielSchluessel(kennung(raetsel)), speichern(raetsel, partie.spiel, zeit, new Date()));
+
+/** Hält die Zeit eines begonnenen Spiels fest; unberührte und gelöste Spiele bleiben, wie sie sind. */
+function sichereZeit() {
+  if (lesen(spielSchluessel(kennung(raetsel))) !== null && !geloest(partie.spiel.werte)) sichern();
+}
+
+const gespeichert = (r: Raetsel, spiele: Gespeichert[]) => spiele.find(g =>
+  kennung(g.raetsel) === kennung(r) && format(g.raetsel.vorgaben) === format(r.vorgaben));
+
+function setzeSpiel(r: Raetsel) {
+  const g = gespeichert(r, alleSpiele());
+  raetsel = r;
+  partie = { spiel: g?.spiel ?? neuesSpiel(r.vorgaben), verlauf: [] };
+  zeit = g?.zeit ?? 0;
+  markiert = [0];
+  wahl = farbKandidat = null;
+  $('raetsel').textContent = bezeichnung(r);
+}
+
+/** Wechselt zu einem anderen Rätsel und setzt es fort, wenn es schon begonnen wurde. */
+function oeffneSpiel(r: Raetsel) {
+  ticken();
+  sichereZeit();
+  setzeSpiel(r);
+  oeffneReiter('eingabe');
+  zeichnen();
+}
+
+function zeichneSpiele() {
+  zeichneListen({ datei: monat, spiele: alleSpiele(), detail, zeigeDetail: l => { detail = l; zeichneSpiele(); }, oeffne: oeffneSpiel });
+  document.body.classList.toggle('mit-detail', detail !== null);
+}
+
+const kurzschrift = () => $('kurzschrift') as HTMLTextAreaElement;
+
+function importieren() {
+  const ergebnis = importiere(kurzschrift().value);
+  $('importmeldung').textContent = 'fehler' in ergebnis ? ergebnis.fehler : '';
+  if ('fehler' in ergebnis) return;
+  kurzschrift().value = '';
+  oeffneSpiel(ergebnis);
+}
+
+/** Zeigt das Rätsel ohne die Eingaben des Spielers in Kurzschreibweise und kopiert es, wenn der Browser das erlaubt. */
+async function exportieren() {
+  kurzschrift().value = format(raetsel.vorgaben);
+  try {
+    await navigator.clipboard.writeText(kurzschrift().value);
+    $('importmeldung').textContent = 'Das Rätsel ist in die Zwischenablage kopiert.';
+  } catch {
+    kurzschrift().select();
+    $('importmeldung').textContent = 'Das Rätsel steht im Textfeld zum Kopieren.';
+  }
 }
 
 /** Zelle unter dem Zeiger; beim Ziehen mit dem Finger bleibt e.target die erste Zelle. */
@@ -269,9 +361,12 @@ const zurueck = () => uebernehmen(rueckgaengig(partie));
 
 function uebernehmen(neu: Partie) {
   if (neu === partie) return;
+  const vorher = lesen(spielSchluessel(kennung(raetsel))) === null ? null : geloest(partie.spiel.werte);
+  ticken();
   partie = neu;
   if (wahl !== null && zifferFertig(wahl, modus)) wahl = null; // Vollständige Ziffer (REQ-0028)
-  schreiben(SPIEL, speichern(partie.spiel, TAG, GRAD, new Date()));
+  sichern();
+  if (vorher !== geloest(neu.spiel.werte)) zeichneSpiele(); // neu begonnen, gelöst oder wieder offen
   zeichnen();
 }
 
@@ -298,23 +393,6 @@ function setzeDarstellung(d: Darstellung) {
   zeichnen();
 }
 
-function schreiben(schluessel: string, wert: string) {
-  try {
-    localStorage.setItem(schluessel, wert);
-    speicherFehler = false;
-  } catch {
-    speicherFehler = true;
-  }
-}
-
-function lesen(schluessel: string): string | null {
-  try {
-    return localStorage.getItem(schluessel);
-  } catch {
-    return null;
-  }
-}
-
 function leseEinstellungen() {
   try {
     const e = JSON.parse(lesen(EINSTELLUNGEN) ?? '{}');
@@ -336,6 +414,7 @@ function blinken(t: HTMLButtonElement) {
 }
 
 function taste(e: KeyboardEvent) {
+  if ((e.target as Element).closest('textarea') || pausiert()) return;
   const key = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && key === 'z') {
     zurueck();
@@ -476,7 +555,7 @@ function zeichnen() {
   for (const b of bereiche()) {
     const offen = !zugeklappt.includes(b.id);
     b.classList.toggle('zu', !offen);
-    b.querySelector('h2 button')!.setAttribute('aria-expanded', String(offen));
+    b.querySelector('.klappe')!.setAttribute('aria-expanded', String(offen));
   }
   for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) ($(`hervorhebung-${h}`) as HTMLInputElement).checked = hervorhebung[h];
   ($('hervorhebung-kandidaten') as HTMLInputElement).disabled = !hervorhebung.gleiche;
@@ -487,16 +566,40 @@ function zeichnen() {
     .filter(Boolean).join(' ');
 }
 
+/** Monatsdatei des aktuellen Monats, sonst die letzte vorhandene des vergangenen Jahres. */
+async function ladeMonat(): Promise<Monatsdatei> {
+  const heute = new Date();
+  for (let n = 0; n < 12; n++) {
+    const name = isoTag(new Date(heute.getFullYear(), heute.getMonth() - n, 1)).slice(0, 7);
+    try {
+      const antwort = await fetch(`${import.meta.env.BASE_URL}raetsel/${name}.json`);
+      if (antwort.ok) return await antwort.json();
+    } catch {
+      // Kein Netz oder keine JSON-Datei: den Monat davor versuchen.
+    }
+  }
+  return {};
+}
+
+/** Das zuletzt gespielte offene Spiel, sonst das neueste noch nicht gelöste Tagesrätsel bis heute. */
+function erstesRaetsel(): Raetsel | undefined {
+  const spiele = alleSpiele();
+  const tagesraetsel = Object.keys(monat).filter(tag => tag <= isoTag(new Date())).sort().reverse()
+    .flatMap(tag => GRADE.map(grad => raetselAus(monat, tag, grad))).filter(r => r !== null);
+  return spiele.find(g => g.status === 'begonnen')?.raetsel
+    ?? tagesraetsel.find(r => gespeichert(r, spiele)?.status !== 'geloest')
+    ?? spiele[0]?.raetsel;
+}
+
 async function starten() {
-  const antwort = await fetch(`${import.meta.env.BASE_URL}raetsel/${TAG.slice(0, 7)}.json`);
-  const raetsel = raetselAus((await antwort.json()) as Monatsdatei, TAG, GRAD);
-  if (!raetsel) {
-    $('meldung').textContent = `Kein Rätsel für ${TAG} (${GRAD}).`;
+  monat = await ladeMonat();
+  const erstes = erstesRaetsel();
+  if (!erstes) {
+    $('meldung').textContent = 'Es wurden keine Rätsel gefunden.';
     return;
   }
-  $('raetsel').textContent = `Tagesrätsel ${new Date(TAG).toLocaleDateString('de-DE')} · ${GRAD[0].toUpperCase()}${GRAD.slice(1)}`;
-  partie = { spiel: laden(lesen(SPIEL) ?? '', raetsel.vorgaben) ?? neuesSpiel(raetsel.vorgaben), verlauf: [] };
   leseEinstellungen();
+  setzeSpiel(erstes);
   aufbauen();
   zeichnen();
 }

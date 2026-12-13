@@ -14,6 +14,7 @@
   <header class="kopf">
     <b>Sudoku</b>
     <small id="raetsel"></small>
+    <span id="zeit" class="zeit" role="timer" aria-label="Spielzeit"></span>
   </header>
   <main class="spiel">
     <div class="haupt">
@@ -39,6 +40,7 @@
       </section>
     </div>
     <aside class="leiste">
+      <p class="pause">Spiel pausiert – zurück mit „Eingabe“ oder „Hilfe“.</p>
       <section class="bereich ansicht nur-handy">
         <h2>Eingabe</h2>
         <div id="reihenfolge-handy" class="umschalter" role="group" aria-label="Eingabereihenfolge"></div>
@@ -56,6 +58,21 @@
       </section>
       <section id="zuruecksetzen" class="bereich hilfe" data-titel="Zurücksetzen">
         <div id="resets" class="inhalt knoepfe"></div>
+      </section>
+      <section id="tagesraetsel" class="bereich spiele" data-titel="Tagesrätsel">
+        <div class="inhalt"></div>
+      </section>
+      <section id="bisherige" class="bereich spiele" data-titel="Bisherige Spiele">
+        <div class="inhalt"></div>
+      </section>
+      <section id="import-export" class="bereich spiele" data-titel="Import / Export">
+        <div class="inhalt knoepfe">
+          <textarea id="kurzschrift" rows="3" spellcheck="false" autocapitalize="off" aria-label="Rätsel in Kurzschreibweise"
+            placeholder="81 Zeichen, leere Zellen als . oder 0"></textarea>
+          <button id="importieren" type="button">Importieren</button>
+          <button id="exportieren" type="button">Aktuelles Rätsel exportieren</button>
+          <p id="importmeldung" class="hinweis" role="status"></p>
+        </div>
       </section>
     </aside>
   </main>
