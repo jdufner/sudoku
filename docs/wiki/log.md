@@ -88,3 +88,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0035 (Taste K)
 - Geändert: [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [REQ-0029](requirements/req-0029-kandidaten-einfaerben.md)
 - Verschoben: OPL-0035 nach `3_processed/opl`
+
+## [2026-12-13] opl | Wirkung gesetzter Ziffern
+
+- Geklärt: OPL-0036 (gesetzte Ziffer entfernt sich aus den Kandidaten im selben Haus, erneute Eingabe entfernt sie)
+- Geändert: [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0022](requirements/req-0022-eingabereihenfolge-waehlen.md)

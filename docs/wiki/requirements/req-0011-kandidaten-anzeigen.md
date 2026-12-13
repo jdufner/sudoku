@@ -19,6 +19,7 @@ Der Spieler kann Kandidaten in Zellen notieren und anzeigen.
 - Die Kandidaten im 3x3-Raster und rechts oben sind dieselben; beim Umschalten wandern sie zwischen beiden Darstellungen
 - Die Kandidaten mittig sind eine zusätzliche Gruppe; im 3x3-Raster sind sie ausgeblendet, bleiben aber erhalten
 - Automatisch ermittelte Kandidaten erscheinen im 3x3-Raster bzw. rechts oben
+- Eine gesetzte Ziffer entfernt alle Kandidaten ihrer Zelle und sich selbst aus den Kandidaten aller Zellen im selben [Haus](../articles/haus.md), in beiden Gruppen; „Rückgängig“ stellt sie wieder her
 - Präzisiert [OPL-0001](../../ingest/3_processed/opl/opl-0001-kandidaten-anzeige.md) durch [OPL-0011](../../ingest/3_processed/opl/opl-0011-darstellung-der-kandidaten.md): Raster und Center-/Corner-Notation sind keine drei unabhängigen Darstellungen
 
 ## Siehe auch
@@ -28,6 +29,7 @@ Der Spieler kann Kandidaten in Zellen notieren und anzeigen.
 - [REQ-0029 Kandidaten einfärben](req-0029-kandidaten-einfaerben.md)
 - [OPL-0001](../../ingest/3_processed/opl/opl-0001-kandidaten-anzeige.md) Bedeutung von „mittig und rechts oben“ (geklärt)
 - [OPL-0011](../../ingest/3_processed/opl/opl-0011-darstellung-der-kandidaten.md) Darstellung der Kandidaten (geklärt)
+- [OPL-0036](../../ingest/3_processed/opl/opl-0036-wirkung-gesetzter-ziffern.md) Wirkung gesetzter Ziffern
 
 ## Quellen
 
