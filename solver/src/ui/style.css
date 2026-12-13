@@ -4,22 +4,38 @@
   --grau: #f4f5f7;      /* Hintergrund der Blöcke D1:F3, A4:C6, G4:I6, D7:F9 */
   --x: rgb(71 85 105 / .25);        /* X für gesperrte Zellen; durchscheinend, damit es auf jeder Farbe erkennbar ist */
   --zellrand: rgb(71 85 105 / .35); /* ebenso die Ränder der Zellen */
+  --haus: #e3eaf6;      /* Zeile, Spalte und Block der ausgewählten Zelle */
+  --gleich: #c7d2fe;    /* gleiche Ziffern */
   --auswahl: #2563eb;
   --konflikt: #dc2626;
-  --groesse: min(92vw, 480px);
+  --groesse: 480px;
   /* 9 Farben: hell für Zellen, kräftig für Kandidaten, damit sie sich auch von einer gleichfarbigen Zelle abheben. */
   --hell-1: #fde68a; --hell-2: #bbf7d0; --hell-3: #bfdbfe; --hell-4: #fbcfe8; --hell-5: #fdba74; --hell-6: #ddd6fe; --hell-7: #a5f3fc; --hell-8: #fca5a5; --hell-9: #cbd5e1;
   --kraeftig-1: #facc15; --kraeftig-2: #4ade80; --kraeftig-3: #60a5fa; --kraeftig-4: #f472b6; --kraeftig-5: #ea580c; --kraeftig-6: #a78bfa; --kraeftig-7: #22d3ee; --kraeftig-8: #ef4444; --kraeftig-9: #94a3b8;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #fff; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #eef1f5; }
 button { font: inherit; cursor: pointer; }
 
 .kopf { display: flex; align-items: baseline; gap: 12px; padding: 8px 16px; background: #1e3a8a; color: #fff; }
 .kopf small { opacity: .8; }
 
-.spiel { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; }
+.spiel { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; padding: 16px; }
+.haupt { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.leiste { display: flex; flex-direction: column; gap: 12px; width: 320px; }
+
+.bereich { padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
+.bereich h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #1e3a8a; }
+.bereich h2 button { display: flex; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.bereich h2 button::after { content: '▾'; color: #6b7280; }
+.bereich h2 button[aria-expanded=false]::after { content: '▸'; }
+.knoepfe { display: flex; flex-direction: column; gap: 6px; }
+.knoepfe button { min-height: 40px; padding: 4px 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
+.haken label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 14px; cursor: pointer; }
+.haken label:has(#hervorhebung-kandidaten) { padding-left: 22px; }
+.haken label:has(:disabled) { opacity: .45; cursor: default; }
 
 .brett { display: grid; grid-template-columns: auto var(--groesse); grid-template-rows: auto var(--groesse); gap: 4px; }
 .koord { display: grid; font-size: 12px; color: #6b7280; text-align: center; }
@@ -38,6 +54,8 @@ button { font: inherit; cursor: pointer; }
 .zelle:nth-child(n+19):nth-child(-n+27), .zelle:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--blocklinie); }
 .zelle:nth-child(n+73) { border-bottom: 0; }
 .zelle.grau { background-color: var(--grau); }
+.zelle.haus { background-color: var(--haus); }
+.zelle.gleich { background-color: var(--gleich); }
 .zelle.vorgabe { font-weight: 600; }
 .zelle.spieler { color: #1d4ed8; }
 .zelle.konflikt { color: var(--konflikt); }
@@ -56,18 +74,17 @@ button { font: inherit; cursor: pointer; }
 .gruppen { display: flex; flex-direction: column; padding: 1px 3px; overflow-wrap: anywhere; }
 .raster .farbig { place-self: stretch; display: grid; place-items: center; }
 .farbig { display: inline-block; background: var(--farbe); color: #111827; border-radius: 2px; }
+.hervor { color: #1d4ed8; font-weight: 700; }
+.hervor:not(.farbig) { background: var(--gleich); border-radius: 2px; }
 .ecke { text-align: right; }
 .mitte { flex: 1; display: grid; place-items: center; text-align: center; color: #b45309; }
 
-.eingabe { display: flex; flex-wrap: wrap; gap: 12px; width: var(--groesse); }
-.umschalter { display: flex; flex: 1; border: 1px solid #1e3a8a; border-radius: 8px; overflow: hidden; }
+.eingabe { display: flex; flex-direction: column; gap: 10px; width: var(--groesse); }
+.eingabe h2 { margin: 0; }
+.tastenfeld { display: flex; gap: 12px; }
+.umschalter { display: flex; border: 1px solid #1e3a8a; border-radius: 8px; overflow: hidden; }
 .umschalter button { flex: 1 1 auto; min-height: 38px; padding: 2px 4px; border: 0; background: #fff; font-size: 14px; }
 .umschalter button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
-.eingabe .umschalter { flex-basis: 100%; }
-.darstellung { display: flex; align-items: center; gap: 12px; width: var(--groesse); font-size: 14px; }
-.zuruecksetzen { display: flex; flex-wrap: wrap; gap: 6px; width: var(--groesse); font-size: 14px; }
-.zuruecksetzen button { flex: 1 1 auto; padding: 0 12px; }
-.darstellung > button, .zuruecksetzen button { min-height: 40px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
 .ziffernblock { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ziffernblock button { min-height: 48px; font-size: 22px; border: 1px solid var(--linie); border-radius: 8px; background: var(--taste, #f8fafc);
   transition: background-color .25s, color .25s; }
@@ -78,13 +95,39 @@ button { font: inherit; cursor: pointer; }
 .kontrolle { display: flex; flex-direction: column; gap: 6px; }
 .kontrolle button { min-height: 48px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
 .kontrolle button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
-.hinweis { flex-basis: 100%; margin: 0; color: #6b7280; font-size: 14px; }
+.hinweis { margin: 0; color: #6b7280; font-size: 14px; }
 
-.meldung { min-height: 1.2em; margin: 0; color: #6b7280; font-size: 14px; }
+.meldung { align-self: stretch; margin: 0; text-align: center; font-weight: 600; color: #1e3a8a; }
+.meldung:empty { display: none; }
 
-/* Handy-Aufbau unter 768 px: ohne Koordinaten (REQ-0001, REQ-0026). */
+@media (min-width: 768px) {
+  .nur-handy { display: none !important; }
+  .zu h2 { margin: 0; }
+  .zu .inhalt { display: none; }
+}
+
+/* Handy-Aufbau unter 768 px: ohne Koordinaten, Bereiche per Reiter (REQ-0001, REQ-0026). */
 @media (max-width: 767px) {
+  .nur-desktop { display: none !important; }
+  /* So hoch, dass Spielfeld, Eingabe und Reiter ohne Scrollen auf den Bildschirm passen. */
+  :root { --groesse: max(240px, min(100vw - 16px, 480px, 100dvh - 338px)); }
+  body { display: flex; flex-direction: column; height: 100dvh; background: #fff; }
+  .spiel { flex: 1; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 8px; padding: 8px; overflow-y: auto; }
+  .haupt { align-items: center; gap: 8px; }
   .koord { display: none; }
   .brett { grid-template-columns: var(--groesse); grid-template-rows: var(--groesse); }
   .feld { grid-column: 1; grid-row: 1; }
+  .bereich { padding: 0; border-radius: 0; box-shadow: none; }
+  .eingabe { width: 100%; max-width: 480px; gap: 8px; }
+  .ziffernblock button, .kontrolle button { min-height: 44px; }
+  .leiste { width: 100%; max-width: 480px; align-self: center; gap: 16px; }
+  .haken label { min-height: 40px; }
+
+  [data-reiter=eingabe] .leiste, [data-reiter=hilfe] .eingabe, [data-reiter=ansicht] .haupt,
+  [data-reiter=hilfe] .bereich.ansicht, [data-reiter=ansicht] .bereich.hilfe { display: none; }
+
+  .reiter { display: flex; flex: none; border-top: 1px solid var(--linie); }
+  .reiter button { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0 6px; border: 0; background: #fff; color: #6b7280; font-size: 12px; }
+  .reiter b { font-size: 20px; font-weight: 400; line-height: 1.2; }
+  .reiter button[aria-pressed=true] { color: #1e3a8a; font-weight: 700; }
 }

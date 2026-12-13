@@ -1,4 +1,4 @@
-import { block, gesperrt, konflikte, vollstaendig, ZELLEN, zellname } from '../core/spielfeld';
+import { block, gesperrt, konflikte, NACHBARN, vollstaendig, ZELLEN, zellname } from '../core/spielfeld';
 import {
   eingeben, ermitteln, kandidatSchluessel, leeren, neuesSpiel, notiert, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen,
   type Eingabe, type Modus, type Partie, type Reset,
@@ -29,6 +29,16 @@ const RESETS: Record<Reset, string> = {
   'kandidaten-und-ziffern': 'Kandidaten und gesetzte Ziffern löschen',
   farben: 'Alle Farben löschen',
 };
+/** Schaltbare Hervorhebungen (REQ-0009, REQ-0010, REQ-0021). */
+const HERVORHEBUNGEN = {
+  haus: 'Zeile, Spalte und Block der Auswahl',
+  gleiche: 'Gleiche Ziffern',
+  kandidaten: '… auch in den Kandidaten',
+  gesperrt: 'Gesperrte Bereiche der Ziffer',
+};
+type Hervorhebung = keyof typeof HERVORHEBUNGEN;
+/** Reiter des Handy-Aufbaus; auf dem Desktop ohne Wirkung. */
+const REITER = { eingabe: ['✎', 'Eingabe'], hilfe: ['💡', 'Hilfe'], ansicht: ['◐', 'Ansicht'] };
 const MODUS_TASTEN: Record<string, Modus> = { w: 'ziffer', n: 'kandidat', m: 'mittig', f: 'farbe', k: 'kandidatenfarbe' };
 const FARBNAMEN = ['Gelb', 'Grün', 'Blau', 'Rosa', 'Orange', 'Violett', 'Türkis', 'Rot', 'Grau'];
 
@@ -46,6 +56,9 @@ let ziehtHinzu: boolean | null = null;
 let modus: Modus = 'ziffer';
 let darstellung: Darstellung = 'raster';
 let reihenfolge: Reihenfolge = 'zelle';
+const hervorhebung: Record<Hervorhebung, boolean> = { haus: true, gleiche: true, kandidaten: true, gesperrt: true };
+/** Zugeklappte Bereiche der Seitenleiste, je id. */
+let zugeklappt: string[] = ['zuruecksetzen'];
 /** Bei „Ziffer → Zelle“ die aktive Ziffer, der Kandidat oder die Farbe. */
 let wahl: number | null = null;
 /** Bei „Ziffer → Zelle“ das laufende Überstreichen; die erste mögliche Zelle entscheidet über Setzen oder Entfernen. */
@@ -86,11 +99,57 @@ function aufbauen() {
   $('loeschen').addEventListener('click', loeschen);
   $('mehrfach').addEventListener('click', () => { mehrfach = !mehrfach; zeichnen(); });
   $('ermitteln').addEventListener('click', kandidatenErmitteln);
-  $('zuruecksetzen').append(...(Object.keys(RESETS) as Reset[]).map(was =>
+  $('resets').append(...(Object.keys(RESETS) as Reset[]).map(was =>
     knopf(RESETS[was], () => uebernehmen(ziehen(partie, zuruecksetzen(partie.spiel, was))))));
+  for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) $('hervorhebungen').append(schalter(h));
+  for (const b of bereiche()) b.prepend(bereichstitel(b));
+  for (const [name, [symbol, text]] of Object.entries(REITER)) {
+    const r = knopf('', () => oeffneReiter(name));
+    r.dataset.reiter = name;
+    r.innerHTML = `<b aria-hidden="true">${symbol}</b>${text}`;
+    $('reiter').append(r);
+  }
+  oeffneReiter('eingabe');
   document.addEventListener('keydown', taste);
   // Mausklicks geben Knöpfen keinen Fokus, damit Leertaste und Enter danach für das Spielfeld gelten.
-  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button')) e.preventDefault(); });
+  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button, label')) e.preventDefault(); });
+}
+
+const bereiche = () => [...document.querySelectorAll<HTMLElement>('.bereich[data-titel]')];
+
+/** Auf dem Desktop klappt der Titel den Bereich auf und zu, auf dem Handy ist er nur Überschrift. */
+function bereichstitel(b: HTMLElement): HTMLElement {
+  const h = document.createElement('h2');
+  const fest = document.createElement('span');
+  fest.className = 'nur-handy';
+  fest.textContent = b.dataset.titel!;
+  const klappe = knopf(b.dataset.titel!, () => {
+    zugeklappt = zugeklappt.includes(b.id) ? zugeklappt.filter(id => id !== b.id) : [...zugeklappt, b.id];
+    speichereEinstellungen();
+    zeichnen();
+  });
+  klappe.className = 'nur-desktop';
+  h.append(fest, klappe);
+  return h;
+}
+
+function schalter(h: Hervorhebung): HTMLElement {
+  const label = document.createElement('label');
+  const kasten = document.createElement('input');
+  kasten.type = 'checkbox';
+  kasten.id = `hervorhebung-${h}`;
+  kasten.addEventListener('change', () => {
+    hervorhebung[h] = kasten.checked;
+    speichereEinstellungen();
+    zeichnen();
+  });
+  label.append(kasten, HERVORHEBUNGEN[h]);
+  return label;
+}
+
+function oeffneReiter(name: string) {
+  document.body.dataset.reiter = name;
+  for (const r of $('reiter').children) r.setAttribute('aria-pressed', String((r as HTMLElement).dataset.reiter === name));
 }
 
 /** Zelle unter dem Zeiger; beim Ziehen mit dem Finger bleibt e.target die erste Zelle. */
@@ -230,7 +289,7 @@ function setzeReihenfolge(r: Reihenfolge) {
   zeichnen();
 }
 
-const speichereEinstellungen = () => schreiben(EINSTELLUNGEN, JSON.stringify({ darstellung, reihenfolge }));
+const speichereEinstellungen = () => schreiben(EINSTELLUNGEN, JSON.stringify({ darstellung, reihenfolge, hervorhebung, zugeklappt }));
 
 function setzeDarstellung(d: Darstellung) {
   darstellung = d;
@@ -261,6 +320,10 @@ function leseEinstellungen() {
     const e = JSON.parse(lesen(EINSTELLUNGEN) ?? '{}');
     if (e.darstellung in DARSTELLUNGEN) darstellung = e.darstellung;
     if (e.reihenfolge in REIHENFOLGEN) reihenfolge = e.reihenfolge;
+    for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) {
+      if (typeof e.hervorhebung?.[h] === 'boolean') hervorhebung[h] = e.hervorhebung[h];
+    }
+    if (Array.isArray(e.zugeklappt)) zugeklappt = e.zugeklappt;
   } catch {
     // Unlesbare Einstellungen: Es bleibt bei den Vorgaben.
   }
@@ -297,7 +360,7 @@ function taste(e: KeyboardEvent) {
     else ziffernblock(d);
   } else if (e.key === ' ' || e.key === 'Enter') {
     const eingabe = aktiveEingabe();
-    if (!eingabe || (e.target as Element).closest('button')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
+    if (!eingabe || (e.target as Element).closest('button, input')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
     eintragen(eingabe);
   } else if (e.key === 'Delete' || e.key === 'Backspace' || e.key === '0') {
     loeschen();
@@ -317,12 +380,14 @@ function taste(e: KeyboardEvent) {
   e.preventDefault();
 }
 
-function zellinhalt(i: number): string {
+/** Inhalt der Zelle; hervor ist die Ziffer, die auch in den Kandidaten hervorgehoben wird (0 = keine). */
+function zellinhalt(i: number, hervor: number): string {
   const { werte, kandidaten, mittig, kandidatenfarben } = partie.spiel;
   if (werte[i]) return String(werte[i]);
   const ziffer = (d: number, lage = '') => {
     const f = kandidatenfarben[kandidatSchluessel(i, d)];
-    return `<span${f ? ' class="farbig"' : ''} style="${lage}${f ? `--farbe:var(--kraeftig-${f})` : ''}">${d}</span>`;
+    const klassen = `${f ? 'farbig ' : ''}${d === hervor ? 'hervor' : ''}`.trim();
+    return `<span${klassen && ` class="${klassen}"`} style="${lage}${f ? `--farbe:var(--kraeftig-${f})` : ''}">${d}</span>`;
   };
   const k = notiert(kandidaten, i);
   if (darstellung === 'raster') {
@@ -386,25 +451,36 @@ function zeichneZiffernblock() {
 function zeichnen() {
   const { werte, vorgaben, farben } = partie.spiel;
   const fehler = konflikte(werte);
-  // Ziffer, deren gesperrte Bereiche gezeigt werden: die aktive Wahl, sonst die der ausgewählten Zelle.
+  // Ziffer, die hervorgehoben wird (gleiche Ziffern, gesperrte Bereiche): die aktive Wahl, sonst die der ausgewählten Zelle.
   const aktiv = aktiveEingabe();
   const gewaehlt = aktiv && aktiv.modus !== 'farbe' ? aktiv.wert : werte[markiert.at(-1)!];
+  const nachbarn = new Set(hervorhebung.haus ? NACHBARN[markiert.at(-1)!] : []);
+  const inKandidaten = hervorhebung.gleiche && hervorhebung.kandidaten ? gewaehlt : 0;
   for (let i = 0; i < ZELLEN; i++) {
     const z = zellen[i];
-    z.innerHTML = zellinhalt(i);
+    z.innerHTML = zellinhalt(i, inKandidaten);
+    z.classList.toggle('haus', nachbarn.has(i));
+    z.classList.toggle('gleich', hervorhebung.gleiche && gewaehlt !== 0 && werte[i] === gewaehlt);
     z.style.setProperty('--zellfarbe', zellfarbe(farben[i]));
     z.classList.toggle('grau', GRAUE_BLOECKE.has(block(i)));
     z.classList.toggle('vorgabe', vorgaben[i] !== 0);
     z.classList.toggle('spieler', vorgaben[i] === 0 && werte[i] !== 0);
     z.classList.toggle('konflikt', fehler.has(i));
     z.classList.toggle('auswahl', markiert.includes(i));
-    z.classList.toggle('gesperrt', gewaehlt !== 0 && gesperrt(werte, i, gewaehlt));
+    z.classList.toggle('gesperrt', hervorhebung.gesperrt && gewaehlt !== 0 && gesperrt(werte, i, gewaehlt));
   }
   zeichneZiffernblock();
   ($('rueckgaengig') as HTMLButtonElement).disabled = partie.verlauf.length === 0;
   $('mehrfach').setAttribute('aria-pressed', String(mehrfach));
   $('hinweis').textContent = hinweis();
-  umschalter('reihenfolge', REIHENFOLGEN, reihenfolge, setzeReihenfolge);
+  for (const b of bereiche()) {
+    const offen = !zugeklappt.includes(b.id);
+    b.classList.toggle('zu', !offen);
+    b.querySelector('h2 button')!.setAttribute('aria-expanded', String(offen));
+  }
+  for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) ($(`hervorhebung-${h}`) as HTMLInputElement).checked = hervorhebung[h];
+  ($('hervorhebung-kandidaten') as HTMLInputElement).disabled = !hervorhebung.gleiche;
+  for (const id of ['reihenfolge', 'reihenfolge-handy']) umschalter(id, REIHENFOLGEN, reihenfolge, setzeReihenfolge);
   umschalter('modus', MODI[darstellung], modus, setzeModus);
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);
   $('meldung').textContent = [geloest(werte) && 'Gelöst!', speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']
