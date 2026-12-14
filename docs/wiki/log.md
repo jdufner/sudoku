@@ -155,3 +155,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0046 (Naked vor Hidden, Zifferngruppen aufsteigend)
 - Geändert: [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Singles](articles/singles.md), [Naked Pairs und Hidden Pairs](articles/naked-und-hidden-pairs.md), [Naked Triples und Hidden Triples](articles/naked-und-hidden-triples.md)
 - Verschoben: OPL-0046 nach `3_processed/opl`
+
+## [2026-12-14] opl | Kandidaten der Lösungshilfe und Notizen des Spielers
+
+- Geklärt: OPL-0048 (eigene Liste der Hilfe, bekannte Schritte überspringen; ändert OPL-0018), direkt in `3_processed/opl` angelegt
+- Geändert: [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0013](requirements/req-0013-kandidaten-automatisch-ermitteln.md), [REQ-0024](requirements/req-0024-zuruecksetzen.md), [Kandidat](articles/kandidat.md)

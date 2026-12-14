@@ -41,7 +41,7 @@ Beispiele aus dem ersten Testfall:
 
 ## Testfälle
 
-Format und Regeln: [Lösungsstrategien](loesungsstrategien.md#aufbau-der-strategie-artikel). Die Kandidaten des Ausgangsstands ergeben sich aus den Spielregeln.
+Format und Regeln: [Lösungsstrategien](loesungsstrategien.md#aufbau-der-strategie-artikel). Wenn nicht anders angegeben, ergeben sich die Kandidaten des Ausgangsstands aus den Spielregeln.
 
 ### Pointing Pair
 
@@ -59,20 +59,10 @@ Kandidaten in Zeile 5 (A5:I5), gesetzte Ziffern **fett**:
 
 Die 4 ist in Block 4 nur in A5 und B5 Kandidat. Sie entfällt in E5.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "9625374817149682353584217691738.69.2..62.317882.71.3.6681372594..718.62323.6..817"
-  },
-  "schritt": {
-    "strategie": 3,
-    "haeuser": ["Block 4", "Zeile 5"],
-    "zellen": ["A5", "B5"],
-    "ziffern": [4],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "E5", "ziffer": 4 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [03-pointing-pair.json](../../../testdaten/strategien/03-pointing-pair.json):
+
+```
+9625374817149682353584217691738.69.2..62.317882.71.3.6681372594..718.62323.6..817
 ```
 
 ### Pointing Triple
@@ -91,20 +81,20 @@ Kandidaten in Spalte C (C1:C9), gesetzte Ziffern **fett**:
 
 Die 1 ist in Block 1 nur in C1, C2 und C3 Kandidat. Sie entfällt in C8.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "75..84.368..5367..36..27548.3.812467617495382428673915.76358..4...26.87328374.65."
-  },
-  "schritt": {
-    "strategie": 3,
-    "haeuser": ["Block 1", "Spalte C"],
-    "zellen": ["C1", "C2", "C3"],
-    "ziffern": [1],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "C8", "ziffer": 1 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [03-pointing-triple.json](../../../testdaten/strategien/03-pointing-triple.json):
+
+```
+75..84.368..5367..36..27548.3.812467617495382428673915.76358..4...26.87328374.65.
+```
+
+### Bereits entfernte Kandidaten
+
+Frühere Schritte haben schon Kandidaten entfernt; die Datei nennt die verbliebenen. Die 5 ist in Block 8 nur in D8 und D9 Kandidat. Sie entfällt in D6. Mit neu ermittelten Kandidaten wäre der erste Schritt ein anderer: Die 5 in A8 und A9 entfiele in A5, wo sie hier schon entfernt ist.
+
+Ausgangsstand, erwarteter Schritt in [03-reduzierte-kandidaten.json](../../../testdaten/strategien/03-reduzierte-kandidaten.json):
+
+```
+3759824616..374529924651873436297158..24..3977.9.3.24624.7..935.63.29784.97.43612
 ```
 
 ## Siehe auch

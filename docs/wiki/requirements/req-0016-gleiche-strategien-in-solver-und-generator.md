@@ -18,7 +18,7 @@ solver (TypeScript) und generator (Rust) implementieren dieselben Lösungsstrate
 - Ein Lösungsschritt ist als JSON beschrieben: Strategie (Nr. der Übersicht), gesetzte Werte (Zelle, Ziffer), entfernte Kandidaten (Zelle, Ziffer), beteiligte Häuser und Zellen
 - Feste Suchreihenfolge: Strategien in der Reihenfolge der Übersicht; innerhalb einer Strategie Ziffern 1–9, Häuser in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9; der erste Fund ist der Schritt und umfasst alle Eliminierungen dieses Musters
 - Hat eine Strategie die Varianten Naked und Hidden, kommt Naked zuerst; Zifferngruppen werden aufsteigend durchsucht (1/2, 1/3, …), Naked Singles nach Ziffer und dann zeilenweise nach Zelle
-- Gemeinsame Testfälle (Ausgangsstand und erwarteter Schritt) liegen in `testdaten/` und werden von beiden Test-Suites gelesen
+- Gemeinsame Testfälle (Ausgangsstand und erwarteter Schritt) liegen in `testdaten/strategien/`, je Testfall eine JSON-Datei, und werden von beiden Test-Suites gelesen
 - Testfälle und Lösungsschritte verwenden die unten beschriebenen JSON-Felder
 - Alle Strategien haben dieselbe Schnittstelle und werden im unten beschriebenen Ablauf angewendet
 
@@ -28,7 +28,7 @@ solver (TypeScript) und generator (Rust) implementieren dieselben Lösungsstrate
 - **Ausgabe:** ein Schritt oder keiner, wenn die Strategie nichts findet.
 - Ein Schritt beschreibt genau ein Muster und setzt eine Ziffer oder entfernt mindestens einen Kandidaten.
 - Strategien ändern den Stand nicht. Das übernimmt eine gemeinsame Funktion, die einen Schritt anwendet; beim Setzen einer Ziffer entfernt sie diese auch aus den Kandidaten aller Zellen im selben Haus.
-- Strategien setzen einen fehlerfreien Stand voraus. Falsche Ziffern und fehlende richtige Kandidaten werden vorher geprüft ([REQ-0014](req-0014-schrittweise-hilfe.md)).
+- Strategien setzen einen fehlerfreien Stand voraus. Im `solver` prüft die Lösungshilfe vorher die Ziffern und übergibt ihre eigene Kandidatenliste, nicht die Notizen des Spielers ([REQ-0014](req-0014-schrittweise-hilfe.md)).
 
 ## Ablauf
 
@@ -61,6 +61,7 @@ Kandidaten, die durch eine gesetzte Ziffer entfallen, stehen nicht in `entfernt`
 - [OPL-0017](../../ingest/3_processed/opl/opl-0017-format-eines-loesungsschritts.md) Format und Reihenfolge eines Lösungsschritts
 - [OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md) Suchreihenfolge innerhalb einer Strategie
 - [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md) JSON-Felder eines Lösungsschritts
+- [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
 
 ## Quellen
 

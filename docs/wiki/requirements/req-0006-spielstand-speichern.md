@@ -15,7 +15,7 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 ## Akzeptanzkriterien
 
 - Nach Schließen und erneutem Öffnen kann das Rätsel fortgesetzt werden
-- Speicherung in localStorage als JSON: Einstellungen und je Spiel Version des Formats, Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, Farben (Zellen und Kandidaten), Zeit, Status und Datum
+- Speicherung in localStorage als JSON: Einstellungen und je Spiel Version des Formats, Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, von der Lösungshilfe ausgeschlossene Kandidaten ([REQ-0014](req-0014-schrittweise-hilfe.md)), Farben (Zellen und Kandidaten), Zeit, Status und Datum
 - Der Verlauf für „Rückgängig“ wird nicht gespeichert
 - Stände ohne Version gelten als Version 1; nach einer Änderung des Formats bleiben ältere Stände lesbar
 - Ein unlesbarer Stand und der Stand eines ersetzten Tagesrätsels werden nicht beim Ansehen überschrieben, sondern erst mit dem ersten Zug im neuen Spiel
@@ -27,6 +27,7 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 - [REQ-0029 Kandidaten einfärben](req-0029-kandidaten-einfaerben.md)
 - [OPL-0021](../../ingest/3_processed/opl/opl-0021-speicherung-im-browser.md) Speicherung von Spielstand und Einstellungen
 - [OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md) Version des Spielstands und unlesbare Stände
+- [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
 
 ## Quellen
 

@@ -56,20 +56,10 @@ Kandidaten in Block 9 (G7:I9), gesetzte Ziffern **fett**:
 
 I7 hat nur den Kandidaten 4. Das Muster ist an kein Haus gebunden, `haeuser` bleibt deshalb leer.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "..59.......1.5.2.9.6...1.......15..31.3..9..7526873.41.5..628...1.5.....7........"
-  },
-  "schritt": {
-    "strategie": 1, "variante": "naked",
-    "haeuser": [],
-    "zellen": ["I7"],
-    "ziffern": [4],
-    "gesetzt": [{ "zelle": "I7", "ziffer": 4 }],
-    "entfernt": []
-  }
-}
+Ausgangsstand, erwarteter Schritt in [01-naked-single.json](../../../testdaten/strategien/01-naked-single.json):
+
+```
+..59.......1.5.2.9.6...1.......15..31.3..9..7526873.41.5..628...1.5.....7........
 ```
 
 ### Hidden Single
@@ -82,20 +72,10 @@ Kandidaten in Zeile 4 (A4:I4), gesetzte Ziffern **fett**:
 
 Die 5 ist in Zeile 4 nur in B4 Kandidat. Naked Singles gibt es in diesem Stand nicht.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "....2.....235..1.4......2.98.2....3.3..2.59...1.....5227.61...81.9..8.26...4.2..."
-  },
-  "schritt": {
-    "strategie": 1, "variante": "hidden",
-    "haeuser": ["Zeile 4"],
-    "zellen": ["B4"],
-    "ziffern": [5],
-    "gesetzt": [{ "zelle": "B4", "ziffer": 5 }],
-    "entfernt": []
-  }
-}
+Ausgangsstand, erwarteter Schritt in [01-hidden-single.json](../../../testdaten/strategien/01-hidden-single.json):
+
+```
+....2.....235..1.4......2.98.2....3.3..2.59...1.....5227.61...81.9..8.26...4.2...
 ```
 
 ## Siehe auch

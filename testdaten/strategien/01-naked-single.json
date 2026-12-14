@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "..59.......1.5.2.9.6...1.......15..31.3..9..7526873.41.5..628...1.5.....7........"
+  },
+  "schritt": {
+    "strategie": 1,
+    "variante": "naked",
+    "haeuser": [],
+    "zellen": ["I7"],
+    "ziffern": [4],
+    "gesetzt": [{"zelle": "I7", "ziffer": 4}],
+    "entfernt": []
+  }
+}

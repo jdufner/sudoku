@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "314..52.798674253172531....1539..7248472531692691748536984273154315...72572.31..."
+  },
+  "schritt": {
+    "strategie": 2,
+    "variante": "naked",
+    "haeuser": ["Zeile 9"],
+    "zellen": ["D9", "I9"],
+    "ziffern": [6, 8],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "G9", "ziffer": 6}, {"zelle": "H9", "ziffer": 8}]
+  }
+}

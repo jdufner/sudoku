@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "93826.7..17.89..6.56.71.8.9617928...4893562..3251479862534716988465391..791682354"
+  },
+  "schritt": {
+    "strategie": 2,
+    "variante": "hidden",
+    "haeuser": ["Block 3"],
+    "zellen": ["I2", "H3"],
+    "ziffern": [2, 3],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "I2", "ziffer": 5}, {"zelle": "H3", "ziffer": 4}]
+  }
+}

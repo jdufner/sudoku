@@ -1,0 +1,13 @@
+{
+  "ausgangsstand": {
+    "ziffern": "867495..25941327863217865494.365.2..6.237..549.58246..748263..5239518467156947.2."
+  },
+  "schritt": {
+    "strategie": 4,
+    "haeuser": ["Spalte I", "Block 6"],
+    "zellen": ["I4", "I6"],
+    "ziffern": [1],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "H4", "ziffer": 1}, {"zelle": "G5", "ziffer": 1}, {"zelle": "H6", "ziffer": 1}]
+  }
+}

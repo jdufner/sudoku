@@ -64,20 +64,10 @@ Kandidaten in Block 6 (G4:I6), gesetzte Ziffern **fett**:
 
 Die 1 ist in Spalte I nur in I4 und I6 Kandidat. Sie entfällt in H4, G5 und H6.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "867495..25941327863217865494.365.2..6.237..549.58246..748263..5239518467156947.2."
-  },
-  "schritt": {
-    "strategie": 4,
-    "haeuser": ["Spalte I", "Block 6"],
-    "zellen": ["I4", "I6"],
-    "ziffern": [1],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "H4", "ziffer": 1 }, { "zelle": "G5", "ziffer": 1 }, { "zelle": "H6", "ziffer": 1 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [04-box-line-zwei-zellen.json](../../../testdaten/strategien/04-box-line-zwei-zellen.json):
+
+```
+867495..25941327863217865494.365.2..6.237..549.58246..748263..5239518467156947.2.
 ```
 
 ### Drei Zellen in einer Zeile
@@ -96,20 +86,10 @@ Kandidaten in Block 6 (G4:I6), gesetzte Ziffern **fett**:
 
 Die 3 ist in Zeile 5 nur in G5, H5 und I5 Kandidat. Sie entfällt in G4, H4 und I6.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "725436981146289.7.3897154266.2.7...497456....8.1.4276..671.4..8498623157.138.764."
-  },
-  "schritt": {
-    "strategie": 4,
-    "haeuser": ["Zeile 5", "Block 6"],
-    "zellen": ["G5", "H5", "I5"],
-    "ziffern": [3],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "G4", "ziffer": 3 }, { "zelle": "H4", "ziffer": 3 }, { "zelle": "I6", "ziffer": 3 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [04-box-line-drei-zellen.json](../../../testdaten/strategien/04-box-line-drei-zellen.json):
+
+```
+725436981146289.7.3897154266.2.7...497456....8.1.4276..671.4..8498623157.138.764.
 ```
 
 ## Siehe auch

@@ -30,6 +30,10 @@ export const HAEUSER: number[][] = [
   ...[...Array(9).keys()].map(n => alle.filter(i => block(i) === n)),
 ];
 
+/** Bezeichnung eines Hauses nach seiner Stelle in HAEUSER, z. B. "Zeile 4", "Spalte C" oder "Block 1". */
+export const hausname = (h: number) =>
+  h < 9 ? `Zeile ${h + 1}` : h < 18 ? `Spalte ${'ABCDEFGHI'[h - 9]}` : `Block ${h - 17}`;
+
 /** Je Zelle die 20 Zellen, die mit ihr ein Haus teilen. */
 export const NACHBARN: number[][] = alle.map(i =>
   alle.filter(j => j !== i && (zeile(j) === zeile(i) || spalte(j) === spalte(i) || block(j) === block(i))),

@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "...815764..1647293647293185412978536935426871768531429..6754.12.74.6..58....8.647"
+  },
+  "schritt": {
+    "strategie": 5,
+    "variante": "naked",
+    "haeuser": ["Block 7"],
+    "zellen": ["A7", "B7", "C9"],
+    "ziffern": [3, 8, 9],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "A8", "ziffer": 3}, {"zelle": "A9", "ziffer": 3}, {"zelle": "B9", "ziffer": 9}]
+  }
+}

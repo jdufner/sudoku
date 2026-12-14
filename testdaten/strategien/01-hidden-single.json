@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "....2.....235..1.4......2.98.2....3.3..2.59...1.....5227.61...81.9..8.26...4.2..."
+  },
+  "schritt": {
+    "strategie": 1,
+    "variante": "hidden",
+    "haeuser": ["Zeile 4"],
+    "zellen": ["B4"],
+    "ziffern": [5],
+    "gesetzt": [{"zelle": "B4", "ziffer": 5}],
+    "entfernt": []
+  }
+}

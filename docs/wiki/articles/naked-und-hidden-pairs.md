@@ -56,20 +56,10 @@ Kandidaten in Zeile 9 (A9:I9), gesetzte Ziffern **fett**:
 
 D9 und I9 enthalten nur 6 und 8. Die 6 entfällt in G9, die 8 in H9.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "314..52.798674253172531....1539..7248472531692691748536984273154315...72572.31..."
-  },
-  "schritt": {
-    "strategie": 2, "variante": "naked",
-    "haeuser": ["Zeile 9"],
-    "zellen": ["D9", "I9"],
-    "ziffern": [6, 8],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "G9", "ziffer": 6 }, { "zelle": "H9", "ziffer": 8 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [02-naked-pair.json](../../../testdaten/strategien/02-naked-pair.json):
+
+```
+314..52.798674253172531....1539..7248472531692691748536984273154315...72572.31...
 ```
 
 ### Hidden Pair
@@ -82,20 +72,20 @@ Kandidaten in Block 3 (G1:I3), gesetzte Ziffern **fett**:
 
 2 und 3 sind in Block 3 nur in I2 und H3 Kandidat. Die 5 entfällt in I2, die 4 in H3.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "93826.7..17.89..6.56.71.8.9617928...4893562..3251479862534716988465391..791682354"
-  },
-  "schritt": {
-    "strategie": 2, "variante": "hidden",
-    "haeuser": ["Block 3"],
-    "zellen": ["I2", "H3"],
-    "ziffern": [2, 3],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "I2", "ziffer": 5 }, { "zelle": "H3", "ziffer": 4 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [02-hidden-pair.json](../../../testdaten/strategien/02-hidden-pair.json):
+
+```
+93826.7..17.89..6.56.71.8.9617928...4893562..3251479862534716988465391..791682354
+```
+
+### Naked Pair in zwei Häusern
+
+G7 und G8 enthalten nur 1 und 2 und teilen sich Spalte G und Block 9. Die 1 entfällt in G3, G9 und I9, die 2 in G9.
+
+Ausgangsstand, erwarteter Schritt in [02-naked-pair-zwei-haeuser.json](../../../testdaten/strategien/02-naked-pair-zwei-haeuser.json):
+
+```
+349618725128.576.4675.4....452731869861.2.473793486512..6.93.47934.7...6..7.64...
 ```
 
 ## Siehe auch

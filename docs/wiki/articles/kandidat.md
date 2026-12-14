@@ -3,7 +3,7 @@ titel: Kandidat
 typ: begriff
 tags: [grundlagen, hilfsmittel]
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # Kandidat
@@ -11,6 +11,10 @@ aktualisiert: 2026-12-13
 Ein Kandidat ist eine Ziffer, die in einer leeren Zelle noch stehen kann. Anfangs hat jede Zelle die Kandidaten 1–9. Kandidaten werden durch die [Spielregeln](spielregeln.md) und durch [Lösungsstrategien](loesungsstrategien.md) eliminiert, bis je Zelle nur einer übrig bleibt.
 
 Das Spiel soll Kandidaten anzeigen und automatisch ermitteln können, siehe [REQ-0011](../requirements/req-0011-kandidaten-anzeigen.md) und [REQ-0013](../requirements/req-0013-kandidaten-automatisch-ermitteln.md).
+
+## Notizen und Kandidaten der Hilfe
+
+Das Spiel unterscheidet zwei Listen: die Notizen des Spielers, die unvollständig sein dürfen, und die vollständige, unsichtbare Liste, mit der die Lösungshilfe rechnet. Details: [REQ-0014](../requirements/req-0014-schrittweise-hilfe.md).
 
 ## Darstellung
 

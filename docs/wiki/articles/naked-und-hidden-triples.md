@@ -58,20 +58,10 @@ Kandidaten in Block 7 (A7:C9), gesetzte Ziffern **fett**:
 
 A7, B7 und C9 enthalten nur 3, 8 und 9. Die 3 entfällt in A8 und A9, die 9 in B9.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "...815764..1647293647293185412978536935426871768531429..6754.12.74.6..58....8.647"
-  },
-  "schritt": {
-    "strategie": 5, "variante": "naked",
-    "haeuser": ["Block 7"],
-    "zellen": ["A7", "B7", "C9"],
-    "ziffern": [3, 8, 9],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "A8", "ziffer": 3 }, { "zelle": "A9", "ziffer": 3 }, { "zelle": "B9", "ziffer": 9 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [05-naked-triple.json](../../../testdaten/strategien/05-naked-triple.json):
+
+```
+...815764..1647293647293185412978536935426871768531429..6754.12.74.6..58....8.647
 ```
 
 ### Hidden Triple
@@ -84,20 +74,10 @@ Kandidaten in Spalte E (E1:E9), gesetzte Ziffern **fett**:
 
 4, 5 und 6 sind in Spalte E nur in E1, E5 und E9 Kandidat. Die 3 entfällt in E1, 1 und 3 entfallen in E5.
 
-```json
-{
-  "ausgangsstand": {
-    "ziffern": "162...897485976132793.2.6545.6..29412.9...5788.45..32635.2..46964....285928...713"
-  },
-  "schritt": {
-    "strategie": 5, "variante": "hidden",
-    "haeuser": ["Spalte E"],
-    "zellen": ["E1", "E5", "E9"],
-    "ziffern": [4, 5, 6],
-    "gesetzt": [],
-    "entfernt": [{ "zelle": "E1", "ziffer": 3 }, { "zelle": "E5", "ziffer": 1 }, { "zelle": "E5", "ziffer": 3 }]
-  }
-}
+Ausgangsstand, erwarteter Schritt in [05-hidden-triple.json](../../../testdaten/strategien/05-hidden-triple.json):
+
+```
+162...897485976132793.2.6545.6..29412.9...5788.45..32635.2..46964....285928...713
 ```
 
 ## Siehe auch
