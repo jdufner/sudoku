@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: generator
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0018: Rätselgenerierung in Rust
@@ -15,10 +15,17 @@ Rätsel werden in Rust generiert, weil TypeScript für die aufwändige Generieru
 ## Akzeptanzkriterien
 
 - Der generator erzeugt gültige, eindeutig lösbare Rätsel
+- Bedienung auf der Kommandozeile: `generator monat JJJJ-MM` erzeugt die Rätsel eines Monats ([REQ-0020](req-0020-monatliches-release.md)), `generator grad <Rätsel>` bestimmt den Grad eines Rätsels ([REQ-0019](req-0019-raetsel-in-schwierigkeitsgraden.md))
+- Die Verteilung der Vorgaben ist wählbar (`--muster`):
+  - `symmetrisch` (Standard): Um 180° gedreht sind dieselben Zellen belegt
+  - `minimal`: Keine Vorgabe ist überflüssig; ohne eine davon hätte das Rätsel mehrere Lösungen
+  - `frei`: Weder symmetrisch noch minimal; es werden nur so viele Ziffern entfernt, bis der Grad stimmt und höchstens 32 Vorgaben übrig sind
+- Derselbe Startwert (`--startwert`) liefert dieselben Rätsel; ohne Angabe ist er zufällig und wird ausgegeben
 
 ## Siehe auch
 
 - [EPIC-04 Rätselgenerierung](epics/epic-04-raetselgenerierung.md)
+- [OPL-0054](../../ingest/3_processed/opl/opl-0054-bedienung-und-ausgabe-des-generator.md) Bedienung und Ausgabe des generator
 
 ## Quellen
 

@@ -1,0 +1,102 @@
+use crate::grad::{Grad, ermittle_grad};
+use crate::loeser::{eindeutig, zufaellige_loesung};
+use crate::spielfeld::{Spielfeld, ZELLEN};
+use crate::zufall::Zufall;
+
+/// Wie die Vorgaben auf dem Spielfeld verteilt sind (OPL-0054).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, clap::ValueEnum)]
+pub enum Muster {
+    /// Um 180° gedreht sind dieselben Zellen belegt
+    Symmetrisch,
+    /// Keine Vorgabe ist überflüssig
+    Minimal,
+    /// Weder symmetrisch noch minimal, dafür mehr Vorgaben
+    Frei,
+}
+
+/// Beim Muster "frei" gilt der Grad erst ab so wenigen Vorgaben. Sonst wäre ein fast volles Feld schon ein leichtes Rätsel.
+pub const MAX_VORGABEN_FREI: usize = 32;
+
+/// Erzeugt ein eindeutig lösbares Rätsel dieses Grads.
+pub fn erzeuge(grad: Grad, muster: Muster, zufall: &mut Zufall) -> Spielfeld {
+    loop {
+        if let Some(raetsel) = versuche(grad, muster, zufall) {
+            return raetsel;
+        }
+    }
+}
+
+/// Leert ein volles Spielfeld in zufälliger Reihenfolge, solange die Lösung eindeutig bleibt; None, wenn der Grad nicht passt.
+fn versuche(grad: Grad, muster: Muster, zufall: &mut Zufall) -> Option<Spielfeld> {
+    let mut feld = zufaellige_loesung(zufall);
+    // Zellen, die nur gemeinsam geleert werden.
+    let mut gruppen: Vec<Vec<usize>> = match muster {
+        Muster::Symmetrisch => (0..=ZELLEN / 2).map(|i| vec![i, ZELLEN - 1 - i]).collect(),
+        Muster::Minimal | Muster::Frei => (0..ZELLEN).map(|i| vec![i]).collect(),
+    };
+    zufall.mische(&mut gruppen);
+    for gruppe in gruppen {
+        let vorher = feld;
+        gruppe.iter().for_each(|&i| feld[i] = 0);
+        if !eindeutig(&feld) {
+            feld = vorher;
+        } else if muster == Muster::Frei && feld.iter().filter(|&&d| d != 0).count() <= MAX_VORGABEN_FREI {
+            match ermittle_grad(&feld) {
+                Some(g) if g < grad => {}
+                g => return (g == Some(grad)).then_some(feld),
+            }
+        }
+    }
+    (ermittle_grad(&feld) == Some(grad)).then_some(feld)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn raetsel(muster: Muster) -> Vec<Spielfeld> {
+        let mut zufall = Zufall::neu(1);
+        let mut alle = vec![];
+        for grad in Grad::ALLE {
+            for _ in 0..5 {
+                let feld = erzeuge(grad, muster, &mut zufall);
+                assert!(eindeutig(&feld));
+                assert_eq!(ermittle_grad(&feld), Some(grad));
+                alle.push(feld);
+            }
+        }
+        alle
+    }
+
+    #[test]
+    fn symmetrisch() {
+        for feld in raetsel(Muster::Symmetrisch) {
+            assert!((0..ZELLEN).all(|i| (feld[i] == 0) == (feld[ZELLEN - 1 - i] == 0)));
+        }
+    }
+
+    #[test]
+    fn minimal_hat_keine_ueberfluessige_vorgabe() {
+        for feld in raetsel(Muster::Minimal) {
+            for i in (0..ZELLEN).filter(|&i| feld[i] != 0) {
+                let mut ohne = feld;
+                ohne[i] = 0;
+                assert!(!eindeutig(&ohne));
+            }
+        }
+    }
+
+    #[test]
+    fn frei_haelt_die_hoechstzahl_der_vorgaben_ein() {
+        for feld in raetsel(Muster::Frei) {
+            assert!(feld.iter().filter(|&&d| d != 0).count() <= MAX_VORGABEN_FREI);
+        }
+    }
+
+    #[test]
+    fn gleicher_startwert_liefert_dasselbe_raetsel() {
+        let neu = |startwert| erzeuge(Grad::Leicht, Muster::Symmetrisch, &mut Zufall::neu(startwert));
+        assert_eq!(neu(7), neu(7));
+        assert_ne!(neu(7), neu(8));
+    }
+}

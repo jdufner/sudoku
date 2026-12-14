@@ -204,3 +204,13 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Auf Anweisung des Menschen: neuer Status `umgesetzt` in `docs/SCHEMA.md`
 - Geändert: REQ-0001, REQ-0002, REQ-0004 bis REQ-0014, REQ-0017 und REQ-0021 bis REQ-0029 auf `umgesetzt`, [Index](index.md)
 - Weiter `entwurf`: REQ-0003 (Hosting fehlt), REQ-0015 und REQ-0016 (Strategien ab Nr. 17 und `generator` fehlen), REQ-0018 bis REQ-0020 (`generator` fehlt)
+
+## [2026-12-14] opl | Bedienung und Ausgabe des generator
+
+- Geklärt: OPL-0054 (Kommandozeile, Ablage im `solver`, Grade Leicht und Schwierig, wählbare Verteilung der Vorgaben), direkt in `3_processed/opl` angelegt
+- Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-14] query | Grad eines übergebenen Rätsels im generator
+
+- Anforderung des Menschen: Der `generator` bestimmt den Grad eines Rätsels und nennt die Anzahl der Schritte je Strategie; der Aufruf ist dazu in die Befehle `monat` und `grad` geteilt
+- Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)

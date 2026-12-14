@@ -15,10 +15,11 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 ## Akzeptanzkriterien
 
 - Ein Release je Monat
-- Je Tag Rätsel in jedem Schwierigkeitsgrad
+- Je Tag Rätsel in jedem Schwierigkeitsgrad; Grade, deren Strategien noch fehlen, fehlen vorerst auch in der Datei
 - Der `generator` erzeugt die Rätsel des Releases, der `solver` liefert sie aus
 - Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad dem Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) (Feld `raetsel`), ohne Lösung; der `solver` berechnet sie selbst
-- Die Datei wird mit dem Release der App ausgeliefert; bis zum `generator` dient eine Beispieldatei
+- Die Datei wird mit dem Release der App ausgeliefert; bis zur ersten erzeugten Datei dient eine Beispieldatei
+- Der `generator` schreibt sie nach `solver/public/raetsel`, mit `--ziel` in ein anderes Verzeichnis; eine vorhandene Datei überschreibt er nur mit `--force`
 
 ## Siehe auch
 
@@ -28,6 +29,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 - [OPL-0004](../../ingest/3_processed/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten (geklärt)
 - [OPL-0020](../../ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md) Format und Auslieferung der Rätsel-Daten
 - [OPL-0053](../../ingest/3_processed/opl/opl-0053-loesung-in-den-raetsel-daten.md) Lösung in den Rätsel-Daten (ändert OPL-0020)
+- [OPL-0054](../../ingest/3_processed/opl/opl-0054-bedienung-und-ausgabe-des-generator.md) Bedienung und Ausgabe des generator
 
 ## Quellen
 

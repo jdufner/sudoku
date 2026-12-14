@@ -1,0 +1,67 @@
+//! Lösungsstrategien; Schritte und Suchreihenfolge müssen mit solver/src/core/strategien übereinstimmen (REQ-0016).
+mod bug;
+mod faerbung;
+mod fische;
+mod fluegel;
+mod gemeinsam;
+mod rechtecke;
+mod schnittmenge;
+mod singles;
+mod zifferngruppen;
+
+pub use gemeinsam::{Schritt, Stand, Variante};
+
+use gemeinsam::Strategie;
+
+/// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
+const STRATEGIEN: [Strategie; 20] = [
+    singles::naked_single,
+    singles::hidden_single,
+    |s| zifferngruppen::naked(s, 2, 2), // Pairs
+    |s| zifferngruppen::hidden(s, 2, 2),
+    schnittmenge::pointing_pairs,
+    schnittmenge::box_line_reduction,
+    |s| zifferngruppen::naked(s, 5, 3), // Triples
+    |s| zifferngruppen::hidden(s, 5, 3),
+    bug::bug_plus_1,
+    |s| fische::fisch(s, 7, 2), // X-Wing
+    rechtecke::unique_rectangle_1,
+    fluegel::chute_remote_pairs,
+    fluegel::y_wing,
+    fluegel::w_wing,
+    rechtecke::rectangle_elimination,
+    faerbung::simple_colouring,
+    |s| zifferngruppen::naked(s, 14, 4), // Quads
+    |s| zifferngruppen::hidden(s, 14, 4),
+    |s| fische::fisch(s, 15, 3), // Swordfish
+    fluegel::xyz_wing,
+];
+
+/// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
+const NAMEN: [&str; 16] = [
+    "Singles",
+    "Naked Pairs + Hidden Pairs",
+    "Pointing Pairs",
+    "Box/Line Reduction",
+    "Naked Triples + Hidden Triples",
+    "BUG+1",
+    "X-Wing",
+    "Unique Rectangles 1",
+    "Chute Remote Pairs",
+    "Y-Wing",
+    "W-Wing",
+    "Rectangle Elimination",
+    "Simple Colouring",
+    "Naked Quads + Hidden Quads",
+    "Swordfish",
+    "XYZ-Wing",
+];
+
+pub fn strategiename(nummer: u8) -> &'static str {
+    NAMEN[nummer as usize - 1]
+}
+
+/// Der Schritt der einfachsten Strategie, die etwas findet; None, wenn keine greift.
+pub fn naechster_schritt(stand: &Stand) -> Option<Schritt> {
+    STRATEGIEN.iter().find_map(|strategie| strategie(stand))
+}
