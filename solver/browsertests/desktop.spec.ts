@@ -293,6 +293,16 @@ test.describe('Lösungshilfe', () => {
 });
 
 test.describe('Mit Hilfe gelöst', () => {
+  test('speichert jede neue Stufe sofort und behält die höchste', async ({ page }) => {
+    await starte(page);
+    const stufe = () => page.evaluate(() => JSON.parse(localStorage.getItem('sudoku.spiel.2026-12-13.leicht') ?? '{}').hilfestufe);
+    expect(await stufe()).toBeUndefined();
+    for (const erwartet of ['name', 'ort', 'muster', 'fertig', 'fertig']) {
+      await page.keyboard.press('h');
+      expect(await stufe()).toBe(erwartet);
+    }
+  });
+
   for (const [stufen, text, eintrag] of [[2, 'Gelöst!', 'gelöst'], [3, 'Mit Hilfe gelöst!', 'gelöst mit Hilfe']] as const) {
     test(`vermerkt nach ${stufen} Stufen: ${text}`, async ({ page }) => {
       await starte(page);

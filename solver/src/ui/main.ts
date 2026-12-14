@@ -336,11 +336,11 @@ function hilfeWeiter() {
   zeichnen();
 }
 
-/** Hält fest, wie weit die Hilfe ging. Zählt sie, wird gleich gespeichert, damit Neuladen sie nicht vergisst. */
+/** Hält fest, wie weit die Hilfe ging, und speichert es gleich, damit Neuladen es nicht vergisst. */
 function merkeHilfe(stufe: Stufe) {
-  const zaehlte = mitHilfe(hilfestufe);
-  hilfestufe = hoehereStufe(hilfestufe, stufe);
-  if (zaehlte || !mitHilfe(hilfestufe)) return;
+  const hoechste = hoehereStufe(hilfestufe, stufe);
+  if (hoechste === hilfestufe) return;
+  hilfestufe = hoechste;
   sichereOhneZug(raetsel!);
   zeichneSpiele();
 }

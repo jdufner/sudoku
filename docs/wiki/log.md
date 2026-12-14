@@ -193,3 +193,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0052 (bestehendes Verhalten gilt), OPL-0053 (Monatsdatei ohne Lösung; ändert OPL-0020)
 - Geändert: [REQ-0004](requirements/req-0004-timer.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)
 - Verschoben: OPL-0052 und OPL-0053 nach `3_processed/opl`
+
+## [2026-12-14] opl | Hilfestufen sofort speichern
+
+- Ohne offenen Punkt behoben: Die Stufen „Strategie“ und „Ort“ der Lösungshilfe wurden erst mit dem nächsten Zug gespeichert
+- Geändert: [REQ-0014](requirements/req-0014-schrittweise-hilfe.md)
