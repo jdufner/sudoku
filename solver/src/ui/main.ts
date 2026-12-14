@@ -41,8 +41,9 @@ const FARBNAMEN = ['Gelb', 'Grün', 'Blau', 'Rosa', 'Orange', 'Violett', 'Türki
 
 const $ = (id: string) => document.getElementById(id)!;
 
-let raetsel: Raetsel;
-let partie: Partie;
+/** null, solange es kein Rätsel gibt: Das Spielfeld ist dann leer und nimmt keine Eingaben an. */
+let raetsel: Raetsel | null = null;
+let partie: Partie = { spiel: neuesSpiel(Array(ZELLEN).fill(0)), verlauf: [] };
 /** Spielzeit in Sekunden (REQ-0004). */
 let zeit = 0;
 let monat: Monatsdatei = {};
@@ -179,7 +180,7 @@ function ticken() {
   // Höchstens 2 Sekunden je Aufruf, damit z. B. ein Ruhezustand des Geräts nicht mitzählt.
   const vergangen = Math.min(jetzt - letzterTick, 2000) / 1000;
   letzterTick = jetzt;
-  if (lief && !geloest(partie.spiel.werte)) zeit += vergangen;
+  if (lief && raetsel && !geloest(partie.spiel.werte)) zeit += vergangen;
   lief = !pausiert() && !document.hidden;
   zeichneZeit();
 }
@@ -188,11 +189,12 @@ function zeichneZeit() {
   $('zeit').textContent = `${pausiert() ? '⏸ ' : ''}${formatZeit(zeit)}`;
 }
 
-const sichern = () => schreiben(spielSchluessel(kennung(raetsel)), speichern(raetsel, partie.spiel, zeit, new Date()));
+const istGespeichert = (r: Raetsel) => lesen(spielSchluessel(kennung(r))) !== null;
+const sichern = (r: Raetsel) => schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, zeit, new Date()));
 
 /** Hält die Zeit eines begonnenen Spiels fest; unberührte und gelöste Spiele bleiben, wie sie sind. */
 function sichereZeit() {
-  if (lesen(spielSchluessel(kennung(raetsel))) !== null && !geloest(partie.spiel.werte)) sichern();
+  if (raetsel && istGespeichert(raetsel) && !geloest(partie.spiel.werte)) sichern(raetsel);
 }
 
 const gespeichert = (r: Raetsel, spiele: Gespeichert[]) => spiele.find(g =>
@@ -230,10 +232,16 @@ function importieren() {
   if ('fehler' in ergebnis) return;
   kurzschrift().value = '';
   oeffneSpiel(ergebnis);
+  // Anders als ein Tagesrätsel ist ein importiertes sonst nirgends vorhanden, deshalb gleich speichern (REQ-0006).
+  if (istGespeichert(ergebnis)) return;
+  sichern(ergebnis);
+  zeichneSpiele();
+  zeichnen();
 }
 
 /** Zeigt das Rätsel ohne die Eingaben des Spielers in Kurzschreibweise und kopiert es, wenn der Browser das erlaubt. */
 async function exportieren() {
+  if (!raetsel) return;
   kurzschrift().value = format(raetsel.vorgaben);
   try {
     await navigator.clipboard.writeText(kurzschrift().value);
@@ -244,12 +252,27 @@ async function exportieren() {
   }
 }
 
-/** Zelle unter dem Zeiger; beim Ziehen mit dem Finger bleibt e.target die erste Zelle. */
-const zelleUnter = (e: PointerEvent) => zellen.indexOf(document.elementFromPoint(e.clientX, e.clientY) as HTMLElement);
+/** Zelle an der Stelle im Fenster, -1 außerhalb des Spielfelds. */
+const zelleBei = (x: number, y: number) => zellen.indexOf(document.elementFromPoint(x, y) as HTMLElement);
+
+/** Letzte Stelle des Zeigers beim Ziehen. */
+let zeiger = { x: 0, y: 0 };
+
+/** Zellen auf der Strecke seit der letzten Stelle; bei schnellem Ziehen meldet der Browser nicht jede Zelle. */
+function zellenBis({ clientX: x, clientY: y }: PointerEvent): number[] {
+  const von = zeiger;
+  zeiger = { x, y };
+  const schritte = Math.max(1, Math.ceil(Math.hypot(x - von.x, y - von.y) / 5));
+  const beruehrt = Array.from({ length: schritte }, (_, n) =>
+    zelleBei(von.x + (x - von.x) * (n + 1) / schritte, von.y + (y - von.y) * (n + 1) / schritte));
+  return beruehrt.filter((i, n) => i >= 0 && i !== beruehrt[n - 1]);
+}
 
 function markierenBeginnen(e: PointerEvent) {
-  const i = zelleUnter(e);
+  const i = zelleBei(e.clientX, e.clientY);
   if (i < 0 || e.button !== 0 || !e.isPrimary) return;
+  zeiger = { x: e.clientX, y: e.clientY };
+  $('feld').setPointerCapture(e.pointerId); // meldet Bewegungen auch außerhalb des Spielfelds
   const eingabe = aktiveEingabe();
   if (eingabe) {
     strich = { vorher: partie, eingabe, entfernen: null };
@@ -268,12 +291,15 @@ function markierenBeginnen(e: PointerEvent) {
 
 function markierenZiehen(e: PointerEvent) {
   if (ziehtHinzu === null && !strich || !e.isPrimary) return;
-  const i = zelleUnter(e);
+  zellenBis(e).forEach(zieheUeber);
+}
+
+function zieheUeber(i: number) {
   if (strich) {
-    if (i >= 0 && i !== markiert[0]) streichen(i);
+    if (i !== markiert[0]) streichen(i);
     return;
   }
-  if (i < 0 || ziehtHinzu === null || markiert.includes(i) === ziehtHinzu) return;
+  if (ziehtHinzu === null || markiert.includes(i) === ziehtHinzu) return;
   markieren(i, ziehtHinzu);
   zeichnen();
 }
@@ -360,12 +386,12 @@ const kandidatenErmitteln = () => uebernehmen(ziehen(partie, ermitteln(partie.sp
 const zurueck = () => uebernehmen(rueckgaengig(partie));
 
 function uebernehmen(neu: Partie) {
-  if (neu === partie) return;
-  const vorher = lesen(spielSchluessel(kennung(raetsel))) === null ? null : geloest(partie.spiel.werte);
+  if (!raetsel || neu === partie) return;
+  const vorher = istGespeichert(raetsel) ? geloest(partie.spiel.werte) : null;
   ticken();
   partie = neu;
   if (wahl !== null && zifferFertig(wahl, modus)) wahl = null; // Vollständige Ziffer (REQ-0028)
-  sichern();
+  sichern(raetsel);
   if (vorher !== geloest(neu.spiel.werte)) zeichneSpiele(); // neu begonnen, gelöst oder wieder offen
   zeichnen();
 }
@@ -562,7 +588,8 @@ function zeichnen() {
   for (const id of ['reihenfolge', 'reihenfolge-handy']) umschalter(id, REIHENFOLGEN, reihenfolge, setzeReihenfolge);
   umschalter('modus', MODI[darstellung], modus, setzeModus);
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);
-  $('meldung').textContent = [geloest(werte) && 'Gelöst!', speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']
+  $('meldung').textContent = [!raetsel && 'Es wurden keine Rätsel gefunden. Unter „Import / Export“ kannst du eines importieren.', geloest(werte) && 'Gelöst!',
+    speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']
     .filter(Boolean).join(' ');
 }
 
@@ -594,12 +621,8 @@ function erstesRaetsel(): Raetsel | undefined {
 async function starten() {
   monat = await ladeMonat();
   const erstes = erstesRaetsel();
-  if (!erstes) {
-    $('meldung').textContent = 'Es wurden keine Rätsel gefunden.';
-    return;
-  }
   leseEinstellungen();
-  setzeSpiel(erstes);
+  if (erstes) setzeSpiel(erstes);
   aufbauen();
   zeichnen();
 }

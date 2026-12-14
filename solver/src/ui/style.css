@@ -60,7 +60,8 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
   touch-action: none; /* Ziehen mit dem Finger markiert Zellen, statt zu scrollen */ }
 .zelle { display: flex; align-items: center; justify-content: center; font-size: calc(var(--groesse) / 16);
   border-right: 1px solid var(--zellrand); border-bottom: 1px solid var(--zellrand); user-select: none;
-  background-color: #fff; background-image: var(--zellfarbe); background-origin: border-box; }
+  background-color: #fff; background-image: var(--zellfarbe); background-origin: border-box;
+  background-size: var(--farbgroesse, 100% 100%); background-position: center; background-repeat: no-repeat; }
 .zelle * { pointer-events: none; }
 .zelle:nth-child(9n) { border-right: 0; }
 .zelle:nth-child(9n+3), .zelle:nth-child(9n+6) { border-right: 2px solid var(--blocklinie); }
@@ -69,6 +70,8 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .zelle.grau { background-color: var(--grau); }
 .zelle.haus { background-color: var(--haus); }
 .zelle.gleich { background-color: var(--gleich); }
+/* Die Farbe einer eingefärbten Zelle lässt die Hervorhebung als Rahmen frei. */
+.zelle.haus, .zelle.gleich { --farbgroesse: 74% 74%; }
 .zelle.vorgabe { font-weight: 600; }
 .zelle.spieler { color: #1d4ed8; }
 .zelle.konflikt { color: var(--konflikt); }
@@ -79,6 +82,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
     linear-gradient(to top right, transparent calc(50% - 1px), var(--x) 50%, transparent calc(50% + 1px)),
     linear-gradient(to bottom right, transparent calc(50% - 1px), var(--x) 50%, transparent calc(50% + 1px)),
     var(--zellfarbe);
+  background-size: 100% 100%, 100% 100%, var(--farbgroesse, 100% 100%);
 }
 
 /* Kandidaten (REQ-0011) */
