@@ -19,6 +19,14 @@ Das Spiel hilft schrittweise beim nächsten Lösungsschritt: dem Eliminieren von
 - Weicht eine gesetzte Ziffer von der Lösung ab, meldet die Hilfe zuerst diesen Fehler; fehlende Notizen sind kein Fehler
 - Die Hilfe rechnet mit einer eigenen Liste und nicht mit den Notizen des Spielers (siehe unten)
 
+## Bedienung
+
+- Ein Knopf „Nächster Schritt“ (Taste H) im Bereich Hilfe führt durch die Stufen; seine Beschriftung nennt, was als Nächstes geschieht („Mehr Hilfe“, „Ziffer setzen“, „Kandidaten entfernen“)
+- Danach nennt die Hilfe, was sich geändert hat, und hebt die Zellen hervor
+- „Hilfe schließen“, Esc und jeder Zug beenden die Hilfe
+- Ab Stufe 2 ersetzen die Hervorhebungen der Hilfe die übrigen: Häuser violett hinterlegt, Kandidaten des Musters gefüllt, zu entfernende rot umrandet. Die Kandidaten der Hilfe erscheinen in allen leeren Zellen der hervorgehobenen Häuser, immer im 3x3-Raster.
+- Greift keine Strategie, sagt die Hilfe das; bei gelöstem Rätsel ist der Knopf deaktiviert
+
 ## Kandidaten der Hilfe
 
 Die Notizen des Spielers ([REQ-0011](req-0011-kandidaten-anzeigen.md)) dürfen unvollständig sein. Die Liste der Hilfe ist immer vollständig und unsichtbar: die nach den [Spielregeln](../articles/spielregeln.md) möglichen Kandidaten ohne die **ausgeschlossenen**. Ausgeschlossen sind Kandidaten, die ein Schritt der Hilfe entfernt hat.

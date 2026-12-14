@@ -11,6 +11,8 @@ export interface Spiel {
   kandidaten: Notizen;
   /** Zusätzliche Kandidaten mittig in der Zelle (REQ-0011). */
   mittig: Notizen;
+  /** Kandidaten, die Schritte der Lösungshilfe entfernt haben; unabhängig von den Notizen (REQ-0014). */
+  ausgeschlossen: Notizen;
   /** Je Zelle höchstens 2 Farben 1–9, die ältere zuerst (REQ-0012). */
   farben: number[][];
   /** Farbe 1–9 einzelner Kandidaten, Schlüssel siehe kandidatSchluessel (REQ-0029). */
@@ -30,7 +32,7 @@ const leer = (): number[] => Array(ZELLEN).fill(0);
 
 export function neuesSpiel(vorgaben: Spielfeld): Spiel {
   return {
-    vorgaben, werte: [...vorgaben], kandidaten: leer(), mittig: leer(),
+    vorgaben, werte: [...vorgaben], kandidaten: leer(), mittig: leer(), ausgeschlossen: leer(),
     farben: leer().map(() => []), kandidatenfarben: {},
   };
 }
@@ -81,8 +83,13 @@ function hat(s: Spiel, i: number, e: Eingabe): boolean {
 function umschalten(s: Spiel, i: number, e: Eingabe, entfernen: boolean): Spiel {
   switch (e.modus) {
     case 'ziffer': return setzeZiffer(s, i, entfernen ? 0 : e.wert);
-    case 'kandidat': return { ...s, kandidaten: s.kandidaten.with(i, s.kandidaten[i] ^ (1 << e.wert)) };
-    case 'mittig': return { ...s, mittig: s.mittig.with(i, s.mittig[i] ^ (1 << e.wert)) };
+    case 'kandidat':
+    case 'mittig': {
+      const gruppe = e.modus === 'kandidat' ? 'kandidaten' : 'mittig';
+      // Ein neu notierter Kandidat ist nicht mehr ausgeschlossen (REQ-0014).
+      const ausgeschlossen = entfernen ? s.ausgeschlossen : s.ausgeschlossen.with(i, s.ausgeschlossen[i] & ~(1 << e.wert));
+      return { ...s, ausgeschlossen, [gruppe]: s[gruppe].with(i, s[gruppe][i] ^ (1 << e.wert)) };
+    }
     case 'farbe': {
       const f = s.farben[i];
       // Eine dritte Farbe ersetzt die älteste.
@@ -133,20 +140,20 @@ export function leeren(spiel: Spiel, zellen: number[]): Spiel {
   }), spiel));
 }
 
-/** Ersetzt die Kandidaten aller leeren Zellen durch die nach den Regeln möglichen; mittige bleiben (REQ-0013). */
+/** Ersetzt die Kandidaten aller leeren Zellen durch die nach den Regeln möglichen und hebt die Ausschlüsse auf; mittige bleiben (REQ-0013). */
 export function ermitteln(spiel: Spiel): Spiel {
   const neu = spiel.werte.map((_, i) => moeglich(spiel.werte, i).reduce((m, d) => m | (1 << d), 0));
-  return neu.every((m, i) => m === spiel.kandidaten[i]) ? spiel : bereinigt({ ...spiel, kandidaten: neu });
+  return neu.every((m, i) => m === spiel.kandidaten[i]) ? spiel : bereinigt({ ...spiel, kandidaten: neu, ausgeschlossen: leer() });
 }
 
 export type Reset = 'kandidaten' | 'kandidaten-und-ziffern' | 'farben';
 
 /** Löscht auf dem ganzen Spielfeld; vorgegebene Ziffern bleiben (REQ-0024). */
 export function zuruecksetzen(spiel: Spiel, was: Reset): Spiel {
-  const { farben, kandidatenfarben, kandidaten, mittig, werte } = neuesSpiel(spiel.vorgaben);
+  const { farben, kandidatenfarben, kandidaten, mittig, ausgeschlossen, werte } = neuesSpiel(spiel.vorgaben);
   const neu: Spiel = was === 'farben'
     ? { ...spiel, farben, kandidatenfarben }
-    : { ...spiel, kandidaten, mittig, kandidatenfarben, werte: was === 'kandidaten' ? spiel.werte : werte };
+    : { ...spiel, kandidaten, mittig, ausgeschlossen, kandidatenfarben, werte: was === 'kandidaten' ? spiel.werte : werte };
   return JSON.stringify(neu) === JSON.stringify(spiel) ? spiel : neu;
 }
 

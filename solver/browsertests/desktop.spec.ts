@@ -220,6 +220,68 @@ test.describe('Hilfe, Hervorhebung und Zurücksetzen', () => {
   });
 });
 
+test.describe('Lösungshilfe', () => {
+  const weiter = '#naechster-schritt', text = '#hilfetext';
+  // Erster Schritt: Die 4 liegt in Block 4 auf A5 und B5 fest und entfällt in E5.
+  const POINTING_PAIR = '9625374817149682353584217691738.69.2..62.317882.71.3.6681372594..718.62323.6..817';
+
+  test.beforeEach(async ({ page }) => {
+    await starte(page);
+    if (!await page.locator('#kurzschrift').isVisible()) await page.locator('#import-export .klappe').click();
+    await page.locator('#kurzschrift').fill(POINTING_PAIR);
+    await page.locator('#importieren').click();
+  });
+
+  test('führt in Stufen zum Schritt, ohne Notizen zu ergänzen', async ({ page }) => {
+    await page.locator(weiter).click();
+    await expect(page.locator(text)).toHaveText('Strategie: Pointing Pair');
+    await expect(page.locator('.zelle.hilfe')).toHaveCount(0);
+    await page.locator(weiter).click();
+    await expect(page.locator(text)).toContainText('Suche in Block 4');
+    await expect(page.locator('.zelle.hilfe')).toHaveCount(9);
+    await page.locator(weiter).click();
+    await expect(page.locator('.hilfskandidaten .muster')).toHaveText(['4', '4']);
+    await expect(zelle(page, 'E5').locator('.entfernt')).toHaveText('4');
+    await page.getByRole('button', { name: 'Kandidaten entfernen' }).click();
+    await expect(page.locator(text)).toHaveText('Pointing Pair: Ausgeschlossen: 4 in E5.');
+    await expect(page.locator('.raster')).toHaveCount(0);
+    // Der nächste Schritt baut darauf auf, auch nach dem Neuladen.
+    await page.reload();
+    for (let n = 0; n < 3; n++) await page.locator(weiter).click();
+    await expect(page.locator('.zelle.hilfe').first()).toBeVisible();
+    await expect(page.locator(text)).not.toContainText('Die 4 kann in Block 4 nur in A5 und B5 stehen');
+  });
+
+  test('entfernt einen notierten Kandidaten und lässt sich rückgängig machen', async ({ page }) => {
+    await page.keyboard.press('a');
+    await expect(zelle(page, 'E5')).toHaveText('459');
+    for (let n = 0; n < 4; n++) await page.keyboard.press('h');
+    await expect(zelle(page, 'E5')).toHaveText('59');
+    await page.keyboard.press('Control+z');
+    await expect(zelle(page, 'E5')).toHaveText('459');
+    await expect(page.locator(text)).toBeHidden();
+  });
+
+  test('meldet eine falsche Ziffer und schließt mit Esc', async ({ page }) => {
+    // A5 ist 4 oder 5; eine 9 lässt schon die Spalte nicht zu.
+    await zelle(page, 'A5').click();
+    await page.keyboard.press('9');
+    await page.keyboard.press('h');
+    await expect(page.locator(text)).toHaveText('Die Ziffer in A5 ist falsch.');
+    await expect(page.locator('.zelle.falsch')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(text)).toBeHidden();
+    await expect(page.locator('.zelle.falsch')).toHaveCount(0);
+  });
+
+  test('öffnet mit H den zugeklappten Bereich', async ({ page }) => {
+    await page.locator('#hilfe .klappe').click();
+    await expect(page.locator(weiter)).toBeHidden();
+    await page.keyboard.press('h');
+    await expect(page.locator(text)).toBeVisible();
+  });
+});
+
 test.describe('Spiele', () => {
   test.beforeEach(({ page }) => starte(page));
 

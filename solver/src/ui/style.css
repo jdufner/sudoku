@@ -8,6 +8,7 @@
   --gleich: #c7d2fe;    /* gleiche Ziffern */
   --auswahl: #2563eb;
   --konflikt: #dc2626;
+  --hilfe: #7e22ce;     /* Lösungshilfe */
   --groesse: 480px;
   /* 9 Farben: hell für Zellen, kräftig für Kandidaten, damit sie sich auch von einer gleichfarbigen Zelle abheben. */
   --hell-1: #fde68a; --hell-2: #bbf7d0; --hell-3: #bfdbfe; --hell-4: #fbcfe8; --hell-5: #fdba74; --hell-6: #ddd6fe; --hell-7: #a5f3fc; --hell-8: #fca5a5; --hell-9: #cbd5e1;
@@ -96,6 +97,16 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .ecke { text-align: right; }
 .mitte { flex: 1; display: grid; place-items: center; text-align: center; color: #b45309; }
 
+/* Lösungshilfe (REQ-0014): Kandidaten der Hilfe in eigener Farbe, damit sie nicht wie Notizen aussehen. */
+.zelle.hilfe { background-color: #f3e8ff; }
+.zelle.falsch { box-shadow: inset 0 0 0 4px var(--konflikt); }
+.hilfskandidaten { color: var(--hilfe); }
+.hilfskandidaten .muster, .hilfskandidaten .entfernt { place-self: stretch; display: grid; place-items: center; border-radius: 2px; font-weight: 700; }
+.hilfskandidaten .muster { background: var(--hilfe); color: #fff; }
+.hilfskandidaten .entfernt { background: #fff; color: var(--konflikt); box-shadow: 0 0 0 1.5px var(--konflikt); }
+.hilfetext { margin: 4px 0; padding: 8px 10px; border-left: 3px solid var(--hilfe); background: #faf5ff; font-size: 14px; }
+.hilfetext:empty { display: none; }
+
 .eingabe { display: flex; flex-direction: column; gap: 10px; width: var(--groesse); }
 .eingabe h2 { margin: 0; }
 .tastenfeld { display: flex; gap: 12px; }
@@ -108,7 +119,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .ziffernblock button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
 .ziffernblock button.palette[aria-pressed=true] { background: var(--taste); color: inherit; box-shadow: 0 0 0 3px var(--auswahl); }
 .ziffernblock button.blinkt { background: #1e3a8a; color: #fff; border-color: #1e3a8a; transition: none; }
-.ziffernblock button:disabled, .kontrolle button:disabled { opacity: .35; cursor: default; }
+.ziffernblock button:disabled, .kontrolle button:disabled, .knoepfe button:disabled { opacity: .35; cursor: default; }
 .kontrolle { display: flex; flex-direction: column; gap: 6px; }
 .kontrolle button { min-height: 48px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
 .kontrolle button[aria-pressed=true] { background: #1e3a8a; color: #fff; }

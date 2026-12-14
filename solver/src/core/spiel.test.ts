@@ -181,3 +181,21 @@ describe('Zurücksetzen', () => {
     for (const was of ['kandidaten', 'kandidaten-und-ziffern', 'farben'] as const) expect(zuruecksetzen(spiel, was)).toBe(spiel);
   });
 });
+
+describe('Ausschlüsse der Hilfe', () => {
+  const mit: Spiel = { ...spiel, ausgeschlossen: spiel.ausgeschlossen.with(1, (1 << 5) | (1 << 6)) };
+
+  it('entfallen, wenn der Kandidat neu notiert wird', () => {
+    for (const modus of ['kandidat', 'mittig'] as const) {
+      const s = ein(mit, 1, modus, 5);
+      expect(notiert(s.ausgeschlossen, 1)).toEqual([6]);
+      expect(notiert(ein(s, 1, modus, 5).ausgeschlossen, 1)).toEqual([6]); // Entfernen schließt nichts aus
+    }
+  });
+  it('entfallen beim Ermitteln und beim Löschen der Kandidaten, nicht bei den Farben', () => {
+    expect(ermitteln(mit).ausgeschlossen).toEqual(spiel.ausgeschlossen);
+    expect(zuruecksetzen(mit, 'kandidaten')).toEqual(spiel);
+    expect(zuruecksetzen(mit, 'kandidaten-und-ziffern')).toEqual(spiel);
+    expect(zuruecksetzen(mit, 'farben')).toBe(mit);
+  });
+});

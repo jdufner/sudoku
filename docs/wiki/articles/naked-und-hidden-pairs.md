@@ -39,7 +39,7 @@ Beispiele aus den Testfällen:
 |---|---|---|
 | 1 | „Naked Pair“ bzw. „Hidden Pair“ | keine |
 | 2a | Naked: „Suche in Zeile 9.“ Hidden: „Suche in Block 3.“ | das Haus |
-| 2b | Naked: „D9 und I9 enthalten nur 6 und 8. Beide Ziffern entfallen im Rest von Zeile 9.“ Hidden: „2 und 3 können in Block 3 nur in I2 und H3 stehen. Alle anderen Kandidaten dort entfallen.“ | zusätzlich die zwei Zellen, die Kandidaten des Paars und die zu entfernenden Kandidaten, unterscheidbar |
+| 2b | Naked: „D9 und I9 enthalten nur 6 und 8. Diese Ziffern entfallen im Rest von Zeile 9.“ Hidden: „2 und 3 können in Block 3 nur in I2 und H3 stehen. Alle anderen Kandidaten dort entfallen.“ | zusätzlich die zwei Zellen, die Kandidaten des Paars und die zu entfernenden Kandidaten, unterscheidbar |
 | 3 | Kandidaten entfernen | die geänderten Zellen |
 
 ## Testfälle

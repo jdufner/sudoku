@@ -4,6 +4,7 @@ import {
   type Eingabe, type Modus, type Partie, type Reset,
 } from '../core/spiel';
 import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
+import { anwenden } from '../core/hilfe';
 import { GRADE, importiere, raetselAus, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { $, el, knopf } from './dom';
 import {
@@ -15,6 +16,7 @@ import {
   type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
 } from './einstellungen';
 import { baueFeld, zeichneFeld } from './feld';
+import { beginnen, hilfeansicht, hilfetext, knopftext, type Hilfezustand } from './hilfe';
 import { alleSpiele, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
 import { Timer } from './timer';
@@ -36,6 +38,8 @@ let monat: Monatsdatei = {};
 /** Offene Detailansicht unter „Spiele“. */
 let detail: Liste | null = null;
 let zustand: Eingabezustand = neueEingabe();
+/** Angezeigte Lösungshilfe; jeder Zug schließt sie. */
+let hilfe: Hilfezustand | null = null;
 let einstellungen: Einstellungen = leseEinstellungen();
 /** Solange gezogen wird: ob die berührten Zellen hinzukommen oder entfallen. */
 let ziehtHinzu: boolean | null = null;
@@ -62,6 +66,8 @@ function aufbauen() {
   $('loeschen').addEventListener('click', loeschen);
   $('mehrfach').addEventListener('click', () => setzeZustand({ ...zustand, mehrfach: !zustand.mehrfach }));
   $('ermitteln').addEventListener('click', kandidatenErmitteln);
+  $('naechster-schritt').addEventListener('click', hilfeWeiter);
+  $('hilfe-schliessen').addEventListener('click', hilfeSchliessen);
   $('resets').append(...(Object.keys(RESETS) as Reset[]).map(was =>
     knopf('', () => uebernehmen(ziehen(partie, zuruecksetzen(partie.spiel, was))), RESETS[was])));
   for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) $('hervorhebungen').append(schalter(h));
@@ -144,6 +150,7 @@ function sichereZeit() {
 function setzeSpiel(r: Raetsel) {
   const g = gespeichert(r);
   raetsel = r;
+  hilfe = null;
   partie = { spiel: g?.spiel ?? neuesSpiel(r.vorgaben), verlauf: [] };
   timer.sekunden = g?.zeit ?? 0;
   zustand = { ...neueEingabe(), modus: zustand.modus, mehrfach: zustand.mehrfach };
@@ -171,6 +178,7 @@ function importieren() {
   $('importmeldung').textContent = 'fehler' in ergebnis ? ergebnis.fehler : '';
   if ('fehler' in ergebnis) return;
   kurzschrift().value = '';
+  kurzschrift().blur(); // Tasten gelten wieder für das Spielfeld.
   oeffneSpiel(ergebnis);
   // Anders als ein Tagesrätsel ist ein importiertes sonst nirgends vorhanden, deshalb gleich speichern (REQ-0006).
   if (gespeichert(ergebnis)) return;
@@ -275,11 +283,39 @@ const loeschen = () => uebernehmen(ziehen(partie, leeren(partie.spiel, zustand.m
 const kandidatenErmitteln = () => uebernehmen(ziehen(partie, ermitteln(partie.spiel)));
 const zurueck = () => uebernehmen(rueckgaengig(partie));
 
+/** Beginnt die Lösungshilfe, zeigt ihre nächste Stufe oder führt nach der letzten den Schritt aus. */
+function hilfeWeiter() {
+  if (!raetsel || geloest(partie.spiel.werte)) return;
+  if (hilfe?.hilfe.art !== 'schritt' || hilfe.stufe === 'fertig') {
+    hilfe = beginnen(partie.spiel);
+  } else if (hilfe.stufe === 'muster') {
+    const ausgefuehrt = hilfe.hilfe;
+    uebernehmen(ziehen(partie, anwenden(ausgefuehrt.spiel, ausgefuehrt.schritt)));
+    hilfe = { hilfe: ausgefuehrt, stufe: 'fertig' };
+  } else {
+    hilfe = { ...hilfe, stufe: hilfe.stufe === 'name' ? 'ort' : 'muster' };
+  }
+  zeichnen();
+}
+
+function hilfeSchliessen() {
+  hilfe = null;
+  zeichnen();
+}
+
+/** Taste H: wie der Knopf, vorher wird der Bereich „Hilfe“ sichtbar. */
+function hilfePerTaste() {
+  if (document.body.dataset.reiter !== 'hilfe' && HANDY.matches) oeffneReiter('hilfe');
+  if (einstellungen.zugeklappt.includes('hilfe')) aendereEinstellungen({ zugeklappt: einstellungen.zugeklappt.filter(id => id !== 'hilfe') });
+  hilfeWeiter();
+}
+
 function uebernehmen(neu: Partie) {
   if (!raetsel || neu === partie) return;
   const vorher = gespeichert(raetsel) ? geloest(partie.spiel.werte) : null;
   ticken();
   partie = neu;
+  hilfe = null;
   zustand = nachZug(zustand, neu.spiel.werte);
   sichern(raetsel);
   if (vorher !== geloest(neu.spiel.werte)) zeichneSpiele(); // neu begonnen, gelöst oder wieder offen
@@ -340,7 +376,10 @@ function taste(e: KeyboardEvent) {
   } else if (e.key === 'Delete' || e.key === 'Backspace' || e.key === '0') {
     loeschen();
   } else if (e.key === 'Escape') {
+    hilfe = null;
     setzeZustand(verworfen(zustand));
+  } else if (key === 'h') {
+    hilfePerTaste();
   } else if (key === 'a') {
     kandidatenErmitteln();
   } else if (neuerModus) {
@@ -381,7 +420,12 @@ function zeichneZiffernblock() {
 function zeichnen() {
   const { spiel } = partie;
   const { darstellung, reihenfolge, hervorhebung, zugeklappt } = einstellungen;
-  zeichneFeld(zellen, { spiel, markiert: zustand.markiert, ziffer: hervorgehobeneZiffer(zustand, spiel.werte), darstellung, hervorhebung });
+  zeichneFeld(zellen, { spiel, markiert: zustand.markiert, ziffer: hervorgehobeneZiffer(zustand, spiel.werte), darstellung, hervorhebung,
+    hilfe: hilfe && hilfeansicht(hilfe) });
+  $('hilfetext').textContent = hilfe ? hilfetext(hilfe) : '';
+  $('naechster-schritt').textContent = knopftext(hilfe);
+  ($('naechster-schritt') as HTMLButtonElement).disabled = !raetsel || geloest(spiel.werte);
+  $('hilfe-schliessen').hidden = !hilfe;
   zeichneZiffernblock();
   ($('rueckgaengig') as HTMLButtonElement).disabled = partie.verlauf.length === 0;
   $('mehrfach').setAttribute('aria-pressed', String(zustand.mehrfach));

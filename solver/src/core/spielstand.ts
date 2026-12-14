@@ -20,6 +20,8 @@ interface Spielstand {
   ziffern: string;
   kandidaten: Notizen;
   mittig: Notizen;
+  /** Fehlt in Ständen von vor der Lösungshilfe. */
+  ausgeschlossen?: Notizen;
   farben: number[][];
   kandidatenfarben: Record<number, number>;
   /** Spielzeit in ganzen Sekunden (REQ-0004). */
@@ -54,6 +56,7 @@ export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, datum: D
     ziffern: format(spiel.werte),
     kandidaten: spiel.kandidaten,
     mittig: spiel.mittig,
+    ausgeschlossen: spiel.ausgeschlossen,
     farben: spiel.farben,
     kandidatenfarben: spiel.kandidatenfarben,
     zeit: Math.floor(zeit),
@@ -73,15 +76,16 @@ export function laden(json: string): Gespeichert | null {
     const werte = parse(stand.ziffern);
     if (vorgaben.some((d, i) => d !== 0 && d !== werte[i])) return null;
     if (!istNotizen(stand.kandidaten) || !istNotizen(stand.mittig)) return null;
-    // Ältere Stände haben weder Farben noch Zeit.
-    const { farben, kandidatenfarben } = { ...neuesSpiel(vorgaben), ...stand };
+    // Ältere Stände haben weder Farben noch Zeit oder Ausschlüsse.
+    const { farben, kandidatenfarben, ausgeschlossen } = { ...neuesSpiel(vorgaben), ...stand };
     const zeit = stand.zeit ?? 0;
+    if (!istNotizen(ausgeschlossen)) return null;
     if (!istFarben(farben) || !Object.values(kandidatenfarben).every(istFarbe)) return null;
     if (!Number.isFinite(zeit) || zeit < 0 || Number.isNaN(Date.parse(stand.datum))) return null;
     const raetsel = raetselVon(stand, vorgaben);
     return raetsel && {
       raetsel,
-      spiel: { vorgaben, werte, kandidaten: stand.kandidaten, mittig: stand.mittig, farben, kandidatenfarben },
+      spiel: { vorgaben, werte, kandidaten: stand.kandidaten, mittig: stand.mittig, ausgeschlossen, farben, kandidatenfarben },
       zeit,
       status: geloest(werte) ? 'geloest' : 'begonnen',
       datum: stand.datum,

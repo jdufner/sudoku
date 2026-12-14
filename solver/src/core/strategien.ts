@@ -1,4 +1,4 @@
-import { eingeben, notiert, type Notizen, type Spiel } from './spiel';
+import { notiert, type Notizen, type Spiel } from './spiel';
 import { HAEUSER, hausname, ZELLEN, zellname } from './spielfeld';
 
 /** Was eine Strategie vom Spiel sieht: gesetzte Ziffern und Kandidaten, die schon reduziert sein können. */
@@ -137,11 +137,4 @@ export function naechsterSchritt(stand: Stand): Schritt | null {
     if (schritt) return schritt;
   }
   return null;
-}
-
-/** Führt den Schritt aus; eine gesetzte Ziffer entfällt auch als Kandidat der Nachbarn (OPL-0036). */
-export function anwenden(spiel: Spiel, { gesetzt, entfernt }: Schritt): Spiel {
-  const zelle = (w: Wert) => ALLE_ZELLEN.filter(i => zellname(i) === w.zelle);
-  const mitZiffern = gesetzt.reduce((s, w) => eingeben(s, zelle(w), { modus: 'ziffer', wert: w.ziffer }, false), spiel);
-  return entfernt.reduce((s, w) => eingeben(s, zelle(w), { modus: 'kandidat', wert: w.ziffer }, true), mitZiffern);
 }

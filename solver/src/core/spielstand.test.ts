@@ -14,11 +14,12 @@ const mit = (felder: object) => JSON.stringify({ ...JSON.parse(json()), ...felde
 const ein = (s: Spiel, i: number, modus: Exclude<Modus, 'kandidatenfarbe'>, wert: number) => eingeben(s, [i], { modus, wert });
 
 describe('Spielstand', () => {
-  it('stellt Ziffern, beide Kandidatengruppen und Farben wieder her', () => {
+  it('stellt Ziffern, beide Kandidatengruppen, Ausschlüsse und Farben wieder her', () => {
     let s = ein(neuesSpiel(vorgaben), 0, 'ziffer', 3);
     s = ein(ein(s, 80, 'kandidat', 9), 80, 'mittig', 4);
     s = ein(ein(s, 0, 'farbe', 9), 0, 'farbe', 1);
     s = eingeben(s, [80], { modus: 'kandidatenfarbe', wert: 4, farbe: 7 });
+    s = { ...s, ausgeschlossen: s.ausgeschlossen.with(80, 1 << 5) };
     expect(laden(json(s))!.spiel).toEqual(s);
   });
   it('hält Rätsel, Zeit, Datum und Status fest', () => {
@@ -33,8 +34,8 @@ describe('Spielstand', () => {
     expect(kennung(r)).toBe(`import.${format(vorgaben)}`);
     expect(kennung(tages)).toBe('2026-12-01.leicht');
   });
-  it('liest ältere Stände ohne Farben und Zeit', () => {
-    const { farben: _, kandidatenfarben: __, zeit: ___, ...alt } = JSON.parse(json());
+  it('liest ältere Stände ohne Farben, Ausschlüsse und Zeit', () => {
+    const { farben: _, kandidatenfarben: __, zeit: ___, ausgeschlossen: ____, ...alt } = JSON.parse(json());
     expect(laden(JSON.stringify(alt))).toMatchObject({ spiel: neuesSpiel(vorgaben), zeit: 0 });
   });
   it('hält die Version fest und liest Stände von vor der Einführung', () => {
@@ -45,7 +46,7 @@ describe('Spielstand', () => {
     for (const version of [2, 0, 1.5, '1', null]) expect(laden(mit({ version }))).toBeNull();
   });
   it('verwirft Unlesbares', () => {
-    for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),
+    for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ ausgeschlossen: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),
       mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' })]) {
       expect(laden(kaputt)).toBeNull();
     }

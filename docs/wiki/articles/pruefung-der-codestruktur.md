@@ -20,7 +20,7 @@ Prüfung vom 2026-12-14 (Stand Commit `6540d14`): Ist die Struktur nachvollziehb
 | 2 | Browsertests für die Hauptabläufe | umgesetzt 2026-12-14 |
 | 3 | `main.ts` aufteilen, ohne das Verhalten zu ändern | umgesetzt 2026-12-14 |
 | 4 | Versionsnummer im Spielstand, unlesbare Stände melden ([OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md)) | umgesetzt 2026-12-14 |
-| 5 | Lösungsstrategien als eine Datei je Strategie mit geordneter Liste und gemeinsamen `testdaten/` ([REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md)) | offen |
+| 5 | Lösungsstrategien als eine Datei je Strategie mit geordneter Liste und gemeinsamen `testdaten/` ([REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md)) | 2026-12-14 für Nr. 1–5 umgesetzt: geordnete Liste und `testdaten/`, aber alle in einer Datei, da sie sich Funktionen teilen |
 
 ## Struktur
 

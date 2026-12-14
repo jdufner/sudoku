@@ -40,3 +40,14 @@ test('öffnet ein Tagesrätsel aus der Detailansicht und wechselt zur Eingabe', 
   await expect(page.locator('#raetsel')).toHaveText('Tagesrätsel 1.12.2026 · Schwierig');
   await expect(page.getByRole('grid')).toBeVisible();
 });
+
+test('zeigt die Lösungshilfe unter dem Spielfeld und schließt sie beim Setzen', async ({ page }) => {
+  await page.locator(reiter('Hilfe')).tap();
+  for (let n = 0; n < 3; n++) await page.locator('#naechster-schritt').tap();
+  await expect(page.locator('#hilfetext')).toBeVisible();
+  await expect(page.locator('.zelle.hilfe').first()).toBeVisible();
+  await page.locator('#naechster-schritt').tap();
+  await page.locator(reiter('Eingabe')).tap();
+  await page.getByRole('button', { name: 'Rückgängig' }).tap();
+  await expect(page.locator('.zelle.hilfe')).toHaveCount(0);
+});

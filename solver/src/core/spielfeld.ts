@@ -23,6 +23,9 @@ export const zellname = (i: number) => 'ABCDEFGHI'[spalte(i)] + (zeile(i) + 1);
 
 const alle = [...Array(ZELLEN).keys()];
 
+/** Stelle der Zelle mit dieser Bezeichnung; Umkehrung von zellname. */
+export const zellindex = (name: string) => alle.findIndex(i => zellname(i) === name);
+
 /** Die 27 Häuser: Zeilen 1–9, Spalten A–I, Blöcke 1–9. */
 export const HAEUSER: number[][] = [
   ...[...Array(9).keys()].map(n => alle.filter(i => zeile(i) === n)),
@@ -33,6 +36,9 @@ export const HAEUSER: number[][] = [
 /** Bezeichnung eines Hauses nach seiner Stelle in HAEUSER, z. B. "Zeile 4", "Spalte C" oder "Block 1". */
 export const hausname = (h: number) =>
   h < 9 ? `Zeile ${h + 1}` : h < 18 ? `Spalte ${'ABCDEFGHI'[h - 9]}` : `Block ${h - 17}`;
+
+/** Zellen des Hauses mit dieser Bezeichnung; Umkehrung von hausname. */
+export const hauszellen = (name: string) => HAEUSER.find((_, h) => hausname(h) === name)!;
 
 /** Je Zelle die 20 Zellen, die mit ihr ein Haus teilen. */
 export const NACHBARN: number[][] = alle.map(i =>

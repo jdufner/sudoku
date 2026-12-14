@@ -2,6 +2,7 @@ import { kandidatSchluessel, notiert, type Spiel } from '../core/spiel';
 import { block, gesperrt, konflikte, NACHBARN, ZELLEN, zellname } from '../core/spielfeld';
 import { el } from './dom';
 import type { Darstellung, Hervorhebung } from './einstellungen';
+import type { Hilfeansicht } from './hilfe';
 
 const GRAUE_BLOECKE = new Set([1, 3, 5, 7]); // D1:F3, A4:C6, G4:I6, D7:F9
 
@@ -13,6 +14,8 @@ export interface Feldansicht {
   ziffer: number;
   darstellung: Darstellung;
   hervorhebung: Record<Hervorhebung, boolean>;
+  /** Hervorhebungen der Lösungshilfe; sie ersetzen die übrigen. */
+  hilfe: Hilfeansicht | null;
 }
 
 /** Legt die 81 Zellen im Spielfeld an. */
@@ -27,13 +30,14 @@ export function baueFeld(feld: HTMLElement): HTMLElement[] {
   return zellen;
 }
 
-export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, ziffer, darstellung, hervorhebung }: Feldansicht) {
+export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, ziffer: gewaehlt, darstellung, hervorhebung, hilfe }: Feldansicht) {
+  const ziffer = hilfe ? 0 : gewaehlt;
   const { werte, vorgaben, farben } = spiel;
   const fehler = konflikte(werte);
-  const nachbarn = new Set(hervorhebung.haus ? NACHBARN[markiert.at(-1)!] : []);
+  const nachbarn = new Set(hervorhebung.haus && !hilfe ? NACHBARN[markiert.at(-1)!] : []);
   const inKandidaten = hervorhebung.gleiche && hervorhebung.kandidaten ? ziffer : 0;
   zellen.forEach((z, i) => {
-    z.innerHTML = zellinhalt(spiel, i, darstellung, inKandidaten);
+    z.innerHTML = hilfe?.kandidaten && hilfe.zellen.has(i) && !werte[i] ? hilfsinhalt(hilfe, i) : zellinhalt(spiel, i, darstellung, inKandidaten);
     z.style.setProperty('--zellfarbe', zellfarbe(farben[i]));
     z.classList.toggle('haus', nachbarn.has(i));
     z.classList.toggle('gleich', hervorhebung.gleiche && ziffer !== 0 && werte[i] === ziffer);
@@ -42,8 +46,19 @@ export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, ziffer, da
     z.classList.toggle('spieler', vorgaben[i] === 0 && werte[i] !== 0);
     z.classList.toggle('konflikt', fehler.has(i));
     z.classList.toggle('auswahl', markiert.includes(i));
+    z.classList.toggle('hilfe', hilfe !== null && !hilfe.fehler && hilfe.zellen.has(i));
+    z.classList.toggle('falsch', hilfe !== null && hilfe.fehler && hilfe.zellen.has(i));
     z.classList.toggle('gesperrt', hervorhebung.gesperrt && ziffer !== 0 && gesperrt(werte, i, ziffer));
   });
+}
+
+/** Platz der Ziffer im 3x3-Raster. */
+const rasterlage = (d: number) => `grid-area:${Math.ceil(d / 3)}/${(d - 1) % 3 + 1};`;
+
+/** Kandidaten der Hilfe, immer im 3x3-Raster; Muster und zu entfernende sind gekennzeichnet. */
+function hilfsinhalt({ kandidaten, muster, entfernt }: Hilfeansicht, i: number): string {
+  const klasse = (d: number) => (muster.has(kandidatSchluessel(i, d)) ? 'muster' : entfernt.has(kandidatSchluessel(i, d)) ? 'entfernt' : '');
+  return `<div class="raster hilfskandidaten">${notiert(kandidaten!, i).map(d => `<span class="${klasse(d)}" style="${rasterlage(d)}">${d}</span>`).join('')}</div>`;
 }
 
 /** Inhalt der Zelle; hervor ist die Ziffer, die auch in den Kandidaten hervorgehoben wird (0 = keine). */
@@ -56,7 +71,7 @@ function zellinhalt({ werte, kandidaten, mittig, kandidatenfarben }: Spiel, i: n
   };
   const k = notiert(kandidaten, i);
   if (darstellung === 'raster') {
-    return k.length ? `<div class="raster">${k.map(d => ziffer(d, `grid-area:${Math.ceil(d / 3)}/${(d - 1) % 3 + 1};`)).join('')}</div>` : '';
+    return k.length ? `<div class="raster">${k.map(d => ziffer(d, rasterlage(d))).join('')}</div>` : '';
   }
   const m = notiert(mittig, i);
   return k.length || m.length ? `<div class="gruppen"><div class="ecke">${k.map(d => ziffer(d)).join('')}</div><div class="mitte"><div>${m.map(d => ziffer(d)).join('')}</div></div></div>` : '';
