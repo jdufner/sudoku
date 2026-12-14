@@ -18,6 +18,7 @@ Das Spiel misst die Zeit, die der Spieler für ein Rätsel benötigt.
 - Die Spielzeit wird mit dem Spielstand gespeichert
 - Auf dem Handy pausiert der Timer, solange die Reiter „Ansicht“ oder „Spiele“ offen sind; die Pause wird angezeigt
 - Auf Desktop und Handy steht der Timer auch, solange das Spiel nicht zu sehen ist (z. B. anderer Browser-Tab, gesperrtes Handy)
+- Ein Ruhezustand des Geräts zählt nicht zur Spielzeit
 
 ## Siehe auch
 
@@ -25,6 +26,7 @@ Das Spiel misst die Zeit, die der Spieler für ein Rätsel benötigt.
 - [REQ-0026 Aufbau der Spieloberfläche](req-0026-aufbau-der-spieloberflaeche.md)
 - [OPL-0014](../../ingest/3_processed/opl/opl-0014-pause-bei-ansicht-und-spiele.md) Pause bei Ansicht und Spiele
 - [OPL-0040](../../ingest/3_processed/opl/opl-0040-timer-bei-verdecktem-spiel.md) Timer bei verdecktem Spiel
+- [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
 
 ## Quellen
 

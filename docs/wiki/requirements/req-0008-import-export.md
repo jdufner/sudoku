@@ -15,6 +15,7 @@ Rätsel können in der Kurzschreibweise importiert und exportiert werden.
 ## Akzeptanzkriterien
 
 - Import einer Zeichenkette mit 81 Zeichen, leere Zellen als `.` oder `0`; Enter im Textfeld startet den Import, Umschalt+Enter fügt einen Umbruch ein
+- Leerzeichen und Zeilenumbrüche werden beim Import ignoriert
 - Export verwendet `.` für leere Zellen und enthält nur die Vorgaben, nicht die vom Spieler gesetzten Ziffern
 - Der Export zeigt das Rätsel im Textfeld und kopiert es in die Zwischenablage, auch ohne HTTPS; verweigert der Browser das, bleibt es im Textfeld markiert
 - Ungültige Eingaben werden abgewiesen: falsches Format, Regelkonflikte der Vorgaben, unlösbare oder mehrdeutige Rätsel
@@ -31,6 +32,7 @@ Rätsel können in der Kurzschreibweise importiert und exportiert werden.
 - [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
 - [OPL-0044](../../ingest/3_processed/opl/opl-0044-suchgrenze-beim-import.md) Suchgrenze beim Import
 - [Prüfung der Codestruktur des solver](../articles/pruefung-der-codestruktur.md)
+- [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
 
 ## Quellen
 

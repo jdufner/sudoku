@@ -20,6 +20,8 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 - Ein Tipp auf einen Schwierigkeitsgrad startet bzw. öffnet das Rätsel
 - „‹ Titel“ (Handy) bzw. „‹ Kurze Liste“ (Desktop) führt zurück zur Liste
 - Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste Tagesrätsel bis heute, sonst das zuletzt gespielte Spiel
+- Fehlen die Rätsel des aktuellen Monats, gelten die letzten vorhandenen der 11 Monate davor
+- Werden keine Rätsel gefunden und ist kein Spiel geöffnet, verweist eine Meldung unter dem Spielfeld auf den Import ([REQ-0008](req-0008-import-export.md))
 
 ## Siehe auch
 
@@ -30,6 +32,7 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 - [OPL-0015](../../ingest/3_processed/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
 - [OPL-0042](../../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md) Detailansicht auf dem Desktop
 - [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
+- [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
 
 ## Quellen
 

@@ -182,3 +182,14 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0049 (nur die Grundmuster), OPL-0050 (Zellen in der Reihenfolge ihrer Aufgaben, Feld `farben`)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) und die betroffenen Strategie-Artikel (Verweise)
+
+## [2026-12-14] opl | Abgleich der Implementierung mit den Anforderungen
+
+- Ohne offenen Punkt behoben: Lösungshilfe und Import überschrieben unlesbare Spielstände schon vor dem ersten Zug ([REQ-0006](requirements/req-0006-spielstand-speichern.md))
+- Offene Punkte: OPL-0052 (Verhalten des solver ohne Anforderung), OPL-0053 (Lösung in den Rätsel-Daten)
+
+## [2026-12-14] opl | Verhalten ohne Anforderung und Lösung in den Rätsel-Daten
+
+- Geklärt: OPL-0052 (bestehendes Verhalten gilt), OPL-0053 (Monatsdatei ohne Lösung; ändert OPL-0020)
+- Geändert: [REQ-0004](requirements/req-0004-timer.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)
+- Verschoben: OPL-0052 und OPL-0053 nach `3_processed/opl`

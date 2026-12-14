@@ -4,10 +4,9 @@ import { konflikte, parse, zellname, type Spielfeld } from './spielfeld';
 export const GRADE = ['leicht', 'schwierig', 'teuflisch', 'extrem', 'letzter-ausweg'] as const;
 export type Grad = (typeof GRADE)[number];
 
-/** Ein Eintrag der Monatsdatei, Rätsel und Lösung in Kurzschreibweise. */
+/** Ein Eintrag der Monatsdatei, das Rätsel in Kurzschreibweise. */
 export interface RaetselEintrag {
   raetsel: string;
-  loesung: string;
 }
 
 /** Monatsdatei raetsel/JJJJ-MM.json: je Tag (JJJJ-MM-TT) und Grad ein Rätsel. */

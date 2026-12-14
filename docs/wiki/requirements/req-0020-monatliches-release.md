@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0020: Monatliches Release mit Tagesrätseln
@@ -17,7 +17,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 - Ein Release je Monat
 - Je Tag Rätsel in jedem Schwierigkeitsgrad
 - Der `generator` erzeugt die Rätsel des Releases, der `solver` liefert sie aus
-- Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) und Lösung
+- Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad dem Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) (Feld `raetsel`), ohne Lösung; der `solver` berechnet sie selbst
 - Die Datei wird mit dem Release der App ausgeliefert; bis zum `generator` dient eine Beispieldatei
 
 ## Siehe auch
@@ -27,6 +27,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 - [REQ-0027 Tagesrätsel auswählen](req-0027-tagesraetsel-auswaehlen.md)
 - [OPL-0004](../../ingest/3_processed/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten (geklärt)
 - [OPL-0020](../../ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md) Format und Auslieferung der Rätsel-Daten
+- [OPL-0053](../../ingest/3_processed/opl/opl-0053-loesung-in-den-raetsel-daten.md) Lösung in den Rätsel-Daten (ändert OPL-0020)
 
 ## Quellen
 

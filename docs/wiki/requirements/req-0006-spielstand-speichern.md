@@ -20,6 +20,7 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 - Stände ohne Version gelten als Version 1; nach einer Änderung des Formats bleiben ältere Stände lesbar
 - Ein unlesbarer Stand und der Stand eines ersetzten Tagesrätsels werden nicht beim Ansehen überschrieben, sondern erst mit dem ersten Zug im neuen Spiel
 - Importierte Rätsel erscheinen gekennzeichnet unter „Bisherige Spiele“ ([REQ-0007](req-0007-bisherige-spiele.md))
+- Kann der Browser nicht speichern, nennt das eine Meldung unter dem Spielfeld
 
 ## Siehe auch
 
@@ -29,6 +30,7 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 - [OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md) Version des Spielstands und unlesbare Stände
 - [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
 - [OPL-0051](../../ingest/3_processed/opl/opl-0051-mit-hilfe-geloest.md) Mit Hilfe gelöste Rätsel
+- [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
 
 ## Quellen
 

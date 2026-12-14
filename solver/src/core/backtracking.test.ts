@@ -7,7 +7,7 @@ import beispiel from '../../public/raetsel/2026-12.json';
 describe('Backtracking', () => {
   it('löst das Beispielrätsel', () => {
     const r = raetselAus(beispiel as Monatsdatei, '2026-12-01', 'leicht')!;
-    expect(loesungen(r.vorgaben, 2)).toEqual([parse(beispiel['2026-12-01'].leicht.loesung)]);
+    expect(loesungen(r.vorgaben, 2)).toEqual([parse('358967421741352689629184375173546892492873516586219743264795138915438267837621954')]);
   });
   it('liefert eine vollständige, konfliktfreie Lösung, die die Vorgaben enthält', () => {
     const r = raetselAus(beispiel as Monatsdatei, '2026-12-01', 'leicht')!;

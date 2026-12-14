@@ -461,7 +461,7 @@ test.describe('Spiele', () => {
     await zelle(page, 'B1').click();
     await page.keyboard.press('5');
     const alt = await stand();
-    const neu = { '2026-12-13': { leicht: { raetsel: RAETSEL.replace('3', '.'), loesung: '' } } };
+    const neu = { '2026-12-13': { leicht: { raetsel: RAETSEL.replace('3', '.') } } };
     await page.route('**/raetsel/2026-12.json', r => r.fulfill({ json: neu }));
     await page.reload();
     await page.locator('#tagesraetsel .mehr').click();
