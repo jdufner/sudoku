@@ -13,7 +13,23 @@ cargo test                               # Tests
 
 ### monat
 
-Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes und ein schwieriges Rätsel.
+Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes und ein schwieriges Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
+
+```json
+{
+  "2027-01-01": {
+    "schwierig": {
+      "raetsel": "..3.1..6....9.....5.1....79.1.28..9...........7..31.5.96....4.2.....3....5..4.9..",
+      "strategien": {
+        "Singles": 57,
+        "X-Wing": 1
+      }
+    }
+  }
+}
+```
+
+(Beispiel gekürzt.)
 
 | Option | Wirkung |
 |---|---|

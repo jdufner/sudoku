@@ -1,11 +1,12 @@
-//! Monatsdatei raetsel/JJJJ-MM.json: je Tag und Grad ein Rätsel in Kurzschreibweise (REQ-0020).
+//! Monatsdatei raetsel/JJJJ-MM.json: je Tag und Grad ein Rätsel in Kurzschreibweise mit den nötigen Strategien (REQ-0020).
 use std::{fmt, str::FromStr};
 
 use serde_json::{Map, Value, json};
 
 use crate::erzeugung::{Muster, erzeuge};
-use crate::grad::Grad;
-use crate::spielfeld::format;
+use crate::grad::{Grad, bewerte};
+use crate::spielfeld::{Spielfeld, format};
+use crate::strategien::strategiename;
 use crate::zufall::Zufall;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -50,16 +51,24 @@ pub fn monatsdatei(monat: Monat, muster: Muster, zufall: &mut Zufall) -> Value {
     for tag in 1..=monat.tage() {
         let raetsel: Map<String, Value> = Grad::ALLE
             .iter()
-            .map(|&grad| (grad.name().into(), json!({ "raetsel": format(&erzeuge(grad, muster, zufall)) })))
+            .map(|&grad| (grad.name().into(), eintrag(&erzeuge(grad, muster, zufall))))
             .collect();
         tage.insert(format!("{monat}-{tag:02}"), raetsel.into());
     }
     tage.into()
 }
 
+/// Das Rätsel und die Anzahl der Schritte je Strategie, die zu seiner Lösung nötig sind.
+fn eintrag(raetsel: &Spielfeld) -> Value {
+    let strategien: Map<String, Value> =
+        bewerte(raetsel).anwendungen.iter().map(|(&nr, &anzahl)| (strategiename(nr).into(), anzahl.into())).collect();
+    json!({ "raetsel": format(raetsel), "strategien": strategien })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::spielfeld::parse;
 
     #[test]
     fn liest_nur_gueltige_monate() {
@@ -73,6 +82,19 @@ mod tests {
     fn kennt_die_laenge_der_monate() {
         let tage = |m: &str| m.parse::<Monat>().unwrap().tage();
         assert_eq!([tage("2027-01"), tage("2027-02"), tage("2028-02"), tage("2100-02"), tage("2027-04")], [31, 28, 29, 28, 30]);
+    }
+
+    #[test]
+    fn nennt_die_strategien_in_der_reihenfolge_der_uebersicht() {
+        let raetsel = "..3.1..6....9.....5.1....79.1.28..9...........7..31.5.96....4.2.....3....5..4.9..";
+        let erwartet = json!({
+            "raetsel": raetsel,
+            "strategien": {
+                "Singles": 57, "Naked Pairs + Hidden Pairs": 2, "Pointing Pairs": 5, "X-Wing": 1, "Chute Remote Pairs": 1, "W-Wing": 1,
+            },
+        });
+        // Als Text verglichen, damit auch die Reihenfolge zählt.
+        assert_eq!(eintrag(&parse(raetsel).unwrap()).to_string(), erwartet.to_string());
     }
 
     #[test]

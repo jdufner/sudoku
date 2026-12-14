@@ -214,3 +214,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Anforderung des Menschen: Der `generator` bestimmt den Grad eines Rätsels und nennt die Anzahl der Schritte je Strategie; der Aufruf ist dazu in die Befehle `monat` und `grad` geteilt
 - Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-14] query | Lösungsstrategien in der Monatsdatei
+
+- Anforderung des Menschen: Die Monatsdatei nennt je Rätsel die nötigen Strategien mit Anzahl (Feld `strategien`); ergänzt insoweit OPL-0053
+- Geändert: [REQ-0020](requirements/req-0020-monatliches-release.md)
