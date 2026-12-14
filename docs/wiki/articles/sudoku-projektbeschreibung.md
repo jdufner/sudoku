@@ -3,7 +3,7 @@ titel: Sudoku-Projektbeschreibung
 typ: quelle
 tags: [projekt, anforderungen]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-14
 ---
 
 # Sudoku-Projektbeschreibung
@@ -44,4 +44,5 @@ Projektbeschreibung des Sudoku-Projekts: Ziel, Spielregeln, Spielfeld, Im-/Expor
 ## Abgeleitete Seiten
 
 - [Spielregeln](spielregeln.md), [Spielfeld](spielfeld.md), [Haus](haus.md), [Kandidat](kandidat.md), [Kurzschreibweise](kurzschreibweise.md), [Schwierigkeitsgrade](schwierigkeitsgrade.md), [Lösungsstrategien](loesungsstrategien.md)
+- [Singles](singles.md), [Naked Pairs und Hidden Pairs](naked-und-hidden-pairs.md), [Pointing Pairs](pointing-pairs.md), [Box/Line Reduction](box-line-reduction.md), [Naked Triples und Hidden Triples](naked-und-hidden-triples.md)
 - [EPIC-01 Spielen](../requirements/epics/epic-01-spielen.md), [EPIC-02 Hilfsmittel](../requirements/epics/epic-02-hilfsmittel.md), [EPIC-03 Lösungsstrategien](../requirements/epics/epic-03-loesungsstrategien.md), [EPIC-04 Rätselgenerierung](../requirements/epics/epic-04-raetselgenerierung.md) mit REQ-0001 bis REQ-0020

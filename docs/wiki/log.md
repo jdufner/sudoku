@@ -136,3 +136,22 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0045 (Versionsnummer, Hinweis auf unlesbare Stände, Überschreiben erst mit dem ersten Zug), direkt in `3_processed/opl` angelegt
 - Geändert: [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [Prüfung der Codestruktur des solver](articles/pruefung-der-codestruktur.md)
+
+## [2026-12-14] ingest | Artikel zu den leichten Strategien (Nr. 1–5)
+
+- Ohne neue Rohquelle; Definitionen mit den verlinkten Seiten von SudokuWiki abgeglichen, Testfälle selbst erzeugt
+- Neu: [Singles](articles/singles.md), [Naked Pairs und Hidden Pairs](articles/naked-und-hidden-pairs.md), [Pointing Pairs](articles/pointing-pairs.md), [Box/Line Reduction](articles/box-line-reduction.md), [Naked Triples und Hidden Triples](articles/naked-und-hidden-triples.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md) (Aufbau der Strategie-Artikel), [Haus](articles/haus.md), [Sudoku-Projektbeschreibung](articles/sudoku-projektbeschreibung.md), [Index](index.md)
+- Offene Punkte: OPL-0046 (Suchreihenfolge innerhalb einer Strategie), OPL-0047 (JSON-Felder eines Lösungsschritts)
+
+## [2026-12-14] opl | JSON-Felder eines Lösungsschritts und Schnittstelle der Strategien
+
+- Geklärt: OPL-0047 (deutsche Feldnamen mit `variante`; einheitliche Schnittstelle: Stand hinein, ein Schritt oder keiner heraus)
+- Geändert: [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) (Schnittstelle, Ablauf, JSON-Felder), [Lösungsstrategien](articles/loesungsstrategien.md)
+- Verschoben: OPL-0047 nach `3_processed/opl`
+
+## [2026-12-14] opl | Suchreihenfolge innerhalb einer Strategie
+
+- Geklärt: OPL-0046 (Naked vor Hidden, Zifferngruppen aufsteigend)
+- Geändert: [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Singles](articles/singles.md), [Naked Pairs und Hidden Pairs](articles/naked-und-hidden-pairs.md), [Naked Triples und Hidden Triples](articles/naked-und-hidden-triples.md)
+- Verschoben: OPL-0046 nach `3_processed/opl`

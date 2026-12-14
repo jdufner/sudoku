@@ -5,7 +5,7 @@ epic: EPIC-03
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0016: Gleiche Strategien in solver und generator
@@ -17,13 +17,50 @@ solver (TypeScript) und generator (Rust) implementieren dieselben Lösungsstrate
 - Für dasselbe Rätsel liefern beide Implementierungen dieselben Lösungsschritte
 - Ein Lösungsschritt ist als JSON beschrieben: Strategie (Nr. der Übersicht), gesetzte Werte (Zelle, Ziffer), entfernte Kandidaten (Zelle, Ziffer), beteiligte Häuser und Zellen
 - Feste Suchreihenfolge: Strategien in der Reihenfolge der Übersicht; innerhalb einer Strategie Ziffern 1–9, Häuser in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9; der erste Fund ist der Schritt und umfasst alle Eliminierungen dieses Musters
+- Hat eine Strategie die Varianten Naked und Hidden, kommt Naked zuerst; Zifferngruppen werden aufsteigend durchsucht (1/2, 1/3, …), Naked Singles nach Ziffer und dann zeilenweise nach Zelle
 - Gemeinsame Testfälle (Ausgangsstand und erwarteter Schritt) liegen in `testdaten/` und werden von beiden Test-Suites gelesen
+- Testfälle und Lösungsschritte verwenden die unten beschriebenen JSON-Felder
+- Alle Strategien haben dieselbe Schnittstelle und werden im unten beschriebenen Ablauf angewendet
+
+## Schnittstelle der Strategien
+
+- **Eingabe:** der Stand, also alle gesetzten Ziffern und die Kandidaten jeder Zelle. Kandidaten können schon entfernt sein und werden deshalb nicht neu aus den Ziffern ermittelt.
+- **Ausgabe:** ein Schritt oder keiner, wenn die Strategie nichts findet.
+- Ein Schritt beschreibt genau ein Muster und setzt eine Ziffer oder entfernt mindestens einen Kandidaten.
+- Strategien ändern den Stand nicht. Das übernimmt eine gemeinsame Funktion, die einen Schritt anwendet; beim Setzen einer Ziffer entfernt sie diese auch aus den Kandidaten aller Zellen im selben Haus.
+- Strategien setzen einen fehlerfreien Stand voraus. Falsche Ziffern und fehlende richtige Kandidaten werden vorher geprüft ([REQ-0014](req-0014-schrittweise-hilfe.md)).
+
+## Ablauf
+
+1. Die Strategien in der Reihenfolge der Übersicht aufrufen, bis eine einen Schritt liefert.
+2. Den Schritt anwenden.
+3. Wieder bei der ersten Strategie beginnen, bis das Rätsel gelöst ist oder keine Strategie einen Schritt liefert.
+
+Da Singles an erster Stelle stehen, wird nach jedem Schritt zuerst geprüft, ob eine Ziffer gesetzt werden kann. Die Lösungshilfe ruft jeweils nur einen Schritt ab; der `generator` durchläuft den ganzen Ablauf und bestimmt daraus den [Schwierigkeitsgrad](../articles/schwierigkeitsgrade.md).
+
+## JSON-Felder
+
+| Feld | Inhalt |
+|---|---|
+| `ausgangsstand.ziffern` | Spielfeld in [Kurzschreibweise](../articles/kurzschreibweise.md) |
+| `ausgangsstand.kandidaten` | optional, z. B. `{ "A1": [1, 2] }`; fehlt das Feld, gelten die Kandidaten nach den Spielregeln |
+| `schritt.strategie` | Nummer der [Übersicht](../articles/loesungsstrategien.md) |
+| `schritt.variante` | `naked` oder `hidden`; entfällt bei Strategien ohne Varianten |
+| `schritt.haeuser` | beteiligte Häuser, z. B. `Zeile 4`, `Spalte C`, `Block 1`. Bei Nr. 3 und 4 zuerst das Haus, in dem die Ziffer festliegt, dann das der Eliminierung. Bei Naked Pairs und Triples alle gemeinsamen Häuser der Zellen. Leer bei Naked Singles |
+| `schritt.zellen` | Zellen des Musters, zeilenweise sortiert |
+| `schritt.ziffern` | Ziffern des Musters, aufsteigend |
+| `schritt.gesetzt` | gesetzte Werte als Liste von `{ "zelle": "B4", "ziffer": 5 }` |
+| `schritt.entfernt` | entfernte Kandidaten im selben Format, sortiert nach Zelle (zeilenweise), dann Ziffer |
+
+Kandidaten, die durch eine gesetzte Ziffer entfallen, stehen nicht in `entfernt`.
 
 ## Siehe auch
 
 - [EPIC-03 Lösungsstrategien](epics/epic-03-loesungsstrategien.md)
 - [Lösungsstrategien](../articles/loesungsstrategien.md)
 - [OPL-0017](../../ingest/3_processed/opl/opl-0017-format-eines-loesungsschritts.md) Format und Reihenfolge eines Lösungsschritts
+- [OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md) Suchreihenfolge innerhalb einer Strategie
+- [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md) JSON-Felder eines Lösungsschritts
 
 ## Quellen
 

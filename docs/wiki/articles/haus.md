@@ -3,7 +3,7 @@ titel: Haus
 typ: begriff
 tags: [grundlagen]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-14
 ---
 
 # Haus
@@ -18,6 +18,8 @@ Türme und Etagen sind keine Häuser.
 
 - [Spielfeld](spielfeld.md)
 - [Spielregeln](spielregeln.md)
+- [Pointing Pairs](pointing-pairs.md)
+- [Box/Line Reduction](box-line-reduction.md)
 
 ## Quellen
 

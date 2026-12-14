@@ -17,6 +17,11 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 ## Strategien
 
 - [Lösungsstrategien](articles/loesungsstrategien.md) — Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit.
+- [Singles](articles/singles.md) — Eine Zelle hat nur noch einen Kandidaten, oder eine Ziffer hat in einem Haus nur noch einen Platz.
+- [Naked Pairs und Hidden Pairs](articles/naked-und-hidden-pairs.md) — Zwei Ziffern belegen gemeinsam zwei Zellen eines Hauses.
+- [Pointing Pairs](articles/pointing-pairs.md) — Eine Ziffer liegt in einem Block auf einer Linie fest und entfällt auf dem Rest der Linie.
+- [Box/Line Reduction](articles/box-line-reduction.md) — Eine Ziffer liegt auf einer Linie in einem Block fest und entfällt im Rest des Blocks.
+- [Naked Triples und Hidden Triples](articles/naked-und-hidden-triples.md) — Drei Ziffern belegen gemeinsam drei Zellen eines Hauses.
 
 ## Analysen
 

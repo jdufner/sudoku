@@ -3,22 +3,22 @@ titel: Lösungsstrategien
 typ: strategie
 tags: [strategie, uebersicht]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-14
 ---
 
 # Lösungsstrategien
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Einzelne Strategien haben noch keine eigene Seite. Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten Strategien (Nr. 1–5) haben eine eigene Seite, die übrigen noch nicht. Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
-| 1 | Singles | Leicht | [Getting_Started](https://www.sudokuwiki.org/Getting_Started) |
-| 2 | Naked Pairs + Hidden Pairs | Leicht | [Naked_Candidates#NP](https://www.sudokuwiki.org/Naked_Candidates#NP) / [Hidden_Candidates](https://www.sudokuwiki.org/Hidden_Candidates) |
-| 3 | Pointing Pairs | Leicht | [Intersection_Removal](https://www.sudokuwiki.org/Intersection_Removal) |
-| 4 | Box/Line Reduction | Leicht | [Intersection_Removal#LBR](https://www.sudokuwiki.org/Intersection_Removal#LBR) |
-| 5 | Naked Triples + Hidden Triples | Leicht | [Naked_Candidates#NT](https://www.sudokuwiki.org/Naked_Candidates#NT) / [Hidden_Candidates#HT](https://www.sudokuwiki.org/Hidden_Candidates#HT) |
+| 1 | [Singles](singles.md) | Leicht | [Getting_Started](https://www.sudokuwiki.org/Getting_Started) |
+| 2 | [Naked Pairs + Hidden Pairs](naked-und-hidden-pairs.md) | Leicht | [Naked_Candidates#NP](https://www.sudokuwiki.org/Naked_Candidates#NP) / [Hidden_Candidates](https://www.sudokuwiki.org/Hidden_Candidates) |
+| 3 | [Pointing Pairs](pointing-pairs.md) | Leicht | [Intersection_Removal](https://www.sudokuwiki.org/Intersection_Removal) |
+| 4 | [Box/Line Reduction](box-line-reduction.md) | Leicht | [Intersection_Removal#LBR](https://www.sudokuwiki.org/Intersection_Removal#LBR) |
+| 5 | [Naked Triples + Hidden Triples](naked-und-hidden-triples.md) | Leicht | [Naked_Candidates#NT](https://www.sudokuwiki.org/Naked_Candidates#NT) / [Hidden_Candidates#HT](https://www.sudokuwiki.org/Hidden_Candidates#HT) |
 | 6 | BUG+1 | Schwierig | [BUG](https://www.sudokuwiki.org/BUG) |
 | 7 | X-Wing | Schwierig | [X_Wing_Strategy](https://www.sudokuwiki.org/X_Wing_Strategy) |
 | 8 | Unique Rectangles 1 | Schwierig | [Unique_Rectangles](https://www.sudokuwiki.org/Unique_Rectangles) |
@@ -58,6 +58,15 @@ Einzelne Strategien haben noch keine eigene Seite. Vor ihrer Umsetzung erhält j
 | 42 | Bowman's Bingo | Letzter Ausweg | [Bowmans_Bingo](https://www.sudokuwiki.org/Bowmans_Bingo) |
 
 Die Links zu Nr. 2, 14 und 41 weichen von der Quelle ab. Dort verwiesen sie auf falsche Seiten oder Anker; korrigiert gemäß [OPL-0003](../../ingest/3_processed/opl/opl-0003-links-in-strategieliste.md).
+
+## Aufbau der Strategie-Artikel
+
+Jeder Artikel beschreibt Muster, Begründung, Eliminierung (bei Singles: Wirkung), Suchreihenfolge, Lösungshilfe und Testfälle. Für alle gilt:
+
+- **Schritt:** Ein Muster ist nur dann ein Schritt, wenn es eine Ziffer setzt oder mindestens einen Kandidaten entfernt. Ein Schritt umfasst alle Eliminierungen des gefundenen Musters.
+- **Suchreihenfolge:** Es gilt die erste Strategie der Übersicht, die einen Schritt findet. Häuser werden in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9 durchsucht; die Blöcke sind zeilenweise nummeriert (Block 1 = A1:C3, Block 2 = D1:F3, …, Block 9 = G7:I9). Hat eine Strategie die Varianten Naked und Hidden, werden zuerst alle Naked-Muster gesucht ([OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md)). Grundlage ist [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md).
+- **Lösungshilfe:** Stufen gemäß [REQ-0014](../requirements/req-0014-schrittweise-hilfe.md); die zweite ist geteilt: 2a nennt den Ort, 2b das vollständige Muster.
+- **Testfälle:** Ausgangsstand (Ziffern in [Kurzschreibweise](kurzschreibweise.md)) und erwarteter Schritt; Schnittstelle, Ablauf und JSON-Felder stehen in [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), festgelegt in [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md). Der Schritt ist der erste, der nach der Suchreihenfolge gefunden wird. Alle Rätsel sind eindeutig lösbar.
 
 ## Siehe auch
 
