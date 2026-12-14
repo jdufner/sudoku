@@ -2,7 +2,6 @@ import { laden, type Gespeichert } from '../core/spielstand';
 
 // Präfix „sudoku.“, weil sich auf GitHub Pages alle Seiten eines Kontos den Speicher teilen.
 const SPIEL = 'sudoku.spiel.';
-export const EINSTELLUNGEN = 'sudoku.einstellungen';
 export const spielSchluessel = (kennung: string) => SPIEL + kennung;
 
 /** Ob das letzte Schreiben gescheitert ist, z. B. weil der Speicher gesperrt oder voll ist. */

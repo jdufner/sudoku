@@ -20,7 +20,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 
 ## Analysen
 
-- (keine)
+- [Prüfung der Codestruktur des solver](articles/pruefung-der-codestruktur.md) — Struktur, Blastradius, Konfigurierbarkeit und Wartbarkeit des `solver` mit Stand der Empfehlungen.
 
 ## Quellen
 

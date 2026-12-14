@@ -29,6 +29,7 @@ Rätsel können in der Kurzschreibweise importiert und exportiert werden.
 - [OPL-0038](../../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md) Tagesrätsel auf dem Desktop, Export und gelöste Spiele
 - [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
 - [OPL-0044](../../ingest/3_processed/opl/opl-0044-suchgrenze-beim-import.md) Suchgrenze beim Import
+- [Prüfung der Codestruktur des solver](../articles/pruefung-der-codestruktur.md)
 
 ## Quellen
 

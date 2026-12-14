@@ -121,6 +121,12 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geändert: [REQ-0004](requirements/req-0004-timer.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md), [REQ-0029](requirements/req-0029-kandidaten-einfaerben.md)
 - Verschoben: OPL-0040 bis OPL-0043 nach `3_processed/opl`
 
+## [2026-12-14] query | Prüfung der Codestruktur des solver
+
+- Frage: Ist die Struktur nachvollziehbar, konfigurierbar und wartungsfreundlich?
+- Neu: [Prüfung der Codestruktur des solver](articles/pruefung-der-codestruktur.md)
+- Geändert: [REQ-0017](requirements/req-0017-strategien-ausserhalb-browser-testbar.md) (Querverweis), [Index](index.md)
+
 ## [2026-12-14] opl | Suchgrenze beim Import
 
 - Geklärt: OPL-0044 (Abbruch nach 200.000 Suchschritten mit eigener Meldung), direkt in `3_processed/opl` angelegt

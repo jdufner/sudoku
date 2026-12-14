@@ -5,7 +5,7 @@ epic: EPIC-03
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0017: Strategien außerhalb des Browsers testbar
@@ -23,6 +23,7 @@ Die TypeScript-Implementierung der Lösungsstrategien ist ohne Browser testbar.
 
 - [EPIC-03 Lösungsstrategien](epics/epic-03-loesungsstrategien.md)
 - [OPL-0016](../../ingest/3_processed/opl/opl-0016-technologie-des-solver.md) Technologie und Projektstruktur des solver
+- [Prüfung der Codestruktur des solver](../articles/pruefung-der-codestruktur.md)
 
 ## Quellen
 

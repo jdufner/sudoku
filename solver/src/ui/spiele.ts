@@ -1,5 +1,6 @@
 import { GRADE, raetselAus, type Grad, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { formatZeit, fuellgrad, kennung, type Gespeichert } from '../core/spielstand';
+import { $, el, knopf } from './dom';
 
 /** Höchstens so viele Einträge zeigen die Listen; der Rest steht in der Detailansicht (OPL-0015). */
 const KURZ = 5;
@@ -76,7 +77,7 @@ function zeichneBisherige({ spiele, detail, zeigeDetail, oeffne }: Spieleansicht
 /** Inhalt und Titel einer Liste; auf dem Handy wechselt der Titel zur Detailansicht und zurück, auf dem Desktop ein Knopf darunter. */
 function rahmen(id: Liste, titel: string, anzahl: number, detail: Liste | null, zeigeDetail: (l: Liste | null) => void, eintraege: HTMLElement[]) {
   const offen = detail === id;
-  const bereich = document.getElementById(id)!;
+  const bereich = $(id);
   const wechsel = () => zeigeDetail(offen ? null : id);
   const mehr = offen ? '‹ Kurze Liste' : `Alle ${anzahl} anzeigen ›`;
   bereich.classList.toggle('detail', offen);
@@ -86,18 +87,4 @@ function rahmen(id: Liste, titel: string, anzahl: number, detail: Liste | null, 
   bereich.querySelector('h2 .nur-handy')!.replaceChildren(anzahl
     ? knopf('', wechsel, offen ? `‹ ${titel}` : bereich.dataset.titel!, ...(offen ? [] : [el('small', '', `alle ${anzahl} ›`)]))
     : bereich.dataset.titel!);
-}
-
-function el(name: string, klasse: string, ...kinder: (Node | string)[]): HTMLElement {
-  const e = document.createElement(name);
-  e.className = klasse;
-  e.append(...kinder);
-  return e;
-}
-
-function knopf(klasse: string, klick: () => void, ...kinder: (Node | string)[]): HTMLButtonElement {
-  const b = el('button', klasse, ...kinder) as HTMLButtonElement;
-  b.type = 'button';
-  b.addEventListener('click', klick);
-  return b;
 }
