@@ -3,7 +3,7 @@ id: REQ-0027
 titel: Tagesrätsel auswählen
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [handy-prototyp]
 aktualisiert: 2026-12-14
 ---

@@ -3,7 +3,7 @@ id: REQ-0006
 titel: Spielstand speichern
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
 aktualisiert: 2026-12-14
 ---

@@ -54,32 +54,32 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 
 ## Anforderungen
 
-- [REQ-0001 Spielbar auf Desktop und Handy](requirements/req-0001-desktop-und-handy.md) — EPIC-01, solver, entwurf
-- [REQ-0002 Werbefreiheit](requirements/req-0002-werbefrei.md) — EPIC-01, solver, entwurf
+- [REQ-0001 Spielbar auf Desktop und Handy](requirements/req-0001-desktop-und-handy.md) — EPIC-01, solver, umgesetzt
+- [REQ-0002 Werbefreiheit](requirements/req-0002-werbefrei.md) — EPIC-01, solver, umgesetzt
 - [REQ-0003 Offline-Fähigkeit](requirements/req-0003-offline-faehigkeit.md) — EPIC-01, solver, entwurf
-- [REQ-0004 Timer](requirements/req-0004-timer.md) — EPIC-01, solver, entwurf
-- [REQ-0005 Rückgängig](requirements/req-0005-rueckgaengig.md) — EPIC-01, solver, entwurf
-- [REQ-0006 Spielstand speichern](requirements/req-0006-spielstand-speichern.md) — EPIC-01, solver, entwurf
-- [REQ-0007 Bisherige Spiele](requirements/req-0007-bisherige-spiele.md) — EPIC-01, solver, entwurf
-- [REQ-0008 Import und Export](requirements/req-0008-import-export.md) — EPIC-01, solver, entwurf
-- [REQ-0009 Gleiche Ziffern hervorheben](requirements/req-0009-gleiche-ziffern-hervorheben.md) — EPIC-02, solver, entwurf
-- [REQ-0010 Gesperrte Bereiche hervorheben](requirements/req-0010-gesperrte-bereiche-hervorheben.md) — EPIC-02, solver, entwurf
-- [REQ-0011 Kandidaten anzeigen](requirements/req-0011-kandidaten-anzeigen.md) — EPIC-02, solver, entwurf
-- [REQ-0012 Zellen einfärben](requirements/req-0012-zellen-einfaerben.md) — EPIC-02, solver, entwurf
-- [REQ-0013 Kandidaten automatisch ermitteln](requirements/req-0013-kandidaten-automatisch-ermitteln.md) — EPIC-02, solver, entwurf
-- [REQ-0014 Schrittweise Lösungshilfe](requirements/req-0014-schrittweise-hilfe.md) — EPIC-02, solver, entwurf
+- [REQ-0004 Timer](requirements/req-0004-timer.md) — EPIC-01, solver, umgesetzt
+- [REQ-0005 Rückgängig](requirements/req-0005-rueckgaengig.md) — EPIC-01, solver, umgesetzt
+- [REQ-0006 Spielstand speichern](requirements/req-0006-spielstand-speichern.md) — EPIC-01, solver, umgesetzt
+- [REQ-0007 Bisherige Spiele](requirements/req-0007-bisherige-spiele.md) — EPIC-01, solver, umgesetzt
+- [REQ-0008 Import und Export](requirements/req-0008-import-export.md) — EPIC-01, solver, umgesetzt
+- [REQ-0009 Gleiche Ziffern hervorheben](requirements/req-0009-gleiche-ziffern-hervorheben.md) — EPIC-02, solver, umgesetzt
+- [REQ-0010 Gesperrte Bereiche hervorheben](requirements/req-0010-gesperrte-bereiche-hervorheben.md) — EPIC-02, solver, umgesetzt
+- [REQ-0011 Kandidaten anzeigen](requirements/req-0011-kandidaten-anzeigen.md) — EPIC-02, solver, umgesetzt
+- [REQ-0012 Zellen einfärben](requirements/req-0012-zellen-einfaerben.md) — EPIC-02, solver, umgesetzt
+- [REQ-0013 Kandidaten automatisch ermitteln](requirements/req-0013-kandidaten-automatisch-ermitteln.md) — EPIC-02, solver, umgesetzt
+- [REQ-0014 Schrittweise Lösungshilfe](requirements/req-0014-schrittweise-hilfe.md) — EPIC-02, solver, umgesetzt
 - [REQ-0015 Lösungsstrategien implementieren](requirements/req-0015-loesungsstrategien-implementieren.md) — EPIC-03, beide, entwurf
 - [REQ-0016 Gleiche Strategien in solver und generator](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) — EPIC-03, beide, entwurf
-- [REQ-0017 Strategien außerhalb des Browsers testbar](requirements/req-0017-strategien-ausserhalb-browser-testbar.md) — EPIC-03, solver, entwurf
+- [REQ-0017 Strategien außerhalb des Browsers testbar](requirements/req-0017-strategien-ausserhalb-browser-testbar.md) — EPIC-03, solver, umgesetzt
 - [REQ-0018 Rätselgenerierung in Rust](requirements/req-0018-generierung-in-rust.md) — EPIC-04, generator, entwurf
 - [REQ-0019 Rätsel in Schwierigkeitsgraden](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md) — EPIC-04, generator, entwurf
 - [REQ-0020 Monatliches Release mit Tagesrätseln](requirements/req-0020-monatliches-release.md) — EPIC-04, beide, entwurf
-- [REQ-0021 Auswahl hervorheben](requirements/req-0021-auswahl-hervorheben.md) — EPIC-02, solver, entwurf
-- [REQ-0022 Eingabereihenfolge wählen](requirements/req-0022-eingabereihenfolge-waehlen.md) — EPIC-01, solver, entwurf
-- [REQ-0023 Mehrere Zellen markieren](requirements/req-0023-mehrere-zellen-markieren.md) — EPIC-01, solver, entwurf
-- [REQ-0024 Zurücksetzen](requirements/req-0024-zuruecksetzen.md) — EPIC-01, solver, entwurf
-- [REQ-0025 Zellen leeren](requirements/req-0025-zellen-leeren.md) — EPIC-01, solver, entwurf
-- [REQ-0026 Aufbau der Spieloberfläche](requirements/req-0026-aufbau-der-spieloberflaeche.md) — EPIC-01, solver, entwurf
-- [REQ-0027 Tagesrätsel auswählen](requirements/req-0027-tagesraetsel-auswaehlen.md) — EPIC-01, solver, entwurf
-- [REQ-0028 Vollständige Ziffern deaktivieren](requirements/req-0028-vollstaendige-ziffern-deaktivieren.md) — EPIC-02, solver, entwurf
-- [REQ-0029 Kandidaten einfärben](requirements/req-0029-kandidaten-einfaerben.md) — EPIC-02, solver, entwurf
+- [REQ-0021 Auswahl hervorheben](requirements/req-0021-auswahl-hervorheben.md) — EPIC-02, solver, umgesetzt
+- [REQ-0022 Eingabereihenfolge wählen](requirements/req-0022-eingabereihenfolge-waehlen.md) — EPIC-01, solver, umgesetzt
+- [REQ-0023 Mehrere Zellen markieren](requirements/req-0023-mehrere-zellen-markieren.md) — EPIC-01, solver, umgesetzt
+- [REQ-0024 Zurücksetzen](requirements/req-0024-zuruecksetzen.md) — EPIC-01, solver, umgesetzt
+- [REQ-0025 Zellen leeren](requirements/req-0025-zellen-leeren.md) — EPIC-01, solver, umgesetzt
+- [REQ-0026 Aufbau der Spieloberfläche](requirements/req-0026-aufbau-der-spieloberflaeche.md) — EPIC-01, solver, umgesetzt
+- [REQ-0027 Tagesrätsel auswählen](requirements/req-0027-tagesraetsel-auswaehlen.md) — EPIC-01, solver, umgesetzt
+- [REQ-0028 Vollständige Ziffern deaktivieren](requirements/req-0028-vollstaendige-ziffern-deaktivieren.md) — EPIC-02, solver, umgesetzt
+- [REQ-0029 Kandidaten einfärben](requirements/req-0029-kandidaten-einfaerben.md) — EPIC-02, solver, umgesetzt

@@ -3,9 +3,9 @@ id: REQ-0001
 titel: Spielbar auf Desktop und Handy
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung, gui-prototyp, handy-prototyp]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0001: Spielbar auf Desktop und Handy

@@ -3,7 +3,7 @@ id: REQ-0014
 titel: Schrittweise Lösungshilfe
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
 aktualisiert: 2026-12-14
 ---

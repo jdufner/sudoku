@@ -3,7 +3,7 @@ id: REQ-0004
 titel: Timer
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung, handy-prototyp]
 aktualisiert: 2026-12-14
 ---

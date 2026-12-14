@@ -3,7 +3,7 @@ id: REQ-0026
 titel: Aufbau der Spieloberfläche
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [gui-prototyp, handy-prototyp]
 aktualisiert: 2026-12-14
 ---

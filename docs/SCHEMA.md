@@ -130,14 +130,14 @@ id: REQ-0001
 titel: Kandidaten anzeigen
 epic: EPIC-01
 komponente: solver | generator | beide
-status: entwurf | akzeptiert | verworfen
+status: entwurf | akzeptiert | umgesetzt | verworfen
 quellen: [x-wing-tutorial]
 aktualisiert: 2026-12-10
 ---
 ```
 
 Aufbau: Beschreibung, Akzeptanzkriterien als Liste, Links auf zugehörige Artikel und das Epic.
-Neue Anforderungen haben den Status `entwurf`. Nur der Mensch setzt `akzeptiert` oder `verworfen`.
+Neue Anforderungen haben den Status `entwurf`. `umgesetzt` heißt: Alle Akzeptanzkriterien sind erfüllt. Nur der Mensch setzt `akzeptiert`, `umgesetzt` oder `verworfen`; das LLM trägt es auf seine Anweisung ein.
 
 ### Epics
 

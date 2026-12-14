@@ -3,9 +3,9 @@ id: REQ-0025
 titel: Zellen leeren
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [gui-prototyp]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0025: Zellen leeren

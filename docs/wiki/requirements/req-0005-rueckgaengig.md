@@ -3,9 +3,9 @@ id: REQ-0005
 titel: Rückgängig
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0005: Rückgängig

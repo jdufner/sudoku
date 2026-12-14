@@ -3,9 +3,9 @@ id: REQ-0012
 titel: Zellen einfärben
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0012: Zellen einfärben

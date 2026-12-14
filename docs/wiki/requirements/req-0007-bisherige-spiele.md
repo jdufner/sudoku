@@ -3,7 +3,7 @@ id: REQ-0007
 titel: Bisherige Spiele
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung, handy-prototyp]
 aktualisiert: 2026-12-14
 ---

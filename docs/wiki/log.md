@@ -198,3 +198,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Ohne offenen Punkt behoben: Die Stufen „Strategie“ und „Ort“ der Lösungshilfe wurden erst mit dem nächsten Zug gespeichert
 - Geändert: [REQ-0014](requirements/req-0014-schrittweise-hilfe.md)
+
+## [2026-12-14] query | Status „umgesetzt“ für Anforderungen
+
+- Auf Anweisung des Menschen: neuer Status `umgesetzt` in `docs/SCHEMA.md`
+- Geändert: REQ-0001, REQ-0002, REQ-0004 bis REQ-0014, REQ-0017 und REQ-0021 bis REQ-0029 auf `umgesetzt`, [Index](index.md)
+- Weiter `entwurf`: REQ-0003 (Hosting fehlt), REQ-0015 und REQ-0016 (Strategien ab Nr. 17 und `generator` fehlen), REQ-0018 bis REQ-0020 (`generator` fehlt)

@@ -3,9 +3,9 @@ id: REQ-0009
 titel: Gleiche Ziffern hervorheben
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0009: Gleiche Ziffern hervorheben

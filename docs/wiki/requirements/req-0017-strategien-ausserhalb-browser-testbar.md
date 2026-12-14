@@ -3,7 +3,7 @@ id: REQ-0017
 titel: Strategien außerhalb des Browsers testbar
 epic: EPIC-03
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
 aktualisiert: 2026-12-14
 ---

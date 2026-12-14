@@ -3,9 +3,9 @@ id: REQ-0021
 titel: Auswahl hervorheben
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [gui-prototyp]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0021: Auswahl hervorheben

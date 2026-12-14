@@ -3,7 +3,7 @@ id: REQ-0008
 titel: Import und Export
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
 aktualisiert: 2026-12-14
 ---

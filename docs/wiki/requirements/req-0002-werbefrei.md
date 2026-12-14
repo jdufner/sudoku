@@ -3,9 +3,9 @@ id: REQ-0002
 titel: Werbefreiheit
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0002: Werbefreiheit

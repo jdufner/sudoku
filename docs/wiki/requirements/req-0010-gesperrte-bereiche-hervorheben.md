@@ -3,9 +3,9 @@ id: REQ-0010
 titel: Gesperrte Bereiche hervorheben
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-11
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0010: Gesperrte Bereiche hervorheben

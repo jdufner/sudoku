@@ -3,9 +3,9 @@ id: REQ-0028
 titel: Vollständige Ziffern deaktivieren
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: []
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0028: Vollständige Ziffern deaktivieren

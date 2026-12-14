@@ -3,9 +3,9 @@ id: REQ-0023
 titel: Mehrere Zellen markieren
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [gui-prototyp]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0023: Mehrere Zellen markieren
