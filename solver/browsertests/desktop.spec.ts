@@ -1,0 +1,273 @@
+import { expect, test } from '@playwright/test';
+import { loese, markiert, modus, RAETSEL, starte, taste, zelle, ziehe } from './hilfen';
+
+const raetsel = '#raetsel', zeit = '#zeit', meldung = '#meldung', hinweis = '#hinweis';
+
+test.describe('Start', () => {
+  test('öffnet das neueste ungelöste Tagesrätsel bis heute', async ({ page }) => {
+    await starte(page);
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 13.12.2026 · Leicht');
+    await expect(zelle(page, 'A1')).toHaveText('3');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+  });
+
+  test('meldet fehlende Rätsel und nimmt dann keine Eingaben an', async ({ page }) => {
+    await starte(page, null);
+    await expect(page.locator(meldung)).toContainText('Es wurden keine Rätsel gefunden');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+  });
+
+  test('setzt das Spiel nach dem Neuladen mit Zeit und Einstellungen fort', async ({ page }) => {
+    await starte(page);
+    await zelle(page, 'B1').click();
+    await page.clock.runFor(65_000);
+    await taste(page, 5).click();
+    await page.keyboard.press('d');
+    await page.getByRole('button', { name: 'Ziffer → Zelle' }).click();
+    await page.getByLabel('Gleiche Ziffern').uncheck();
+    await page.locator('#hilfe .klappe').click();
+    await page.reload();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    await expect(page.locator(zeit)).toHaveText(/^01:0\d$/);
+    await expect(modus(page, 'Mittig')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Ziffer → Zelle' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('Gleiche Ziffern')).not.toBeChecked();
+    await expect(page.getByLabel('… auch in den Kandidaten')).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Kandidaten ermitteln' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Rückgängig' })).toBeDisabled();
+  });
+});
+
+test.describe('Zelle → Ziffer', () => {
+  test.beforeEach(({ page }) => starte(page));
+
+  test('setzt, entfernt und nimmt zurück', async ({ page }) => {
+    await zelle(page, 'B1').click();
+    await taste(page, 5).click();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    await taste(page, 5).click();
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await page.getByRole('button', { name: 'Rückgängig' }).click();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    await page.keyboard.press('Control+z');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await expect(page.getByRole('button', { name: 'Rückgängig' })).toBeDisabled();
+  });
+
+  test('lässt Vorgaben stehen und zeigt Regelkonflikte', async ({ page }) => {
+    await zelle(page, 'A1').click();
+    await page.keyboard.press('5');
+    await expect(zelle(page, 'A1')).toHaveText('3');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('3');
+    await expect(zelle(page, 'A1')).toHaveClass(/konflikt/);
+    await expect(zelle(page, 'B1')).toHaveClass(/konflikt/);
+  });
+
+  test('markiert durch Ziehen, Strg+Klick und Mehrfachauswahl', async ({ page }) => {
+    await ziehe(page, 'A1', 'D1');
+    expect(await markiert(page)).toEqual(['A1', 'B1', 'C1', 'D1']);
+    await zelle(page, 'B1').click({ modifiers: ['Control'] });
+    expect(await markiert(page)).toEqual(['A1', 'C1', 'D1']);
+    await page.getByRole('button', { name: 'Mehrfachauswahl' }).click();
+    await zelle(page, 'E5').click();
+    expect(await markiert(page)).toEqual(['A1', 'C1', 'D1', 'E5']);
+    await page.keyboard.press('Escape');
+    expect(await markiert(page)).toEqual(['E5']);
+  });
+
+  test('bewegt die Auswahl mit den Pfeiltasten und bleibt auf dem Spielfeld', async ({ page }) => {
+    await zelle(page, 'A1').click();
+    for (const t of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) await page.keyboard.press(t);
+    expect(await markiert(page)).toEqual(['B2']);
+    await page.keyboard.press('Shift+ArrowRight');
+    expect(await markiert(page)).toEqual(['B2', 'C2']);
+    await zelle(page, 'I9').click();
+    for (const t of ['ArrowRight', 'ArrowDown']) await page.keyboard.press(t);
+    expect(await markiert(page)).toEqual(['I9']);
+  });
+
+  test('notiert Kandidaten in mehreren Zellen; eine Ziffer entfernt sie bei den Nachbarn', async ({ page }) => {
+    await ziehe(page, 'B1', 'C1');
+    await page.keyboard.press('Shift+Digit5');
+    await page.keyboard.press('n');
+    await page.keyboard.press('8');
+    await expect(zelle(page, 'B1')).toHaveText('58');
+    await expect(zelle(page, 'C1')).toHaveText('58');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('w');
+    await page.keyboard.press('5');
+    await expect(zelle(page, 'C1')).toHaveText('8');
+    await page.keyboard.press('Delete');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+  });
+
+  test('färbt Zellen mit höchstens zwei Farben', async ({ page }) => {
+    await zelle(page, 'B1').click();
+    await modus(page, 'Farbe').click();
+    for (const d of [1, 2, 3]) await taste(page, d).click();
+    await expect(zelle(page, 'B1')).toHaveAttribute('style', /--hell-2.*--hell-3/);
+    await expect(taste(page, 1)).toHaveAccessibleName('Farbe Gelb');
+  });
+
+  test('färbt einen Kandidaten erst nach Wahl von Kandidat und Farbe', async ({ page }) => {
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('Shift+Digit5');
+    await page.keyboard.press('k');
+    await expect(page.locator(hinweis)).toHaveText('Zellen markieren, dann Kandidat und Farbe wählen.');
+    await page.keyboard.press('8');
+    await expect(page.locator(hinweis)).toHaveText('Kandidat 8 kommt in der Markierung nicht vor.');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('5');
+    await expect(page.locator(hinweis)).toHaveText('Farbe für Kandidat 5 wählen.');
+    await page.keyboard.press('2');
+    await expect(zelle(page, 'B1').locator('.farbig')).toHaveAttribute('style', /--kraeftig-2/);
+    await expect(page.locator(hinweis)).toHaveText('Zellen markieren, dann Kandidat und Farbe wählen.');
+  });
+
+  test('wechselt vom Modus Mittig zu Kandidat, wenn das Raster gewählt wird', async ({ page }) => {
+    await page.keyboard.press('d');
+    await page.keyboard.press('m');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await expect(zelle(page, 'B1').locator('.mitte')).toHaveText('5');
+    await page.keyboard.press('d');
+    await expect(modus(page, 'Kandidat')).toHaveAttribute('aria-pressed', 'true');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await page.keyboard.press('m');
+    await expect(modus(page, 'Kandidat')).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test.describe('Ziffer → Zelle', () => {
+  test.beforeEach(async ({ page }) => {
+    await starte(page);
+    await page.getByRole('button', { name: 'Ziffer → Zelle' }).click();
+  });
+
+  test('setzt beim Überstreichen; das ist ein Schritt für Rückgängig', async ({ page }) => {
+    await taste(page, 5).click();
+    await expect(page.locator(hinweis)).toHaveText('Ziffer 5 ist aktiv: Zellen antippen oder überstreichen.');
+    await ziehe(page, 'A1', 'C1');
+    await expect(zelle(page, 'A1')).toHaveText('3');
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    await expect(zelle(page, 'C1')).toHaveText('5');
+    await page.keyboard.press('Control+z');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await expect(zelle(page, 'C1')).toBeEmpty();
+    await expect(page.getByRole('button', { name: 'Rückgängig' })).toBeDisabled();
+  });
+
+  test('setzt die Wahl mit Leertaste und Enter', async ({ page }) => {
+    await page.keyboard.press('5');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Space');
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    await page.keyboard.press('Enter');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+  });
+
+  test('verwirft die Wahl bei erneuter Wahl, Esc, Moduswechsel und Wechsel der Reihenfolge', async ({ page }) => {
+    const verwerfen = [
+      () => taste(page, 5).click(),
+      () => page.keyboard.press('Escape'),
+      () => modus(page, 'Ziffer').click(),
+      () => page.locator('#reihenfolge').getByRole('button', { name: 'Ziffer → Zelle' }).click(),
+    ];
+    for (const verwirf of verwerfen) {
+      await taste(page, 5).click();
+      await expect(taste(page, 5)).toHaveAttribute('aria-pressed', 'true');
+      await verwirf();
+      await expect(taste(page, 5)).toHaveAttribute('aria-pressed', 'false');
+    }
+  });
+
+  test('färbt Kandidaten beim Überstreichen', async ({ page }) => {
+    await modus(page, 'Kandidat').click();
+    await taste(page, 5).click();
+    await ziehe(page, 'B1', 'C1');
+    await page.keyboard.press('k');
+    await taste(page, 5).click();
+    await taste(page, 3).click();
+    await expect(page.locator(hinweis)).toHaveText('Kandidat 5 in Blau ist aktiv: Zellen antippen oder überstreichen.');
+    await ziehe(page, 'B1', 'C1');
+    await expect(page.locator('.zelle .farbig')).toHaveCount(2);
+  });
+});
+
+test.describe('Hilfe, Hervorhebung und Zurücksetzen', () => {
+  test.beforeEach(({ page }) => starte(page));
+
+  test('ermittelt Kandidaten und setzt sie zurück', async ({ page }) => {
+    await page.getByRole('button', { name: 'Kandidaten ermitteln' }).click();
+    await expect(zelle(page, 'B1')).toHaveText('58');
+    await page.locator('#zuruecksetzen .klappe').click();
+    await page.getByRole('button', { name: 'Alle Kandidaten löschen' }).click();
+    await expect(page.locator('.raster')).toHaveCount(0);
+  });
+
+  test('schaltet Hervorhebungen', async ({ page }) => {
+    await zelle(page, 'A1').click();
+    await expect(page.locator('.zelle.haus')).toHaveCount(20);
+    await expect(page.locator('.zelle.gleich')).toHaveCount(RAETSEL.split('3').length - 1);
+    await expect(zelle(page, 'B1')).toHaveClass(/gesperrt/);
+    await page.getByLabel('Zeile, Spalte und Block der Auswahl').uncheck();
+    await page.getByLabel('Gleiche Ziffern').uncheck();
+    await page.getByLabel('Gesperrte Bereiche der Ziffer').uncheck();
+    await expect(page.locator('.zelle.haus, .zelle.gleich, .zelle.gesperrt')).toHaveCount(0);
+  });
+});
+
+test.describe('Spiele', () => {
+  test.beforeEach(({ page }) => starte(page));
+
+  test('erkennt das gelöste Spiel, sperrt vollständige Ziffern und hält die Zeit an', async ({ page }) => {
+    await loese(page);
+    await expect(page.locator(meldung)).toHaveText('Gelöst!');
+    for (let d = 1; d <= 9; d++) await expect(taste(page, d)).toBeDisabled();
+    const stand = (await page.locator(zeit).textContent())!;
+    await page.clock.runFor(10_000);
+    await expect(page.locator(zeit)).toHaveText(stand);
+    await expect(page.locator('#bisherige')).toContainText('gelöst');
+    await expect(page.locator('#tagesraetsel')).toContainText('1 von 1 gelöst');
+    await page.reload();
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 1.12.2026 · Leicht');
+  });
+
+  test('wechselt zwischen Spielen und behält beide Stände', async ({ page }) => {
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await page.locator('#tagesraetsel .mehr').click();
+    await page.locator('.tag').last().getByRole('button', { name: 'Schwierig' }).click();
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 1.12.2026 · Schwierig');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await page.locator('#bisherige').getByRole('button', { name: '13.12.2026' }).click();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+  });
+
+  test('importiert, weist Fehler ab und exportiert nur die Vorgaben', async ({ page }) => {
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    const importieren = page.getByRole('button', { name: 'Importieren' });
+    await feld.fill('33');
+    await importieren.click();
+    await expect(page.locator('#importmeldung')).toContainText('81 Zeichen');
+    await feld.fill(RAETSEL);
+    await importieren.click();
+    await expect(page.locator(raetsel)).toHaveText('Import · Grad unbekannt');
+    await expect(feld).toHaveValue('');
+    await expect(page.locator('#bisherige')).toContainText('Import');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await page.getByRole('button', { name: 'Aktuelles Rätsel exportieren' }).click();
+    await expect(feld).toHaveValue(RAETSEL);
+  });
+
+  test('meldet einen Import, dessen Prüfung zu aufwendig ist', async ({ page }) => {
+    await page.getByLabel('Rätsel in Kurzschreibweise')
+      .fill('.....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........');
+    await page.getByRole('button', { name: 'Importieren' }).click();
+    await expect(page.locator('#importmeldung')).toContainText('zu aufwendig');
+  });
+});

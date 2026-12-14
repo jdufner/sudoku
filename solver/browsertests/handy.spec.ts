@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test';
+import { starte, taste, zelle } from './hilfen';
+
+const reiter = (name: string) => `#reiter button:has-text("${name}")`;
+
+test.beforeEach(({ page }) => starte(page));
+
+test('setzt per Antippen', async ({ page }) => {
+  await zelle(page, 'B1').tap();
+  await taste(page, 5).tap();
+  await expect(zelle(page, 'B1')).toHaveText('5');
+});
+
+test('zeigt je Reiter die passenden Bereiche', async ({ page }) => {
+  await expect(page.locator('.leiste')).toBeHidden();
+  await page.locator(reiter('Hilfe')).tap();
+  await expect(page.getByRole('button', { name: 'Kandidaten ermitteln' })).toBeVisible();
+  await expect(page.getByRole('grid')).toBeVisible();
+  await page.locator(reiter('Ansicht')).tap();
+  await expect(page.locator('#darstellung')).toBeVisible();
+  await expect(page.getByRole('grid')).toBeHidden();
+});
+
+test('hält den Timer bei Ansicht und Spiele an', async ({ page }) => {
+  await page.locator(reiter('Ansicht')).tap();
+  await expect(page.locator('#zeit')).toHaveText(/^⏸ /);
+  const stand = (await page.locator('#zeit').textContent())!;
+  await page.clock.runFor(10_000);
+  await expect(page.locator('#zeit')).toHaveText(stand);
+  await page.locator(reiter('Eingabe')).tap();
+  await page.clock.runFor(10_000);
+  await expect(page.locator('#zeit')).toHaveText(/^00:1\d$/);
+});
+
+test('öffnet ein Tagesrätsel aus der Detailansicht und wechselt zur Eingabe', async ({ page }) => {
+  await page.locator(reiter('Spiele')).tap();
+  await page.locator('#tagesraetsel h2 button:visible').tap();
+  await expect(page.locator('#bisherige')).toBeHidden();
+  await page.locator('.tag').last().getByRole('button', { name: 'Schwierig' }).tap();
+  await expect(page.locator('#raetsel')).toHaveText('Tagesrätsel 1.12.2026 · Schwierig');
+  await expect(page.getByRole('grid')).toBeVisible();
+});
