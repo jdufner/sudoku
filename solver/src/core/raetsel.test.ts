@@ -23,4 +23,10 @@ describe('Import', () => {
     expect(fehler('.12345678' + '9' + '.'.repeat(71))).toBe('Das Rätsel ist nicht lösbar.');
     expect(fehler('.'.repeat(81))).toBe('Das Rätsel hat mehrere Lösungen.');
   });
+  it('bricht eine zu lange Suche ab', () => {
+    expect(fehler('.....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........')).toContain('zu aufwendig');
+  });
+  it('nimmt auch ein eindeutiges Rätsel mit sehr langer Suche an', () => {
+    expect(importiere('48.3............71.2.......7.5....6....2..8.............1.76...3.....4......5....')).toHaveProperty('vorgaben');
+  });
 });

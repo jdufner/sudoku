@@ -20,9 +20,12 @@ describe('Backtracking', () => {
     expect(konflikte(loese(parse('.'.repeat(81)))!).size).toBe(0);
   });
   it('findet bei mehrdeutigen Rätseln höchstens so viele Lösungen wie verlangt', () => {
-    const [a, b, ...rest] = loesungen(parse('.'.repeat(81)), 2);
+    const [a, b, ...rest] = loesungen(parse('.'.repeat(81)), 2)!;
     expect(rest).toEqual([]);
     expect(a).not.toEqual(b);
+  });
+  it('gibt null zurück, wenn die erlaubten Schritte nicht reichen', () => {
+    expect(loesungen(parse('.'.repeat(81)), 2, 10)).toBeNull();
   });
   it('gibt null bei einem Regelkonflikt zurück', () => {
     expect(loese(parse('11' + '.'.repeat(79)))).toBeNull();

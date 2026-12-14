@@ -33,6 +33,12 @@ export function raetselAus(datei: Monatsdatei, tag: string, grad: Grad): Tagesra
   return eintrag ? { herkunft: 'tagesraetsel', tag, grad, vorgaben: parse(eintrag.raetsel) } : null;
 }
 
+/**
+ * Grenze für die Prüfung beim Import (OPL-0044), damit sie die Oberfläche nicht blockiert.
+ * Übliche Rätsel brauchen unter 10.000 Schritte, das aufwendigste geprüfte eindeutige rund 120.000.
+ */
+const MAX_SCHRITTE = 200_000;
+
 /** Prüft ein Rätsel in Kurzschreibweise; Leerzeichen und Zeilenumbrüche sind erlaubt (REQ-0008). */
 export function importiere(text: string): Importraetsel | { fehler: string } {
   let vorgaben: Spielfeld;
@@ -43,8 +49,9 @@ export function importiere(text: string): Importraetsel | { fehler: string } {
   }
   const doppelt = [...konflikte(vorgaben)];
   if (doppelt.length) return { fehler: `Gleiche Ziffern im selben Haus: ${doppelt.map(zellname).join(', ')}.` };
-  const anzahl = loesungen(vorgaben, 2).length;
-  if (anzahl === 0) return { fehler: 'Das Rätsel ist nicht lösbar.' };
-  if (anzahl > 1) return { fehler: 'Das Rätsel hat mehrere Lösungen.' };
+  const gefunden = loesungen(vorgaben, 2, MAX_SCHRITTE);
+  if (!gefunden) return { fehler: 'Die Prüfung ist zu aufwendig. Vermutlich ist das Rätsel nicht lösbar oder nicht eindeutig.' };
+  if (gefunden.length === 0) return { fehler: 'Das Rätsel ist nicht lösbar.' };
+  if (gefunden.length > 1) return { fehler: 'Das Rätsel hat mehrere Lösungen.' };
   return { herkunft: 'import', vorgaben };
 }

@@ -18,6 +18,7 @@ Rätsel können in der Kurzschreibweise importiert und exportiert werden.
 - Export verwendet `.` für leere Zellen und enthält nur die Vorgaben, nicht die vom Spieler gesetzten Ziffern
 - Der Export zeigt das Rätsel im Textfeld und kopiert es in die Zwischenablage, wenn der Browser das erlaubt
 - Ungültige Eingaben werden abgewiesen: falsches Format, Regelkonflikte der Vorgaben, unlösbare oder mehrdeutige Rätsel
+- Die Prüfung blockiert die Oberfläche nicht dauerhaft: Nach 200.000 Suchschritten wird das Rätsel mit eigener Meldung abgewiesen
 - Der Schwierigkeitsgrad wird mit den implementierten Strategien bestimmt, sonst „unbekannt“
 
 ## Siehe auch
@@ -27,6 +28,7 @@ Rätsel können in der Kurzschreibweise importiert und exportiert werden.
 - [OPL-0024](../../ingest/3_processed/opl/opl-0024-pruefung-beim-import.md) Prüfung beim Import
 - [OPL-0038](../../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md) Tagesrätsel auf dem Desktop, Export und gelöste Spiele
 - [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
+- [OPL-0044](../../ingest/3_processed/opl/opl-0044-suchgrenze-beim-import.md) Suchgrenze beim Import
 
 ## Quellen
 

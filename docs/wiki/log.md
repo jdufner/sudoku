@@ -120,3 +120,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: OPL-0040 (Timer steht bei verdecktem Spiel), OPL-0041 (nur sichtbare Kandidaten einfärben), OPL-0042 (Detailansicht auf dem Desktop per Knopf), OPL-0043 (Esc, Rätsel beim Start, Zwischenablage); jeweils das Verhalten der Implementierung übernommen
 - Geändert: [REQ-0004](requirements/req-0004-timer.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md), [REQ-0029](requirements/req-0029-kandidaten-einfaerben.md)
 - Verschoben: OPL-0040 bis OPL-0043 nach `3_processed/opl`
+
+## [2026-12-14] opl | Suchgrenze beim Import
+
+- Geklärt: OPL-0044 (Abbruch nach 200.000 Suchschritten mit eigener Meldung), direkt in `3_processed/opl` angelegt
+- Geändert: [REQ-0008](requirements/req-0008-import-export.md)
