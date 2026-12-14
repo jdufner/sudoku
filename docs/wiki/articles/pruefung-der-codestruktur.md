@@ -19,7 +19,7 @@ Prüfung vom 2026-12-14 (Stand Commit `6540d14`): Ist die Struktur nachvollziehb
 | 1 | Suchgrenze beim Import ([OPL-0044](../../ingest/3_processed/opl/opl-0044-suchgrenze-beim-import.md)) | umgesetzt 2026-12-14 |
 | 2 | Browsertests für die Hauptabläufe | umgesetzt 2026-12-14 |
 | 3 | `main.ts` aufteilen, ohne das Verhalten zu ändern | umgesetzt 2026-12-14 |
-| 4 | Versionsnummer im Spielstand, unlesbare Stände melden | offen |
+| 4 | Versionsnummer im Spielstand, unlesbare Stände melden ([OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md)) | umgesetzt 2026-12-14 |
 | 5 | Lösungsstrategien als eine Datei je Strategie mit geordneter Liste und gemeinsamen `testdaten/` ([REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md)) | offen |
 
 ## Struktur
@@ -46,8 +46,7 @@ Prüfung vom 2026-12-14 (Stand Commit `6540d14`): Ist die Struktur nachvollziehb
 
 ## Verbleibende Risiken
 
-- **Keine Version im Spielstand** ([REQ-0006](../requirements/req-0006-spielstand-speichern.md)): Unlesbare Stände verschwinden ohne Meldung aus der Liste.
-- **Korrigierte Tagesrätsel** ([REQ-0020](../requirements/req-0020-monatliches-release.md)): Wird ein Rätsel bei gleichem Tag und Grad ersetzt, kann das Öffnen des neuen den alten Spielstand überschreiben.
+- **Korrigierte Tagesrätsel** ([REQ-0020](../requirements/req-0020-monatliches-release.md)): Wird ein Rätsel bei gleichem Tag und Grad ersetzt, ersetzt der erste Zug im neuen Rätsel den alten Spielstand ([REQ-0006](../requirements/req-0006-spielstand-speichern.md)). Bis zur Umsetzung von Empfehlung 4 genügte schon das Öffnen.
 - **Keine automatische Prüfung:** Es gibt weder CI noch Linter; die Tests laufen nur von Hand.
 
 ## Siehe auch

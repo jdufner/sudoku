@@ -37,6 +37,13 @@ describe('Spielstand', () => {
     const { farben: _, kandidatenfarben: __, zeit: ___, ...alt } = JSON.parse(json());
     expect(laden(JSON.stringify(alt))).toMatchObject({ spiel: neuesSpiel(vorgaben), zeit: 0 });
   });
+  it('hält die Version fest und liest Stände von vor der Einführung', () => {
+    expect(JSON.parse(json()).version).toBe(1);
+    expect(laden(mit({ version: undefined }))).toEqual(laden(json()));
+  });
+  it('verwirft Stände einer neueren oder ungültigen Version', () => {
+    for (const version of [2, 0, 1.5, '1', null]) expect(laden(mit({ version }))).toBeNull();
+  });
   it('verwirft Unlesbares', () => {
     for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),
       mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' })]) {

@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0006: Spielstand speichern
@@ -15,8 +15,10 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 ## Akzeptanzkriterien
 
 - Nach Schließen und erneutem Öffnen kann das Rätsel fortgesetzt werden
-- Speicherung in localStorage als JSON: Einstellungen und je Spiel Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, Farben (Zellen und Kandidaten), Zeit, Status und Datum
+- Speicherung in localStorage als JSON: Einstellungen und je Spiel Version des Formats, Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, Farben (Zellen und Kandidaten), Zeit, Status und Datum
 - Der Verlauf für „Rückgängig“ wird nicht gespeichert
+- Stände ohne Version gelten als Version 1; nach einer Änderung des Formats bleiben ältere Stände lesbar
+- Ein unlesbarer Stand und der Stand eines ersetzten Tagesrätsels werden nicht beim Ansehen überschrieben, sondern erst mit dem ersten Zug im neuen Spiel
 - Importierte Rätsel erscheinen gekennzeichnet unter „Bisherige Spiele“ ([REQ-0007](req-0007-bisherige-spiele.md))
 
 ## Siehe auch
@@ -24,6 +26,7 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0029 Kandidaten einfärben](req-0029-kandidaten-einfaerben.md)
 - [OPL-0021](../../ingest/3_processed/opl/opl-0021-speicherung-im-browser.md) Speicherung von Spielstand und Einstellungen
+- [OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md) Version des Spielstands und unlesbare Stände
 
 ## Quellen
 

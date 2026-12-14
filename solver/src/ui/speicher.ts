@@ -24,16 +24,20 @@ export function lesen(schluessel: string): string | null {
   }
 }
 
-/** Alle lesbaren Spiele, das zuletzt gespielte zuerst. */
-export function alleSpiele(): Gespeichert[] {
+/** Das gespeicherte Spiel zur Kennung; null, wenn es keines gibt oder es unlesbar ist. */
+export const lesenSpiel = (kennung: string) => laden(lesen(spielSchluessel(kennung)) ?? '');
+
+/** Alle lesbaren Spiele, das zuletzt gespielte zuerst, und die Anzahl der unlesbaren. */
+export function alleSpiele(): { spiele: Gespeichert[]; unlesbar: number } {
   let schluessel: string[] = [];
   try {
     schluessel = Object.keys(localStorage).filter(s => s.startsWith(SPIEL));
   } catch {
     // Kein Zugriff auf den Speicher: Es gibt keine gespeicherten Spiele.
   }
-  return schluessel
+  const spiele = schluessel
     .map(s => laden(lesen(s) ?? ''))
     .filter(g => g !== null)
     .sort((a, b) => b.datum.localeCompare(a.datum));
+  return { spiele, unlesbar: schluessel.length - spiele.length };
 }

@@ -264,6 +264,49 @@ test.describe('Spiele', () => {
     await expect(feld).toHaveValue(RAETSEL);
   });
 
+  test('meldet unlesbare Stände und lässt sie beim Ansehen des Rätsels stehen', async ({ page }) => {
+    const schluessel = 'sudoku.spiel.2026-12-13.leicht';
+    const bisherige = page.locator('#bisherige');
+    await expect(bisherige).not.toContainText('nicht lesbar');
+    await page.evaluate(s => localStorage.setItem(s, '{"version":99}'), schluessel);
+    await page.reload();
+    await expect(bisherige).toContainText('1 gespeichertes Spiel ist nicht lesbar.');
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 13.12.2026 · Leicht');
+    await page.locator('#tagesraetsel .mehr').click();
+    await page.locator('.tag').last().getByRole('button', { name: 'Schwierig' }).click();
+    expect(await page.evaluate(s => localStorage.getItem(s), schluessel)).toBe('{"version":99}');
+    await page.evaluate(() => localStorage.setItem('sudoku.spiel.x', 'kaputt'));
+    await page.reload();
+    await expect(bisherige).toContainText('2 gespeicherte Spiele sind nicht lesbar.');
+  });
+
+  test('ersetzt einen unlesbaren Stand mit dem ersten Zug', async ({ page }) => {
+    await page.evaluate(() => localStorage.setItem('sudoku.spiel.2026-12-13.leicht', 'kaputt'));
+    await page.reload();
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await expect(page.locator('#bisherige')).not.toContainText('nicht lesbar');
+    await expect(page.locator('#bisherige')).toContainText('begonnen');
+    await page.reload();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+  });
+
+  test('behält den Stand eines ersetzten Tagesrätsels beim Ansehen des neuen', async ({ page }) => {
+    const stand = () => page.evaluate(() => localStorage.getItem('sudoku.spiel.2026-12-13.leicht'));
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    const alt = await stand();
+    const neu = { '2026-12-13': { leicht: { raetsel: RAETSEL.replace('3', '.'), loesung: '' } } };
+    await page.route('**/raetsel/2026-12.json', r => r.fulfill({ json: neu }));
+    await page.reload();
+    await page.locator('#tagesraetsel .mehr').click();
+    await page.locator('.tag').getByRole('button', { name: 'Leicht' }).click();
+    await expect(zelle(page, 'A1')).toBeEmpty();
+    await page.locator('#bisherige').getByRole('button', { name: '13.12.2026' }).click();
+    await expect(zelle(page, 'A1')).toHaveText('3');
+    expect(JSON.parse((await stand())!)).toMatchObject({ raetsel: JSON.parse(alt!).raetsel, ziffern: JSON.parse(alt!).ziffern });
+  });
+
   test('meldet einen Import, dessen Prüfung zu aufwendig ist', async ({ page }) => {
     await page.getByLabel('Rätsel in Kurzschreibweise')
       .fill('.....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........');

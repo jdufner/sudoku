@@ -15,7 +15,7 @@ import {
   type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
 } from './einstellungen';
 import { baueFeld, zeichneFeld } from './feld';
-import { alleSpiele, lesen, schreiben, speicherFehler, spielSchluessel } from './speicher';
+import { alleSpiele, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
 import { Timer } from './timer';
 
@@ -128,19 +128,21 @@ function zeichneZeit() {
   $('zeit').textContent = `${pausiert() ? '⏸ ' : ''}${formatZeit(timer.sekunden)}`;
 }
 
-const istGespeichert = (r: Raetsel) => lesen(spielSchluessel(kennung(r))) !== null;
+/** Der lesbare Stand zu genau diesem Rätsel; ein Tagesrätsel kann unter gleicher Kennung ersetzt worden sein. */
+function gespeichert(r: Raetsel): Gespeichert | null {
+  const g = lesenSpiel(kennung(r));
+  return g && format(g.raetsel.vorgaben) === format(r.vorgaben) ? g : null;
+}
+
 const sichern = (r: Raetsel) => schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, new Date()));
 
 /** Hält die Zeit eines begonnenen Spiels fest; unberührte und gelöste Spiele bleiben, wie sie sind. */
 function sichereZeit() {
-  if (raetsel && istGespeichert(raetsel) && !geloest(partie.spiel.werte)) sichern(raetsel);
+  if (raetsel && gespeichert(raetsel) && !geloest(partie.spiel.werte)) sichern(raetsel);
 }
 
-const gespeichert = (r: Raetsel, spiele: Gespeichert[]) => spiele.find(g =>
-  kennung(g.raetsel) === kennung(r) && format(g.raetsel.vorgaben) === format(r.vorgaben));
-
 function setzeSpiel(r: Raetsel) {
-  const g = gespeichert(r, alleSpiele());
+  const g = gespeichert(r);
   raetsel = r;
   partie = { spiel: g?.spiel ?? neuesSpiel(r.vorgaben), verlauf: [] };
   timer.sekunden = g?.zeit ?? 0;
@@ -158,7 +160,7 @@ function oeffneSpiel(r: Raetsel) {
 }
 
 function zeichneSpiele() {
-  zeichneListen({ datei: monat, spiele: alleSpiele(), detail, zeigeDetail: l => { detail = l; zeichneSpiele(); }, oeffne: oeffneSpiel });
+  zeichneListen({ datei: monat, ...alleSpiele(), detail, zeigeDetail: l => { detail = l; zeichneSpiele(); }, oeffne: oeffneSpiel });
   document.body.classList.toggle('mit-detail', detail !== null);
 }
 
@@ -171,7 +173,7 @@ function importieren() {
   kurzschrift().value = '';
   oeffneSpiel(ergebnis);
   // Anders als ein Tagesrätsel ist ein importiertes sonst nirgends vorhanden, deshalb gleich speichern (REQ-0006).
-  if (istGespeichert(ergebnis)) return;
+  if (gespeichert(ergebnis)) return;
   sichern(ergebnis);
   zeichneSpiele();
   zeichnen();
@@ -275,7 +277,7 @@ const zurueck = () => uebernehmen(rueckgaengig(partie));
 
 function uebernehmen(neu: Partie) {
   if (!raetsel || neu === partie) return;
-  const vorher = istGespeichert(raetsel) ? geloest(partie.spiel.werte) : null;
+  const vorher = gespeichert(raetsel) ? geloest(partie.spiel.werte) : null;
   ticken();
   partie = neu;
   zustand = nachZug(zustand, neu.spiel.werte);
@@ -416,11 +418,11 @@ async function ladeMonat(): Promise<Monatsdatei> {
 
 /** Das zuletzt gespielte offene Spiel, sonst das neueste noch nicht gelöste Tagesrätsel bis heute. */
 function erstesRaetsel(): Raetsel | undefined {
-  const spiele = alleSpiele();
+  const { spiele } = alleSpiele();
   const tagesraetsel = Object.keys(monat).filter(tag => tag <= isoTag(new Date())).sort().reverse()
     .flatMap(tag => GRADE.map(grad => raetselAus(monat, tag, grad))).filter(r => r !== null);
   return spiele.find(g => g.status === 'begonnen')?.raetsel
-    ?? tagesraetsel.find(r => gespeichert(r, spiele)?.status !== 'geloest')
+    ?? tagesraetsel.find(r => gespeichert(r)?.status !== 'geloest')
     ?? spiele[0]?.raetsel;
 }
 

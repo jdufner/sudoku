@@ -29,6 +29,8 @@ export type Liste = 'tagesraetsel' | 'bisherige';
 export interface Spieleansicht {
   datei: Monatsdatei;
   spiele: Gespeichert[];
+  /** Anzahl gespeicherter Spiele, die nicht lesbar sind. */
+  unlesbar: number;
   /** Liste, deren Detailansicht offen ist. */
   detail: Liste | null;
   zeigeDetail(liste: Liste | null): void;
@@ -62,7 +64,7 @@ function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansic
       .map(tag => knopf('zeile', () => zeigeDetail('tagesraetsel'), el('b', '', deutsch(tag)), fertig(tag))));
 }
 
-function zeichneBisherige({ spiele, detail, zeigeDetail, oeffne }: Spieleansicht) {
+function zeichneBisherige({ spiele, unlesbar, detail, zeigeDetail, oeffne }: Spieleansicht) {
   const status = (g: Gespeichert) => (g.status === 'geloest' ? 'gelöst' : 'begonnen');
   const eintraege = detail === 'bisherige'
     ? spiele.map(g => el('div', 'zeile spiel-eintrag',
@@ -71,7 +73,9 @@ function zeichneBisherige({ spiele, detail, zeigeDetail, oeffne }: Spieleansicht
       knopf('', () => oeffne(g.raetsel), g.status === 'geloest' ? 'Ansehen' : 'Fortsetzen')))
     : spiele.slice(0, KURZ).map(g => knopf('zeile', () => oeffne(g.raetsel), eintragstitel(g), el('span', '', status(g))));
   rahmen('bisherige', 'Bisherige Spiele', spiele.length, detail, zeigeDetail,
-    eintraege.length ? eintraege : [el('p', 'hinweis', 'Noch keine Spiele.')]);
+    [...(eintraege.length || unlesbar ? eintraege : [el('p', 'hinweis', 'Noch keine Spiele.')]),
+      ...(unlesbar ? [el('p', 'hinweis', unlesbar === 1
+        ? '1 gespeichertes Spiel ist nicht lesbar.' : `${unlesbar} gespeicherte Spiele sind nicht lesbar.`)] : [])]);
 }
 
 /** Inhalt und Titel einer Liste; auf dem Handy wechselt der Titel zur Detailansicht und zurück, auf dem Desktop ein Knopf darunter. */

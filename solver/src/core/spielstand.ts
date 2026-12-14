@@ -2,8 +2,16 @@ import { format, konflikte, parse, ZELLEN, type Spielfeld } from './spielfeld';
 import { MAX_FARBEN, neuesSpiel, type Notizen, type Spiel } from './spiel';
 import { GRADE, type Grad, type Raetsel } from './raetsel';
 
+/**
+ * Version des Formats (OPL-0045). Nach einer Änderung, mit der ältere Stände nicht mehr lesbar wären,
+ * erhöhen und die älteren in laden umwandeln.
+ */
+const VERSION = 1;
+
 /** Gespeichertes Spiel als JSON (REQ-0006); der Verlauf für „Rückgängig“ gehört nicht dazu. */
 interface Spielstand {
+  /** Fehlt in Ständen von vor der Einführung; sie entsprechen Version 1. */
+  version?: number;
   raetsel: string;
   herkunft: Raetsel['herkunft'];
   /** Nur bei Tagesrätseln. */
@@ -40,6 +48,7 @@ export const kennung = (r: Raetsel) => (r.herkunft === 'tagesraetsel' ? `${r.tag
 export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, datum: Date): string {
   const { vorgaben, ...herkunft } = raetsel;
   const stand: Spielstand = {
+    version: VERSION,
     raetsel: format(vorgaben),
     ...herkunft,
     ziffern: format(spiel.werte),
@@ -54,10 +63,12 @@ export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, datum: D
   return JSON.stringify(stand);
 }
 
-/** Liest ein gespeichertes Spiel; null, wenn es unlesbar ist. */
+/** Liest ein gespeichertes Spiel; null, wenn es unlesbar ist oder von einer neueren Version der App stammt. */
 export function laden(json: string): Gespeichert | null {
   try {
     const stand = JSON.parse(json) as Spielstand;
+    const { version = 1 } = stand;
+    if (version !== VERSION) return null;
     const vorgaben = parse(stand.raetsel);
     const werte = parse(stand.ziffern);
     if (vorgaben.some((d, i) => d !== 0 && d !== werte[i])) return null;

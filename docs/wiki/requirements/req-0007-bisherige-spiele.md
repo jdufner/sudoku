@@ -18,6 +18,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 - Die Liste zeigt höchstens 5 Einträge; die Detailansicht zeigt alle Spiele; sie öffnet sich auf dem Handy per Tipp auf den Titel, auf dem Desktop über „Alle … anzeigen ›“ unter der Liste
 - Die Detailansicht zeigt Datum, Schwierigkeitsgrad, Zeit, Status, bei begonnenen Spielen den Füllgrad und bietet „Ansehen“ bzw. „Fortsetzen“
 - Ein gelöstes Spiel bleibt änderbar; ist es nach einer Änderung nicht mehr gelöst, gilt es wieder als begonnen
+- Gibt es unlesbare Spielstände, nennt ein Hinweis unter der Liste ihre Anzahl
 
 ## Siehe auch
 
@@ -26,6 +27,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 - [OPL-0015](../../ingest/3_processed/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
 - [OPL-0038](../../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md) Tagesrätsel auf dem Desktop, Export und gelöste Spiele
 - [OPL-0042](../../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md) Detailansicht auf dem Desktop
+- [OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md) Version des Spielstands und unlesbare Stände
 
 ## Quellen
 

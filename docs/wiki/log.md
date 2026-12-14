@@ -131,3 +131,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0044 (Abbruch nach 200.000 Suchschritten mit eigener Meldung), direkt in `3_processed/opl` angelegt
 - Geändert: [REQ-0008](requirements/req-0008-import-export.md)
+
+## [2026-12-14] opl | Version des Spielstands und unlesbare Stände
+
+- Geklärt: OPL-0045 (Versionsnummer, Hinweis auf unlesbare Stände, Überschreiben erst mit dem ersten Zug), direkt in `3_processed/opl` angelegt
+- Geändert: [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [Prüfung der Codestruktur des solver](articles/pruefung-der-codestruktur.md)
