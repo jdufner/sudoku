@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loese } from './backtracking';
-import { anwenden, hilfe, hilfskandidaten, type Hilfe } from './hilfe';
+import { anwenden, hilfe, hilfskandidaten, hoehereStufe, mitHilfe, STUFEN, type Hilfe } from './hilfe';
 import { GRADE, raetselAus, type Monatsdatei } from './raetsel';
 import { eingeben, ermitteln, neuesSpiel, notiert, type Spiel } from './spiel';
 import { parse, zellindex, zellname } from './spielfeld';
@@ -58,6 +58,18 @@ describe('hilfe', () => {
   it('meldet, wenn keine Strategie greift', () => {
     // Das ganze Rätsel ist gelöst.
     expect(hilfe(neuesSpiel(loese(pointing.vorgaben)!))).toEqual({ art: 'keine' });
+  });
+});
+
+describe('mit Hilfe gelöst', () => {
+  it('zählt, sobald ein Kandidat genannt wurde, die Strategie allein nicht', () => {
+    expect(mitHilfe(null)).toBe(false);
+    expect(STUFEN.filter(mitHilfe)).toEqual(['muster', 'fertig']);
+  });
+  it('merkt sich die höchste Stufe', () => {
+    expect(hoehereStufe(null, 'name')).toBe('name');
+    expect(hoehereStufe('muster', 'name')).toBe('muster');
+    expect(hoehereStufe('ort', 'fertig')).toBe('fertig');
   });
 });
 

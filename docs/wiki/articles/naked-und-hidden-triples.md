@@ -84,6 +84,7 @@ Ausgangsstand, erwarteter Schritt in [05-hidden-triple.json](../../../testdaten/
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Naked Pairs und Hidden Pairs](naked-und-hidden-pairs.md)
+- [Naked Quads und Hidden Quads](naked-und-hidden-quads.md)
 
 ## Quellen
 

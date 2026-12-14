@@ -20,9 +20,11 @@ export interface Tagesraetsel {
   vorgaben: Spielfeld;
 }
 
-/** Vom Spieler importiert; der Grad bleibt unbekannt, bis Strategien ihn bestimmen können (REQ-0008). */
+/** Vom Spieler importiert. */
 export interface Importraetsel {
   herkunft: 'import';
+  /** Fehlt, solange er nicht ermittelt ist oder die Strategien dafür nicht reichen (REQ-0008). */
+  grad?: Grad;
   vorgaben: Spielfeld;
 }
 

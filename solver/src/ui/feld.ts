@@ -56,8 +56,11 @@ export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, ziffer: ge
 const rasterlage = (d: number) => `grid-area:${Math.ceil(d / 3)}/${(d - 1) % 3 + 1};`;
 
 /** Kandidaten der Hilfe, immer im 3x3-Raster; Muster und zu entfernende sind gekennzeichnet. */
-function hilfsinhalt({ kandidaten, muster, entfernt }: Hilfeansicht, i: number): string {
-  const klasse = (d: number) => (muster.has(kandidatSchluessel(i, d)) ? 'muster' : entfernt.has(kandidatSchluessel(i, d)) ? 'entfernt' : '');
+function hilfsinhalt({ kandidaten, muster, zweiteFarbe, entfernt }: Hilfeansicht, i: number): string {
+  const klasse = (d: number) => {
+    const k = kandidatSchluessel(i, d);
+    return [muster.has(k) && 'muster', zweiteFarbe.has(k) && 'zweite-farbe', entfernt.has(k) && 'entfernt'].filter(Boolean).join(' ');
+  };
   return `<div class="raster hilfskandidaten">${notiert(kandidaten!, i).map(d => `<span class="${klasse(d)}" style="${rasterlage(d)}">${d}</span>`).join('')}</div>`;
 }
 

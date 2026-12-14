@@ -1,11 +1,8 @@
 /** Stufen, Texte und Hervorhebungen der Lösungshilfe (REQ-0014). Ohne DOM. */
-import { hilfe, hilfskandidaten, type Hilfe } from '../core/hilfe';
+import { hilfe, hilfskandidaten, type Hilfe, type Stufe } from '../core/hilfe';
 import { kandidatSchluessel, type Notizen, type Spiel } from '../core/spiel';
 import { block, hauszellen, zellindex, zellname } from '../core/spielfeld';
 import type { Schritt } from '../core/strategien';
-
-/** name: nur die Strategie; ort: wo zu suchen ist; muster: alles; fertig: der Schritt ist ausgeführt. */
-export type Stufe = 'name' | 'ort' | 'muster' | 'fertig';
 
 export interface Hilfezustand {
   hilfe: Hilfe;
@@ -20,6 +17,8 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
+  /** Bei Simple Colouring die Kandidaten der zweiten Farbe. */
+  zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
   fehler: boolean;
@@ -29,7 +28,8 @@ export const beginnen = (spiel: Spiel): Hilfezustand => ({ hilfe: hilfe(spiel), 
 
 /** Beschriftung des Knopfs, der zur nächsten Stufe führt. */
 export function knopftext(h: Hilfezustand | null): string {
-  if (h?.hilfe.art !== 'schritt' || h.stufe === 'fertig') return 'Nächster Schritt';
+  if (h?.hilfe.art !== 'schritt') return 'Tipp anzeigen';
+  if (h.stufe === 'fertig') return 'Nächster Tipp';
   if (h.stufe !== 'muster') return 'Mehr Hilfe';
   return h.hilfe.schritt.gesetzt.length ? 'Ziffer setzen' : 'Kandidaten entfernen';
 }
@@ -37,39 +37,120 @@ export function knopftext(h: Hilfezustand | null): string {
 /** Aufzählung mit „und“. */
 const liste = (teile: (string | number)[]) => (teile.length < 2 ? teile.join() : `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}`);
 
-/** Bei einem Naked Single der Block der Zelle, sonst das Haus, in dem das Muster liegt. */
-const ort = ({ haeuser, zellen }: Schritt) => haeuser[0] ?? `Block ${block(zellindex(zellen[0])) + 1}`;
+interface Texte {
+  name: string;
+  /** Wo zu suchen ist. */
+  ort: string;
+  /** Das ganze Muster und was daraus folgt. */
+  muster: string;
+  /** Zellen, die mit dem Ort hinterlegt werden. */
+  ortszellen: number[];
+  /** Zellen, die mit dem Muster zusätzlich zu den beteiligten hinterlegt werden; ohne Angabe die Häuser des Schritts. */
+  umgebung?: number[];
+}
 
-function strategiename({ strategie, variante, zellen }: Schritt): string {
+/** Texte je Strategie; der Wortlaut steht auch in den Artikeln zu den Strategien. */
+function texte(schritt: Schritt, { werte }: Spiel): Texte {
+  const { strategie, variante, haeuser, zellen, ziffern, entfernt } = schritt;
+  const [z] = ziffern;
   const art = variante === 'naked' ? 'Naked' : 'Hidden';
+  const haus = haeuser[0];
+  const weg = [...new Set(entfernt.map(w => w.ziffer))].sort();
+  const andere = ziffern.filter(d => !weg.includes(d));
+  const beteiligt = haeuser.flatMap(hauszellen);
   switch (strategie) {
-    case 1: return `${art} Single`;
-    case 2: return `${art} Pair`;
-    case 3: return zellen.length === 2 ? 'Pointing Pair' : 'Pointing Triple';
-    case 4: return 'Box/Line Reduction';
-    case 5: return `${art} Triple`;
+    case 1: {
+      // Das Muster ist an kein Haus gebunden, deshalb beim Naked Single der Block der Zelle.
+      const wo = haus ?? `Block ${block(zellindex(zellen[0])) + 1}`;
+      return {
+        name: `${art} Single`, ortszellen: hauszellen(wo), umgebung: hauszellen(wo),
+        ...(variante === 'naked'
+          ? { ort: `Eine Zelle in ${wo} hat nur noch einen Kandidaten.`, muster: `In ${zellen[0]} ist nur noch die ${z} möglich.` }
+          : { ort: `In ${wo} hat eine Ziffer nur noch einen Platz.`, muster: `Die ${z} kann in ${wo} nur in ${zellen[0]} stehen.` }),
+      };
+    }
+    case 2: case 5: case 14:
+      return {
+        name: `${art} ${{ 2: 'Pair', 5: 'Triple', 14: 'Quad' }[strategie]}`, ort: `Suche in ${haus}.`, ortszellen: hauszellen(haus),
+        muster: variante === 'naked'
+          ? `${liste(zellen)} enthalten nur ${liste(ziffern)}. Diese Ziffern entfallen im Rest von ${liste(haeuser)}.`
+          : `${liste(ziffern)} können in ${haus} nur in ${liste(zellen)} stehen. Alle anderen Kandidaten dort entfallen.`,
+      };
+    case 3: case 4:
+      return {
+        name: strategie === 4 ? 'Box/Line Reduction' : zellen.length === 2 ? 'Pointing Pair' : 'Pointing Triple', ortszellen: hauszellen(haus),
+        ort: `Suche in ${haus} nach einer Ziffer, die nur noch in ${strategie === 4 ? 'einem Block' : 'einer Zeile oder Spalte'} stehen kann.`,
+        muster: `Die ${z} kann in ${haus} nur in ${liste(zellen)} stehen. Sie entfällt im Rest von ${haeuser[1]}.`,
+      };
+    case 6: {
+      const leere = werte.flatMap((d, i) => (d === 0 ? [i] : []));
+      return {
+        name: 'BUG+1', ort: 'Alle leeren Zellen bis auf eine haben genau zwei Kandidaten.', ortszellen: leere, umgebung: leere,
+        muster: `Die ${z} ist in ${liste(haeuser)} dreimal Kandidat. Entfiele sie in ${zellen[0]}, stünde jeder Kandidat in jedem Haus genau zweimal, und das Rätsel hätte zwei Lösungen. ${zellen[0]} ist also ${z}.`,
+      };
+    }
+    case 7: case 15: {
+      const n = haeuser.length / 2;
+      const basis = haeuser.slice(0, n);
+      const quer = liste(haeuser.slice(n));
+      return {
+        name: strategie === 7 ? 'X-Wing' : 'Swordfish', ortszellen: basis.flatMap(hauszellen),
+        ort: `Suche in ${liste(basis)} nach einer Ziffer, die dort nur in ${n === 2 ? 'zwei' : 'drei'} ${haeuser[n].startsWith('Spalte') ? 'Spalten' : 'Zeilen'} stehen kann.`,
+        muster: `Die ${z} kann in ${liste(basis)} nur in ${quer} stehen. Sie entfällt im Rest von ${quer}.`,
+      };
+    }
+    case 8:
+      return {
+        name: 'Unique Rectangle', ort: `Suche in ${liste(haeuser)} nach einem Rechteck mit denselben zwei Ziffern.`, ortszellen: beteiligt, umgebung: [],
+        muster: `${liste(zellen.slice(0, 3))} enthalten nur ${liste(ziffern)}. Stünde auch in ${zellen[3]} eine davon, ließen sich beide vertauschen, und das Rätsel hätte zwei Lösungen. ${liste(ziffern)} entfallen in ${zellen[3]}.`,
+      };
+    case 9: {
+      const [p, q, ...dritte] = zellen;
+      const paar = `${p} und ${q} enthalten nur ${liste(ziffern)}. `;
+      return {
+        name: 'Chute Remote Pair', ort: `Suche in ${liste(haeuser)} zwei Zellen mit denselben zwei Kandidaten, die sich nicht sehen.`, ortszellen: beteiligt,
+        muster: paar + (weg.length === 2
+          ? `Beide Ziffern fehlen in ${liste(dritte)}, deshalb sind ${p} und ${q} verschieden. Beide Ziffern entfallen in allen Zellen, die ${p} und ${q} sehen.`
+          : `Die ${andere[0]} fehlt in ${liste(dritte)}, deshalb können nicht beide ${andere[0]} sein, und eine ist ${weg[0]}. Die ${weg[0]} entfällt in allen Zellen, die ${p} und ${q} sehen.`),
+      };
+    }
+    case 10: case 16: {
+      const [angel, p, q] = zellen;
+      return {
+        name: strategie === 10 ? 'Y-Wing' : 'XYZ-Wing', ortszellen: beteiligt, umgebung: [],
+        ...(strategie === 10 ? {
+          ort: `Suche in ${liste(haeuser)} drei Zellen mit je zwei von drei Ziffern.`,
+          muster: `${angel} ist ${andere.join(' oder ')}. In beiden Fällen ist ${p} oder ${q} eine ${weg[0]}. Die ${weg[0]} entfällt in allen Zellen, die ${p} und ${q} sehen.`,
+        } : {
+          ort: `Suche in ${liste(haeuser)} eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.`,
+          muster: `Welche Ziffer auch in ${angel} steht: ${angel}, ${p} oder ${q} ist eine ${weg[0]}. Die ${weg[0]} entfällt in allen Zellen, die alle drei sehen.`,
+        }),
+      };
+    }
+    case 11: {
+      const [p, u, v, q] = zellen;
+      return {
+        name: 'W-Wing', ort: `Suche in ${haus} nach einer Ziffer, die nur noch zwei Plätze hat.`, ortszellen: hauszellen(haus),
+        muster: `Die ${andere[0]} steht in ${haus} in ${u} oder ${v}. Deshalb können ${p} und ${q} nicht beide ${andere[0]} sein, und eine ist ${weg[0]}. Die ${weg[0]} entfällt in allen Zellen, die ${p} und ${q} sehen.`,
+      };
+    }
+    case 12: {
+      const [partner, , ziel] = zellen;
+      return {
+        name: 'Rectangle Elimination', ort: `Suche in ${haus} nach einer Ziffer, die nur noch zwei Plätze hat.`, ortszellen: hauszellen(haus),
+        muster: `Stünde die ${z} in ${ziel}, müsste sie in ${haus} in ${partner} stehen. Dann bliebe in ${haeuser[2]} kein Platz für sie. Sie entfällt in ${ziel}.`,
+      };
+    }
+    case 13:
+      return {
+        name: 'Simple Colouring', ort: 'Hat eine Ziffer in einem Haus nur zwei Plätze, färbe beide verschieden. Daraus entsteht eine Kette.',
+        ortszellen: zellen.map(zellindex), umgebung: [],
+        muster: 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. ' + (haus
+          ? `In ${haus} kommt eine Farbe doppelt vor, sie ist also falsch. Die ${z} entfällt in allen Zellen dieser Farbe.`
+          : `Die ${z} entfällt in allen Zellen, die beide Farben sehen.`),
+      };
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
-}
-
-function orttext(schritt: Schritt): string {
-  const { strategie, variante } = schritt;
-  const wo = ort(schritt);
-  if (strategie === 1) return variante === 'naked' ? `Eine Zelle in ${wo} hat nur noch einen Kandidaten.` : `In ${wo} hat eine Ziffer nur noch einen Platz.`;
-  if (strategie === 3) return `Suche in ${wo} nach einer Ziffer, die nur noch in einer Zeile oder Spalte stehen kann.`;
-  if (strategie === 4) return `Suche in ${wo} nach einer Ziffer, die nur noch in einem Block stehen kann.`;
-  return `Suche in ${wo}.`;
-}
-
-function mustertext(schritt: Schritt): string {
-  const { strategie, variante, haeuser, ziffern } = schritt;
-  const wo = ort(schritt);
-  const zellen = liste(schritt.zellen);
-  if (strategie === 1) return variante === 'naked' ? `In ${zellen} ist nur noch die ${ziffern[0]} möglich.` : `Die ${ziffern[0]} kann in ${wo} nur in ${zellen} stehen.`;
-  if (strategie === 3 || strategie === 4) return `Die ${ziffern[0]} kann in ${wo} nur in ${zellen} stehen. Sie entfällt im Rest von ${haeuser[1]}.`;
-  return variante === 'naked'
-    ? `${zellen} enthalten nur ${liste(ziffern)}. Diese Ziffern entfallen im Rest von ${liste(haeuser)}.`
-    : `${liste(ziffern)} können in ${wo} nur in ${zellen} stehen. Alle anderen Kandidaten dort entfallen.`;
 }
 
 function fertigtext({ gesetzt, entfernt }: Schritt): string {
@@ -85,30 +166,42 @@ export function hilfetext({ hilfe: h, stufe }: Hilfezustand): string {
     const zellen = liste(h.zellen.map(zellname));
     return h.zellen.length === 1 ? `Die Ziffer in ${zellen} ist falsch.` : `Die Ziffern in ${zellen} sind falsch.`;
   }
-  const name = `${strategiename(h.schritt)}: `;
+  const { name, ort, muster } = texte(h.schritt, h.spiel);
   switch (stufe) {
-    case 'name': return `Strategie: ${strategiename(h.schritt)}`;
-    case 'ort': return name + orttext(h.schritt);
-    case 'muster': return name + mustertext(h.schritt);
-    case 'fertig': return name + fertigtext(h.schritt);
+    case 'name': return `Strategie: ${name}`;
+    case 'ort': return `${name}: ${ort}`;
+    case 'muster': return `${name}: ${muster}`;
+    case 'fertig': return `${name}: ${fertigtext(h.schritt)}`;
   }
 }
 
 /** Hervorhebungen der erreichten Stufe; null, wenn das Spielfeld unverändert bleibt. */
 export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | null {
-  const leer = { kandidaten: null, muster: new Set<number>(), entfernt: new Set<number>(), fehler: false };
+  const leer = { kandidaten: null, muster: new Set<number>(), zweiteFarbe: new Set<number>(), entfernt: new Set<number>(), fehler: false };
   if (h.art === 'fehler') return { ...leer, zellen: new Set(h.zellen), fehler: true };
   if (h.art === 'keine' || stufe === 'name') return null;
   const { schritt, spiel } = h;
-  const { gesetzt, entfernt, ziffern } = schritt;
-  if (stufe === 'fertig') return { ...leer, zellen: new Set([...gesetzt, ...entfernt].map(w => zellindex(w.zelle))) };
+  const geaendert = [...schritt.gesetzt, ...schritt.entfernt].map(w => zellindex(w.zelle));
+  if (stufe === 'fertig') return { ...leer, zellen: new Set(geaendert) };
   const kandidaten = hilfskandidaten(spiel);
-  if (stufe === 'ort') return { ...leer, zellen: new Set(hauszellen(ort(schritt))), kandidaten };
+  const { ortszellen, umgebung = schritt.haeuser.flatMap(hauszellen) } = texte(schritt, spiel);
+  if (stufe === 'ort') return { ...leer, zellen: new Set(ortszellen), kandidaten };
+  const schluessel = (zellen: string[]) => new Set(zellen.flatMap(zelle => {
+    const i = zellindex(zelle);
+    return musterziffern(schritt, zelle).filter(d => kandidaten[i] & (1 << d)).map(d => kandidatSchluessel(i, d));
+  }));
   return {
-    ...leer,
-    zellen: new Set((schritt.haeuser.length ? schritt.haeuser : [ort(schritt)]).flatMap(hauszellen)),
+    zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,
-    muster: new Set(schritt.zellen.flatMap(z => ziffern.filter(d => kandidaten[zellindex(z)] & (1 << d)).map(d => kandidatSchluessel(zellindex(z), d)))),
-    entfernt: new Set(entfernt.map(w => kandidatSchluessel(zellindex(w.zelle), w.ziffer))),
+    // Bei BUG+1 gehören alle Plätze der Ziffer in den Häusern der Zelle zur Begründung.
+    muster: schluessel(schritt.strategie === 6 ? schritt.haeuser.flatMap(hauszellen).map(zellname) : schritt.farben?.[0] ?? schritt.zellen),
+    zweiteFarbe: schluessel(schritt.farben?.[1] ?? []),
+    entfernt: new Set(schritt.entfernt.map(w => kandidatSchluessel(zellindex(w.zelle), w.ziffer))),
+    fehler: false,
   };
+}
+
+/** Ziffern, die in der Zelle zum Muster gehören: beim W-Wing in den mittleren Zellen nur die verbindende. */
+function musterziffern({ strategie, zellen, ziffern, entfernt }: Schritt, zelle: string): number[] {
+  return strategie === 11 && zellen.slice(1, 3).includes(zelle) ? ziffern.filter(d => d !== entfernt[0].ziffer) : ziffern;
 }

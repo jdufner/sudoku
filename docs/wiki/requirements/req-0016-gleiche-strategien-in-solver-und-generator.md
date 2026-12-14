@@ -46,13 +46,28 @@ Da Singles an erster Stelle stehen, wird nach jedem Schritt zuerst geprüft, ob 
 | `ausgangsstand.kandidaten` | optional, z. B. `{ "A1": [1, 2] }`; fehlt das Feld, gelten die Kandidaten nach den Spielregeln |
 | `schritt.strategie` | Nummer der [Übersicht](../articles/loesungsstrategien.md) |
 | `schritt.variante` | `naked` oder `hidden`; entfällt bei Strategien ohne Varianten |
-| `schritt.haeuser` | beteiligte Häuser, z. B. `Zeile 4`, `Spalte C`, `Block 1`. Bei Nr. 3 und 4 zuerst das Haus, in dem die Ziffer festliegt, dann das der Eliminierung. Bei Naked Pairs und Triples alle gemeinsamen Häuser der Zellen. Leer bei Naked Singles |
-| `schritt.zellen` | Zellen des Musters, zeilenweise sortiert |
+| `schritt.haeuser` | beteiligte Häuser, z. B. `Zeile 4`, `Spalte C`, `Block 1`. Bei Nr. 3 und 4 zuerst das Haus, in dem die Ziffer festliegt, dann das der Eliminierung. Bei Naked Pairs, Triples und Quads alle gemeinsamen Häuser der Zellen. Leer bei Naked Singles |
+| `schritt.zellen` | Zellen des Musters, zeilenweise sortiert; haben sie verschiedene Aufgaben, in der Reihenfolge der Tabelle unten |
+| `schritt.farben` | nur bei Simple Colouring: die Zellen je Farbe, zuerst die Farbe der ersten Zelle |
 | `schritt.ziffern` | Ziffern des Musters, aufsteigend |
 | `schritt.gesetzt` | gesetzte Werte als Liste von `{ "zelle": "B4", "ziffer": 5 }` |
 | `schritt.entfernt` | entfernte Kandidaten im selben Format, sortiert nach Zelle (zeilenweise), dann Ziffer |
 
 Kandidaten, die durch eine gesetzte Ziffer entfallen, stehen nicht in `entfernt`.
+
+Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../ingest/3_processed/opl/opl-0050-suchreihenfolge-und-json-ab-nr-6.md)):
+
+| Nr. | Strategie | `haeuser` | `zellen` |
+|---|---|---|---|
+| 6 | BUG+1 | Zeile, Spalte, Block der Zelle | die Zelle |
+| 7, 15 | X-Wing, Swordfish | Linien des Musters, dann kreuzende Linien | zeilenweise |
+| 8 | Unique Rectangles 1 | die beiden Blöcke | drei Zellen mit zwei Kandidaten, dann die vierte |
+| 9 | Chute Remote Pairs | Blöcke der beiden Zellen, dann der dritte | die beiden Zellen, dann die drei im dritten Block |
+| 10, 16 | Y-Wing, XYZ-Wing | Haus von Angel und erstem Flügel, dann mit dem zweiten; bei mehreren das erste | Angel, Flügel |
+| 11 | W-Wing | das verbindende Haus | erste Zelle, ihr Platz im Haus, Platz der zweiten, zweite Zelle |
+| 12 | Rectangle Elimination | Linie mit zwei Plätzen, Linie der Angel, Block der vierten Ecke | Partner, Angel, Zielzelle |
+| 13 | Simple Colouring | Regel 2: Haus mit doppelter Farbe; Regel 4: leer | alle Zellen der Kette, zeilenweise |
+| 14 | Naked und Hidden Quads | wie Nr. 2 und 5 | zeilenweise |
 
 ## Siehe auch
 

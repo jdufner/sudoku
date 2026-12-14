@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "4.57.321612..4.537376215498..3467125754921863261358749.32.74.5154.1....2.1.5.2..4"
+  },
+  "schritt": {
+    "strategie": 13,
+    "haeuser": ["Spalte A"],
+    "zellen": ["B1", "E1", "C2", "D2", "A4", "B4", "A7", "D7"],
+    "farben": [["B1", "D2", "A4", "A7"], ["E1", "C2", "B4", "D7"]],
+    "ziffern": [8],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "B1", "ziffer": 8}, {"zelle": "D2", "ziffer": 8}, {"zelle": "A4", "ziffer": 8}, {"zelle": "A7", "ziffer": 8}]
+  }
+}

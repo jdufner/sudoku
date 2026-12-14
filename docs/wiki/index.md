@@ -22,6 +22,17 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Pointing Pairs](articles/pointing-pairs.md) — Eine Ziffer liegt in einem Block auf einer Linie fest und entfällt auf dem Rest der Linie.
 - [Box/Line Reduction](articles/box-line-reduction.md) — Eine Ziffer liegt auf einer Linie in einem Block fest und entfällt im Rest des Blocks.
 - [Naked Triples und Hidden Triples](articles/naked-und-hidden-triples.md) — Drei Ziffern belegen gemeinsam drei Zellen eines Hauses.
+- [BUG+1](articles/bug-plus-1.md) — Nur eine Zelle hat drei Kandidaten, alle anderen zwei; die überzählige Ziffer ist richtig.
+- [X-Wing](articles/x-wing.md) — Eine Ziffer steht in zwei Linien nur an denselben zwei Stellen.
+- [Unique Rectangles 1](articles/unique-rectangles-1.md) — Vier Zellen im Rechteck mit denselben zwei Kandidaten ergäben zwei Lösungen.
+- [Chute Remote Pairs](articles/chute-remote-pairs.md) — Zwei gleiche Paare in einer Etage oder einem Turm; der dritte Block verrät, ob sie verschieden sind.
+- [Y-Wing](articles/y-wing.md) — Drei Zellen mit je zwei Kandidaten; jede Möglichkeit der mittleren führt zur selben Ziffer.
+- [W-Wing](articles/w-wing.md) — Zwei gleiche Paare, über ein Haus mit nur zwei Plätzen einer Ziffer verbunden.
+- [Rectangle Elimination](articles/rectangle-elimination.md) — Eine Ziffer ließe an einer Stelle einem ganzen Block keinen Platz mehr.
+- [Simple Colouring](articles/simple-colouring.md) — Plätze einer Ziffer werden als Kette in zwei Farben gefärbt; eine Farbe ist richtig.
+- [Naked Quads und Hidden Quads](articles/naked-und-hidden-quads.md) — Vier Ziffern belegen gemeinsam vier Zellen eines Hauses.
+- [Swordfish](articles/swordfish.md) — Eine Ziffer steht in drei Linien nur in denselben drei kreuzenden Linien.
+- [XYZ-Wing](articles/xyz-wing.md) — Wie der Y-Wing, aber die mittlere Zelle hat alle drei Kandidaten.
 
 ## Analysen
 

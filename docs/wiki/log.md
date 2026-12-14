@@ -160,3 +160,25 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0048 (eigene Liste der Hilfe, bekannte Schritte überspringen; ändert OPL-0018), direkt in `3_processed/opl` angelegt
 - Geändert: [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0013](requirements/req-0013-kandidaten-automatisch-ermitteln.md), [REQ-0024](requirements/req-0024-zuruecksetzen.md), [Kandidat](articles/kandidat.md)
+
+## [2026-12-14] ingest | Artikel zu den schwierigen Strategien (Nr. 6–16)
+
+- Ohne neue Rohquelle; Definitionen mit den verlinkten Seiten von SudokuWiki abgeglichen, Testfälle selbst erzeugt
+- Neu: [BUG+1](articles/bug-plus-1.md), [X-Wing](articles/x-wing.md), [Unique Rectangles 1](articles/unique-rectangles-1.md), [Chute Remote Pairs](articles/chute-remote-pairs.md), [Y-Wing](articles/y-wing.md), [W-Wing](articles/w-wing.md), [Rectangle Elimination](articles/rectangle-elimination.md), [Simple Colouring](articles/simple-colouring.md), [Naked Quads und Hidden Quads](articles/naked-und-hidden-quads.md), [Swordfish](articles/swordfish.md), [XYZ-Wing](articles/xyz-wing.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) (Reihenfolge der Häuser und Zellen, Feld `farben`), [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [Naked Triples und Hidden Triples](articles/naked-und-hidden-triples.md), [Prüfung der Codestruktur des solver](articles/pruefung-der-codestruktur.md), [Sudoku-Projektbeschreibung](articles/sudoku-projektbeschreibung.md), [Index](index.md)
+- Offene Punkte: OPL-0049 (Umfang der schwierigen Strategien), OPL-0050 (Suchreihenfolge und JSON-Felder ab Nr. 6)
+
+## [2026-12-14] opl | Mit Hilfe gelöste Rätsel
+
+- Geklärt: OPL-0051 (zählt ab Nennung eines Kandidaten; gespeichert wird die höchste gesehene Stufe), direkt in `3_processed/opl` angelegt
+- Geändert: [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [Simple Colouring](articles/simple-colouring.md) (Stufe 2a nennt die Ziffer nicht mehr)
+
+## [2026-12-14] query | Rückmeldungen nach dem manuellen Test
+
+- Umgesetzt ohne offenen Punkt: Import mit Enter, Schwierigkeitsgrad importierter Rätsel, Beschriftung und Lage der Lösungshilfe, Hervorhebung bei BUG+1, Kopieren ohne HTTPS
+- Geändert: [REQ-0008](requirements/req-0008-import-export.md), [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [BUG+1](articles/bug-plus-1.md)
+
+## [2026-12-14] opl | Umfang, Suchreihenfolge und JSON-Felder der schwierigen Strategien
+
+- Geklärt: OPL-0049 (nur die Grundmuster), OPL-0050 (Zellen in der Reihenfolge ihrer Aufgaben, Feld `farben`)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) und die betroffenen Strategie-Artikel (Verweise)

@@ -1,0 +1,14 @@
+{
+  "ausgangsstand": {
+    "ziffern": "826..5491179.4.253534..2678.51....64.87.6.3156435...29312.5.987465.8.132798.2.546"
+  },
+  "schritt": {
+    "strategie": 14,
+    "variante": "naked",
+    "haeuser": ["Spalte D"],
+    "zellen": ["D1", "D3", "D8", "D9"],
+    "ziffern": [1, 3, 7, 9],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "D4", "ziffer": 3}, {"zelle": "D4", "ziffer": 7}, {"zelle": "D4", "ziffer": 9}, {"zelle": "D5", "ziffer": 9}]
+  }
+}

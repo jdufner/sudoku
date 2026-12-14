@@ -4,8 +4,8 @@ import {
   type Eingabe, type Modus, type Partie, type Reset,
 } from '../core/spiel';
 import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
-import { anwenden } from '../core/hilfe';
-import { GRADE, importiere, raetselAus, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
+import { GRADE, importiere, raetselAus, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { $, el, knopf } from './dom';
 import {
   aktiveEingabe, ausgewaehlt, bewegen, druecken, eingabeziele, FARBNAMEN, fuerDarstellung, hervorgehobeneZiffer, hinweis, markieren,
@@ -16,6 +16,7 @@ import {
   type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
 } from './einstellungen';
 import { baueFeld, zeichneFeld } from './feld';
+import { ermittleImHintergrund } from './grad';
 import { beginnen, hilfeansicht, hilfetext, knopftext, type Hilfezustand } from './hilfe';
 import { alleSpiele, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
@@ -40,6 +41,10 @@ let detail: Liste | null = null;
 let zustand: Eingabezustand = neueEingabe();
 /** Angezeigte Lösungshilfe; jeder Zug schließt sie. */
 let hilfe: Hilfezustand | null = null;
+/** Höchste Stufe der Lösungshilfe in diesem Spiel; „Rückgängig“ ändert sie nicht. */
+let hilfestufe: Stufe | null = null;
+/** Bricht die laufende Ermittlung des Grads ab. */
+let gradAbbrechen = () => {};
 let einstellungen: Einstellungen = leseEinstellungen();
 /** Solange gezogen wird: ob die berührten Zellen hinzukommen oder entfallen. */
 let ziehtHinzu: boolean | null = null;
@@ -80,6 +85,11 @@ function aufbauen() {
   }
   oeffneReiter('eingabe');
   $('importieren').addEventListener('click', importieren);
+  kurzschrift().addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    e.preventDefault();
+    importieren();
+  });
   $('exportieren').addEventListener('click', exportieren);
   HANDY.addEventListener('change', zeichneZeit);
   setInterval(ticken, 1000);
@@ -140,7 +150,8 @@ function gespeichert(r: Raetsel): Gespeichert | null {
   return g && format(g.raetsel.vorgaben) === format(r.vorgaben) ? g : null;
 }
 
-const sichern = (r: Raetsel) => schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, new Date()));
+const sichern = (r: Raetsel, datum = new Date()) =>
+  schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, hilfestufe, datum));
 
 /** Hält die Zeit eines begonnenen Spiels fest; unberührte und gelöste Spiele bleiben, wie sie sind. */
 function sichereZeit() {
@@ -149,12 +160,29 @@ function sichereZeit() {
 
 function setzeSpiel(r: Raetsel) {
   const g = gespeichert(r);
-  raetsel = r;
+  raetsel = g?.raetsel ?? r; // Der Stand kennt bei importierten Rätseln den Grad.
   hilfe = null;
   partie = { spiel: g?.spiel ?? neuesSpiel(r.vorgaben), verlauf: [] };
   timer.sekunden = g?.zeit ?? 0;
+  hilfestufe = g?.hilfestufe ?? null;
   zustand = { ...neueEingabe(), modus: zustand.modus, mehrfach: zustand.mehrfach };
-  $('raetsel').textContent = bezeichnung(r);
+  $('raetsel').textContent = bezeichnung(raetsel);
+  gradAbbrechen();
+  if (raetsel.herkunft === 'import' && !raetsel.grad) ermittleGrad(raetsel);
+}
+
+/** Ermittelt den Grad im Hintergrund. Reicht es nicht, versucht es das nächste Öffnen erneut, dann womöglich mit mehr Strategien. */
+function ermittleGrad(r: Importraetsel) {
+  $('raetsel').textContent = 'Import · Grad wird ermittelt …';
+  gradAbbrechen = ermittleImHintergrund(r.vorgaben, grad => {
+    if (grad) {
+      raetsel = { ...r, grad };
+      const g = gespeichert(r);
+      if (g) sichern(raetsel, new Date(g.datum)); // Es wurde nicht gespielt, das Datum bleibt.
+      zeichneSpiele();
+    }
+    $('raetsel').textContent = bezeichnung(raetsel!);
+  });
 }
 
 /** Wechselt zu einem anderen Rätsel und setzt es fort, wenn es schon begonnen wurde. */
@@ -187,17 +215,20 @@ function importieren() {
   zeichnen();
 }
 
-/** Zeigt das Rätsel ohne die Eingaben des Spielers in Kurzschreibweise und kopiert es, wenn der Browser das erlaubt. */
+/** Zeigt das Rätsel ohne die Eingaben des Spielers in Kurzschreibweise und kopiert es in die Zwischenablage. */
 async function exportieren() {
   if (!raetsel) return;
   kurzschrift().value = format(raetsel.vorgaben);
+  let kopiert = true;
   try {
     await navigator.clipboard.writeText(kurzschrift().value);
-    $('importmeldung').textContent = 'Das Rätsel ist in die Zwischenablage kopiert.';
   } catch {
+    // Ohne HTTPS, etwa im WLAN über „npm run dev -- --host“, gibt es nur den veralteten Weg über die Auswahl.
     kurzschrift().select();
-    $('importmeldung').textContent = 'Das Rätsel steht im Textfeld zum Kopieren.';
+    kopiert = document.execCommand('copy');
+    if (kopiert) kurzschrift().blur(); // Tasten gelten wieder für das Spielfeld.
   }
+  $('importmeldung').textContent = kopiert ? 'Das Rätsel ist in die Zwischenablage kopiert.' : 'Das Rätsel steht im Textfeld zum Kopieren.';
 }
 
 /** Zelle an der Stelle im Fenster, -1 außerhalb des Spielfelds. */
@@ -290,12 +321,23 @@ function hilfeWeiter() {
     hilfe = beginnen(partie.spiel);
   } else if (hilfe.stufe === 'muster') {
     const ausgefuehrt = hilfe.hilfe;
+    merkeHilfe('fertig');
     uebernehmen(ziehen(partie, anwenden(ausgefuehrt.spiel, ausgefuehrt.schritt)));
     hilfe = { hilfe: ausgefuehrt, stufe: 'fertig' };
   } else {
     hilfe = { ...hilfe, stufe: hilfe.stufe === 'name' ? 'ort' : 'muster' };
   }
+  if (hilfe.hilfe.art === 'schritt') merkeHilfe(hilfe.stufe);
   zeichnen();
+}
+
+/** Hält fest, wie weit die Hilfe ging. Zählt sie, wird gleich gespeichert, damit Neuladen sie nicht vergisst. */
+function merkeHilfe(stufe: Stufe) {
+  const zaehlte = mitHilfe(hilfestufe);
+  hilfestufe = hoehereStufe(hilfestufe, stufe);
+  if (zaehlte || !mitHilfe(hilfestufe)) return;
+  sichern(raetsel!);
+  zeichneSpiele();
 }
 
 function hilfeSchliessen() {
@@ -440,7 +482,7 @@ function zeichnen() {
   for (const id of ['reihenfolge', 'reihenfolge-handy']) umschalter(id, REIHENFOLGEN, reihenfolge, setzeReihenfolge);
   umschalter('modus', modiFuer(darstellung), zustand.modus, setzeModus);
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);
-  $('meldung').textContent = [!raetsel && 'Es wurden keine Rätsel gefunden. Unter „Import / Export“ kannst du eines importieren.', geloest(spiel.werte) && 'Gelöst!',
+  $('meldung').textContent = [!raetsel && 'Es wurden keine Rätsel gefunden. Unter „Import / Export“ kannst du eines importieren.', geloest(spiel.werte) && (mitHilfe(hilfestufe) ? 'Mit Hilfe gelöst!' : 'Gelöst!'),
     speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']
     .filter(Boolean).join(' ');
 }

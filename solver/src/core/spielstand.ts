@@ -1,5 +1,6 @@
 import { format, konflikte, parse, ZELLEN, type Spielfeld } from './spielfeld';
 import { MAX_FARBEN, neuesSpiel, type Notizen, type Spiel } from './spiel';
+import { STUFEN, type Stufe } from './hilfe';
 import { GRADE, type Grad, type Raetsel } from './raetsel';
 
 /**
@@ -16,6 +17,7 @@ interface Spielstand {
   herkunft: Raetsel['herkunft'];
   /** Nur bei Tagesrätseln. */
   tag?: string;
+  /** Fehlt bei importierten Rätseln, solange er unbekannt ist. */
   grad?: Grad;
   ziffern: string;
   kandidaten: Notizen;
@@ -26,6 +28,8 @@ interface Spielstand {
   kandidatenfarben: Record<number, number>;
   /** Spielzeit in ganzen Sekunden (REQ-0004). */
   zeit: number;
+  /** Höchste Stufe der Lösungshilfe, die der Spieler gesehen hat; fehlt ohne Hilfe. */
+  hilfestufe?: Stufe;
   status: Status;
   /** Zeitpunkt der letzten Änderung, ISO 8601. */
   datum: string;
@@ -37,6 +41,7 @@ export interface Gespeichert {
   raetsel: Raetsel;
   spiel: Spiel;
   zeit: number;
+  hilfestufe: Stufe | null;
   status: Status;
   datum: string;
 }
@@ -47,7 +52,7 @@ export const geloest = (werte: Spielfeld) => werte.every(d => d !== 0) && konfli
 /** Kennung, unter der das Spiel gespeichert wird; je Rätsel eine. */
 export const kennung = (r: Raetsel) => (r.herkunft === 'tagesraetsel' ? `${r.tag}.${r.grad}` : `import.${format(r.vorgaben)}`);
 
-export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, datum: Date): string {
+export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestufe: Stufe | null, datum: Date): string {
   const { vorgaben, ...herkunft } = raetsel;
   const stand: Spielstand = {
     version: VERSION,
@@ -60,6 +65,7 @@ export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, datum: D
     farben: spiel.farben,
     kandidatenfarben: spiel.kandidatenfarben,
     zeit: Math.floor(zeit),
+    hilfestufe: hilfestufe ?? undefined,
     status: geloest(spiel.werte) ? 'geloest' : 'begonnen',
     datum: datum.toISOString(),
   };
@@ -79,6 +85,8 @@ export function laden(json: string): Gespeichert | null {
     // Ältere Stände haben weder Farben noch Zeit oder Ausschlüsse.
     const { farben, kandidatenfarben, ausgeschlossen } = { ...neuesSpiel(vorgaben), ...stand };
     const zeit = stand.zeit ?? 0;
+    const hilfestufe = stand.hilfestufe ?? null;
+    if (hilfestufe !== null && !STUFEN.includes(hilfestufe)) return null;
     if (!istNotizen(ausgeschlossen)) return null;
     if (!istFarben(farben) || !Object.values(kandidatenfarben).every(istFarbe)) return null;
     if (!Number.isFinite(zeit) || zeit < 0 || Number.isNaN(Date.parse(stand.datum))) return null;
@@ -87,6 +95,7 @@ export function laden(json: string): Gespeichert | null {
       raetsel,
       spiel: { vorgaben, werte, kandidaten: stand.kandidaten, mittig: stand.mittig, ausgeschlossen, farben, kandidatenfarben },
       zeit,
+      hilfestufe,
       status: geloest(werte) ? 'geloest' : 'begonnen',
       datum: stand.datum,
     };
@@ -96,7 +105,7 @@ export function laden(json: string): Gespeichert | null {
 }
 
 function raetselVon({ herkunft, tag, grad }: Spielstand, vorgaben: Spielfeld): Raetsel | null {
-  if (herkunft === 'import') return { herkunft, vorgaben };
+  if (herkunft === 'import') return grad && !GRADE.includes(grad) ? null : { herkunft, ...(grad && { grad }), vorgaben };
   if (herkunft !== 'tagesraetsel' || !/^\d{4}-\d\d-\d\d$/.test(tag!) || !GRADE.includes(grad!)) return null;
   return { herkunft, tag: tag!, grad: grad!, vorgaben };
 }

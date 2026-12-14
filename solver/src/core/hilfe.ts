@@ -12,6 +12,18 @@ export type Hilfe =
   /** spiel enthält schon die Ausschlüsse der übersprungenen Schritte. */
   | { art: 'schritt'; schritt: Schritt; spiel: Spiel };
 
+/** Stufen eines Hinweises. name: nur die Strategie; ort: wo zu suchen ist; muster: nennt die Kandidaten; fertig: der Schritt ist ausgeführt. */
+export const STUFEN = ['name', 'ort', 'muster', 'fertig'] as const;
+export type Stufe = (typeof STUFEN)[number];
+
+/** Ab dieser Stufe gilt ein Rätsel als mit Hilfe gelöst (OPL-0051). Gilt auch für schon gespeicherte Spiele. */
+const ZAEHLT_AB: Stufe = 'muster';
+
+/** Ob die höchste erreichte Stufe als Hilfe zählt; null = keine Hilfe. */
+export const mitHilfe = (stufe: Stufe | null) => stufe !== null && STUFEN.indexOf(stufe) >= STUFEN.indexOf(ZAEHLT_AB);
+
+export const hoehereStufe = (a: Stufe | null, b: Stufe): Stufe => (a !== null && STUFEN.indexOf(a) > STUFEN.indexOf(b) ? a : b);
+
 /** Die vollständige Liste der Hilfe: nach den Regeln mögliche Kandidaten ohne die ausgeschlossenen. */
 export const hilfskandidaten = ({ werte, ausgeschlossen }: Spiel): Notizen =>
   werte.map((_, i) => moeglich(werte, i).reduce((m, d) => m | (1 << d), 0) & ~ausgeschlossen[i]);

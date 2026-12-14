@@ -197,6 +197,8 @@ test.describe('Ziffer → Zelle', () => {
   });
 });
 
+const BUG = '926851347..72436.9.43679.25439586271765412938281937564.7239.4.63981647526.472..93'; // schwierig
+
 test.describe('Hilfe, Hervorhebung und Zurücksetzen', () => {
   test.beforeEach(({ page }) => starte(page));
 
@@ -274,12 +276,35 @@ test.describe('Lösungshilfe', () => {
     await expect(page.locator('.zelle.falsch')).toHaveCount(0);
   });
 
+  test('hebt bei BUG+1 alle Plätze der Ziffer hervor', async ({ page }) => {
+    await page.locator('#kurzschrift').fill(BUG);
+    await page.keyboard.press('Enter');
+    for (let n = 0; n < 3; n++) await page.keyboard.press('h');
+    const muster = page.locator('.zelle', { has: page.locator('.muster') });
+    expect(await muster.evaluateAll(z => z.map(e => e.getAttribute('aria-label')))).toEqual(['A2', 'B2', 'H2', 'A3', 'A7']);
+  });
+
   test('öffnet mit H den zugeklappten Bereich', async ({ page }) => {
     await page.locator('#hilfe .klappe').click();
     await expect(page.locator(weiter)).toBeHidden();
     await page.keyboard.press('h');
     await expect(page.locator(text)).toBeVisible();
   });
+});
+
+test.describe('Mit Hilfe gelöst', () => {
+  for (const [stufen, text, eintrag] of [[2, 'Gelöst!', 'gelöst'], [3, 'Mit Hilfe gelöst!', 'gelöst mit Hilfe']] as const) {
+    test(`vermerkt nach ${stufen} Stufen: ${text}`, async ({ page }) => {
+      await starte(page);
+      for (let n = 0; n < stufen; n++) await page.keyboard.press('h');
+      await page.reload();
+      await loese(page);
+      await expect(page.locator(meldung)).toHaveText(text);
+      await page.reload();
+      const spiel = page.locator('#bisherige .zeile', { hasText: '13.12.2026' });
+      await expect(spiel.locator('span')).toHaveText(eintrag);
+    });
+  }
 });
 
 test.describe('Spiele', () => {
@@ -316,14 +341,65 @@ test.describe('Spiele', () => {
     await importieren.click();
     await expect(page.locator('#importmeldung')).toContainText('81 Zeichen');
     await feld.fill(RAETSEL);
-    await importieren.click();
-    await expect(page.locator(raetsel)).toHaveText('Import · Grad unbekannt');
+    await feld.press('Enter');
+    await expect(page.locator(raetsel)).toHaveText('Import · Leicht');
     await expect(feld).toHaveValue('');
     await expect(page.locator('#bisherige')).toContainText('Import');
     await zelle(page, 'B1').click();
     await page.keyboard.press('5');
     await page.getByRole('button', { name: 'Aktuelles Rätsel exportieren' }).click();
     await expect(feld).toHaveValue(RAETSEL);
+  });
+
+  test('kopiert beim Export in die Zwischenablage, auch ohne sichere Verbindung', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    for (const sicher of [true, false]) {
+      await page.evaluate(() => navigator.clipboard.writeText('alt'));
+      if (!sicher) await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+      await page.getByRole('button', { name: 'Aktuelles Rätsel exportieren' }).click();
+      await expect(page.locator('#importmeldung')).toHaveText('Das Rätsel ist in die Zwischenablage kopiert.');
+      await feld.fill('');
+      await feld.press('Control+v');
+      await expect(feld).toHaveValue(RAETSEL);
+    }
+  });
+
+  test('ermittelt den Grad eines Imports und behält ihn', async ({ page }) => {
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    await feld.fill(BUG);
+    await feld.press('Enter');
+    await expect(page.locator(raetsel)).toHaveText('Import · Schwierig');
+    await expect(page.locator('#bisherige')).toContainText('Import · Schwierig');
+    // Ein Stand ohne Grad, wie ihn ältere Versionen gespeichert haben, erhält ihn beim Öffnen; das Datum bleibt.
+    const stand = () => page.evaluate(s => JSON.parse(localStorage.getItem(s)!), `sudoku.spiel.import.${BUG}`);
+    await page.locator('#tagesraetsel .mehr').click();
+    await page.locator('.tag').last().getByRole('button', { name: 'Leicht' }).click();
+    const datum = '2026-12-02T10:00:00.000Z';
+    const alt = JSON.stringify({ ...await stand(), grad: undefined, datum });
+    await page.evaluate(([s, a]) => localStorage.setItem(s, a), [`sudoku.spiel.import.${BUG}`, alt]);
+    await page.locator('#bisherige').getByRole('button', { name: 'Import' }).click();
+    await expect.poll(stand).toMatchObject({ grad: 'schwierig', datum });
+  });
+
+  test('lässt den Grad offen, wenn die Strategien nicht reichen', async ({ page }) => {
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    await feld.fill('8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4..');
+    await feld.press('Enter');
+    await expect(page.locator(raetsel)).toHaveText('Import · Grad unbekannt');
+  });
+
+  test('bricht die Ermittlung des Grads nach 5 Sekunden ab und bleibt dabei bedienbar', async ({ page }) => {
+    await page.evaluate(() => { window.Worker = class { postMessage() {} terminate() {} } as unknown as typeof Worker; });
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    await feld.fill(RAETSEL);
+    await feld.press('Enter');
+    await expect(page.locator(raetsel)).toHaveText('Import · Grad wird ermittelt …');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    await page.clock.runFor(5_000);
+    await expect(page.locator(raetsel)).toHaveText('Import · Grad unbekannt');
   });
 
   test('meldet unlesbare Stände und lässt sie beim Ansehen des Rätsels stehen', async ({ page }) => {

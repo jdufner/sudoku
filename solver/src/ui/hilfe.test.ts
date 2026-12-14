@@ -1,14 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { hilfe } from '../core/hilfe';
+import { hilfe, type Stufe } from '../core/hilfe';
 import { eingeben, kandidatSchluessel, neuesSpiel } from '../core/spiel';
 import { hauszellen, parse, zellindex } from '../core/spielfeld';
-import { beginnen, hilfeansicht, hilfetext, knopftext, type Stufe } from './hilfe';
+import type { Schritt } from '../core/strategien';
+import { beginnen, hilfeansicht, hilfetext, knopftext } from './hilfe';
 
-const TESTFAELLE = import.meta.glob<{ ausgangsstand: { ziffern: string } }>('../../../testdaten/strategien/*.json', { eager: true, import: 'default' });
+const TESTFAELLE = import.meta.glob<{ ausgangsstand: { ziffern: string }; schritt: Schritt }>('../../../testdaten/strategien/*.json', { eager: true, import: 'default' });
 const spielZu = (name: string) => neuesSpiel(parse(TESTFAELLE[`../../../testdaten/strategien/${name}.json`].ausgangsstand.ziffern));
-const texte = (name: string) => (['name', 'ort', 'muster', 'fertig'] as Stufe[]).map(stufe => hilfetext({ hilfe: hilfe(spielZu(name)), stufe }));
+const schrittZu = (name: string) => TESTFAELLE[`../../../testdaten/strategien/${name}.json`].schritt;
+const texte = (name: string) => (['name', 'ort', 'muster', 'fertig'] as Stufe[])
+  .map(stufe => hilfetext({ hilfe: { art: 'schritt', schritt: schrittZu(name), spiel: spielZu(name) }, stufe }));
 
 describe('Hilfetexte', () => {
+  it('decken alle Testfälle ab', () => {
+    for (const { ausgangsstand, schritt } of Object.values(TESTFAELLE)) {
+      const spiel = neuesSpiel(parse(ausgangsstand.ziffern));
+      for (const stufe of ['name', 'ort', 'muster', 'fertig'] as Stufe[]) expect(hilfetext({ hilfe: { art: 'schritt', schritt, spiel }, stufe })).not.toContain('undefined');
+    }
+  });
+
   // Wortlaut wie in den Artikeln zu den Strategien.
   it.each([
     ['01-naked-single', 'Naked Single', 'Eine Zelle in Block 9 hat nur noch einen Kandidaten.', 'In I7 ist nur noch die 4 möglich.', 'I7 ist jetzt 4.'],
@@ -21,6 +31,22 @@ describe('Hilfetexte', () => {
     ['04-box-line-zwei-zellen', 'Box/Line Reduction', 'Suche in Spalte I nach einer Ziffer, die nur noch in einem Block stehen kann.', 'Die 1 kann in Spalte I nur in I4 und I6 stehen. Sie entfällt im Rest von Block 6.', 'Ausgeschlossen: 1 in H4, G5, H6.'],
     ['05-naked-triple', 'Naked Triple', 'Suche in Block 7.', 'A7, B7 und C9 enthalten nur 3, 8 und 9. Diese Ziffern entfallen im Rest von Block 7.', 'Ausgeschlossen: 3 in A8, A9 und 9 in B9.'],
     ['05-hidden-triple', 'Hidden Triple', 'Suche in Spalte E.', '4, 5 und 6 können in Spalte E nur in E1, E5 und E9 stehen. Alle anderen Kandidaten dort entfallen.', 'Ausgeschlossen: 1 in E5 und 3 in E1, E5.'],
+    ['06-bug-plus-1', 'BUG+1', 'Alle leeren Zellen bis auf eine haben genau zwei Kandidaten.', 'Die 1 ist in Zeile 2, Spalte A und Block 1 dreimal Kandidat. Entfiele sie in A2, stünde jeder Kandidat in jedem Haus genau zweimal, und das Rätsel hätte zwei Lösungen. A2 ist also 1.', 'A2 ist jetzt 1.'],
+    ['07-x-wing-spalten', 'X-Wing', 'Suche in Spalte C und Spalte E nach einer Ziffer, die dort nur in zwei Zeilen stehen kann.', 'Die 4 kann in Spalte C und Spalte E nur in Zeile 1 und Zeile 7 stehen. Sie entfällt im Rest von Zeile 1 und Zeile 7.', 'Ausgeschlossen: 4 in F1, D7.'],
+    ['07-x-wing-zeilen', 'X-Wing', 'Suche in Zeile 6 und Zeile 7 nach einer Ziffer, die dort nur in zwei Spalten stehen kann.', 'Die 5 kann in Zeile 6 und Zeile 7 nur in Spalte A und Spalte I stehen. Sie entfällt im Rest von Spalte A und Spalte I.', 'Ausgeschlossen: 5 in I5, A8, I8, A9.'],
+    ['08-unique-rectangle', 'Unique Rectangle', 'Suche in Block 1 und Block 4 nach einem Rechteck mit denselben zwei Ziffern.', 'A3, B3 und B5 enthalten nur 3 und 9. Stünde auch in A5 eine davon, ließen sich beide vertauschen, und das Rätsel hätte zwei Lösungen. 3 und 9 entfallen in A5.', 'Ausgeschlossen: 3 in A5 und 9 in A5.'],
+    ['09-chute-beide-ziffern', 'Chute Remote Pair', 'Suche in Block 4, Block 7 und Block 1 zwei Zellen mit denselben zwei Kandidaten, die sich nicht sehen.', 'C6 und B9 enthalten nur 4 und 8. Beide Ziffern fehlen in A1, A2 und A3, deshalb sind C6 und B9 verschieden. Beide Ziffern entfallen in allen Zellen, die C6 und B9 sehen.', 'Ausgeschlossen: 4 in C7, C9 und 8 in C7, C9.'],
+    ['09-chute-eine-ziffer', 'Chute Remote Pair', 'Suche in Block 7, Block 8 und Block 9 zwei Zellen mit denselben zwei Kandidaten, die sich nicht sehen.', 'C7 und F9 enthalten nur 5 und 9. Die 5 fehlt in G8, H8 und I8, deshalb können nicht beide 5 sein, und eine ist 9. Die 9 entfällt in allen Zellen, die C7 und F9 sehen.', 'Ausgeschlossen: 9 in F7.'],
+    ['10-y-wing', 'Y-Wing', 'Suche in Zeile 8 und Block 7 drei Zellen mit je zwei von drei Ziffern.', 'C8 ist 3 oder 5. In beiden Fällen ist I8 oder B9 eine 4. Die 4 entfällt in allen Zellen, die I8 und B9 sehen.', 'Ausgeschlossen: 4 in A8, I9.'],
+    ['11-w-wing', 'W-Wing', 'Suche in Zeile 5 nach einer Ziffer, die nur noch zwei Plätze hat.', 'Die 7 steht in Zeile 5 in E5 oder I5. Deshalb können E2 und I3 nicht beide 7 sein, und eine ist 1. Die 1 entfällt in allen Zellen, die E2 und I3 sehen.', 'Ausgeschlossen: 1 in H2, D3.'],
+    ['12-rectangle-spalte', 'Rectangle Elimination', 'Suche in Spalte F nach einer Ziffer, die nur noch zwei Plätze hat.', 'Stünde die 4 in I3, müsste sie in Spalte F in F6 stehen. Dann bliebe in Block 6 kein Platz für sie. Sie entfällt in I3.', 'Ausgeschlossen: 4 in I3.'],
+    ['12-rectangle-zeile', 'Rectangle Elimination', 'Suche in Zeile 7 nach einer Ziffer, die nur noch zwei Plätze hat.', 'Stünde die 6 in E2, müsste sie in Zeile 7 in H7 stehen. Dann bliebe in Block 3 kein Platz für sie. Sie entfällt in E2.', 'Ausgeschlossen: 6 in E2.'],
+    ['13-colouring-beide-farben', 'Simple Colouring', 'Hat eine Ziffer in einem Haus nur zwei Plätze, färbe beide verschieden. Daraus entsteht eine Kette.', 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. Die 9 entfällt in allen Zellen, die beide Farben sehen.', 'Ausgeschlossen: 9 in I3.'],
+    ['13-colouring-farbe-doppelt', 'Simple Colouring', 'Hat eine Ziffer in einem Haus nur zwei Plätze, färbe beide verschieden. Daraus entsteht eine Kette.', 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. In Spalte A kommt eine Farbe doppelt vor, sie ist also falsch. Die 8 entfällt in allen Zellen dieser Farbe.', 'Ausgeschlossen: 8 in B1, D2, A4, A7.'],
+    ['14-hidden-quad', 'Hidden Quad', 'Suche in Block 9.', '2, 6, 8 und 9 können in Block 9 nur in G7, H7, G9 und H9 stehen. Alle anderen Kandidaten dort entfallen.', 'Ausgeschlossen: 1 in G7, G9, 3 in H9 und 5 in G7, H7, G9, H9.'],
+    ['14-naked-quad', 'Naked Quad', 'Suche in Spalte D.', 'D1, D3, D8 und D9 enthalten nur 1, 3, 7 und 9. Diese Ziffern entfallen im Rest von Spalte D.', 'Ausgeschlossen: 3 in D4, 7 in D4 und 9 in D4, D5.'],
+    ['15-swordfish', 'Swordfish', 'Suche in Zeile 1, Zeile 6 und Zeile 8 nach einer Ziffer, die dort nur in drei Spalten stehen kann.', 'Die 1 kann in Zeile 1, Zeile 6 und Zeile 8 nur in Spalte B, Spalte E und Spalte I stehen. Sie entfällt im Rest von Spalte B, Spalte E und Spalte I.', 'Ausgeschlossen: 1 in B2, B4, E4, E9, I9.'],
+    ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
     expect(texte(datei)).toEqual([`Strategie: ${name}`, ...rest.map(t => `${name}: ${t}`)]);
   });
@@ -36,9 +62,9 @@ describe('Hilfetexte', () => {
 describe('knopftext', () => {
   it('benennt, was der Knopf als Nächstes tut', () => {
     const h = hilfe(spielZu('03-pointing-pair'));
-    expect(knopftext(null)).toBe('Nächster Schritt');
+    expect(knopftext(null)).toBe('Tipp anzeigen');
     expect((['name', 'ort', 'muster', 'fertig'] as Stufe[]).map(stufe => knopftext({ hilfe: h, stufe })))
-      .toEqual(['Mehr Hilfe', 'Mehr Hilfe', 'Kandidaten entfernen', 'Nächster Schritt']);
+      .toEqual(['Mehr Hilfe', 'Mehr Hilfe', 'Kandidaten entfernen', 'Nächster Tipp']);
     expect(knopftext({ hilfe: hilfe(spielZu('01-naked-single')), stufe: 'muster' })).toBe('Ziffer setzen');
   });
 });
@@ -59,5 +85,19 @@ describe('hilfeansicht', () => {
   });
   it('hinterlegt beim Naked Single den Block der Zelle', () => {
     expect(ansicht('01-naked-single', 'muster')).toMatchObject({ zellen: new Set(hauszellen('Block 9')), muster: new Set([schluessel('I7', 4)]) });
+  });
+  it('hinterlegt beim BUG+1 alle leeren Zellen', () => {
+    const leere = spielZu('06-bug-plus-1').werte.filter(d => d === 0).length;
+    expect(ansicht('06-bug-plus-1', 'muster')!.zellen.size).toBe(leere);
+  });
+  it('kennzeichnet beim W-Wing in den mittleren Zellen nur die verbindende Ziffer', () => {
+    expect(ansicht('11-w-wing', 'muster')!.muster)
+      .toEqual(new Set([schluessel('E2', 1), schluessel('E2', 7), schluessel('E5', 7), schluessel('I5', 7), schluessel('I3', 1), schluessel('I3', 7)]));
+  });
+  it('trennt beim Simple Colouring die beiden Farben', () => {
+    const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;
+    expect(a.muster).toEqual(new Set(['B1', 'D2', 'A4', 'A7'].map(z => schluessel(z, 8))));
+    expect(a.zweiteFarbe).toEqual(new Set(['E1', 'C2', 'B4', 'D7'].map(z => schluessel(z, 8))));
+    expect(a.entfernt).toEqual(a.muster); // diese Farbe ist falsch
   });
 });

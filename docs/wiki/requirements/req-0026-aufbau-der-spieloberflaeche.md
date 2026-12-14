@@ -27,14 +27,14 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
 - Der Titel klappt den Bereich ein und aus; die Detailansicht von Tagesrätsel und Bisherige Spiele öffnet ein Knopf unter der Liste
 - Alle Bereiche haben denselben Überschriftenstil
-- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis, Wahl und Markierung mehrerer Zellen verwerfen; die zuletzt ausgewählte Zelle bleibt), W/N/F/M/K (Modus Ziffer, Kandidat, Farbe, Mittig, Kandidatenfarbe), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
+- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis, Wahl und Markierung mehrerer Zellen verwerfen; die zuletzt ausgewählte Zelle bleibt), W/N/F/M/K (Modus Ziffer, Kandidat, Farbe, Mittig, Kandidatenfarbe), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Tipp anzeigen bzw. nächste Stufe)
 
 ## Akzeptanzkriterien Handy
 
 - Hochformat: Kopfzeile mit Titel, Rätsel und Timer; darunter das Spielfeld ohne Koordinaten
 - Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
 - Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), 3x3-Ziffernblock ohne Anzahl der verbleibenden Positionen, seitlich die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl, Hinweis zur Bedienung
-- Hilfe: Kandidaten ermitteln, Nächster Schritt, Zurücksetzen
+- Hilfe: Kandidaten ermitteln, Tipp anzeigen, Zurücksetzen
 - Ansicht: Eingabereihenfolge, Darstellung, Hervorhebung
 - Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
 - Bei Ansicht und Spiele ist das Spielfeld ausgeblendet und der Timer pausiert ([REQ-0004](req-0004-timer.md))

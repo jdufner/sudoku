@@ -21,11 +21,19 @@ Das Spiel hilft schrittweise beim nächsten Lösungsschritt: dem Eliminieren von
 
 ## Bedienung
 
-- Ein Knopf „Nächster Schritt“ (Taste H) im Bereich Hilfe führt durch die Stufen; seine Beschriftung nennt, was als Nächstes geschieht („Mehr Hilfe“, „Ziffer setzen“, „Kandidaten entfernen“)
+- Ein Knopf (Taste H) im Bereich Hilfe führt durch die Stufen; seine Beschriftung nennt, was als Nächstes geschieht: „Tipp anzeigen“, „Mehr Hilfe“, „Ziffer setzen“ bzw. „Kandidaten entfernen“, danach „Nächster Tipp“
+- Der Hilfetext steht unter dem Knopf, damit dieser beim Durchklicken an seiner Stelle bleibt
 - Danach nennt die Hilfe, was sich geändert hat, und hebt die Zellen hervor
 - „Hilfe schließen“, Esc und jeder Zug beenden die Hilfe
-- Ab Stufe 2 ersetzen die Hervorhebungen der Hilfe die übrigen: Häuser violett hinterlegt, Kandidaten des Musters gefüllt, zu entfernende rot umrandet. Die Kandidaten der Hilfe erscheinen in allen leeren Zellen der hervorgehobenen Häuser, immer im 3x3-Raster.
+- Ab Stufe 2 ersetzen die Hervorhebungen der Hilfe die übrigen: Häuser violett hinterlegt, Kandidaten des Musters gefüllt, bei Simple Colouring in zwei Farben, zu entfernende rot umrandet. Die Kandidaten der Hilfe erscheinen in allen leeren Zellen der hervorgehobenen Häuser, immer im 3x3-Raster.
 - Greift keine Strategie, sagt die Hilfe das; bei gelöstem Rätsel ist der Knopf deaktiviert
+
+## Mit Hilfe gelöst
+
+- Ein Rätsel gilt als mit Hilfe gelöst, sobald die Hilfe einen Kandidaten oder Wert genannt hat (Stufe 2b der Strategie-Artikel). Die Strategie (Stufe 1) und der Ort (Stufe 2a) zählen nicht, ebenso wenig der Hinweis auf eine falsche Ziffer und „Kandidaten ermitteln“.
+- Gespeichert wird die höchste gesehene Stufe ([REQ-0006](req-0006-spielstand-speichern.md)), nicht das Ergebnis. Eine andere Grenze gilt deshalb auch für schon gespeicherte Spiele.
+- „Rückgängig“ und „Zurücksetzen“ ändern den Vermerk nicht
+- Der Vermerk erscheint in der Meldung „Mit Hilfe gelöst!“ und in den Listen ([REQ-0007](req-0007-bisherige-spiele.md), [REQ-0027](req-0027-tagesraetsel-auswaehlen.md))
 
 ## Kandidaten der Hilfe
 
@@ -48,6 +56,7 @@ Die Notizen des Spielers ([REQ-0011](req-0011-kandidaten-anzeigen.md)) dürfen u
 - [Haus](../articles/haus.md)
 - [OPL-0018](../../ingest/3_processed/opl/opl-0018-umfang-der-loesungshilfe.md) Umfang der schrittweisen Lösungshilfe
 - [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
+- [OPL-0051](../../ingest/3_processed/opl/opl-0051-mit-hilfe-geloest.md) Mit Hilfe gelöste Rätsel
 
 ## Quellen
 

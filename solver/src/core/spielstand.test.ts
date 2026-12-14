@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Stufe } from './hilfe';
 import { eingeben, neuesSpiel, type Modus, type Spiel } from './spiel';
 import { formatZeit, fuellgrad, kennung, laden, speichern } from './spielstand';
 import type { Raetsel } from './raetsel';
@@ -8,7 +9,7 @@ const LOESUNG = '358967421741352689629184375173546892492873516586219743264795138
 const vorgaben = parse('.' + LOESUNG.slice(1, 80) + '.');
 const tages: Raetsel = { herkunft: 'tagesraetsel', tag: '2026-12-01', grad: 'leicht', vorgaben };
 const datum = new Date('2026-12-13T10:00:00Z');
-const json = (s = neuesSpiel(vorgaben), r: Raetsel = tages) => speichern(r, s, 75.9, datum);
+const json = (s = neuesSpiel(vorgaben), r: Raetsel = tages, hilfestufe: Stufe | null = null) => speichern(r, s, 75.9, hilfestufe, datum);
 const mit = (felder: object) => JSON.stringify({ ...JSON.parse(json()), ...felder });
 
 const ein = (s: Spiel, i: number, modus: Exclude<Modus, 'kandidatenfarbe'>, wert: number) => eingeben(s, [i], { modus, wert });
@@ -28,9 +29,14 @@ describe('Spielstand', () => {
     expect(laden(json(ein(s, 80, 'ziffer', 4)))!.status).toBe('geloest');
     expect(laden(json(ein(s, 80, 'ziffer', 5)))!.status).toBe('begonnen');
   });
+  it('hält die höchste Stufe der Hilfe fest', () => {
+    expect(laden(json())!.hilfestufe).toBeNull();
+    expect(laden(json(undefined, undefined, 'muster'))!.hilfestufe).toBe('muster');
+  });
   it('speichert importierte Rätsel unter eigener Kennung', () => {
     const r: Raetsel = { herkunft: 'import', vorgaben };
     expect(laden(json(undefined, r))!.raetsel).toEqual(r);
+    expect(laden(json(undefined, { ...r, grad: 'schwierig' }))!.raetsel).toEqual({ ...r, grad: 'schwierig' });
     expect(kennung(r)).toBe(`import.${format(vorgaben)}`);
     expect(kennung(tages)).toBe('2026-12-01.leicht');
   });
@@ -47,7 +53,7 @@ describe('Spielstand', () => {
   });
   it('verwirft Unlesbares', () => {
     for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ ausgeschlossen: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),
-      mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' })]) {
+      mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ hilfestufe: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' })]) {
       expect(laden(kaputt)).toBeNull();
     }
   });

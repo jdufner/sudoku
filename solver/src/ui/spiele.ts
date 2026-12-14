@@ -1,3 +1,4 @@
+import { mitHilfe } from '../core/hilfe';
 import { GRADE, raetselAus, type Grad, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { formatZeit, fuellgrad, kennung, type Gespeichert } from '../core/spielstand';
 import { $, el, knopf } from './dom';
@@ -14,15 +15,20 @@ export const isoTag = (d: Date) => [d.getFullYear(), d.getMonth() + 1, d.getDate
 
 const deutsch = (tag: string) => tag.split('-').reverse().map(Number).join('.');
 
+const gradname = ({ grad }: Raetsel) => (grad ? GRADNAMEN[grad] : 'Grad unbekannt');
+
 export const bezeichnung = (r: Raetsel) =>
-  r.herkunft === 'import' ? 'Import · Grad unbekannt' : `Tagesrätsel ${deutsch(r.tag)} · ${GRADNAMEN[r.grad]}`;
+  r.herkunft === 'import' ? `Import · ${gradname(r)}` : `Tagesrätsel ${deutsch(r.tag)} · ${gradname(r)}`;
 
 /** Bei Tagesrätseln der Tag des Rätsels, bei importierten der Tag, an dem zuletzt gespielt wurde. */
 function eintragstitel({ raetsel, datum }: Gespeichert): string {
   return raetsel.herkunft === 'import'
-    ? `${deutsch(isoTag(new Date(datum)))} · Import · Grad unbekannt`
-    : `${deutsch(raetsel.tag)} · ${GRADNAMEN[raetsel.grad]}`;
+    ? `${deutsch(isoTag(new Date(datum)))} · Import · ${gradname(raetsel)}`
+    : `${deutsch(raetsel.tag)} · ${gradname(raetsel)}`;
 }
+
+const statustext = ({ status, hilfestufe }: Gespeichert) =>
+  (status === 'begonnen' ? 'begonnen' : mitHilfe(hilfestufe) ? 'gelöst mit Hilfe' : 'gelöst');
 
 export type Liste = 'tagesraetsel' | 'bisherige';
 
@@ -56,7 +62,7 @@ function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansic
       el('p', 'zeile', el('b', '', deutsch(tag)), fertig(tag)),
       el('div', 'grade', ...raetsel(tag).map(r => {
         const g = stand.get(kennung(r));
-        const status = !g ? 'offen' : `${g.status === 'geloest' ? '✓ gelöst' : '… begonnen'} ${formatZeit(g.zeit)}`;
+        const status = !g ? 'offen' : `${g.status === 'geloest' ? '✓' : '…'} ${statustext(g)} ${formatZeit(g.zeit)}`;
         return knopf(g?.status ?? 'offen', () => oeffne(r), el('b', '', GRADNAMEN[r.grad]), el('small', '', status));
       }))))
     // Die Liste zeigt die letzten Tage bis heute; künftige stehen in der Detailansicht.
@@ -65,13 +71,12 @@ function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansic
 }
 
 function zeichneBisherige({ spiele, unlesbar, detail, zeigeDetail, oeffne }: Spieleansicht) {
-  const status = (g: Gespeichert) => (g.status === 'geloest' ? 'gelöst' : 'begonnen');
   const eintraege = detail === 'bisherige'
     ? spiele.map(g => el('div', 'zeile spiel-eintrag',
       el('div', '', el('b', '', eintragstitel(g)),
-        el('small', '', `Zeit ${formatZeit(g.zeit)} · ${status(g)}${g.status === 'begonnen' ? ` · ${fuellgrad(g.spiel)} % gefüllt` : ''}`)),
+        el('small', '', `Zeit ${formatZeit(g.zeit)} · ${statustext(g)}${g.status === 'begonnen' ? ` · ${fuellgrad(g.spiel)} % gefüllt` : ''}`)),
       knopf('', () => oeffne(g.raetsel), g.status === 'geloest' ? 'Ansehen' : 'Fortsetzen')))
-    : spiele.slice(0, KURZ).map(g => knopf('zeile', () => oeffne(g.raetsel), eintragstitel(g), el('span', '', status(g))));
+    : spiele.slice(0, KURZ).map(g => knopf('zeile', () => oeffne(g.raetsel), eintragstitel(g), el('span', '', statustext(g))));
   rahmen('bisherige', 'Bisherige Spiele', spiele.length, detail, zeigeDetail,
     [...(eintraege.length || unlesbar ? eintraege : [el('p', 'hinweis', 'Noch keine Spiele.')]),
       ...(unlesbar ? [el('p', 'hinweis', unlesbar === 1
