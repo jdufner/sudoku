@@ -429,6 +429,33 @@ test.describe('Spiele', () => {
     await expect(zelle(page, 'B1')).toHaveText('5');
   });
 
+  test('lässt einen unlesbaren Stand bei der Lösungshilfe stehen und vermerkt sie mit dem ersten Zug', async ({ page }) => {
+    const schluessel = 'sudoku.spiel.2026-12-13.leicht';
+    const stand = () => page.evaluate(s => localStorage.getItem(s), schluessel);
+    await page.evaluate(s => localStorage.setItem(s, 'kaputt'), schluessel);
+    await page.reload();
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 13.12.2026 · Leicht');
+    await expect(page.getByRole('gridcell')).toHaveCount(81);
+    for (let n = 0; n < 3; n++) await page.keyboard.press('h');
+    await expect(page.locator('.hilfskandidaten .muster').first()).toBeVisible();
+    expect(await stand()).toBe('kaputt');
+    await page.keyboard.press('h');
+    expect(JSON.parse((await stand())!)).toMatchObject({ version: 1, hilfestufe: 'fertig' });
+  });
+
+  test('lässt einen unlesbaren Stand beim Import bis zum ersten Zug stehen', async ({ page }) => {
+    const schluessel = `sudoku.spiel.import.${RAETSEL}`;
+    const stand = () => page.evaluate(s => localStorage.getItem(s), schluessel);
+    await page.evaluate(s => localStorage.setItem(s, 'kaputt'), schluessel);
+    await page.getByLabel('Rätsel in Kurzschreibweise').fill(RAETSEL);
+    await page.getByRole('button', { name: 'Importieren' }).click();
+    await expect(page.locator(raetsel)).toHaveText('Import · Leicht');
+    expect(await stand()).toBe('kaputt');
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    expect(JSON.parse((await stand())!)).toMatchObject({ version: 1, herkunft: 'import' });
+  });
+
   test('behält den Stand eines ersetzten Tagesrätsels beim Ansehen des neuen', async ({ page }) => {
     const stand = () => page.evaluate(() => localStorage.getItem('sudoku.spiel.2026-12-13.leicht'));
     await zelle(page, 'B1').click();

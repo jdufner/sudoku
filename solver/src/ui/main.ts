@@ -18,7 +18,7 @@ import {
 import { baueFeld, zeichneFeld } from './feld';
 import { ermittleImHintergrund } from './grad';
 import { beginnen, hilfeansicht, hilfetext, knopftext, type Hilfezustand } from './hilfe';
-import { alleSpiele, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
+import { alleSpiele, lesen, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
 import { Timer } from './timer';
 
@@ -153,6 +153,11 @@ function gespeichert(r: Raetsel): Gespeichert | null {
 const sichern = (r: Raetsel, datum = new Date()) =>
   schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, hilfestufe, datum));
 
+/** Speichert ohne Zug des Spielers. Einen unlesbaren Stand oder den eines ersetzten Tagesrätsels ersetzt erst der erste Zug (REQ-0006). */
+function sichereOhneZug(r: Raetsel) {
+  if (lesen(spielSchluessel(kennung(r))) === null || gespeichert(r)) sichern(r);
+}
+
 /** Hält die Zeit eines begonnenen Spiels fest; unberührte und gelöste Spiele bleiben, wie sie sind. */
 function sichereZeit() {
   if (raetsel && gespeichert(raetsel) && !geloest(partie.spiel.werte)) sichern(raetsel);
@@ -210,7 +215,7 @@ function importieren() {
   oeffneSpiel(ergebnis);
   // Anders als ein Tagesrätsel ist ein importiertes sonst nirgends vorhanden, deshalb gleich speichern (REQ-0006).
   if (gespeichert(ergebnis)) return;
-  sichern(ergebnis);
+  sichereOhneZug(ergebnis);
   zeichneSpiele();
   zeichnen();
 }
@@ -336,7 +341,7 @@ function merkeHilfe(stufe: Stufe) {
   const zaehlte = mitHilfe(hilfestufe);
   hilfestufe = hoehereStufe(hilfestufe, stufe);
   if (zaehlte || !mitHilfe(hilfestufe)) return;
-  sichern(raetsel!);
+  sichereOhneZug(raetsel!);
   zeichneSpiele();
 }
 
