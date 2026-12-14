@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [gui-prototyp, handy-prototyp]
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0026: Aufbau der Spieloberfläche
@@ -25,8 +25,9 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Tasten vollständiger Ziffern sind deaktiviert ([REQ-0028](req-0028-vollstaendige-ziffern-deaktivieren.md)); beides gilt auch auf dem Handy
 - Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Darstellung, Hervorhebung, Zurücksetzen, Tagesrätsel, Bisherige Spiele und Import / Export
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
+- Der Titel klappt den Bereich ein und aus; die Detailansicht von Tagesrätsel und Bisherige Spiele öffnet ein Knopf unter der Liste
 - Alle Bereiche haben denselben Überschriftenstil
-- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis und Wahl verwerfen), W/N/F/M/K (Modus Ziffer, Kandidat, Farbe, Mittig, Kandidatenfarbe), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
+- Bedienung auch per Tastatur: Pfeiltasten, 1–9, Umschalt+Ziffer für Kandidaten, Entf, Rücktaste und 0 (Löschen), Strg+Z, Esc (Hinweis, Wahl und Markierung mehrerer Zellen verwerfen; die zuletzt ausgewählte Zelle bleibt), W/N/F/M/K (Modus Ziffer, Kandidat, Farbe, Mittig, Kandidatenfarbe), A (Kandidaten ermitteln), D (Darstellung umschalten), H (Nächster Schritt)
 
 ## Akzeptanzkriterien Handy
 
@@ -52,6 +53,8 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0035](../../ingest/3_processed/opl/opl-0035-tastenkuerzel-kandidatenfarbe.md) Tastenkürzel für den Modus „Kandidatenfarbe“
 - [OPL-0032](../../ingest/3_processed/opl/opl-0032-hintergrund-der-bloecke.md) Hintergrund der Blöcke
 - [OPL-0038](../../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md) Tagesrätsel auf dem Desktop, Export und gelöste Spiele
+- [OPL-0042](../../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md) Detailansicht auf dem Desktop
+- [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
 
 ## Quellen
 

@@ -108,3 +108,15 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: OPL-0039 (neue Version gilt beim nächsten Start)
 - Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
+
+## [2026-12-14] lint | Abgleich der Implementierung des solver mit den Anforderungen
+
+- Geprüft: alle Anforderungen gegen den Stand der Implementierung
+- Befunde: 4 Fehler im `solver` (behoben: [REQ-0006](requirements/req-0006-spielstand-speichern.md) importierte Rätsel sofort speichern, [REQ-0009](requirements/req-0009-gleiche-ziffern-hervorheben.md) und [REQ-0021](requirements/req-0021-auswahl-hervorheben.md) Hervorhebung in eingefärbten Zellen, [REQ-0023](requirements/req-0023-mehrere-zellen-markieren.md) schnelles Ziehen, Start ohne Rätseldatei), 6 Abweichungen ohne Regelung in den Anforderungen
+- Offene Punkte: OPL-0040 bis OPL-0043
+
+## [2026-12-14] opl | Abweichungen der Implementierung des solver
+
+- Geklärt: OPL-0040 (Timer steht bei verdecktem Spiel), OPL-0041 (nur sichtbare Kandidaten einfärben), OPL-0042 (Detailansicht auf dem Desktop per Knopf), OPL-0043 (Esc, Rätsel beim Start, Zwischenablage); jeweils das Verhalten der Implementierung übernommen
+- Geändert: [REQ-0004](requirements/req-0004-timer.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0008](requirements/req-0008-import-export.md), [REQ-0011](requirements/req-0011-kandidaten-anzeigen.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md), [REQ-0029](requirements/req-0029-kandidaten-einfaerben.md)
+- Verschoben: OPL-0040 bis OPL-0043 nach `3_processed/opl`

@@ -5,7 +5,7 @@ epic: EPIC-02
 komponente: solver
 status: entwurf
 quellen: []
-aktualisiert: 2026-12-13
+aktualisiert: 2026-12-14
 ---
 
 # REQ-0029: Kandidaten einfärben
@@ -17,6 +17,7 @@ Der Spieler kann einzelne Kandidaten farbig markieren, unabhängig von der Farbe
 - Eigener Modus „Kandidatenfarbe“: Zellen markieren, Kandidat im Ziffernblock wählen, dann Farbe im Ziffernblock wählen
 - Bei „Ziffer → Zelle“ werden zuerst Kandidat und Farbe gewählt, dann die Zellen
 - Die Farbe wirkt in allen markierten Zellen, die den Kandidaten enthalten; andere Zellen bleiben unverändert
+- Nur sichtbare Kandidaten werden eingefärbt: Ein nur mittig notierter Kandidat bleibt im 3x3-Raster ungefärbt
 - Höchstens eine Farbe je Kandidat: Eine neue Farbe ersetzt die alte, dieselbe Farbe erneut gewählt entfernt sie
 - Dieselben 9 Farben wie beim Einfärben von Zellen ([REQ-0012](req-0012-zellen-einfaerben.md))
 - Die Farbe ist in beiden Darstellungen sichtbar (3x3-Raster und Mittig / Rechts oben) und bleibt beim Umschalten erhalten
@@ -35,6 +36,7 @@ Der Spieler kann einzelne Kandidaten farbig markieren, unabhängig von der Farbe
 - [REQ-0024 Zurücksetzen](req-0024-zuruecksetzen.md)
 - [REQ-0026 Aufbau der Spieloberfläche](req-0026-aufbau-der-spieloberflaeche.md)
 - [OPL-0035](../../ingest/3_processed/opl/opl-0035-tastenkuerzel-kandidatenfarbe.md) Tastenkürzel für den Modus „Kandidatenfarbe“
+- [OPL-0041](../../ingest/3_processed/opl/opl-0041-mittige-kandidaten-im-raster-einfaerben.md) Mittige Kandidaten im 3x3-Raster einfärben
 
 ## Quellen
 
