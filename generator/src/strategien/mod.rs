@@ -16,7 +16,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 27] = [
+const STRATEGIEN: [Strategie; 28] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -44,10 +44,11 @@ const STRATEGIEN: [Strategie; 27] = [
     rechtecke::unique_rectangles_2,
     rechtecke::extended_unique_rectangle,
     rechtecke::hidden_unique_rectangle,
+    fluegel::wxyz_wing,
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
-const NAMEN: [&str; 24] = [
+const NAMEN: [&str; 25] = [
     "Singles",
     "Naked Pairs + Hidden Pairs",
     "Pointing Pairs",
@@ -72,6 +73,7 @@ const NAMEN: [&str; 24] = [
     "", // Nr. 22 vorerst nicht umgesetzt (OPL-0056)
     "Extended Unique Rectangles",
     "Hidden Unique Rectangles",
+    "WXYZ-Wing",
 ];
 
 pub fn strategiename(nummer: u8) -> &'static str {

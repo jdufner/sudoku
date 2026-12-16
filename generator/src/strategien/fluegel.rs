@@ -104,3 +104,57 @@ fn fluegel(stand: &Stand, strategie: u8, angel_ziffern: usize) -> Option<Schritt
     }
     None
 }
+
+/// Paare von Häusern, die sich schneiden: Zeile und Spalte, Zeile und Block, Spalte und Block, in der Reihenfolge der Häuser.
+fn hauspaare() -> Vec<(usize, usize)> {
+    (0..27).flat_map(|a| (a + 1..27).filter(move |&b| HAEUSER[b].iter().any(|i| HAEUSER[a].contains(i))).map(move |b| (a, b))).collect()
+}
+
+/// WXYZ-Wing Typ 1 in der allgemeinen Form: Vier Zellen in zwei sich schneidenden Häusern enthalten zusammen vier Ziffern, und
+/// nur bei einer, Z, sehen sich nicht alle Plätze im Muster. Die drei anderen stehen höchstens je einmal darin, also steht Z in
+/// mindestens einer Zelle. Z entfällt in allen Zellen, die jedes Z des Musters sehen.
+pub fn wxyz_wing(stand: &Stand) -> Option<Schritt> {
+    for (h1, h2) in hauspaare() {
+        let mut zellen: Vec<usize> =
+            HAEUSER[h1].iter().chain(HAEUSER[h2].iter()).copied().filter(|&i| (2..=4).contains(&anzahl(stand.kandidaten[i]))).collect();
+        zellen.sort_unstable();
+        zellen.dedup();
+        let mut auswahl = vec![];
+        if let Some(schritt) = wxyz_suche(stand, h1, h2, &zellen, 0, &mut auswahl, 0) {
+            return Some(schritt);
+        }
+    }
+    None
+}
+
+fn wxyz_suche(stand: &Stand, h1: usize, h2: usize, zellen: &[usize], ab: usize, auswahl: &mut Vec<usize>, m: Maske) -> Option<Schritt> {
+    let k = &stand.kandidaten;
+    if auswahl.len() == 4 {
+        if anzahl(m) != 4 || auswahl.iter().all(|i| HAEUSER[h1].contains(i)) || auswahl.iter().all(|i| HAEUSER[h2].contains(i)) {
+            return None;
+        }
+        let frei: Vec<u8> = ziffern(m)
+            .filter(|&d| {
+                let plaetze: Vec<usize> = auswahl.iter().copied().filter(|&i| k[i] & (1 << d) != 0).collect();
+                plaetze.iter().enumerate().any(|(n, &i)| plaetze[n + 1..].iter().any(|&j| !sieht(i, j)))
+            })
+            .collect();
+        let [z] = frei[..] else { return None };
+        let mit_z: Vec<usize> = auswahl.iter().copied().filter(|&i| k[i] & (1 << z) != 0).collect();
+        let muster = Schritt { strategie: 25, haeuser: vec![h1, h2], zellen: auswahl.clone(), ziffern: m, ..Default::default() };
+        return muster.entfernen(gemeinsame_nachbarn(&mit_z), stand, 1 << z);
+    }
+    for n in ab..zellen.len() {
+        let neu = m | k[zellen[n]];
+        if anzahl(neu) > 4 {
+            continue;
+        }
+        auswahl.push(zellen[n]);
+        let schritt = wxyz_suche(stand, h1, h2, zellen, n + 1, auswahl, neu);
+        auswahl.pop();
+        if schritt.is_some() {
+            return schritt;
+        }
+    }
+    None
+}

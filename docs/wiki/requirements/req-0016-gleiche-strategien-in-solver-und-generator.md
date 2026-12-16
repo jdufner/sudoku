@@ -74,6 +74,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 21 | Unique Rectangles 2+ | die beiden Blöcke; bei Typ 3 und 4 dazu das geteilte Haus | Boden, Dach, bei Typ 3 die Zelle mit dem Paar. Zusätzlich `regel` mit dem Typ |
 | 23 | Extended Unique Rectangles | die beiden Linien, dann die drei kreuzenden | die fünf Zellen zeilenweise, dann die sechste |
 | 24 | Hidden Unique Rectangles | die beiden Blöcke, dann die Häuser der starken Verbindungen | Typ 1: Ecke mit zwei Kandidaten, ihre Nachbarecken, Zielzelle; Typ 2: Boden, Dach neben der verbundenen Bodenzelle, Zielzelle. Zusätzlich `regel` mit dem Typ |
+| 25 | WXYZ-Wing | die beiden sich schneidenden Häuser | die vier Zellen, zeilenweise |
 
 ## Siehe auch
 

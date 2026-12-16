@@ -241,6 +241,12 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster,
       };
     }
+    case 25:
+      return {
+        name: 'WXYZ-Wing', ortszellen: beteiligt, umgebung: [],
+        ort: `Suche in ${liste(haeuser)} vier Zellen, die zusammen nur vier Ziffern enthalten.`,
+        muster: `${liste(zellen)} enthalten zusammen nur ${liste(ziffern)}. ${liste(andere)} können darin je nur einmal stehen, weil sich ihre Plätze sehen. Also steht die ${weg[0]} in mindestens einer der vier Zellen und entfällt in allen Zellen, die jede ${weg[0]} des Musters sehen.`,
+      };
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }

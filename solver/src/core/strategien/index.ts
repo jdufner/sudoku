@@ -3,7 +3,7 @@ import { simpleColouring } from './faerbung';
 import { fisch } from './fische';
 import { xCycles, xyChain } from './ketten';
 import { medusa } from './medusa';
-import { chuteRemotePairs, wWing, xyzWing, yWing } from './fluegel';
+import { chuteRemotePairs, wWing, wxyzWing, xyzWing, yWing } from './fluegel';
 import type { Schritt, Stand, Strategie } from './gemeinsam';
 import { extendedUniqueRectangle, hiddenUniqueRectangle, rectangleElimination, uniqueRectangle1, uniqueRectangles2 } from './rechtecke';
 import { boxLineReduction, pointingPairs } from './schnittmenge';
@@ -37,6 +37,7 @@ const STRATEGIEN: Strategie[] = [
   uniqueRectangles2, // 21
   extendedUniqueRectangle, // 23
   hiddenUniqueRectangle, // 24
+  wxyzWing, // 25
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

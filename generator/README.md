@@ -61,5 +61,5 @@ Führen die vorhandenen Strategien nicht bis zur Lösung, ist der Grad „unbeka
 - `src/erzeugung.rs` – füllt ein Spielfeld zufällig und leert es, solange die Lösung eindeutig bleibt; passt der Grad nicht, beginnt es neu
 - `src/loeser.rs` – Backtracking-Löser
 - `src/grad.rs` – Schwierigkeitsgrad und Anzahl der Schritte je Strategie; ein neuer Grad kommt hier dazu, sobald seine Strategien da sind
-- `src/strategien` – [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) Nr. 1–21, 23 und 24, aufgeteilt wie in `solver/src/core/strategien`
+- `src/strategien` – [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) Nr. 1–21 und 23–25, aufgeteilt wie in `solver/src/core/strategien`
 - `tests/testdaten.rs` – gemeinsame Testfälle mit dem `solver` aus `../testdaten/strategien` ([REQ-0016](../docs/wiki/requirements/req-0016-gleiche-strategien-in-solver-und-generator.md))

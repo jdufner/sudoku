@@ -14,7 +14,7 @@ npm run build     # Typprüfung und Build nach dist/
 
 ## Aufbau
 
-- `src/core` – Spiellogik ohne DOM: Spielfeld und Kurzschreibweise, Regelkonflikte, Kandidaten, gesperrte Zellen, Backtracking-Löser, [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) (`strategien/`, bisher Nr. 1–21, 23 und 24; Reihenfolge in `index.ts`), Lösungshilfe mit eigener Kandidatenliste (`hilfe.ts`), Schwierigkeitsgrad (`grad.ts`), Rätsel-Daten und Import, Eingaben mit „Rückgängig“, Format des Spielstands
+- `src/core` – Spiellogik ohne DOM: Spielfeld und Kurzschreibweise, Regelkonflikte, Kandidaten, gesperrte Zellen, Backtracking-Löser, [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) (`strategien/`, bisher Nr. 1–21 und 23–25; Reihenfolge in `index.ts`), Lösungshilfe mit eigener Kandidatenliste (`hilfe.ts`), Schwierigkeitsgrad (`grad.ts`), Rätsel-Daten und Import, Eingaben mit „Rückgängig“, Format des Spielstands
 - `src/ui` – Oberfläche:
   - `main.ts` – Einstieg: verbindet die Module, Ereignisse von Zeiger und Tastatur, Import/Export, Laden der Rätsel
   - `eingabe.ts` – Zustand der Eingabe (Markierung, Modus, Wahl) und Hinweistexte, ohne DOM; neue Modi kommen in die Tabelle `MODI`

@@ -266,3 +266,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; SudokuWiki beschreibt Typ 1, 2 und 2b nur an Beispielen, die Bedingungen sind im Artikel aus der Begründung hergeleitet; Testfälle mit dem `generator` gesucht
 - Neu: [Hidden Unique Rectangles](articles/hidden-unique-rectangles.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Unique Rectangles 2+](articles/unique-rectangles-2.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu WXYZ-Wing (Nr. 25)
+
+- Ohne neue Rohquelle; allgemeine Form nach der verlinkten Seite von SudokuWiki (vier Zellen, vier Ziffern, zwei Häuser, eine nicht eingeschränkte Ziffer), Testfälle mit dem `generator` gesucht
+- Neu: [WXYZ-Wing](articles/wxyz-wing.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [XYZ-Wing](articles/xyz-wing.md), [Index](index.md)

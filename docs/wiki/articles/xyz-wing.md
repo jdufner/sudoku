@@ -3,7 +3,7 @@ titel: XYZ-Wing
 typ: strategie
 tags: [strategie, schwierig, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # XYZ-Wing
@@ -63,6 +63,7 @@ Ausgangsstand, erwarteter Schritt in [16-xyz-wing.json](../../../testdaten/strat
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Y-Wing](y-wing.md)
+- [WXYZ-Wing](wxyz-wing.md) erweitert den XYZ-Wing auf vier Zellen.
 
 ## Quellen
 

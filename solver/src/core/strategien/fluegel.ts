@@ -1,5 +1,5 @@
 import {
-  ALLE_ZELLEN, anzahl, BLOECKE, entfernen, gemeinsameHaeuser, gemeinsameNachbarn, gruppen, maske, mitKandidat, sieht, type Strategie,
+  ALLE_ZELLEN, anzahl, BLOECKE, entfernen, gemeinsameHaeuser, gemeinsameNachbarn, gruppen, maske, mitKandidat, sieht, ZIFFERN, type Strategie,
 } from './gemeinsam';
 import { block, HAEUSER, spalte, zeile } from '../spielfeld';
 
@@ -91,3 +91,40 @@ const fluegel = (strategie: number, angelZiffern: 2 | 3): Strategie => ({ kandid
 
 export const yWing = fluegel(10, 2);
 export const xyzWing = fluegel(16, 3);
+
+/** Paare von Häusern, die sich schneiden: Zeile und Spalte, Zeile und Block, Spalte und Block, in der Reihenfolge der Häuser. */
+const HAUSPAARE = HAEUSER.flatMap((h1, a) => HAEUSER.slice(a + 1).filter(h2 => h2.some(i => h1.includes(i))).map(h2 => [h1, h2]));
+
+/**
+ * WXYZ-Wing Typ 1 in der allgemeinen Form: Vier Zellen in zwei sich schneidenden Häusern enthalten zusammen vier Ziffern, und
+ * nur bei einer, Z, sehen sich nicht alle Plätze im Muster. Die drei anderen stehen höchstens je einmal darin, also steht Z in
+ * mindestens einer Zelle. Z entfällt in allen Zellen, die jedes Z des Musters sehen.
+ */
+export const wxyzWing: Strategie = ({ kandidaten }) => {
+  for (const [h1, h2] of HAUSPAARE) {
+    const zellen = [...new Set([...h1, ...h2])].filter(i => anzahl(kandidaten[i]) >= 2 && anzahl(kandidaten[i]) <= 4).sort((a, b) => a - b);
+    const suche = (ab: number, auswahl: number[], m: number): ReturnType<Strategie> => {
+      if (auswahl.length === 4) {
+        if (anzahl(m) !== 4 || auswahl.every(i => h1.includes(i)) || auswahl.every(i => h2.includes(i))) return null;
+        const frei = ZIFFERN.filter(d => m & (1 << d)).filter(d => {
+          const plaetze = auswahl.filter(i => kandidaten[i] & (1 << d));
+          return plaetze.some((i, k) => plaetze.slice(k + 1).some(j => !sieht(i, j)));
+        });
+        if (frei.length !== 1) return null;
+        const z = 1 << frei[0];
+        const ziele = gemeinsameNachbarn(...auswahl.filter(i => kandidaten[i] & z));
+        return entfernen({ strategie: 25, haeuser: [h1, h2], zellen: auswahl, ziffern: ZIFFERN.filter(d => m & (1 << d)) }, ziele, kandidaten, z);
+      }
+      for (let k = ab; k < zellen.length; k++) {
+        const neu = m | kandidaten[zellen[k]];
+        if (anzahl(neu) > 4) continue;
+        const schritt = suche(k + 1, [...auswahl, zellen[k]], neu);
+        if (schritt) return schritt;
+      }
+      return null;
+    };
+    const schritt = suche(0, [], 0);
+    if (schritt) return schritt;
+  }
+  return null;
+};
