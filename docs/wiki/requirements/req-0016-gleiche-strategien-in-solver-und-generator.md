@@ -75,6 +75,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 23 | Extended Unique Rectangles | die beiden Linien, dann die drei kreuzenden | die fünf Zellen zeilenweise, dann die sechste |
 | 24 | Hidden Unique Rectangles | die beiden Blöcke, dann die Häuser der starken Verbindungen | Typ 1: Ecke mit zwei Kandidaten, ihre Nachbarecken, Zielzelle; Typ 2: Boden, Dach neben der verbundenen Bodenzelle, Zielzelle. Zusätzlich `regel` mit dem Typ |
 | 25 | WXYZ-Wing | die beiden sich schneidenden Häuser | die vier Zellen, zeilenweise |
+| 26 | Aligned Pair Exclusion | das Haus des Paars | die beiden Zellen. Zusätzlich `gruppen` mit den ausschließenden Gruppen |
 
 ## Siehe auch
 

@@ -36,6 +36,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Naked Quads und Hidden Quads](articles/naked-und-hidden-quads.md) — Vier Ziffern belegen gemeinsam vier Zellen eines Hauses.
 - [Swordfish](articles/swordfish.md) — Eine Ziffer steht in drei Linien nur in denselben drei kreuzenden Linien.
 - [XYZ-Wing](articles/xyz-wing.md) — Wie der Y-Wing, aber die mittlere Zelle hat alle drei Kandidaten.
+- [Aligned Pair Exclusion](articles/aligned-pair-exclusion.md) — Ein Kandidat einer Zelle, der zu keinem Kandidaten einer zweiten Zelle im Haus passt, entfällt.
 - [WXYZ-Wing](articles/wxyz-wing.md) — Vier Zellen mit vier Ziffern; nur eine Ziffer kann mehrfach stehen und muss darin vorkommen.
 - [X-Cycles](articles/x-cycles.md) — Eine Kette über die Plätze einer Ziffer schließt sich und setzt oder entfernt sie.
 - [Jellyfish](articles/jellyfish.md) — Eine Ziffer steht in vier Linien nur in vier kreuzenden Linien.

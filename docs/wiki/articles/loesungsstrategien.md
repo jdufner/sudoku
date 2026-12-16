@@ -10,7 +10,7 @@ aktualisiert: 2026-12-16
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17–21 und 23–25 haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17–21 und 23–26 haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17–21 und 23–25
 | 23 | [Extended Unique Rectangles](extended-unique-rectangles.md) | Teuflisch | [Extended_Unique_Rectangles](https://www.sudokuwiki.org/Extended_Unique_Rectangles) |
 | 24 | [Hidden Unique Rectangles](hidden-unique-rectangles.md) | Teuflisch | [Hidden_Unique_Rectangles](https://www.sudokuwiki.org/Hidden_Unique_Rectangles) |
 | 25 | [WXYZ-Wing](wxyz-wing.md) | Teuflisch | [WXYZ_Wing](https://www.sudokuwiki.org/WXYZ_Wing) |
-| 26 | Aligned Pair Exclusion | Teuflisch | [Aligned_Pair_Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion) |
+| 26 | [Aligned Pair Exclusion](aligned-pair-exclusion.md) | Teuflisch | [Aligned_Pair_Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion) |
 | 27 | Grouped X-Cycles | Extrem | [Grouped_X_Cycles](https://www.sudokuwiki.org/Grouped_X_Cycles) |
 | 28 | Forcing Nets | Extrem | [Forcing_Nets](https://www.sudokuwiki.org/Forcing_Nets) |
 | 29 | Exocet | Extrem | [Exocet](https://www.sudokuwiki.org/Exocet) |

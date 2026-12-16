@@ -1,4 +1,5 @@
 //! Lösungsstrategien; Schritte und Suchreihenfolge müssen mit solver/src/core/strategien übereinstimmen (REQ-0016).
+mod ape;
 mod bug;
 mod faerbung;
 mod fische;
@@ -16,7 +17,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 28] = [
+const STRATEGIEN: [Strategie; 29] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -45,10 +46,11 @@ const STRATEGIEN: [Strategie; 28] = [
     rechtecke::extended_unique_rectangle,
     rechtecke::hidden_unique_rectangle,
     fluegel::wxyz_wing,
+    ape::aligned_pair_exclusion,
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
-const NAMEN: [&str; 25] = [
+const NAMEN: [&str; 26] = [
     "Singles",
     "Naked Pairs + Hidden Pairs",
     "Pointing Pairs",
@@ -74,6 +76,7 @@ const NAMEN: [&str; 25] = [
     "Extended Unique Rectangles",
     "Hidden Unique Rectangles",
     "WXYZ-Wing",
+    "Aligned Pair Exclusion",
 ];
 
 pub fn strategiename(nummer: u8) -> &'static str {

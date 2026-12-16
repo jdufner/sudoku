@@ -65,6 +65,8 @@ pub struct Schritt {
     pub farben: Option<[Vec<usize>; 2]>,
     /// Bei 3D Medusa die Nummer der Regel, bei Unique Rectangles 2+ der Typ.
     pub regel: Option<u8>,
+    /// Nur bei Aligned Pair Exclusion: die ausschließenden Gruppen, je zeilenweise.
+    pub gruppen: Option<Vec<Vec<usize>>>,
     /// Nur bei 3D Medusa: die Kandidaten je Farbe.
     pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,
     /// Ziffern des Musters.
@@ -122,6 +124,9 @@ impl Schritt {
         }
         if let Some(farben) = &self.kandidatenfarben {
             json["kandidatenfarben"] = farben.iter().map(|f| werte(f)).collect::<Vec<_>>().into();
+        }
+        if let Some(gruppen) = &self.gruppen {
+            json["gruppen"] = gruppen.iter().map(|g| namen(g)).collect::<Vec<_>>().into();
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();

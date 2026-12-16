@@ -78,6 +78,7 @@ Die 8 steht in allen vier Zellen; E2 sieht F7 nicht. Entfernt: 8 in F2. Der Test
 - [Lösungsstrategien](loesungsstrategien.md)
 - [XYZ-Wing](xyz-wing.md)
 - [Naked und Hidden Quads](naked-und-hidden-quads.md)
+- [Aligned Pair Exclusion](aligned-pair-exclusion.md)
 
 ## Quellen
 

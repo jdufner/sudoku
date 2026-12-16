@@ -247,6 +247,18 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         ort: `Suche in ${liste(haeuser)} vier Zellen, die zusammen nur vier Ziffern enthalten.`,
         muster: `${liste(zellen)} enthalten zusammen nur ${liste(ziffern)}. ${liste(andere)} können darin je nur einmal stehen, weil sich ihre Plätze sehen. Also steht die ${weg[0]} in mindestens einer der vier Zellen und entfällt in allen Zellen, die jede ${weg[0]} des Musters sehen.`,
       };
+    case 26: {
+      const kandidaten = hilfskandidaten(spiel);
+      const [p, q] = zellen;
+      const gruppe = (g: string[]) => `${liste(g)} mit ${liste(ZIFFERN.filter(d => g.some(zelle => kandidaten[zellindex(zelle)] & (1 << d))))}`;
+      const weg = liste(entfernt.map(w => `die ${w.ziffer} in ${w.zelle}`));
+      const mehrere = entfernt.length > 1;
+      return {
+        name: 'Aligned Pair Exclusion', ortszellen: hauszellen(haus), umgebung: schritt.gruppen!.flat().map(zellindex),
+        ort: `Suche in ${haus} zwei Zellen, deren Kandidaten nicht in jeder Kombination zusammenpassen.`,
+        muster: `${p} und ${q} sehen sich, haben also verschiedene Ziffern. Zusammen dürfen sie außerdem keiner Gruppe aus n Zellen mit n+1 Kandidaten, die sie sehen, zwei Ziffern nehmen: ${liste(schritt.gruppen!.map(gruppe))}. Damit ${mehrere ? 'passen' : 'passt'} ${weg} zu keinem Kandidaten der anderen Zelle und ${mehrere ? 'entfallen' : 'entfällt'}.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }

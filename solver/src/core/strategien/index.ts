@@ -2,6 +2,7 @@ import { bugPlus1 } from './bug';
 import { simpleColouring } from './faerbung';
 import { fisch } from './fische';
 import { xCycles, xyChain } from './ketten';
+import { alignedPairExclusion } from './ape';
 import { medusa } from './medusa';
 import { chuteRemotePairs, wWing, wxyzWing, xyzWing, yWing } from './fluegel';
 import type { Schritt, Stand, Strategie } from './gemeinsam';
@@ -38,6 +39,7 @@ const STRATEGIEN: Strategie[] = [
   extendedUniqueRectangle, // 23
   hiddenUniqueRectangle, // 24
   wxyzWing, // 25
+  alignedPairExclusion, // 26
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

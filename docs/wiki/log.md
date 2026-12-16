@@ -272,3 +272,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; allgemeine Form nach der verlinkten Seite von SudokuWiki (vier Zellen, vier Ziffern, zwei Häuser, eine nicht eingeschränkte Ziffer), Testfälle mit dem `generator` gesucht
 - Neu: [WXYZ-Wing](articles/wxyz-wing.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [XYZ-Wing](articles/xyz-wing.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu Aligned Pair Exclusion (Nr. 26)
+
+- Ohne neue Rohquelle; Typ 1 nach der verlinkten Seite von SudokuWiki, mit etwas weiterer, gleich begründeter Bedingung für die Gruppen; Testfälle mit dem `generator` gesucht
+- Neu: [Aligned Pair Exclusion](articles/aligned-pair-exclusion.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [WXYZ-Wing](articles/wxyz-wing.md), [Index](index.md)

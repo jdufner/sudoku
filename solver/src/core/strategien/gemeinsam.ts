@@ -24,6 +24,8 @@ export interface Schritt {
   regel?: number;
   /** Nur bei 3D Medusa: die Kandidaten je Farbe. */
   kandidatenfarben?: Wert[][];
+  /** Nur bei Aligned Pair Exclusion: die ausschließenden Gruppen, je zeilenweise. */
+  gruppen?: string[][];
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -69,14 +71,16 @@ interface Muster {
   farben?: number[][];
   regel?: number;
   kandidatenfarben?: Wert[][];
+  gruppen?: number[][];
   ziffern: number[];
 }
 
-const benannt = ({ haeuser, zellen, farben, ...rest }: Muster) => ({
+const benannt = ({ haeuser, zellen, farben, gruppen, ...rest }: Muster) => ({
   ...rest,
   haeuser: haeuser.map(haus => hausname(HAEUSER.indexOf(haus))),
   zellen: zellen.map(zellname),
   ...(farben && { farben: farben.map(f => f.map(zellname)) }),
+  ...(gruppen && { gruppen: gruppen.map(g => g.map(zellname)) }),
 });
 
 /** Schritt, der eine Ziffer setzt. */
