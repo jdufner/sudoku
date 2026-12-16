@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [handy-prototyp]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # REQ-0027: Tagesrätsel auswählen
@@ -15,11 +15,11 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 ## Akzeptanzkriterien
 
 - Die Liste der Tagesrätsel zeigt höchstens 5 Tage mit der Anzahl gelöster Rätsel je Tag
-- Die Detailansicht zeigt alle Tage des Monats; sie öffnet sich auf dem Handy per Tipp auf den Titel, auf dem Desktop über „Alle … anzeigen ›“ unter der Liste
+- Die Detailansicht zeigt alle Tage des Monats bis heute, künftige Tage weder dort noch in der Liste ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md)); sie öffnet sich auf dem Handy per Tipp auf den Titel, auf dem Desktop über „Alle … anzeigen ›“ unter der Liste
 - Die Detailansicht zeigt je Tag und Schwierigkeitsgrad den Status: gelöst (mit Zeit), begonnen (mit bisheriger Zeit) oder offen
 - Ein Tipp auf einen Schwierigkeitsgrad startet bzw. öffnet das Rätsel
 - „‹ Titel“ (Handy) bzw. „‹ Kurze Liste“ (Desktop) führt zurück zur Liste
-- Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste Tagesrätsel bis heute, sonst das zuletzt gespielte Spiel
+- Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste leichte Tagesrätsel bis heute, sonst das neueste leichte bis heute, sonst das zuletzt gespielte Spiel; schwierige und teuflische Rätsel öffnet nur der Spieler ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md))
 - Fehlen die Rätsel des aktuellen Monats, gelten die letzten vorhandenen der 11 Monate davor
 - Werden keine Rätsel gefunden und ist kein Spiel geöffnet, verweist eine Meldung unter dem Spielfeld auf den Import ([REQ-0008](req-0008-import-export.md))
 
@@ -32,6 +32,7 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 - [OPL-0015](../../ingest/3_processed/opl/opl-0015-listen-unter-spiele.md) Listen unter Spiele
 - [OPL-0042](../../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md) Detailansicht auf dem Desktop
 - [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
+- [OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md) Tagesrätsel bis heute und Start mit leicht (ändert OPL-0043)
 - [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
 
 ## Quellen

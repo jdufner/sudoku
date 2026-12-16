@@ -5,7 +5,7 @@ import {
 } from '../core/spiel';
 import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
-import { GRADE, importiere, raetselAus, tage, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { importiere, raetselAus, tage, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { $, el, knopf } from './dom';
 import {
   aktiveEingabe, ausgewaehlt, bewegen, druecken, eingabeziele, FARBNAMEN, fuerDarstellung, hervorgehobeneZiffer, hinweis, markieren,
@@ -507,13 +507,17 @@ async function ladeMonat(): Promise<Monatsdatei> {
   return {};
 }
 
-/** Das zuletzt gespielte offene Spiel, sonst das neueste noch nicht gelöste Tagesrätsel bis heute. */
+/**
+ * Das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste leichte Tagesrätsel bis heute, sonst das neueste leichte
+ * bis heute, sonst das zuletzt gespielte Spiel (OPL-0059).
+ */
 function erstesRaetsel(): Raetsel | undefined {
   const { spiele } = alleSpiele();
-  const tagesraetsel = tage(monat).filter(tag => tag <= isoTag(new Date())).reverse()
-    .flatMap(tag => GRADE.map(grad => raetselAus(monat, tag, grad))).filter(r => r !== null);
+  const leichte = tage(monat).filter(tag => tag <= isoTag(new Date())).reverse()
+    .map(tag => raetselAus(monat, tag, 'leicht')).filter(r => r !== null);
   return spiele.find(g => g.status === 'begonnen')?.raetsel
-    ?? tagesraetsel.find(r => gespeichert(r)?.status !== 'geloest')
+    ?? leichte.find(r => gespeichert(r)?.status !== 'geloest')
+    ?? leichte[0]
     ?? spiele[0]?.raetsel;
 }
 

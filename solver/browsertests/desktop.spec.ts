@@ -11,6 +11,19 @@ test.describe('Start', () => {
     await expect(zelle(page, 'B1')).toBeEmpty();
   });
 
+  test('öffnet von sich aus nur leichte Rätsel', async ({ page }) => {
+    const eintrag = { raetsel: RAETSEL };
+    await starte(page, { '2026-12-01': { leicht: eintrag }, '2026-12-13': { schwierig: eintrag } });
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 1.12.2026 · Leicht');
+  });
+
+  test('zeigt keine Tagesrätsel der Zukunft', async ({ page }) => {
+    await starte(page);
+    await page.locator('#tagesraetsel .mehr').click();
+    await expect(page.locator('.tag')).toHaveCount(2);
+    await expect(page.locator('#tagesraetsel')).not.toContainText('31.12.2026');
+  });
+
   test('meldet fehlende Rätsel und nimmt dann keine Eingaben an', async ({ page }) => {
     await starte(page, null);
     await expect(page.locator(meldung)).toContainText('Es wurden keine Rätsel gefunden');

@@ -50,7 +50,8 @@ export function zeichneListen(a: Spieleansicht) {
 
 function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansicht) {
   const stand = new Map(spiele.map(g => [kennung(g.raetsel), g]));
-  const tage = tageVon(datei).reverse();
+  // Nur Tage bis heute; künftige Rätsel bleiben verborgen.
+  const tage = tageVon(datei).filter(tag => tag <= isoTag(new Date())).reverse();
   const raetsel = (tag: string) => GRADE.map(grad => raetselAus(datei, tag, grad)).filter(r => r !== null);
   const fertig = (tag: string) => {
     const alle = raetsel(tag);
@@ -65,8 +66,7 @@ function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansic
         const status = !g ? 'offen' : `${g.status === 'geloest' ? '✓' : '…'} ${statustext(g)} ${formatZeit(g.zeit)}`;
         return knopf(g?.status ?? 'offen', () => oeffne(r), el('b', '', GRADNAMEN[r.grad]), el('small', '', status));
       }))))
-    // Die Liste zeigt die letzten Tage bis heute; künftige stehen in der Detailansicht.
-    : tage.filter(tag => tag <= isoTag(new Date())).slice(0, KURZ)
+    : tage.slice(0, KURZ)
       .map(tag => knopf('zeile', () => zeigeDetail('tagesraetsel'), el('b', '', deutsch(tag)), fertig(tag))));
 }
 
