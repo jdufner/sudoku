@@ -5,7 +5,7 @@ import {
 } from '../core/spiel';
 import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
-import { GRADE, importiere, raetselAus, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { GRADE, importiere, raetselAus, tage, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { $, el, knopf } from './dom';
 import {
   aktiveEingabe, ausgewaehlt, bewegen, druecken, eingabeziele, FARBNAMEN, fuerDarstellung, hervorgehobeneZiffer, hinweis, markieren,
@@ -510,7 +510,7 @@ async function ladeMonat(): Promise<Monatsdatei> {
 /** Das zuletzt gespielte offene Spiel, sonst das neueste noch nicht gelöste Tagesrätsel bis heute. */
 function erstesRaetsel(): Raetsel | undefined {
   const { spiele } = alleSpiele();
-  const tagesraetsel = Object.keys(monat).filter(tag => tag <= isoTag(new Date())).sort().reverse()
+  const tagesraetsel = tage(monat).filter(tag => tag <= isoTag(new Date())).reverse()
     .flatMap(tag => GRADE.map(grad => raetselAus(monat, tag, grad))).filter(r => r !== null);
   return spiele.find(g => g.status === 'begonnen')?.raetsel
     ?? tagesraetsel.find(r => gespeichert(r)?.status !== 'geloest')

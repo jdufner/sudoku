@@ -1,5 +1,5 @@
 import { mitHilfe } from '../core/hilfe';
-import { GRADE, raetselAus, type Grad, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { GRADE, raetselAus, tage as tageVon, type Grad, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { formatZeit, fuellgrad, kennung, type Gespeichert } from '../core/spielstand';
 import { $, el, knopf } from './dom';
 
@@ -50,7 +50,7 @@ export function zeichneListen(a: Spieleansicht) {
 
 function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansicht) {
   const stand = new Map(spiele.map(g => [kennung(g.raetsel), g]));
-  const tage = Object.keys(datei).sort().reverse();
+  const tage = tageVon(datei).reverse();
   const raetsel = (tag: string) => GRADE.map(grad => raetselAus(datei, tag, grad)).filter(r => r !== null);
   const fertig = (tag: string) => {
     const alle = raetsel(tag);

@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { importiere } from './raetsel';
+import { importiere, tage, type Monatsdatei } from './raetsel';
 import { parse } from './spielfeld';
 
 const RAETSEL = '3..967..1.4.3.2.8..2.....7..7.....9....873...5...1...3..47.51..9.5...2.78..621..4';
 const fehler = (text: string) => (importiere(text) as { fehler: string }).fehler;
+
+describe('tage', () => {
+  it('liefert nur die Tage, aufsteigend, ohne die Angaben zur Erzeugung', () => {
+    const datei = { erzeugung: { startwert: '1', muster: 'symmetrisch' }, '2027-01-02': {}, '2027-01-01': {} } as unknown as Monatsdatei;
+    expect(tage(datei)).toEqual(['2027-01-01', '2027-01-02']);
+  });
+});
 
 describe('Import', () => {
   it('nimmt ein eindeutiges Rätsel an, auch mit 0 und Zeilenumbrüchen', () => {

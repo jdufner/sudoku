@@ -10,7 +10,6 @@ use generator::loeser::loesungen;
 use generator::monat::{Monat, monatsdatei};
 use generator::spielfeld::parse;
 use generator::strategien::strategiename;
-use generator::zufall::Zufall;
 
 /// Erzeugt und bewertet Sudokurätsel für den solver
 #[derive(Parser)]
@@ -79,7 +78,7 @@ fn erzeuge_monat(argumente: &MonatArgumente) -> Result<String, String> {
         return Err(format!("{} ist schon vorhanden. Mit --force wird sie überschrieben.", datei.display()));
     }
     let startwert = argumente.startwert.unwrap_or_else(zufaelliger_startwert);
-    let inhalt = monatsdatei(*monat, *muster, &mut Zufall::neu(startwert));
+    let inhalt = monatsdatei(*monat, *muster, startwert);
     fs::write(&datei, format!("{inhalt:#}\n")).map_err(|e| format!("{}: {e}", datei.display()))?;
     Ok(format!("{} geschrieben (Startwert {startwert}).", datei.display()))
 }

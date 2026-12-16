@@ -288,3 +288,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Der `generator` hat `raetsel/2026-12.json` (ersetzt die Beispieldatei) und `raetsel/2027-01.json` erzeugt, je Tag leicht, schwierig und teuflisch, Muster symmetrisch
 - Geändert: [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-16] update | Startwert in der Monatsdatei
+
+- Neu: [OPL-0058](../ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md); die Monatsdatei nennt unter `erzeugung` Startwert und Muster, 2026-12 und 2027-01 mit ihren Startwerten neu geschrieben (Rätsel unverändert)
+- Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0020](requirements/req-0020-monatliches-release.md)

@@ -4,7 +4,7 @@ export const RAETSEL = '3..967..1.4.3.2.8..2.....7..7.....9....873...5...1...3..
 export const LOESUNG = '358967421741352689629184375173546892492873516586219743264795138915438267837621954';
 
 const eintrag = { raetsel: RAETSEL };
-const MONAT = { '2026-12-01': { leicht: eintrag, schwierig: eintrag }, '2026-12-13': { leicht: eintrag }, '2026-12-31': { leicht: eintrag } };
+const MONAT = { erzeugung: { startwert: '1', muster: 'symmetrisch' }, '2026-12-01': { leicht: eintrag, schwierig: eintrag }, '2026-12-13': { leicht: eintrag }, '2026-12-31': { leicht: eintrag } };
 
 /** Öffnet die App am 14.12.2026 mit festen Rätseln. */
 export async function starte(page: Page, monat: object | null = MONAT) {

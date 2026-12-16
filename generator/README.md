@@ -17,6 +17,10 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 
 ```json
 {
+  "erzeugung": {
+    "startwert": "1797453106656657718",
+    "muster": "symmetrisch"
+  },
   "2027-01-01": {
     "schwierig": {
       "raetsel": "..3.1..6....9.....5.1....79.1.28..9...........7..31.5.96....4.2.....3....5..4.9..",
@@ -29,7 +33,7 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 }
 ```
 
-(Beispiel gekürzt.)
+(Beispiel gekürzt.) `erzeugung` nennt Startwert und Muster; mit `--startwert` und `--muster` entsteht dieselbe Datei noch einmal ([OPL-0058](../docs/ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md)).
 
 | Option | Wirkung |
 |---|---|

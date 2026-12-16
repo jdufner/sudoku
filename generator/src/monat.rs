@@ -1,6 +1,7 @@
 //! Monatsdatei raetsel/JJJJ-MM.json: je Tag und Grad ein Rätsel in Kurzschreibweise mit den nötigen Strategien (REQ-0020).
 use std::{fmt, str::FromStr};
 
+use clap::ValueEnum;
 use serde_json::{Map, Value, json};
 
 use crate::erzeugung::{Muster, erzeuge};
@@ -45,9 +46,13 @@ impl FromStr for Monat {
     }
 }
 
-/// Erzeugt den Inhalt der Monatsdatei.
-pub fn monatsdatei(monat: Monat, muster: Muster, zufall: &mut Zufall) -> Value {
+/// Erzeugt den Inhalt der Monatsdatei. Vorne stehen Startwert und Muster, damit sich die Datei genau so neu erzeugen lässt; den
+/// Startwert als Text, weil JavaScript so große Zahlen nicht genau darstellt.
+pub fn monatsdatei(monat: Monat, muster: Muster, startwert: u64) -> Value {
+    let zufall = &mut Zufall::neu(startwert);
     let mut tage = Map::new();
+    let muster_name = muster.to_possible_value().expect("jedes Muster hat einen Namen").get_name().to_string();
+    tage.insert("erzeugung".into(), json!({ "startwert": startwert.to_string(), "muster": muster_name }));
     for tag in 1..=monat.tage() {
         let raetsel: Map<String, Value> = Grad::ALLE
             .iter()
@@ -99,11 +104,13 @@ mod tests {
 
     #[test]
     fn enthaelt_je_tag_und_grad_ein_raetsel() {
-        let datei = monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, &mut Zufall::neu(1));
-        let tage = datei.as_object().unwrap();
+        let datei = monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, 1);
+        let mut eintraege = datei.as_object().unwrap().iter();
+        assert_eq!(eintraege.next().unwrap(), (&"erzeugung".to_string(), &json!({ "startwert": "1", "muster": "symmetrisch" })));
+        let tage: Vec<_> = eintraege.collect();
         assert_eq!(tage.len(), 28);
-        assert_eq!(tage.keys().next().unwrap(), "2027-02-01");
-        for tag in tage.values() {
+        assert_eq!(tage[0].0, "2027-02-01");
+        for (_, tag) in tage {
             assert_eq!(tag.as_object().unwrap().keys().collect::<Vec<_>>(), ["leicht", "schwierig", "teuflisch"]);
             assert_eq!(tag["leicht"]["raetsel"].as_str().unwrap().len(), 81);
         }

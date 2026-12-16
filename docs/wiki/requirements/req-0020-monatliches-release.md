@@ -19,6 +19,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 - Der `generator` erzeugt die Rätsel des Releases, der `solver` liefert sie aus
 - Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad dem Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) (Feld `raetsel`), ohne Lösung; der `solver` berechnet sie selbst
 - Das Feld `strategien` nennt je Rätsel die nötigen [Lösungsstrategien](../articles/loesungsstrategien.md) mit der Anzahl ihrer Schritte, gezählt wie in [REQ-0019](req-0019-raetsel-in-schwierigkeitsgraden.md), z. B. `{ "Singles": 57, "X-Wing": 1 }`; Namen und Reihenfolge wie in der Übersicht. Der `solver` wertet es bisher nicht aus.
+- Am Anfang der Datei nennt `erzeugung` Startwert (als Text) und Muster, mit denen der `generator` sie erzeugt hat, z. B. `{ "startwert": "1797453104127411010", "muster": "symmetrisch" }`; mit beiden lässt sie sich genau so neu erzeugen. Der `solver` liest als Tage nur Schlüssel der Form JJJJ-MM-TT ([OPL-0058](../../ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md))
 - Die Datei wird mit dem Release der App ausgeliefert; erzeugt sind bisher `raetsel/2026-12.json` und `raetsel/2027-01.json`
 - Der `generator` schreibt sie nach `solver/public/raetsel`, mit `--ziel` in ein anderes Verzeichnis; eine vorhandene Datei überschreibt er nur mit `--force`
 
@@ -31,6 +32,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 - [OPL-0020](../../ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md) Format und Auslieferung der Rätsel-Daten
 - [OPL-0053](../../ingest/3_processed/opl/opl-0053-loesung-in-den-raetsel-daten.md) Lösung in den Rätsel-Daten (ändert OPL-0020)
 - [OPL-0054](../../ingest/3_processed/opl/opl-0054-bedienung-und-ausgabe-des-generator.md) Bedienung und Ausgabe des generator
+- [OPL-0058](../../ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md) Startwert in der Monatsdatei
 
 ## Quellen
 

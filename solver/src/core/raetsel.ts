@@ -9,8 +9,14 @@ export interface RaetselEintrag {
   raetsel: string;
 }
 
-/** Monatsdatei raetsel/JJJJ-MM.json: je Tag (JJJJ-MM-TT) und Grad ein Rätsel. */
+/**
+ * Monatsdatei raetsel/JJJJ-MM.json: je Tag (JJJJ-MM-TT) und Grad ein Rätsel. Andere Schlüssel, etwa „erzeugung“ mit Startwert und
+ * Muster des generator, gehören nicht zu den Tagen.
+ */
 export type Monatsdatei = Record<string, Partial<Record<Grad, RaetselEintrag>>>;
+
+/** Die Tage der Monatsdatei, aufsteigend. */
+export const tage = (datei: Monatsdatei) => Object.keys(datei).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort();
 
 export interface Tagesraetsel {
   herkunft: 'tagesraetsel';

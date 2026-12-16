@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: generator
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # REQ-0018: Rätselgenerierung in Rust
@@ -26,6 +26,7 @@ Rätsel werden in Rust generiert, weil TypeScript für die aufwändige Generieru
 
 - [EPIC-04 Rätselgenerierung](epics/epic-04-raetselgenerierung.md)
 - [OPL-0054](../../ingest/3_processed/opl/opl-0054-bedienung-und-ausgabe-des-generator.md) Bedienung und Ausgabe des generator
+- [OPL-0058](../../ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md) Startwert in der Monatsdatei
 
 ## Quellen
 

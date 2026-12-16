@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loese } from './backtracking';
 import { anwenden, hilfe, hilfskandidaten, hoehereStufe, mitHilfe, STUFEN, type Hilfe } from './hilfe';
-import { GRADE, raetselAus, type Monatsdatei } from './raetsel';
+import { GRADE, raetselAus, tage, type Monatsdatei } from './raetsel';
 import { eingeben, ermitteln, neuesSpiel, notiert, type Spiel } from './spiel';
 import { parse, zellindex, zellname } from './spielfeld';
 import { naechsterSchritt } from './strategien';
@@ -95,7 +95,7 @@ describe('anwenden', () => {
 describe('Ablauf über ganze Rätsel', () => {
   // Je Monat die ersten sieben Tage, damit die Laufzeit nicht mit jeder Monatsdatei wächst.
   const raetsel = Object.values(MONATE).flatMap(monat =>
-    Object.keys(monat).sort().slice(0, 7).flatMap(tag => GRADE.flatMap(grad => raetselAus(monat, tag, grad) ?? [])));
+    tage(monat).slice(0, 7).flatMap(tag => GRADE.flatMap(grad => raetselAus(monat, tag, grad) ?? [])));
 
   // Mit vollständigen Notizen muss die Hilfe denselben Weg gehen wie ohne.
   it.each([['ohne Notizen', (s: Spiel) => s], ['mit ermittelten Kandidaten', ermitteln]])('führt %s nie von der Lösung weg', (_, beginn) => {
