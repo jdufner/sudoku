@@ -3,14 +3,16 @@ use std::collections::BTreeMap;
 use crate::spielfeld::Spielfeld;
 use crate::strategien::{Stand, naechster_schritt};
 
-/// Schwierigkeitsgrade, für die es schon Strategien gibt; die übrigen folgen mit Nr. 17–42 (REQ-0015).
+/// Schwierigkeitsgrade, für die es schon Strategien gibt; die übrigen folgen mit Nr. 27–42 (REQ-0015).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Grad {
     Leicht,
     Schwierig,
+    Teuflisch,
 }
 
 impl Grad {
+    /// Grade der Monatsdatei: Teuflisch kommt hinzu, sobald seine Strategien Nr. 17–26 vollständig sind.
     pub const ALLE: [Grad; 2] = [Grad::Leicht, Grad::Schwierig];
 
     /// Schlüssel in der Monatsdatei.
@@ -18,6 +20,7 @@ impl Grad {
         match self {
             Grad::Leicht => "leicht",
             Grad::Schwierig => "schwierig",
+            Grad::Teuflisch => "teuflisch",
         }
     }
 }
@@ -40,7 +43,11 @@ pub fn bewerte(vorgaben: &Spielfeld) -> Bewertung {
         stand.anwenden(&schritt);
     }
     let schwierigste = anwendungen.keys().last().copied().unwrap_or(0);
-    let grad = if schwierigste <= 5 { Grad::Leicht } else { Grad::Schwierig };
+    let grad = match schwierigste {
+        0..=5 => Grad::Leicht,
+        6..=16 => Grad::Schwierig,
+        _ => Grad::Teuflisch,
+    };
     Bewertung { grad: stand.geloest().then_some(grad), anwendungen }
 }
 

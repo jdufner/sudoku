@@ -33,6 +33,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Naked Quads und Hidden Quads](articles/naked-und-hidden-quads.md) — Vier Ziffern belegen gemeinsam vier Zellen eines Hauses.
 - [Swordfish](articles/swordfish.md) — Eine Ziffer steht in drei Linien nur in denselben drei kreuzenden Linien.
 - [XYZ-Wing](articles/xyz-wing.md) — Wie der Y-Wing, aber die mittlere Zelle hat alle drei Kandidaten.
+- [X-Cycles](articles/x-cycles.md) — Eine Kette über die Plätze einer Ziffer schließt sich und setzt oder entfernt sie.
 
 ## Analysen
 

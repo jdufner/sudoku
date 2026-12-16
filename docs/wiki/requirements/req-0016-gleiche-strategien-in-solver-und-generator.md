@@ -5,7 +5,7 @@ epic: EPIC-03
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # REQ-0016: Gleiche Strategien in solver und generator
@@ -68,6 +68,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 12 | Rectangle Elimination | Linie mit zwei Plätzen, Linie der Angel, Block der vierten Ecke | Partner, Angel, Zielzelle |
 | 13 | Simple Colouring | Regel 2: Haus mit doppelter Farbe; Regel 4: leer | alle Zellen der Kette, zeilenweise |
 | 14 | Naked und Hidden Quads | wie Nr. 2 und 5 | zeilenweise |
+| 17 | X-Cycles | je Verbindung ein Haus in der Reihenfolge der Kette, zuletzt das der schließenden; bei einer starken das Haus mit nur zwei Plätzen, sonst das erste gemeinsame | die Kette ab der Startzelle |
 
 ## Siehe auch
 
@@ -77,6 +78,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 - [OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md) Suchreihenfolge innerhalb einer Strategie
 - [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md) JSON-Felder eines Lösungsschritts
 - [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
+- [OPL-0057](../../ingest/3_processed/opl/opl-0057-suche-nach-ketten.md) Suche nach Ketten
 
 ## Quellen
 

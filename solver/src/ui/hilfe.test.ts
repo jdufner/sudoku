@@ -11,6 +11,8 @@ const schrittZu = (name: string) => TESTFAELLE[`../../../testdaten/strategien/${
 const texte = (name: string) => (['name', 'ort', 'muster', 'fertig'] as Stufe[])
   .map(stufe => hilfetext({ hilfe: { art: 'schritt', schritt: schrittZu(name), spiel: spielZu(name) }, stufe }));
 
+const ORT_17 = 'Suche eine geschlossene Kette für eine Ziffer. Sie führt abwechselnd durch ein Haus, in dem die Ziffer nur zwei Plätze hat, und eines, in dem sich zwei ihrer Plätze sehen.';
+
 describe('Hilfetexte', () => {
   it('decken alle Testfälle ab', () => {
     for (const { ausgangsstand, schritt } of Object.values(TESTFAELLE)) {
@@ -46,6 +48,9 @@ describe('Hilfetexte', () => {
     ['14-hidden-quad', 'Hidden Quad', 'Suche in Block 9.', '2, 6, 8 und 9 können in Block 9 nur in G7, H7, G9 und H9 stehen. Alle anderen Kandidaten dort entfallen.', 'Ausgeschlossen: 1 in G7, G9, 3 in H9 und 5 in G7, H7, G9, H9.'],
     ['14-naked-quad', 'Naked Quad', 'Suche in Spalte D.', 'D1, D3, D8 und D9 enthalten nur 1, 3, 7 und 9. Diese Ziffern entfallen im Rest von Spalte D.', 'Ausgeschlossen: 3 in D4, 7 in D4 und 9 in D4, D5.'],
     ['15-swordfish', 'Swordfish', 'Suche in Zeile 1, Zeile 6 und Zeile 8 nach einer Ziffer, die dort nur in drei Spalten stehen kann.', 'Die 1 kann in Zeile 1, Zeile 6 und Zeile 8 nur in Spalte B, Spalte E und Spalte I stehen. Sie entfällt im Rest von Spalte B, Spalte E und Spalte I.', 'Ausgeschlossen: 1 in B2, B4, E4, E9, I9.'],
+    ['17-x-cycles-schleife', 'X-Cycle', ORT_17, 'Die Kette B2, A3, E3, D1, D5 und B5 schließt sich. Die 3 steht deshalb entweder in B2, E3 und D5 oder in A3, D1 und B5. Sie entfällt in allen anderen Zellen, die zwei benachbarte Zellen der Kette sehen.', 'Ausgeschlossen: 3 in H3, I3, B8.'],
+    ['17-x-cycles-ziffer-setzen', 'X-Cycle', ORT_17, 'Fehlte die 9 in D4, stünde sie in E6, fehlte in E1, stünde in C1, fehlte in B2, stünde in B8, fehlte in D8 und stünde damit doch in D4. D4 ist also 9.', 'D4 ist jetzt 9.'],
+    ['17-x-cycles-kandidat-entfernen', 'X-Cycle', ORT_17, 'Stünde die 1 in B7, fehlte sie in D7, stünde in D1, fehlte in C1, stünde in C9 und fehlte damit auch in B7. Sie entfällt in B7.', 'Ausgeschlossen: 1 in B7.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
     expect(texte(datei)).toEqual([`Strategie: ${name}`, ...rest.map(t => `${name}: ${t}`)]);

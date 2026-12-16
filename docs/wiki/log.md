@@ -219,3 +219,14 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Anforderung des Menschen: Die Monatsdatei nennt je Rätsel die nötigen Strategien mit Anzahl (Feld `strategien`); ergänzt insoweit OPL-0053
 - Geändert: [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-16] opl | Umfang der teuflischen Strategien und Suche nach Ketten
+
+- Geklärt: OPL-0055 (Grundmuster, Strategie für Strategie), OPL-0056 (Nr. 22 vorerst leer), OPL-0057 (kürzeste Kette zuerst), direkt in `3_processed/opl` angelegt
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0015](requirements/req-0015-loesungsstrategien-implementieren.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-16] ingest | Artikel zu X-Cycles (Nr. 17)
+
+- Ohne neue Rohquelle; Definition mit den verlinkten Seiten von SudokuWiki abgeglichen, Testfälle mit dem `generator` gesucht
+- Neu: [X-Cycles](articles/x-cycles.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Index](index.md)

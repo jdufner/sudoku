@@ -1,6 +1,7 @@
 import { bugPlus1 } from './bug';
 import { simpleColouring } from './faerbung';
 import { fisch } from './fische';
+import { xCycles } from './ketten';
 import { chuteRemotePairs, wWing, xyzWing, yWing } from './fluegel';
 import type { Schritt, Stand, Strategie } from './gemeinsam';
 import { rectangleElimination, uniqueRectangle1 } from './rechtecke';
@@ -28,6 +29,7 @@ const STRATEGIEN: Strategie[] = [
   naked(14, 4), hidden(14, 4), // Quads
   fisch(15, 3), // Swordfish
   xyzWing, // 16
+  xCycles, // 17
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

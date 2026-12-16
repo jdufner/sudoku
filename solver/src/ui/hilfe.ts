@@ -149,8 +149,25 @@ function texte(schritt: Schritt, { werte }: Spiel): Texte {
           ? `In ${haus} kommt eine Farbe doppelt vor, sie ist also falsch. Die ${z} entfällt in allen Zellen dieser Farbe.`
           : `Die ${z} entfällt in allen Zellen, die beide Farben sehen.`),
       };
+    case 17: {
+      const [c, ...rest] = zellen;
+      const ort = 'Suche eine geschlossene Kette für eine Ziffer. Sie führt abwechselnd durch ein Haus, in dem die Ziffer nur zwei Plätze hat, und eines, in dem sich zwei ihrer Plätze sehen.';
+      const allgemein = { name: 'X-Cycle', ort, ortszellen: zellen.map(zellindex), umgebung: [] };
+      if (schritt.gesetzt.length) return { ...allgemein, muster: `Fehlte die ${z} in ${c}, ${verlauf(rest, true)} und stünde damit doch in ${c}. ${c} ist also ${z}.` };
+      if (entfernt.every(w => w.zelle === c)) return { ...allgemein, muster: `Stünde die ${z} in ${c}, ${verlauf(rest, false)} und fehlte damit auch in ${c}. Sie entfällt in ${c}.` };
+      const jede = (ab: number) => liste(zellen.filter((_, k) => k % 2 === ab));
+      return {
+        ...allgemein,
+        muster: `Die Kette ${liste(zellen)} schließt sich. Die ${z} steht deshalb entweder in ${jede(0)} oder in ${jede(1)}. Sie entfällt in allen anderen Zellen, die zwei benachbarte Zellen der Kette sehen.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
+}
+
+/** Die Kette in Worten: „stünde sie in E6, fehlte in E1, stünde in C1“. */
+function verlauf(zellen: string[], stehtZuerst: boolean): string {
+  return zellen.map((zelle, k) => `${(k % 2 === 0) === stehtZuerst ? 'stünde' : 'fehlte'}${k === 0 ? ' sie' : ''} in ${zelle}`).join(', ');
 }
 
 function fertigtext({ gesetzt, entfernt }: Schritt): string {

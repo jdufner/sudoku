@@ -3,14 +3,14 @@ titel: Lösungsstrategien
 typ: strategie
 tags: [strategie, uebersicht]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # Lösungsstrategien
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten und schwierigen Strategien (Nr. 1–16) haben eine eigene Seite, die übrigen noch nicht. Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17 haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Die leichten und schwierigen Strategien (Nr. 1–16) haben eine eigene Seite, di
 | 14 | [Naked Quads + Hidden Quads](naked-und-hidden-quads.md) | Schwierig | [Naked_Candidates#NQ](https://www.sudokuwiki.org/Naked_Candidates#NQ) / [Hidden_Candidates#HQ](https://www.sudokuwiki.org/Hidden_Candidates#HQ) |
 | 15 | [Swordfish](swordfish.md) | Schwierig | [Sword_Fish_Strategy](https://www.sudokuwiki.org/Sword_Fish_Strategy) |
 | 16 | [XYZ-Wing](xyz-wing.md) | Schwierig | [XYZ_Wing](https://www.sudokuwiki.org/XYZ_Wing) |
-| 17 | X-Cycles | Teuflisch | [X_Cycles](https://www.sudokuwiki.org/X_Cycles) |
+| 17 | [X-Cycles](x-cycles.md) | Teuflisch | [X_Cycles](https://www.sudokuwiki.org/X_Cycles) |
 | 18 | XY-Chain | Teuflisch | [XY_Chains](https://www.sudokuwiki.org/XY_Chains) |
 | 19 | 3D Medusa | Teuflisch | [3D_Medusa](https://www.sudokuwiki.org/3D_Medusa) |
 | 20 | Jellyfish | Teuflisch | [Jelly_Fish_Strategy](https://www.sudokuwiki.org/Jelly_Fish_Strategy) |
@@ -72,6 +72,11 @@ Für die schwierigen Strategien gelten zusätzlich:
 
 - [OPL-0049](../../ingest/3_processed/opl/opl-0049-umfang-der-schwierigen-strategien.md) Umfang der schwierigen Strategien
 - [OPL-0050](../../ingest/3_processed/opl/opl-0050-suchreihenfolge-und-json-ab-nr-6.md) Suchreihenfolge und JSON-Felder ab Nr. 6
+
+Für die teuflischen Strategien gelten zusätzlich:
+
+- [OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md) Umfang der teuflischen Strategien
+- [OPL-0057](../../ingest/3_processed/opl/opl-0057-suche-nach-ketten.md) Suche nach Ketten
 
 ## Siehe auch
 
