@@ -60,6 +60,16 @@ Ausgangsstand, erwarteter Schritt in [15-swordfish.json](../../../testdaten/stra
 9.48263.....947.82278351469.....97..746582913..97.4...1...9823....2.569..92..3...
 ```
 
+### Muster in Spalten
+
+Die 2 kann in Spalte A, Spalte E und Spalte I nur in Zeile 1, Zeile 6 und Zeile 9 stehen. Sie entfällt im Rest von Zeile 1, Zeile 6 und Zeile 9. Entfernt: 2 in C1, G1, G6, C9.
+
+Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwarteter Schritt in [15-swordfish-spalten.json](../../../testdaten/strategien/15-swordfish-spalten.json):
+
+```
+87.4...3.36.78..141...3.8.79165423785.7863.91.83197...6.1.58743.386..529.5.3..186
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

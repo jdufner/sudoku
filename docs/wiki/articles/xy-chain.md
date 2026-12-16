@@ -66,6 +66,16 @@ Ausgangsstand, erwarteter Schritt in [18-xy-chain.json](../../../testdaten/strat
 2346758..815239...967418..33785.1.4..26..71...91..2..7753.246..6491.3...1827.6...
 ```
 
+### Kette aus fünf Zellen
+
+Fehlt die 2 in F3, ist F3 8, F4 3, I4 7, I6 9 und E6 2. Also ist F3 oder E6 eine 2. Die 2 entfällt in allen Zellen, die F3 und E6 sehen. Entfernt: 2 in E3, F5.
+
+Ausgangsstand, erwarteter Schritt in [18-xy-chain-fuenf-zellen.json](../../../testdaten/strategien/18-xy-chain-fuenf-zellen.json):
+
+```
+894537126652941738..76..9549..45.26.5...7.41.4.31.658.285764391.4...56727.....845
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

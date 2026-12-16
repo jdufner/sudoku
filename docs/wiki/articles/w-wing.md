@@ -3,7 +3,7 @@ titel: W-Wing
 typ: strategie
 tags: [strategie, schwierig, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # W-Wing
@@ -60,6 +60,16 @@ Ausgangsstand, erwarteter Schritt in [11-w-wing.json](../../../testdaten/strateg
 
 ```
 127598643493..6..5568.43.9.3714695288593.246.642.853.9216837954934651..2785924136
+```
+
+### Zweites Beispiel
+
+Die 1 steht in Zeile 2 in E2 oder I2. Deshalb können D1 und I5 nicht beide 1 sein, und eine ist 7. Die 7 entfällt in allen Zellen, die D1 und I5 sehen. Entfernt: 7 in D5.
+
+Ausgangsstand, erwarteter Schritt in [11-w-wing-2.json](../../../testdaten/strategien/11-w-wing-2.json):
+
+```
+.86.2.5495798..62..246597.88573.29..643.9825.9125..8..795436182231985476468271395
 ```
 
 ## Siehe auch

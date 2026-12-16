@@ -7,6 +7,7 @@ import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../co
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
 import { importiere, raetselAus, tage, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { $, el, knopf } from './dom';
+import type { Erklaerung } from './erklaerung';
 import {
   aktiveEingabe, ausgewaehlt, bewegen, druecken, eingabeziele, FARBNAMEN, fuerDarstellung, hervorgehobeneZiffer, hinweis, markieren,
   mitModus, modiFuer, modusZurTaste, nachZug, neueEingabe, verworfen, zifferGesperrt, type Eingabezustand,
@@ -73,6 +74,15 @@ function aufbauen() {
   $('ermitteln').addEventListener('click', kandidatenErmitteln);
   $('naechster-schritt').addEventListener('click', hilfeWeiter);
   $('hilfe-schliessen').addEventListener('click', hilfeSchliessen);
+  $('erklaerung-zurueck').addEventListener('click', erklaerungSchliessen);
+  // Verweise zwischen Erklärungsseiten ersetzen die Seite, damit „Zurück“ direkt ins Spiel führt.
+  $('erklaerung-inhalt').addEventListener('click', e => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#strategie-"]');
+    if (!a) return;
+    e.preventDefault();
+    location.replace(a.getAttribute('href')!);
+  });
+  window.addEventListener('hashchange', () => zeigeErklaerung(true));
   $('resets').append(...(Object.keys(RESETS) as Reset[]).map(was =>
     knopf('', () => uebernehmen(ziehen(partie, zuruecksetzen(partie.spiel, was))), RESETS[was])));
   for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) $('hervorhebungen').append(schalter(h));
@@ -131,8 +141,46 @@ function oeffneReiter(name: string) {
   ticken();
 }
 
-/** Auf dem Handy ist bei „Ansicht“ und „Spiele“ das Spielfeld ausgeblendet und der Timer steht (OPL-0014). */
-const pausiert = () => HANDY.matches && ['ansicht', 'spiele'].includes(document.body.dataset.reiter!);
+/**
+ * Auf dem Handy ist bei „Ansicht“ und „Spiele“ das Spielfeld ausgeblendet und der Timer steht (OPL-0014); ebenso, solange eine
+ * Erklärungsseite offen ist (REQ-0030).
+ */
+const pausiert = () => !$('erklaerung').hidden || (HANDY.matches && ['ansicht', 'spiele'].includes(document.body.dataset.reiter!));
+
+/** Nummer der Strategie, deren Erklärungsseite die Adresse nennt (#strategie-N), sonst 0. */
+const erklaerungsnummer = () => Number(/^#strategie-(\d+)$/.exec(location.hash)?.[1] ?? 0);
+/** Ob die Erklärungsseite aus dem Spiel geöffnet wurde; dann führt „Zurück“ im Verlauf zurück. */
+let ausDemSpiel = false;
+let erklaerungen: Map<number, Erklaerung> | null = null;
+
+/**
+ * Zeigt die Erklärungsseite zur Adresse oder schließt sie; der Inhalt wird erst beim ersten Öffnen geladen. imSpiel: Die Adresse
+ * hat sich in der laufenden App geändert, nicht beim Laden.
+ */
+async function zeigeErklaerung(imSpiel: boolean) {
+  const seite = $('erklaerung');
+  const nummer = erklaerungsnummer();
+  if (seite.hidden) ausDemSpiel = imSpiel && nummer > 0;
+  const modul = nummer ? await import('./erklaerung') : null;
+  const erklaerung = modul && (erklaerungen ??= modul.erklaerungen()).get(nummer);
+  if (modul && erklaerung) {
+    $('erklaerung-inhalt').replaceChildren(...modul.erklaerungsseite(erklaerung));
+    seite.hidden = false;
+    seite.scrollTop = 0;
+    $('erklaerung-zurueck').focus();
+  } else {
+    seite.hidden = true;
+  }
+  ticken();
+}
+
+function erklaerungSchliessen() {
+  if (ausDemSpiel) history.back();
+  else {
+    history.replaceState(null, '', location.pathname + location.search);
+    zeigeErklaerung(false);
+  }
+}
 
 /** Die Zeit läuft, außer das Spiel ist gelöst, pausiert oder nicht zu sehen. */
 function ticken() {
@@ -399,6 +447,7 @@ function blinken(t: HTMLButtonElement) {
 }
 
 function taste(e: KeyboardEvent) {
+  if (e.key === 'Escape' && !$('erklaerung').hidden) return erklaerungSchliessen();
   if ((e.target as Element).closest('textarea') || pausiert()) return;
   const key = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && key === 'z') {
@@ -470,6 +519,10 @@ function zeichnen() {
   zeichneFeld(zellen, { spiel, markiert: zustand.markiert, ziffer: hervorgehobeneZiffer(zustand, spiel.werte), darstellung, hervorhebung,
     hilfe: hilfe && hilfeansicht(hilfe) });
   $('hilfetext').textContent = hilfe ? hilfetext(hilfe) : '';
+  // Verweis auf die Erklärungsseite der Strategie, in jeder Stufe (REQ-0030).
+  const strategie = hilfe?.hilfe.art === 'schritt' ? hilfe.hilfe.schritt.strategie : 0;
+  $('erklaerungslink').hidden = !strategie;
+  $('erklaerungslink').setAttribute('href', `#strategie-${strategie}`);
   $('naechster-schritt').textContent = knopftext(hilfe);
   ($('naechster-schritt') as HTMLButtonElement).disabled = !raetsel || geloest(spiel.werte);
   $('hilfe-schliessen').hidden = !hilfe;
@@ -527,6 +580,7 @@ async function starten() {
   if (erstes) setzeSpiel(erstes);
   aufbauen();
   zeichnen();
+  zeigeErklaerung(false);
 }
 
 starten();

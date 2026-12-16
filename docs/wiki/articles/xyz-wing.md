@@ -59,6 +59,16 @@ Ausgangsstand, erwarteter Schritt in [16-xyz-wing.json](../../../testdaten/strat
 423167958689345271..5289463...538647367412895854976312.3...1.845.8.2413..4.8.3.2.
 ```
 
+### Zweites Beispiel
+
+Welche Ziffer auch in E7 steht: E7, A7 oder D8 ist eine 5. Die 5 entfällt in allen Zellen, die alle drei sehen. Entfernt: 5 in F7.
+
+Ausgangsstand, erwarteter Schritt in [16-xyz-wing-2.json](../../../testdaten/strategien/16-xyz-wing-2.json):
+
+```
+..84319721297..3463746921859..876421286914537417...869.4.1..7.889..476137.1...2.4
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

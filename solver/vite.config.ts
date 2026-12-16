@@ -4,6 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   // Relative Pfade, damit die App auch unter einem Unterpfad (GitHub Pages) läuft.
   base: './',
+  // Die Erklärungsseiten lesen Wiki-Artikel und Testfälle außerhalb von solver (REQ-0030).
+  server: { fs: { allow: ['..'] } },
   plugins: [
     // Service Worker für den Offline-Betrieb (REQ-0003): hält alle Dateien der App samt Rätseln vor.
     VitePWA({

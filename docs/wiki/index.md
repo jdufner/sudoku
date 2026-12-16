@@ -92,3 +92,4 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [REQ-0027 Tagesrätsel auswählen](requirements/req-0027-tagesraetsel-auswaehlen.md) — EPIC-01, solver, umgesetzt
 - [REQ-0028 Vollständige Ziffern deaktivieren](requirements/req-0028-vollstaendige-ziffern-deaktivieren.md) — EPIC-02, solver, umgesetzt
 - [REQ-0029 Kandidaten einfärben](requirements/req-0029-kandidaten-einfaerben.md) — EPIC-02, solver, umgesetzt
+- [REQ-0030 Erklärungsseiten der Lösungsstrategien](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md) — EPIC-02, solver, entwurf

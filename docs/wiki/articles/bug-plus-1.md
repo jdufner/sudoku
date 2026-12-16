@@ -3,7 +3,7 @@ titel: BUG+1
 typ: strategie
 tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # BUG+1
@@ -57,6 +57,16 @@ Ausgangsstand, erwarteter Schritt in [06-bug-plus-1.json](../../../testdaten/str
 
 ```
 926851347..72436.9.43679.25439586271765412938281937564.7239.4.63981647526.472..93
+```
+
+### Zweites Beispiel
+
+Die 1 ist in Zeile 6, Spalte G und Block 6 dreimal Kandidat. Entfiele sie in G6, stünde jeder Kandidat in jedem Haus genau zweimal, und das Rätsel hätte zwei Lösungen. G6 ist also 1. G6 wird 1.
+
+Ausgangsstand, erwarteter Schritt in [06-bug-plus-1-2.json](../../../testdaten/strategien/06-bug-plus-1-2.json):
+
+```
+245631.9.718429563936785214389147652.67253..9.52968...69.5724..57.894.26824316975
 ```
 
 ## Siehe auch

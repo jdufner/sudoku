@@ -235,6 +235,41 @@ test.describe('Hilfe, Hervorhebung und Zurücksetzen', () => {
   });
 });
 
+test.describe('Erklärungsseiten', () => {
+  const seite = '#erklaerung';
+
+  test('öffnet sich aus dem Tipp, hält die Zeit an und führt zurück ins Spiel', async ({ page }) => {
+    await starte(page);
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await page.locator('#naechster-schritt').click();
+    await page.locator('#erklaerungslink').click();
+    await expect(page.locator(seite)).toBeVisible();
+    await expect(page.locator(seite).getByRole('heading', { level: 2 })).toHaveText('Singles');
+    await expect(page.locator(`${seite} .erklaertext h3`).first()).toHaveText('Muster');
+    await expect(page.locator(`${seite} .beispiel`)).toHaveCount(2);
+    await expect(page.locator(`${seite} .beispiel .hilfskandidaten .muster`).first()).toBeVisible();
+    await expect(page.locator(seite)).not.toContainText('Suchreihenfolge');
+    const stand = (await page.locator(zeit).textContent())!;
+    await page.clock.runFor(5_000);
+    await expect(page.locator(zeit)).toHaveText(stand);
+    await page.getByRole('button', { name: '‹ Zurück zum Spiel' }).click();
+    await expect(page.locator(seite)).toBeHidden();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    expect(new URL(page.url()).hash).toBe('');
+  });
+
+  test('wechselt über Verweise zu anderen Strategien und schließt mit Esc', async ({ page }) => {
+    await starte(page);
+    await page.goto('/#strategie-15');
+    await expect(page.locator(seite).getByRole('heading', { level: 2 })).toHaveText('Swordfish');
+    await page.locator(seite).getByRole('link', { name: 'X-Wing' }).first().click();
+    await expect(page.locator(seite).getByRole('heading', { level: 2 })).toHaveText('X-Wing');
+    await page.keyboard.press('Escape');
+    await expect(page.locator(seite)).toBeHidden();
+  });
+});
+
 test.describe('Lösungshilfe', () => {
   const weiter = '#naechster-schritt', text = '#hilfetext';
   // Erster Schritt: Die 4 liegt in Block 4 auf A5 und B5 fest und entfällt in E5.

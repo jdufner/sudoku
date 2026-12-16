@@ -59,6 +59,16 @@ Ausgangsstand, erwarteter Schritt in [10-y-wing.json](../../../testdaten/strateg
 968324175732159846...768239597842361316597428284631597.7.483..2.2.91.78.8..27....
 ```
 
+### Zweites Beispiel
+
+D5 ist 1 oder 7. In beiden Fällen ist B5 oder F6 eine 4. Die 4 entfällt in allen Zellen, die B5 und F6 sehen. Entfernt: 4 in B6.
+
+Ausgangsstand, erwarteter Schritt in [10-y-wing-2.json](../../../testdaten/strategien/10-y-wing-2.json):
+
+```
+.86.2.5495798..62..246597.88573.29..6.3.9825.9.25..8..7954361822319854..468271395
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

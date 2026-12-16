@@ -63,6 +63,16 @@ Ausgangsstand, erwarteter Schritt in [23-extended-unique-rectangle.json](../../.
 2..6581..4..9238.6...1472.....296537723584...956371428.8.4.5..2..28.9..5.9.7.238.
 ```
 
+### Muster in zwei Zeilen
+
+B8, F8, B9, F9 und H9 enthalten nur 2, 3 und 6. Stünde auch in H8 eine davon, ließen sich Zeile 8 und Zeile 9 in den sechs Zellen vertauschen, und das Rätsel hätte zwei Lösungen. 3 und 6 entfallen in H8. Entfernt: 3 in H8 und 6 in H8.
+
+Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwarteter Schritt in [23-extended-unique-rectangle-zeilen.json](../../../testdaten/strategien/23-extended-unique-rectangle-zeilen.json):
+
+```
+675198..3.92354...34.267.9.2567.1...7134.9..69846.5....3..46..25.987...44.7.1.8..
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

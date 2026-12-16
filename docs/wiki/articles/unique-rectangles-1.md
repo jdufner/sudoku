@@ -62,6 +62,16 @@ Ausgangsstand, erwarteter Schritt in [08-unique-rectangle.json](../../../testdat
 684395127127864593..5721486.16.82379..86.724..72..96.87632.89.4851943762249.7683.
 ```
 
+### Zweites Beispiel
+
+F4, F5 und G5 enthalten nur 8 und 9. Stünde auch in G4 eine davon, ließen sich beide vertauschen, und das Rätsel hätte zwei Lösungen. 8 und 9 entfallen in G4. Entfernt: 8 in G4 und 9 in G4.
+
+Ausgangsstand, erwarteter Schritt in [08-unique-rectangle-2.json](../../../testdaten/strategien/08-unique-rectangle-2.json):
+
+```
+42.93..7..1742.3.9593781624.3524...717256..4394.3175.23516742987891524362648937..
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

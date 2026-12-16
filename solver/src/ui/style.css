@@ -109,6 +109,21 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .hilfskandidaten .zweite-farbe { background: #0f766e; color: #fff; }
 .hilfetext { margin: 4px 0; padding: 8px 10px; border-left: 3px solid var(--hilfe); background: #faf5ff; font-size: 14px; }
 .hilfetext:empty { display: none; }
+.erklaerungslink { align-self: flex-start; color: var(--hilfe); font-weight: 600; }
+.erklaerungslink[hidden] { display: none; }
+
+/* Erklärungsseite einer Strategie (REQ-0030): legt sich über das Spiel. */
+.erklaerung { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: #fff; }
+.erklaerung[hidden] { display: none; }
+.erklaerung-kopf { position: sticky; top: 0; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--zellrand); }
+.erklaerung-inhalt { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; line-height: 1.5; }
+.erklaerung-inhalt table { border-collapse: collapse; margin: 8px 0; }
+.erklaerung-inhalt th, .erklaerung-inhalt td { border: 1px solid var(--zellrand); padding: 4px 8px; text-align: left; vertical-align: top; }
+.beispiel { --groesse: min(100vw - 64px, 420px); margin: 16px 0 24px; }
+.beispiel .brett { width: max-content; }
+.beispiel .feld { touch-action: auto; }
+.beispiel figcaption { max-width: calc(var(--groesse) + 24px); }
+.beispiel .ergebnis { font-weight: 600; }
 
 .eingabe { display: flex; flex-direction: column; gap: 10px; width: var(--groesse); }
 .eingabe h2 { margin: 0; }

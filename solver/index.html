@@ -50,6 +50,7 @@
           <button id="ermitteln" type="button">Kandidaten ermitteln</button>
           <button id="naechster-schritt" type="button">Tipp anzeigen</button>
           <p id="hilfetext" class="hilfetext" role="status"></p>
+          <a id="erklaerungslink" class="erklaerungslink" hidden>Erklärung der Strategie ›</a>
           <button id="hilfe-schliessen" type="button">Hilfe schließen</button>
         </div>
       </section>
@@ -82,6 +83,10 @@
     </aside>
   </main>
   <nav id="reiter" class="reiter nur-handy" aria-label="Bereiche"></nav>
+  <section id="erklaerung" class="erklaerung" role="dialog" aria-modal="true" aria-labelledby="erklaerung-titel" hidden>
+    <div class="erklaerung-kopf"><button id="erklaerung-zurueck" type="button">‹ Zurück zum Spiel</button></div>
+    <div id="erklaerung-inhalt" class="erklaerung-inhalt"></div>
+  </section>
   <script type="module" src="/src/ui/main.ts"></script>
 </body>
 </html>

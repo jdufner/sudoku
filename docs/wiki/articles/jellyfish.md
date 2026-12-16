@@ -66,6 +66,16 @@ Ausgangsstand, erwarteter Schritt in [20-jellyfish.json](../../../testdaten/stra
 .2.3.....9..7....2.5.298.4334.582..9..8..3..55.2.7......5.27..16...59..7279.31.54
 ```
 
+### Zweites Beispiel
+
+Die 8 kann in Zeile 1, Zeile 6, Zeile 8 und Zeile 9 nur in Spalte A, Spalte D, Spalte F und Spalte I stehen. Sie entfällt im Rest von Spalte A, Spalte D, Spalte F und Spalte I. Entfernt: 8 in I2, I3, F5, I5.
+
+Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwarteter Schritt in [20-jellyfish-2.json](../../../testdaten/strategien/20-jellyfish-2.json):
+
+```
+236.15.9.7.4.32...5.1..723.9..2.1.6362.3.....1.376..2.465123879.19.76.42.72.9..1.
+```
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

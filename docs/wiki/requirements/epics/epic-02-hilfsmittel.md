@@ -22,6 +22,7 @@ Der Spieler erhält visuelle und spielerische Hilfsmittel, bis hin zur schrittwe
 - [REQ-0021 Auswahl hervorheben](../req-0021-auswahl-hervorheben.md)
 - [REQ-0028 Vollständige Ziffern deaktivieren](../req-0028-vollstaendige-ziffern-deaktivieren.md)
 - [REQ-0029 Kandidaten einfärben](../req-0029-kandidaten-einfaerben.md)
+- [REQ-0030 Erklärungsseiten der Lösungsstrategien](../req-0030-erklaerungsseiten-der-loesungsstrategien.md)
 
 ## Siehe auch
 
