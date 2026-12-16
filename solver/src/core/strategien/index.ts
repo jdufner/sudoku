@@ -33,6 +33,7 @@ const STRATEGIEN: Strategie[] = [
   xCycles, // 17
   xyChain, // 18
   medusa, // 19
+  fisch(20, 4), // Jellyfish
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

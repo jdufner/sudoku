@@ -3,7 +3,7 @@ titel: Swordfish
 typ: strategie
 tags: [strategie, schwierig, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # Swordfish
@@ -64,6 +64,7 @@ Ausgangsstand, erwarteter Schritt in [15-swordfish.json](../../../testdaten/stra
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [X-Wing](x-wing.md)
+- [Jellyfish](jellyfish.md) erweitert den Swordfish auf vier Linien.
 
 ## Quellen
 

@@ -91,13 +91,13 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `Die ${z} ist in ${liste(haeuser)} dreimal Kandidat. Entfiele sie in ${zellen[0]}, stünde jeder Kandidat in jedem Haus genau zweimal, und das Rätsel hätte zwei Lösungen. ${zellen[0]} ist also ${z}.`,
       };
     }
-    case 7: case 15: {
+    case 7: case 15: case 20: {
       const n = haeuser.length / 2;
       const basis = haeuser.slice(0, n);
       const quer = liste(haeuser.slice(n));
       return {
-        name: strategie === 7 ? 'X-Wing' : 'Swordfish', ortszellen: basis.flatMap(hauszellen),
-        ort: `Suche in ${liste(basis)} nach einer Ziffer, die dort nur in ${n === 2 ? 'zwei' : 'drei'} ${haeuser[n].startsWith('Spalte') ? 'Spalten' : 'Zeilen'} stehen kann.`,
+        name: { 7: 'X-Wing', 15: 'Swordfish', 20: 'Jellyfish' }[strategie]!, ortszellen: basis.flatMap(hauszellen),
+        ort: `Suche in ${liste(basis)} nach einer Ziffer, die dort nur in ${['zwei', 'drei', 'vier'][n - 2]} ${haeuser[n].startsWith('Spalte') ? 'Spalten' : 'Zeilen'} stehen kann.`,
         muster: `Die ${z} kann in ${liste(basis)} nur in ${quer} stehen. Sie entfällt im Rest von ${quer}.`,
       };
     }

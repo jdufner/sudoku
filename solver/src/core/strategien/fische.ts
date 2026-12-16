@@ -8,7 +8,7 @@ const auswahlen = <T>(alle: T[], n: number): T[][] =>
   n === 0 ? [[]] : alle.flatMap((x, k) => auswahlen(alle.slice(k + 1), n - 1).map(rest => [x, ...rest]));
 
 /**
- * X-Wing und Swordfish: Eine Ziffer steht in n Zeilen nur in n Spalten, also in diesen Spalten
+ * X-Wing, Swordfish und Jellyfish: Eine Ziffer steht in n Zeilen nur in n Spalten, also in diesen Spalten
  * nur in den n Zeilen; ebenso mit vertauschten Zeilen und Spalten.
  */
 export const fisch = (strategie: number, n: number): Strategie => ({ kandidaten }) => {

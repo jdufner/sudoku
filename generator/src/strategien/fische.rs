@@ -1,7 +1,7 @@
 use super::gemeinsam::{Schritt, Stand, auswahlen, mit_kandidat, rest};
 use crate::spielfeld::HAEUSER;
 
-/// X-Wing und Swordfish: Eine Ziffer steht in n Zeilen nur in n Spalten, also in diesen Spalten
+/// X-Wing, Swordfish und Jellyfish: Eine Ziffer steht in n Zeilen nur in n Spalten, also in diesen Spalten
 /// nur in den n Zeilen; ebenso mit vertauschten Zeilen und Spalten.
 pub fn fisch(stand: &Stand, strategie: u8, n: usize) -> Option<Schritt> {
     for d in 1..=9 {

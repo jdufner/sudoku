@@ -242,3 +242,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; Regeln 1–6 mit der verlinkten Seite von SudokuWiki abgeglichen, Testfälle mit dem `generator` gesucht
 - Neu: [3D Medusa](articles/3d-medusa.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Simple Colouring](articles/simple-colouring.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu Jellyfish (Nr. 20)
+
+- Ohne neue Rohquelle; Grundform wie Swordfish mit vier Linien, Testfall mit dem `generator` unter 100.000 Rätseln gesucht
+- Neu: [Jellyfish](articles/jellyfish.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Swordfish](articles/swordfish.md), [Index](index.md)

@@ -60,7 +60,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | Nr. | Strategie | `haeuser` | `zellen` |
 |---|---|---|---|
 | 6 | BUG+1 | Zeile, Spalte, Block der Zelle | die Zelle |
-| 7, 15 | X-Wing, Swordfish | Linien des Musters, dann kreuzende Linien | zeilenweise |
+| 7, 15, 20 | X-Wing, Swordfish, Jellyfish | Linien des Musters, dann kreuzende Linien | zeilenweise |
 | 8 | Unique Rectangles 1 | die beiden Blöcke | drei Zellen mit zwei Kandidaten, dann die vierte |
 | 9 | Chute Remote Pairs | Blöcke der beiden Zellen, dann der dritte | die beiden Zellen, dann die drei im dritten Block |
 | 10, 16 | Y-Wing, XYZ-Wing | Haus von Angel und erstem Flügel, dann mit dem zweiten; bei mehreren das erste | Angel, Flügel |
