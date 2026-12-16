@@ -93,8 +93,9 @@ describe('anwenden', () => {
 });
 
 describe('Ablauf über ganze Rätsel', () => {
+  // Je Monat die ersten sieben Tage, damit die Laufzeit nicht mit jeder Monatsdatei wächst.
   const raetsel = Object.values(MONATE).flatMap(monat =>
-    Object.keys(monat).flatMap(tag => GRADE.flatMap(grad => raetselAus(monat, tag, grad) ?? [])));
+    Object.keys(monat).sort().slice(0, 7).flatMap(tag => GRADE.flatMap(grad => raetselAus(monat, tag, grad) ?? [])));
 
   // Mit vollständigen Notizen muss die Hilfe denselben Weg gehen wie ohne.
   it.each([['ohne Notizen', (s: Spiel) => s], ['mit ermittelten Kandidaten', ermitteln]])('führt %s nie von der Lösung weg', (_, beginn) => {
@@ -111,5 +112,5 @@ describe('Ablauf über ganze Rätsel', () => {
         hilfskandidaten(spiel).forEach((m, i) => expect(spiel.werte[i] === loesung[i] || (m & (1 << loesung[i])) !== 0, zellname(i)).toBe(true));
       }
     }
-  });
+  }, 60_000);
 });

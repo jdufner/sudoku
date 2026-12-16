@@ -1,20 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { loese, loesungen } from './backtracking';
 import { konflikte, parse } from './spielfeld';
-import { raetselAus, type Monatsdatei } from './raetsel';
-import beispiel from '../../public/raetsel/2026-12.json';
+
+const BEISPIEL = parse('3..967..1.4.3.2.8..2.....7..7.....9....873...5...1...3..47.51..9.5...2.78..621..4');
 
 describe('Backtracking', () => {
   it('löst das Beispielrätsel', () => {
-    const r = raetselAus(beispiel as Monatsdatei, '2026-12-01', 'leicht')!;
-    expect(loesungen(r.vorgaben, 2)).toEqual([parse('358967421741352689629184375173546892492873516586219743264795138915438267837621954')]);
+    expect(loesungen(BEISPIEL, 2)).toEqual([parse('358967421741352689629184375173546892492873516586219743264795138915438267837621954')]);
   });
   it('liefert eine vollständige, konfliktfreie Lösung, die die Vorgaben enthält', () => {
-    const r = raetselAus(beispiel as Monatsdatei, '2026-12-01', 'leicht')!;
-    const l = loese(r.vorgaben)!;
+    const l = loese(BEISPIEL)!;
     expect(l.every(d => d >= 1 && d <= 9)).toBe(true);
     expect(konflikte(l).size).toBe(0);
-    expect(r.vorgaben.every((d, i) => d === 0 || d === l[i])).toBe(true);
+    expect(BEISPIEL.every((d, i) => d === 0 || d === l[i])).toBe(true);
   });
   it('löst ein leeres Spielfeld', () => {
     expect(konflikte(loese(parse('.'.repeat(81)))!).size).toBe(0);

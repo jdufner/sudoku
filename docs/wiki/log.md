@@ -283,3 +283,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Nr. 17–26 sind vollständig (ohne Nr. 22, [OPL-0056](../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)); der `generator` erzeugt je Tag auch ein teuflisches Rätsel ([OPL-0055](../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md))
 - Geändert: [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [Lösungsstrategien](articles/loesungsstrategien.md)
+
+## [2026-12-16] update | Erste erzeugte Monatsdateien
+
+- Der `generator` hat `raetsel/2026-12.json` (ersetzt die Beispieldatei) und `raetsel/2027-01.json` erzeugt, je Tag leicht, schwierig und teuflisch, Muster symmetrisch
+- Geändert: [REQ-0020](requirements/req-0020-monatliches-release.md)

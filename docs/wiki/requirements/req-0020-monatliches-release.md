@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # REQ-0020: Monatliches Release mit Tagesrätseln
@@ -19,7 +19,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 - Der `generator` erzeugt die Rätsel des Releases, der `solver` liefert sie aus
 - Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad dem Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) (Feld `raetsel`), ohne Lösung; der `solver` berechnet sie selbst
 - Das Feld `strategien` nennt je Rätsel die nötigen [Lösungsstrategien](../articles/loesungsstrategien.md) mit der Anzahl ihrer Schritte, gezählt wie in [REQ-0019](req-0019-raetsel-in-schwierigkeitsgraden.md), z. B. `{ "Singles": 57, "X-Wing": 1 }`; Namen und Reihenfolge wie in der Übersicht. Der `solver` wertet es bisher nicht aus.
-- Die Datei wird mit dem Release der App ausgeliefert; bis zur ersten erzeugten Datei dient eine Beispieldatei
+- Die Datei wird mit dem Release der App ausgeliefert; erzeugt sind bisher `raetsel/2026-12.json` und `raetsel/2027-01.json`
 - Der `generator` schreibt sie nach `solver/public/raetsel`, mit `--ziel` in ein anderes Verzeichnis; eine vorhandene Datei überschreibt er nur mit `--force`
 
 ## Siehe auch

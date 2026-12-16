@@ -5,7 +5,7 @@
 Dieses Projekt stellt ein Sudokuspiel mit Lösungshilfe (`solver`) und einen Sudokugenerator (`generator`) bereit.
 Das Spiel ist spielbar, der Generator erzeugt Rätsel in den Graden Leicht, Schwierig und Teuflisch.
 
-Das Sudokuspiel soll eigene Rätsel in unterschiedlichen Schwierigkeitsgraden mitbringen; bisher enthält es nur ein Beispielrätsel.
+Das Sudokuspiel bringt je Tag ein leichtes, ein schwieriges und ein teuflisches Rätsel mit, bisher für Dezember 2026 und Januar 2027.
 Rätsel lassen sich auch importieren.
 Das Spiel bietet verschiedene Hilfsmittel wie Kandidaten, Hervorhebungen und Einfärbungen sowie Lösungstipps an.
 Die Anwendung ist in HTML, CSS und TypeScript implementiert.
