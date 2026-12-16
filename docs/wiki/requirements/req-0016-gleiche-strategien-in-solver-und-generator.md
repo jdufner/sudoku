@@ -73,6 +73,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 19 | 3D Medusa | Regel 2: Haus mit doppelter Farbe; sonst leer | Regel 1 und 6: die Zelle; Regel 3: die Zellen, zeilenweise; sonst leer. Zusätzlich `regel` und `kandidatenfarben` |
 | 21 | Unique Rectangles 2+ | die beiden Blöcke; bei Typ 3 und 4 dazu das geteilte Haus | Boden, Dach, bei Typ 3 die Zelle mit dem Paar. Zusätzlich `regel` mit dem Typ |
 | 23 | Extended Unique Rectangles | die beiden Linien, dann die drei kreuzenden | die fünf Zellen zeilenweise, dann die sechste |
+| 24 | Hidden Unique Rectangles | die beiden Blöcke, dann die Häuser der starken Verbindungen | Typ 1: Ecke mit zwei Kandidaten, ihre Nachbarecken, Zielzelle; Typ 2: Boden, Dach neben der verbundenen Bodenzelle, Zielzelle. Zusätzlich `regel` mit dem Typ |
 
 ## Siehe auch
 

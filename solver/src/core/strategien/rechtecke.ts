@@ -69,6 +69,51 @@ export const uniqueRectangles2: Strategie = ({ kandidaten }) => {
 };
 
 /**
+ * Hidden Unique Rectangles: Alle vier Ecken enthalten a und b. Typ 1: Eine Ecke enthält nur a/b, und a ist mit der
+ * gegenüberliegenden Ecke q in einem Haus mit jeder ihrer Nachbarecken das einzige Paar; dann entfällt b in q. Typ 2 und 2b: Zwei
+ * Ecken auf einer Seite enthalten nur a/b, und a ist in einem Haus einer Bodenzelle und ihrer Dachzelle das einzige Paar; dann
+ * entfällt b in der anderen Dachzelle. Je Rechteck erst Typ 1, dann 2; die Ziffer der Verbindung aufsteigend.
+ */
+export const hiddenUniqueRectangle: Strategie = ({ kandidaten }) => {
+  // Erstes gemeinsames Haus, in dem die Ziffer nur in beiden Zellen steht.
+  const verbunden = (i: number, j: number, d: number) =>
+    gemeinsameHaeuser([i, j]).find(h => mitKandidat(h, kandidaten, 1 << d).length === 2);
+  for (const ziffern of PAARE) {
+    const m = maske(ziffern);
+    for (const ecken of RECHTECKE) {
+      if (!ecken.every(i => (kandidaten[i] & m) === m)) continue;
+      const bloecke = BLOECKE.filter(b => ecken.some(i => b.includes(i)));
+      const gegenueber = (i: number) => ecken.find(j => !sieht(i, j) && j !== i)!;
+      const nachbarn = (i: number) => ecken.filter(j => sieht(i, j));
+      for (const p of ecken.filter(i => kandidaten[i] === m)) {
+        const q = gegenueber(p);
+        for (const d of ziffern) {
+          const [r, s] = nachbarn(q);
+          const [hr, hs] = [verbunden(q, r, d), verbunden(q, s, d)];
+          if (!hr || !hs) continue;
+          const schritt = entfernen({ strategie: 24, regel: 1, haeuser: [...bloecke, hr, hs], zellen: [p, r, s, q], ziffern }, [q], kandidaten, m & ~(1 << d));
+          if (schritt) return schritt;
+        }
+      }
+      const boden = ecken.filter(i => kandidaten[i] === m);
+      if (boden.length !== 2 || !sieht(boden[0], boden[1])) continue;
+      for (const f of boden) {
+        const andere = boden.find(i => i !== f)!;
+        const dach = nachbarn(f).find(i => i !== andere)!;
+        const ziel = gegenueber(f);
+        for (const d of ziffern) {
+          const h = verbunden(f, dach, d);
+          if (!h) continue;
+          const schritt = entfernen({ strategie: 24, regel: 2, haeuser: [...bloecke, h], zellen: [f, andere, dach, ziel], ziffern }, [ziel], kandidaten, m & ~(1 << d));
+          if (schritt) return schritt;
+        }
+      }
+    }
+  }
+  return null;
+};
+
+/**
  * Muster aus zwei Linien und drei kreuzenden Linien, deren Inhalte sich vertauschen lassen, ohne ein Haus zu verletzen: Die
  * beiden Linien liegen in einer Etage bzw. einem Turm, oder die drei kreuzenden in einem. Erst Zeilenpaare, dann Spaltenpaare.
  */

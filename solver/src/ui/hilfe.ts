@@ -223,6 +223,24 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${liste(zellen.slice(0, 5))} enthalten nur ${liste(ziffern)}. Stünde auch in ${x} eine davon, ließen sich ${liste(linien)} in den sechs Zellen vertauschen, und das Rätsel hätte zwei Lösungen. ${liste(weg)} ${weg.length === 1 ? 'entfällt' : 'entfallen'} in ${x}.`,
       };
     }
+    case 24: {
+      const [d, e] = [andere[0], weg[0]];
+      const [a, b] = ziffern;
+      const tausch = `und ${a} und ${b} ließen sich im Rechteck vertauschen; das Rätsel hätte zwei Lösungen. Die ${e} entfällt in ${zellen[3]}.`;
+      let muster: string;
+      if (schritt.regel === 1) {
+        const [p, r, s, q] = zellen;
+        muster = `${p} enthält nur ${a} und ${b}. In ${haeuser[2]} kann die ${d} nur in ${q} und ${r} stehen, in ${haeuser[3]} nur in ${q} und ${s}. Stünde die ${e} in ${q}, stünde die ${d} in ${r} und ${s}, ${p} wäre ${e}, ${tausch}`;
+      } else {
+        const [f, g, dach, ziel] = zellen;
+        muster = `${f} und ${g} enthalten nur ${a} und ${b}. In ${haeuser[2]} kann die ${d} nur in ${f} und ${dach} stehen. Stünde die ${e} in ${ziel}, wäre ${g} ${d}, ${f} also ${e} und ${dach} ${d}, ${tausch}`;
+      }
+      return {
+        name: 'Hidden Unique Rectangle', ortszellen: haeuser.slice(0, 2).flatMap(hauszellen), umgebung: haeuser.slice(2).flatMap(hauszellen),
+        ort: `Suche in ${liste(haeuser.slice(0, 2))} nach einem Rechteck mit denselben zwei Ziffern, in dem ${schritt.regel === 1 ? 'eine Ecke nur diese enthält' : 'zwei Ecken nur diese enthalten'}.`,
+        muster,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }

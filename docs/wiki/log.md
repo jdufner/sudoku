@@ -260,3 +260,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; SudokuWiki beschreibt Typ 1 nur an Beispielen, die Bedingung für die Lage ist im Artikel aus der Begründung hergeleitet; Testfall mit dem `generator` gesucht
 - Neu: [Extended Unique Rectangles](articles/extended-unique-rectangles.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Unique Rectangles 2+](articles/unique-rectangles-2.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu Hidden Unique Rectangles (Nr. 24)
+
+- Ohne neue Rohquelle; SudokuWiki beschreibt Typ 1, 2 und 2b nur an Beispielen, die Bedingungen sind im Artikel aus der Begründung hergeleitet; Testfälle mit dem `generator` gesucht
+- Neu: [Hidden Unique Rectangles](articles/hidden-unique-rectangles.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Unique Rectangles 2+](articles/unique-rectangles-2.md), [Index](index.md)

@@ -78,6 +78,61 @@ pub fn unique_rectangles_2(stand: &Stand) -> Option<Schritt> {
     None
 }
 
+/// Hidden Unique Rectangles: Alle vier Ecken enthalten a und b. Typ 1: Eine Ecke enthält nur a/b, und a ist mit der
+/// gegenüberliegenden Ecke q in einem Haus mit jeder ihrer Nachbarecken das einzige Paar; dann entfällt b in q. Typ 2 und 2b: Zwei
+/// Ecken auf einer Seite enthalten nur a/b, und a ist in einem Haus einer Bodenzelle und ihrer Dachzelle das einzige Paar; dann
+/// entfällt b in der anderen Dachzelle. Je Rechteck erst Typ 1, dann 2; die Ziffer der Verbindung aufsteigend.
+pub fn hidden_unique_rectangle(stand: &Stand) -> Option<Schritt> {
+    let k = &stand.kandidaten;
+    // Erstes gemeinsames Haus, in dem die Ziffer nur in beiden Zellen steht.
+    let verbunden = |i: usize, j: usize, d: u8| gemeinsame_haeuser(&[i, j]).into_iter().find(|&h| mit_kandidat(h, stand, 1 << d).len() == 2);
+    let rechtecke = rechtecke();
+    for m in gruppen(2) {
+        for ecken in &rechtecke {
+            if !ecken.iter().all(|&i| k[i] & m == m) {
+                continue;
+            }
+            let bloecke: Vec<usize> = (18..27).filter(|&b| ecken.iter().any(|i| HAEUSER[b].contains(i))).collect();
+            let gegenueber = |i: usize| *ecken.iter().find(|&&j| j != i && !sieht(i, j)).unwrap();
+            let nachbarn = |i: usize| ecken.iter().copied().filter(|&j| sieht(i, j)).collect::<Vec<_>>();
+            let muster = |regel: u8, haeuser: &[usize], zellen: Vec<usize>| Schritt {
+                strategie: 24,
+                regel: Some(regel),
+                haeuser: [&bloecke[..], haeuser].concat(),
+                zellen,
+                ziffern: m,
+                ..Default::default()
+            };
+            for &p in ecken.iter().filter(|&&i| k[i] == m) {
+                let q = gegenueber(p);
+                let [r, s] = nachbarn(q)[..] else { unreachable!() };
+                for d in ziffern(m) {
+                    let (Some(hr), Some(hs)) = (verbunden(q, r, d), verbunden(q, s, d)) else { continue };
+                    if let Some(schritt) = muster(1, &[hr, hs], vec![p, r, s, q]).entfernen([q], stand, m & !(1 << d)) {
+                        return Some(schritt);
+                    }
+                }
+            }
+            let boden: Vec<usize> = ecken.iter().copied().filter(|&i| k[i] == m).collect();
+            if boden.len() != 2 || !sieht(boden[0], boden[1]) {
+                continue;
+            }
+            for &f in &boden {
+                let andere = *boden.iter().find(|&&i| i != f).unwrap();
+                let dach = *nachbarn(f).iter().find(|&&i| i != andere).unwrap();
+                let ziel = gegenueber(f);
+                for d in ziffern(m) {
+                    let Some(h) = verbunden(f, dach, d) else { continue };
+                    if let Some(schritt) = muster(2, &[h], vec![f, andere, dach, ziel]).entfernen([ziel], stand, m & !(1 << d)) {
+                        return Some(schritt);
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
 /// Muster aus zwei Linien und drei kreuzenden Linien, deren Inhalte sich vertauschen lassen, ohne ein Haus zu verletzen: Die
 /// beiden Linien liegen in einer Etage bzw. einem Turm, oder die drei kreuzenden in einem. Erst Zeilenpaare, dann Spaltenpaare.
 /// Je Muster die Häuser (Linien, dann kreuzende) und die Zellen zeilenweise.

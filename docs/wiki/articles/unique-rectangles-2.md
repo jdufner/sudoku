@@ -78,6 +78,7 @@ Typ 4b: 973....525..732....2..953..6.28.95....9..6....15..3...397...246254967813
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Unique Rectangles 1](unique-rectangles-1.md)
 - [Extended Unique Rectangles](extended-unique-rectangles.md)
+- [Hidden Unique Rectangles](hidden-unique-rectangles.md)
 
 ## Quellen
 
