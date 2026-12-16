@@ -20,6 +20,9 @@ export interface Schritt {
   zellen: string[];
   /** Nur bei Simple Colouring: die Zellen je Farbe. */
   farben?: string[][];
+  /** Nur bei 3D Medusa: die Nummer der Regel und die Kandidaten je Farbe. */
+  regel?: number;
+  kandidatenfarben?: Wert[][];
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -63,6 +66,8 @@ interface Muster {
   haeuser: number[][];
   zellen: number[];
   farben?: number[][];
+  regel?: number;
+  kandidatenfarben?: Wert[][];
   ziffern: number[];
 }
 
@@ -76,6 +81,14 @@ const benannt = ({ haeuser, zellen, farben, ...rest }: Muster) => ({
 /** Schritt, der eine Ziffer setzt. */
 export const setzen = (muster: Muster, i: number, ziffer: number): Schritt =>
   ({ ...benannt(muster), gesetzt: [{ zelle: zellname(i), ziffer }], entfernt: [] });
+
+/** Schritt, der die genannten Kandidaten entfernt, soweit vorhanden; null, wenn keiner da ist. */
+export function entferneWerte(muster: Muster, werte: [number, number][], kandidaten: Notizen): Schritt | null {
+  const entfernt = werte.filter(([i, d]) => kandidaten[i] & (1 << d)).sort(([i, d], [j, e]) => i - j || d - e)
+    .filter(([i, d], k, alle) => k === 0 || alle[k - 1][0] !== i || alle[k - 1][1] !== d)
+    .map(([i, ziffer]) => ({ zelle: zellname(i), ziffer }));
+  return entfernt.length ? { ...benannt(muster), gesetzt: [], entfernt } : null;
+}
 
 /** Schritt, der die Ziffern der Maske aus den Zellen entfernt; null, wenn es dort nichts zu entfernen gibt. */
 export function entfernen(muster: Muster, zellen: Iterable<number>, kandidaten: Notizen, m: number): Schritt | null {

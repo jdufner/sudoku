@@ -1,22 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { hilfe, type Stufe } from '../core/hilfe';
-import { eingeben, kandidatSchluessel, neuesSpiel } from '../core/spiel';
-import { hauszellen, parse, zellindex } from '../core/spielfeld';
+import { hilfe, hilfskandidaten, type Stufe } from '../core/hilfe';
+import { eingeben, kandidatSchluessel, neuesSpiel, type Spiel } from '../core/spiel';
+import { hauszellen, parse, zellindex, zellname } from '../core/spielfeld';
 import type { Schritt } from '../core/strategien';
 import { beginnen, hilfeansicht, hilfetext, knopftext } from './hilfe';
 
-const TESTFAELLE = import.meta.glob<{ ausgangsstand: { ziffern: string }; schritt: Schritt }>('../../../testdaten/strategien/*.json', { eager: true, import: 'default' });
-const spielZu = (name: string) => neuesSpiel(parse(TESTFAELLE[`../../../testdaten/strategien/${name}.json`].ausgangsstand.ziffern));
+type Testfall = { ausgangsstand: { ziffern: string; kandidaten?: Record<string, number[]> }; schritt: Schritt };
+const TESTFAELLE = import.meta.glob<Testfall>('../../../testdaten/strategien/*.json', { eager: true, import: 'default' });
+
+/** Spiel im Ausgangsstand; nennt der Testfall Kandidaten, gelten die übrigen als von der Lösungshilfe ausgeschlossen. */
+function spielAus({ ziffern, kandidaten }: Testfall['ausgangsstand']): Spiel {
+  const spiel = neuesSpiel(parse(ziffern));
+  if (!kandidaten) return spiel;
+  const bleiben = (i: number) => (kandidaten[zellname(i)] ?? []).reduce((m, d) => m | (1 << d), 0);
+  return { ...spiel, ausgeschlossen: hilfskandidaten(spiel).map((m, i) => m & ~bleiben(i)) };
+}
+const spielZu = (name: string) => spielAus(TESTFAELLE[`../../../testdaten/strategien/${name}.json`].ausgangsstand);
 const schrittZu = (name: string) => TESTFAELLE[`../../../testdaten/strategien/${name}.json`].schritt;
 const texte = (name: string) => (['name', 'ort', 'muster', 'fertig'] as Stufe[])
   .map(stufe => hilfetext({ hilfe: { art: 'schritt', schritt: schrittZu(name), spiel: spielZu(name) }, stufe }));
 
+const ORT_19 = 'Färbe Kandidaten in zwei Farben: die beiden einer Zelle mit nur zwei Kandidaten verschieden, ebenso die beiden einzigen Plätze einer Ziffer in einem Haus.';
 const ORT_17 = 'Suche eine geschlossene Kette für eine Ziffer. Sie führt abwechselnd durch ein Haus, in dem die Ziffer nur zwei Plätze hat, und eines, in dem sich zwei ihrer Plätze sehen.';
 
 describe('Hilfetexte', () => {
   it('decken alle Testfälle ab', () => {
     for (const { ausgangsstand, schritt } of Object.values(TESTFAELLE)) {
-      const spiel = neuesSpiel(parse(ausgangsstand.ziffern));
+      const spiel = spielAus(ausgangsstand);
       for (const stufe of ['name', 'ort', 'muster', 'fertig'] as Stufe[]) expect(hilfetext({ hilfe: { art: 'schritt', schritt, spiel }, stufe })).not.toContain('undefined');
     }
   });
@@ -51,6 +61,12 @@ describe('Hilfetexte', () => {
     ['17-x-cycles-schleife', 'X-Cycle', ORT_17, 'Die Kette B2, A3, E3, D1, D5 und B5 schließt sich. Die 3 steht deshalb entweder in B2, E3 und D5 oder in A3, D1 und B5. Sie entfällt in allen anderen Zellen, die zwei benachbarte Zellen der Kette sehen.', 'Ausgeschlossen: 3 in H3, I3, B8.'],
     ['17-x-cycles-ziffer-setzen', 'X-Cycle', ORT_17, 'Fehlte die 9 in D4, stünde sie in E6, fehlte in E1, stünde in C1, fehlte in B2, stünde in B8, fehlte in D8 und stünde damit doch in D4. D4 ist also 9.', 'D4 ist jetzt 9.'],
     ['17-x-cycles-kandidat-entfernen', 'X-Cycle', ORT_17, 'Stünde die 1 in B7, fehlte sie in D7, stünde in D1, fehlte in C1, stünde in C9 und fehlte damit auch in B7. Sie entfällt in B7.', 'Ausgeschlossen: 1 in B7.'],
+    ['19-medusa-zelle-doppelt', '3D Medusa', ORT_19, 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. In D6 hat eine Farbe zwei Kandidaten, sie ist also falsch. Alle Kandidaten dieser Farbe entfallen.', 'Ausgeschlossen: 1 in D6, F8, 4 in D3, E8 und 9 in E3, D6.'],
+    ['19-medusa-haus-doppelt', '3D Medusa', ORT_19, 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. In Spalte H steht die 8 zweimal in derselben Farbe, sie ist also falsch. Alle Kandidaten dieser Farbe entfallen.', 'Ausgeschlossen: 3 in A1, D2, B8, G9, 6 in D1, 7 in G8 und 8 in H1, H8.'],
+    ['19-medusa-beide-farben-in-zelle', '3D Medusa', ORT_19, 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. G4 enthält beide Farben, eine davon ist richtig. Die übrigen Kandidaten dort entfallen.', 'Ausgeschlossen: 7 in G4.'],
+    ['19-medusa-beide-farben-gesehen', '3D Medusa', ORT_19, 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. Ein Kandidat, der dieselbe Ziffer in beiden Farben sieht, entfällt.', 'Ausgeschlossen: 2 in B8.'],
+    ['19-medusa-farbe-und-zelle', '3D Medusa', ORT_19, 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. Ein Kandidat entfällt, wenn er dieselbe Ziffer in einer Farbe sieht und seine Zelle einen Kandidaten der anderen Farbe enthält.', 'Ausgeschlossen: 1 in D4.'],
+    ['19-medusa-zelle-geleert', '3D Medusa', ORT_19, 'Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. In A8 sieht jeder Kandidat dieselbe Ziffer in einer Farbe. Wäre diese Farbe richtig, bliebe für A8 keine Ziffer. Sie ist also falsch, und alle Kandidaten dieser Farbe entfallen.', 'Ausgeschlossen: 3 in A1, D2, F7, 4 in A9, 5 in A7, F9, 7 in F5, D9 und 8 in F1.'],
     ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {

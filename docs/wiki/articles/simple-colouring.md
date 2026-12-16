@@ -3,7 +3,7 @@ titel: Simple Colouring
 typ: strategie
 tags: [strategie, schwierig, faerbung, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # Simple Colouring
@@ -100,6 +100,7 @@ Ausgangsstand, erwarteter Schritt in [13-colouring-beide-farben.json](../../../t
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Rectangle Elimination](rectangle-elimination.md)
 - [X-Wing](x-wing.md)
+- [3D Medusa](3d-medusa.md) färbt Kandidaten aller Ziffern.
 
 ## Quellen
 

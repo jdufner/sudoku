@@ -1,0 +1,58 @@
+{
+  "ausgangsstand": {
+    "ziffern": ".47.251..2...814....1479..3..324869.6..913.....275683....8329161..5.4..2.2.1.7...",
+    "kandidaten": {
+      "A1": [3, 8, 9],
+      "D1": [3, 6],
+      "H1": [6, 8],
+      "I1": [8, 9],
+      "B2": [3, 5, 6, 9],
+      "C2": [5, 6, 9],
+      "D2": [3, 6],
+      "H2": [5, 6, 7],
+      "I2": [5, 7, 9],
+      "A3": [5, 8],
+      "B3": [5, 6, 8],
+      "G3": [2, 5],
+      "H3": [2, 5, 6, 8],
+      "A4": [5, 7],
+      "B4": [1, 5, 7],
+      "I4": [1, 5, 7],
+      "B5": [5, 7, 8],
+      "C5": [4, 5, 8],
+      "G5": [2, 5, 7],
+      "H5": [2, 4, 5, 7],
+      "I5": [4, 5, 7],
+      "A6": [4, 9],
+      "B6": [1, 9],
+      "I6": [1, 4],
+      "A7": [4, 5, 7],
+      "B7": [5, 7],
+      "C7": [4, 5],
+      "B8": [3, 6, 8, 9],
+      "C8": [6, 8, 9],
+      "E8": [6, 9],
+      "G8": [3, 7],
+      "H8": [7, 8],
+      "A9": [3, 8, 9],
+      "C9": [6, 8, 9],
+      "E9": [6, 9],
+      "G9": [3, 5],
+      "H9": [4, 5, 8],
+      "I9": [4, 5, 8]
+    }
+  },
+  "schritt": {
+    "strategie": 19,
+    "haeuser": ["Spalte H"],
+    "zellen": [],
+    "ziffern": [3, 5, 6, 7, 8],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "A1", "ziffer": 3}, {"zelle": "D1", "ziffer": 6}, {"zelle": "H1", "ziffer": 8}, {"zelle": "D2", "ziffer": 3}, {"zelle": "B8", "ziffer": 3}, {"zelle": "G8", "ziffer": 7}, {"zelle": "H8", "ziffer": 8}, {"zelle": "G9", "ziffer": 3}],
+    "regel": 2,
+    "kandidatenfarben": [
+      [{"zelle": "A1", "ziffer": 3}, {"zelle": "D1", "ziffer": 6}, {"zelle": "H1", "ziffer": 8}, {"zelle": "D2", "ziffer": 3}, {"zelle": "B8", "ziffer": 3}, {"zelle": "G8", "ziffer": 7}, {"zelle": "H8", "ziffer": 8}, {"zelle": "G9", "ziffer": 3}],
+      [{"zelle": "D1", "ziffer": 3}, {"zelle": "H1", "ziffer": 6}, {"zelle": "B2", "ziffer": 3}, {"zelle": "D2", "ziffer": 6}, {"zelle": "G5", "ziffer": 7}, {"zelle": "G8", "ziffer": 3}, {"zelle": "H8", "ziffer": 7}, {"zelle": "A9", "ziffer": 3}, {"zelle": "G9", "ziffer": 5}]
+    ]
+  }
+}

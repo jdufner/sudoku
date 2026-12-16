@@ -63,6 +63,9 @@ pub struct Schritt {
     pub zellen: Vec<usize>,
     /// Nur bei Simple Colouring: die Zellen je Farbe.
     pub farben: Option<[Vec<usize>; 2]>,
+    /// Nur bei 3D Medusa: die Nummer der Regel und die Kandidaten je Farbe.
+    pub regel: Option<u8>,
+    pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,
     /// Ziffern des Musters.
     pub ziffern: Maske,
     pub gesetzt: Vec<(usize, u8)>,
@@ -82,6 +85,14 @@ impl Schritt {
         zellen.dedup();
         let entfernt: Vec<_> = zellen.iter().flat_map(|&i| ziffern(stand.kandidaten[i] & m).map(move |d| (i, d))).collect();
         (!entfernt.is_empty()).then_some(Schritt { entfernt, ..self })
+    }
+
+    /// Schritt, der die genannten Kandidaten entfernt, soweit vorhanden; None, wenn keiner da ist.
+    pub fn entferne_werte(self, mut werte: Vec<(usize, u8)>, stand: &Stand) -> Option<Self> {
+        werte.retain(|&(i, d)| stand.kandidaten[i] & (1 << d) != 0);
+        werte.sort_unstable();
+        werte.dedup();
+        (!werte.is_empty()).then_some(Schritt { entfernt: werte, ..self })
     }
 
     /// JSON-Form für den Vergleich mit dem solver (REQ-0016).
@@ -104,6 +115,12 @@ impl Schritt {
                 Variante::Hidden => "hidden",
             }
             .into();
+        }
+        if let Some(regel) = self.regel {
+            json["regel"] = regel.into();
+        }
+        if let Some(farben) = &self.kandidatenfarben {
+            json["kandidatenfarben"] = farben.iter().map(|f| werte(f)).collect::<Vec<_>>().into();
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();

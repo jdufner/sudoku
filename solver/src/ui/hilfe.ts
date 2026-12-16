@@ -2,7 +2,7 @@
 import { hilfe, hilfskandidaten, type Hilfe, type Stufe } from '../core/hilfe';
 import { kandidatSchluessel, type Notizen, type Spiel } from '../core/spiel';
 import { block, hauszellen, zellindex, zellname } from '../core/spielfeld';
-import type { Schritt } from '../core/strategien';
+import type { Schritt, Wert } from '../core/strategien';
 import { ZIFFERN } from '../core/strategien/gemeinsam';
 
 export interface Hilfezustand {
@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring die Kandidaten der zweiten Farbe. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -175,6 +175,25 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `Fehlt die ${z} in ${start}, ist ${liste(zellen.map((zelle, k) => `${zelle} ${werteDerKette[k]}`))}. Also ist ${start} oder ${ende} eine ${z}. Die ${z} entfällt in allen Zellen, die ${start} und ${ende} sehen.`,
       };
     }
+    case 19: {
+      const farben = schritt.kandidatenfarben!;
+      const falsch = farben.find(f => f.some(w => w.zelle === entfernt[0].zelle && w.ziffer === entfernt[0].ziffer));
+      const doppelt = ZIFFERN.find(d => (falsch ?? []).filter(w => w.ziffer === d && hauszellen(haus ?? 'Zeile 1').includes(zellindex(w.zelle))).length > 1);
+      const [c] = zellen;
+      const regeln: Record<number, string> = {
+        1: `In ${c} hat eine Farbe zwei Kandidaten, sie ist also falsch. Alle Kandidaten dieser Farbe entfallen.`,
+        2: `In ${haus} steht die ${doppelt} zweimal in derselben Farbe, sie ist also falsch. Alle Kandidaten dieser Farbe entfallen.`,
+        3: `${liste(zellen)} ${zellen.length === 1 ? 'enthält' : 'enthalten'} beide Farben, eine davon ist richtig. Die übrigen Kandidaten dort entfallen.`,
+        4: 'Ein Kandidat, der dieselbe Ziffer in beiden Farben sieht, entfällt.',
+        5: 'Ein Kandidat entfällt, wenn er dieselbe Ziffer in einer Farbe sieht und seine Zelle einen Kandidaten der anderen Farbe enthält.',
+        6: `In ${c} sieht jeder Kandidat dieselbe Ziffer in einer Farbe. Wäre diese Farbe richtig, bliebe für ${c} keine Ziffer. Sie ist also falsch, und alle Kandidaten dieser Farbe entfallen.`,
+      };
+      return {
+        name: '3D Medusa', ortszellen: [...new Set(farben.flat().map(w => zellindex(w.zelle)))], umgebung: schritt.regel === 2 ? hauszellen(haus) : [],
+        ort: 'Färbe Kandidaten in zwei Farben: die beiden einer Zelle mit nur zwei Kandidaten verschieden, ebenso die beiden einzigen Plätze einer Ziffer in einem Haus.',
+        muster: `Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. ${regeln[schritt.regel!]}`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -217,6 +236,7 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
   const kandidaten = hilfskandidaten(spiel);
   const { ortszellen, umgebung = schritt.haeuser.flatMap(hauszellen) } = texte(schritt, spiel);
   if (stufe === 'ort') return { ...leer, zellen: new Set(ortszellen), kandidaten };
+  const gefaerbt = (werte: Wert[]) => new Set(werte.filter(w => kandidaten[zellindex(w.zelle)] & (1 << w.ziffer)).map(w => kandidatSchluessel(zellindex(w.zelle), w.ziffer)));
   const schluessel = (zellen: string[]) => new Set(zellen.flatMap(zelle => {
     const i = zellindex(zelle);
     return musterziffern(schritt, zelle).filter(d => kandidaten[i] & (1 << d)).map(d => kandidatSchluessel(i, d));
@@ -225,8 +245,9 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,
     // Bei BUG+1 gehören alle Plätze der Ziffer in den Häusern der Zelle zur Begründung.
-    muster: schluessel(schritt.strategie === 6 ? schritt.haeuser.flatMap(hauszellen).map(zellname) : schritt.farben?.[0] ?? schritt.zellen),
-    zweiteFarbe: schluessel(schritt.farben?.[1] ?? []),
+    muster: schritt.kandidatenfarben ? gefaerbt(schritt.kandidatenfarben[0])
+      : schluessel(schritt.strategie === 6 ? schritt.haeuser.flatMap(hauszellen).map(zellname) : schritt.farben?.[0] ?? schritt.zellen),
+    zweiteFarbe: schritt.kandidatenfarben ? gefaerbt(schritt.kandidatenfarben[1]) : schluessel(schritt.farben?.[1] ?? []),
     entfernt: new Set(schritt.entfernt.map(w => kandidatSchluessel(zellindex(w.zelle), w.ziffer))),
     fehler: false,
   };
