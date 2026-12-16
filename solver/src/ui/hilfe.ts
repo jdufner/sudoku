@@ -3,6 +3,7 @@ import { hilfe, hilfskandidaten, type Hilfe, type Stufe } from '../core/hilfe';
 import { kandidatSchluessel, type Notizen, type Spiel } from '../core/spiel';
 import { block, hauszellen, zellindex, zellname } from '../core/spielfeld';
 import type { Schritt } from '../core/strategien';
+import { ZIFFERN } from '../core/strategien/gemeinsam';
 
 export interface Hilfezustand {
   hilfe: Hilfe;
@@ -50,7 +51,8 @@ interface Texte {
 }
 
 /** Texte je Strategie; der Wortlaut steht auch in den Artikeln zu den Strategien. */
-function texte(schritt: Schritt, { werte }: Spiel): Texte {
+function texte(schritt: Schritt, spiel: Spiel): Texte {
+  const { werte } = spiel;
   const { strategie, variante, haeuser, zellen, ziffern, entfernt } = schritt;
   const [z] = ziffern;
   const art = variante === 'naked' ? 'Naked' : 'Hidden';
@@ -161,6 +163,18 @@ function texte(schritt: Schritt, { werte }: Spiel): Texte {
         muster: `Die Kette ${liste(zellen)} schließt sich. Die ${z} steht deshalb entweder in ${jede(0)} oder in ${jede(1)}. Sie entfällt in allen anderen Zellen, die zwei benachbarte Zellen der Kette sehen.`,
       };
     }
+    case 18: {
+      const kandidaten = hilfskandidaten(spiel);
+      const [start, ende] = [zellen[0], zellen.at(-1)!];
+      // Jede Zelle nimmt die Ziffer an, die ihr bleibt, wenn die vorige feststeht.
+      let wert = z;
+      const werteDerKette = zellen.map(zelle => (wert = ZIFFERN.find(d => d !== wert && kandidaten[zellindex(zelle)] & (1 << d))!));
+      return {
+        name: 'XY-Chain', ortszellen: zellen.map(zellindex), umgebung: [],
+        ort: 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.',
+        muster: `Fehlt die ${z} in ${start}, ist ${liste(zellen.map((zelle, k) => `${zelle} ${werteDerKette[k]}`))}. Also ist ${start} oder ${ende} eine ${z}. Die ${z} entfällt in allen Zellen, die ${start} und ${ende} sehen.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -218,7 +232,8 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
   };
 }
 
-/** Ziffern, die in der Zelle zum Muster gehören: beim W-Wing in den mittleren Zellen nur die verbindende. */
+/** Ziffern, die in der Zelle zum Muster gehören: beim W-Wing in den mittleren Zellen nur die verbindende, bei der XY-Chain beide. */
 function musterziffern({ strategie, zellen, ziffern, entfernt }: Schritt, zelle: string): number[] {
+  if (strategie === 18) return ZIFFERN;
   return strategie === 11 && zellen.slice(1, 3).includes(zelle) ? ziffern.filter(d => d !== entfernt[0].ziffer) : ziffern;
 }

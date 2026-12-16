@@ -3,7 +3,7 @@ titel: Y-Wing
 typ: strategie
 tags: [strategie, schwierig, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # Y-Wing
@@ -64,6 +64,7 @@ Ausgangsstand, erwarteter Schritt in [10-y-wing.json](../../../testdaten/strateg
 - [Lösungsstrategien](loesungsstrategien.md)
 - [XYZ-Wing](xyz-wing.md)
 - [W-Wing](w-wing.md)
+- [XY-Chain](xy-chain.md) verlängert den Y-Wing zu einer Kette.
 
 ## Quellen
 

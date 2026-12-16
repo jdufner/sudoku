@@ -230,3 +230,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; Definition mit den verlinkten Seiten von SudokuWiki abgeglichen, Testfälle mit dem `generator` gesucht
 - Neu: [X-Cycles](articles/x-cycles.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu XY-Chain (Nr. 18)
+
+- Ohne neue Rohquelle; Definition mit der verlinkten Seite von SudokuWiki abgeglichen, Testfall mit dem `generator` gesucht
+- Neu: [XY-Chain](articles/xy-chain.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Y-Wing](articles/y-wing.md), [Index](index.md)

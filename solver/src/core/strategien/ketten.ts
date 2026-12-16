@@ -1,6 +1,6 @@
 import type { Notizen } from '../spiel';
 import { HAEUSER } from '../spielfeld';
-import { ALLE_ZELLEN, entfernen, gemeinsameNachbarn, mitKandidat, setzen, sieht, ZIFFERN, type Schritt, type Strategie } from './gemeinsam';
+import { ALLE_ZELLEN, anzahl, entfernen, gemeinsameNachbarn, mitKandidat, setzen, sieht, ZIFFERN, type Schritt, type Strategie } from './gemeinsam';
 
 /** Zellen mit der Ziffer und ihre Verbindungen: stark, wenn ein Haus die Ziffer nur in beiden hat; schwach, wenn sie sich sehen. */
 function verbindungen(kandidaten: Notizen, m: number) {
@@ -100,3 +100,54 @@ export const xCycles: Strategie = ({ kandidaten }) => {
   }
   return null;
 };
+
+/** Die andere Ziffer einer Zelle mit zwei Kandidaten. */
+const andere = (kandidaten: Notizen, i: number, d: number) => ZIFFERN.find(z => z !== d && kandidaten[i] & (1 << z))!;
+
+/**
+ * XY-Chain: Zellen mit je zwei Kandidaten, benachbarte sehen sich und teilen eine Ziffer. Fehlt x in der ersten Zelle, legt
+ * jede Zelle die nächste fest, bis die letzte x ist. Die erste oder die letzte ist also x, und x entfällt in allen Zellen, die
+ * beide sehen. Je Ziffer x gilt die kürzeste Kette, bei gleicher Länge die erste Startzelle (OPL-0057).
+ */
+export const xyChain: Strategie = ({ kandidaten }) => {
+  const paare = ALLE_ZELLEN.filter(i => anzahl(kandidaten[i]) === 2);
+  for (const x of ZIFFERN) {
+    let beste: Schritt | null = null;
+    for (const start of paare.filter(i => kandidaten[i] & (1 << x))) {
+      const schritt = xyKette(kandidaten, paare, start, x);
+      if (schritt && (!beste || schritt.zellen.length < beste.zellen.length)) beste = schritt;
+    }
+    if (beste) return beste;
+  }
+  return null;
+};
+
+/** Breitensuche ab der Startzelle über Zustände: Zelle und die Ziffer, die sie annimmt. */
+function xyKette(kandidaten: Notizen, paare: number[], start: number, x: number): Schritt | null {
+  const schluessel = (i: number, d: number) => i * 10 + d;
+  const startKey = schluessel(start, andere(kandidaten, start, x));
+  const vorher = new Map<number, number>();
+  const besucht = new Set([startKey]);
+  const schlange = [startKey];
+  for (let n = 0; n < schlange.length; n++) {
+    const k = schlange[n];
+    const [i, d] = [Math.floor(k / 10), k % 10];
+    for (const j of paare) {
+      if (!sieht(i, j) || !(kandidaten[j] & (1 << d))) continue;
+      const w = andere(kandidaten, j, d);
+      const t = schluessel(j, w);
+      if (besucht.has(t)) continue;
+      besucht.add(t);
+      vorher.set(t, k);
+      schlange.push(t);
+      if (w !== x || j === start) continue;
+      const kette: number[] = [];
+      for (let s: number | undefined = t; s !== undefined; s = vorher.get(s)) kette.unshift(Math.floor(s / 10));
+      if (new Set(kette).size !== kette.length) continue;
+      const haeuser = kette.slice(1).map((z, m) => HAEUSER.find(h => h.includes(kette[m]) && h.includes(z))!);
+      const schritt = entfernen({ strategie: 18, haeuser, zellen: kette, ziffern: [x] }, gemeinsameNachbarn(start, j), kandidaten, 1 << x);
+      if (schritt) return schritt;
+    }
+  }
+  return null;
+}

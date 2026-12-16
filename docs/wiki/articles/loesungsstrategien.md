@@ -10,7 +10,7 @@ aktualisiert: 2026-12-16
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17 haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17–18 haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17 haben eine eigen
 | 15 | [Swordfish](swordfish.md) | Schwierig | [Sword_Fish_Strategy](https://www.sudokuwiki.org/Sword_Fish_Strategy) |
 | 16 | [XYZ-Wing](xyz-wing.md) | Schwierig | [XYZ_Wing](https://www.sudokuwiki.org/XYZ_Wing) |
 | 17 | [X-Cycles](x-cycles.md) | Teuflisch | [X_Cycles](https://www.sudokuwiki.org/X_Cycles) |
-| 18 | XY-Chain | Teuflisch | [XY_Chains](https://www.sudokuwiki.org/XY_Chains) |
+| 18 | [XY-Chain](xy-chain.md) | Teuflisch | [XY_Chains](https://www.sudokuwiki.org/XY_Chains) |
 | 19 | 3D Medusa | Teuflisch | [3D_Medusa](https://www.sudokuwiki.org/3D_Medusa) |
 | 20 | Jellyfish | Teuflisch | [Jelly_Fish_Strategy](https://www.sudokuwiki.org/Jelly_Fish_Strategy) |
 | 21 | Unique Rectangles 2+ | Teuflisch | [Unique_Rectangles](https://www.sudokuwiki.org/Unique_Rectangles) |

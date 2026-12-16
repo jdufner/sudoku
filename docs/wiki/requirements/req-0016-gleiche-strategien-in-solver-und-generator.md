@@ -69,6 +69,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 13 | Simple Colouring | Regel 2: Haus mit doppelter Farbe; Regel 4: leer | alle Zellen der Kette, zeilenweise |
 | 14 | Naked und Hidden Quads | wie Nr. 2 und 5 | zeilenweise |
 | 17 | X-Cycles | je Verbindung ein Haus in der Reihenfolge der Kette, zuletzt das der schließenden; bei einer starken das Haus mit nur zwei Plätzen, sonst das erste gemeinsame | die Kette ab der Startzelle |
+| 18 | XY-Chain | je Verbindung das erste gemeinsame Haus, in der Reihenfolge der Kette | die Kette ab der Startzelle |
 
 ## Siehe auch
 

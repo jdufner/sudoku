@@ -119,3 +119,80 @@ pub fn x_cycles(stand: &Stand) -> Option<Schritt> {
     }
     None
 }
+
+/// Die andere Ziffer einer Zelle mit zwei Kandidaten.
+fn andere(stand: &Stand, i: usize, d: u8) -> u8 {
+    (1..=9).find(|&z| z != d && stand.kandidaten[i] & (1 << z) != 0).unwrap()
+}
+
+/// XY-Chain: Zellen mit je zwei Kandidaten, benachbarte sehen sich und teilen eine Ziffer. Fehlt x in der ersten Zelle, legt
+/// jede Zelle die nächste fest, bis die letzte x ist. Die erste oder die letzte ist also x, und x entfällt in allen Zellen, die
+/// beide sehen. Je Ziffer x gilt die kürzeste Kette, bei gleicher Länge die erste Startzelle (OPL-0057).
+pub fn xy_chain(stand: &Stand) -> Option<Schritt> {
+    let paare: Vec<usize> = (0..ZELLEN).filter(|&i| stand.kandidaten[i].count_ones() == 2).collect();
+    for x in 1..=9u8 {
+        let mut beste: Option<Schritt> = None;
+        for &start in paare.iter().filter(|&&i| stand.kandidaten[i] & (1 << x) != 0) {
+            if let Some(schritt) = xy_kette(stand, &paare, start, x)
+                && beste.as_ref().is_none_or(|b| schritt.zellen.len() < b.zellen.len())
+            {
+                beste = Some(schritt);
+            }
+        }
+        if beste.is_some() {
+            return beste;
+        }
+    }
+    None
+}
+
+/// Breitensuche ab der Startzelle über Zustände: Zelle und die Ziffer, die sie annimmt.
+fn xy_kette(stand: &Stand, paare: &[usize], start: usize, x: u8) -> Option<Schritt> {
+    let schluessel = |i: usize, d: u8| i * 10 + d as usize;
+    let start_key = schluessel(start, andere(stand, start, x));
+    let mut vorher = [usize::MAX; ZELLEN * 10];
+    let mut besucht = [false; ZELLEN * 10];
+    besucht[start_key] = true;
+    let mut schlange = vec![start_key];
+    let mut n = 0;
+    while n < schlange.len() {
+        let k = schlange[n];
+        n += 1;
+        let (i, d) = (k / 10, (k % 10) as u8);
+        for &j in paare {
+            if !sieht(i, j) || stand.kandidaten[j] & (1 << d) == 0 {
+                continue;
+            }
+            let w = andere(stand, j, d);
+            let t = schluessel(j, w);
+            if besucht[t] {
+                continue;
+            }
+            besucht[t] = true;
+            vorher[t] = k;
+            schlange.push(t);
+            if w != x || j == start {
+                continue;
+            }
+            let mut kette = vec![];
+            let mut s = t;
+            while s != usize::MAX {
+                kette.push(s / 10);
+                s = vorher[s];
+            }
+            kette.reverse();
+            let mut einzeln = kette.clone();
+            einzeln.sort_unstable();
+            einzeln.dedup();
+            if einzeln.len() != kette.len() {
+                continue;
+            }
+            let haeuser = kette.windows(2).map(|p| (0..27).find(|&h| HAEUSER[h].contains(&p[0]) && HAEUSER[h].contains(&p[1])).unwrap()).collect();
+            let muster = Schritt { strategie: 18, haeuser, zellen: kette, ziffern: 1 << x, ..Default::default() };
+            if let Some(schritt) = muster.entfernen(gemeinsame_nachbarn(&[start, j]), stand, 1 << x) {
+                return Some(schritt);
+            }
+        }
+    }
+    None
+}

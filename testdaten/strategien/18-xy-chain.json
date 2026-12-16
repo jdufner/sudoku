@@ -1,0 +1,13 @@
+{
+  "ausgangsstand": {
+    "ziffern": "2346758..815239...967418..33785.1.4..26..71...91..2..7753.246..6491.3...1827.6..."
+  },
+  "schritt": {
+    "strategie": 18,
+    "haeuser": ["Zeile 6", "Spalte D", "Block 8"],
+    "zellen": ["G6", "D6", "D7", "E9"],
+    "ziffern": [5],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "G9", "ziffer": 5}]
+  }
+}

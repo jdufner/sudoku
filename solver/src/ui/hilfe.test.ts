@@ -51,6 +51,7 @@ describe('Hilfetexte', () => {
     ['17-x-cycles-schleife', 'X-Cycle', ORT_17, 'Die Kette B2, A3, E3, D1, D5 und B5 schließt sich. Die 3 steht deshalb entweder in B2, E3 und D5 oder in A3, D1 und B5. Sie entfällt in allen anderen Zellen, die zwei benachbarte Zellen der Kette sehen.', 'Ausgeschlossen: 3 in H3, I3, B8.'],
     ['17-x-cycles-ziffer-setzen', 'X-Cycle', ORT_17, 'Fehlte die 9 in D4, stünde sie in E6, fehlte in E1, stünde in C1, fehlte in B2, stünde in B8, fehlte in D8 und stünde damit doch in D4. D4 ist also 9.', 'D4 ist jetzt 9.'],
     ['17-x-cycles-kandidat-entfernen', 'X-Cycle', ORT_17, 'Stünde die 1 in B7, fehlte sie in D7, stünde in D1, fehlte in C1, stünde in C9 und fehlte damit auch in B7. Sie entfällt in B7.', 'Ausgeschlossen: 1 in B7.'],
+    ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
     expect(texte(datei)).toEqual([`Strategie: ${name}`, ...rest.map(t => `${name}: ${t}`)]);
@@ -98,6 +99,10 @@ describe('hilfeansicht', () => {
   it('kennzeichnet beim W-Wing in den mittleren Zellen nur die verbindende Ziffer', () => {
     expect(ansicht('11-w-wing', 'muster')!.muster)
       .toEqual(new Set([schluessel('E2', 1), schluessel('E2', 7), schluessel('E5', 7), schluessel('I5', 7), schluessel('I3', 1), schluessel('I3', 7)]));
+  });
+  it('kennzeichnet bei der XY-Chain beide Kandidaten jeder Zelle', () => {
+    expect(ansicht('18-xy-chain', 'muster')!.muster)
+      .toEqual(new Set([['G6', 3], ['G6', 5], ['D6', 3], ['D6', 8], ['D7', 8], ['D7', 9], ['E9', 5], ['E9', 9]].map(([z, d]) => schluessel(z as string, d as number))));
   });
   it('trennt beim Simple Colouring die beiden Farben', () => {
     const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;
