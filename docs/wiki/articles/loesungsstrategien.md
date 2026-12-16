@@ -10,7 +10,7 @@ aktualisiert: 2026-12-16
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten und schwierigen Strategien (Nr. 1–16) und Nr. 17–21 und 23–26 haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten, schwierigen und teuflischen Strategien (Nr. 1–21 und 23–26) haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|

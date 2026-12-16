@@ -3,7 +3,7 @@
 ## Einleitung
 
 Dieses Projekt stellt ein Sudokuspiel mit Lösungshilfe (`solver`) und einen Sudokugenerator (`generator`) bereit.
-Das Spiel ist spielbar, der Generator erzeugt Rätsel in den Graden Leicht und Schwierig.
+Das Spiel ist spielbar, der Generator erzeugt Rätsel in den Graden Leicht, Schwierig und Teuflisch.
 
 Das Sudokuspiel soll eigene Rätsel in unterschiedlichen Schwierigkeitsgraden mitbringen; bisher enthält es nur ein Beispielrätsel.
 Rätsel lassen sich auch importieren.

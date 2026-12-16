@@ -12,8 +12,8 @@ pub enum Grad {
 }
 
 impl Grad {
-    /// Grade der Monatsdatei: Teuflisch kommt hinzu, sobald seine Strategien Nr. 17–26 vollständig sind.
-    pub const ALLE: [Grad; 2] = [Grad::Leicht, Grad::Schwierig];
+    /// Grade der Monatsdatei; Teuflisch, seit seine Strategien Nr. 17–26 vollständig sind (ohne Nr. 22, OPL-0055, OPL-0056).
+    pub const ALLE: [Grad; 3] = [Grad::Leicht, Grad::Schwierig, Grad::Teuflisch];
 
     /// Schlüssel in der Monatsdatei.
     pub fn name(self) -> &'static str {

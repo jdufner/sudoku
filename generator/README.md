@@ -13,7 +13,7 @@ cargo test                               # Tests
 
 ### monat
 
-Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes und ein schwieriges Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
+Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes, ein schwieriges und ein teuflisches Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
 
 ```json
 {

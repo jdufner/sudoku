@@ -278,3 +278,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; Typ 1 nach der verlinkten Seite von SudokuWiki, mit etwas weiterer, gleich begründeter Bedingung für die Gruppen; Testfälle mit dem `generator` gesucht
 - Neu: [Aligned Pair Exclusion](articles/aligned-pair-exclusion.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [WXYZ-Wing](articles/wxyz-wing.md), [Index](index.md)
+
+## [2026-12-16] update | Teuflisch in der Monatsdatei
+
+- Nr. 17–26 sind vollständig (ohne Nr. 22, [OPL-0056](../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)); der `generator` erzeugt je Tag auch ein teuflisches Rätsel ([OPL-0055](../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md))
+- Geändert: [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [Lösungsstrategien](articles/loesungsstrategien.md)

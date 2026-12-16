@@ -14,7 +14,7 @@ Der generator erzeugt Rätsel in allen Schwierigkeitsgraden.
 
 ## Akzeptanzkriterien
 
-- Für jeden Grad können Rätsel erzeugt werden; umgesetzt sind Leicht und Schwierig; Teuflisch wird schon bestimmt, sobald eine seiner Strategien nötig ist, und kommt in die Monatsdatei, wenn Nr. 17–26 vollständig sind ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)); die übrigen Grade folgen mit ihren Strategien ([REQ-0015](req-0015-loesungsstrategien-implementieren.md))
+- Für jeden Grad können Rätsel erzeugt werden; umgesetzt sind Leicht, Schwierig und Teuflisch; Teuflisch steht in der Monatsdatei, seit Nr. 17–26 vollständig sind, ohne die vorerst leere Nr. 22 ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)); die übrigen Grade folgen mit ihren Strategien ([REQ-0015](req-0015-loesungsstrategien-implementieren.md))
 - Der Grad eines Rätsels ist der Grad der schwierigsten Strategie, die zur Lösung nötig ist, wenn immer die einfachste anwendbare Strategie zuerst angewendet wird
 - Der `generator` bestimmt den Grad eines übergebenen Rätsels in [Kurzschreibweise](../articles/kurzschreibweise.md) und gibt dazu an, wie oft welche Strategie angewendet wurde; die Anzahl beeinflusst den Grad nicht
 - Gezählt werden Schritte, bei Singles also jede gesetzte Ziffer

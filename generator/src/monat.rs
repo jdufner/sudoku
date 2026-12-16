@@ -104,7 +104,7 @@ mod tests {
         assert_eq!(tage.len(), 28);
         assert_eq!(tage.keys().next().unwrap(), "2027-02-01");
         for tag in tage.values() {
-            assert_eq!(tag.as_object().unwrap().keys().collect::<Vec<_>>(), ["leicht", "schwierig"]);
+            assert_eq!(tag.as_object().unwrap().keys().collect::<Vec<_>>(), ["leicht", "schwierig", "teuflisch"]);
             assert_eq!(tag["leicht"]["raetsel"].as_str().unwrap().len(), 81);
         }
     }
