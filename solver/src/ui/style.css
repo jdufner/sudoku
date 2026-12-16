@@ -109,8 +109,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .hilfskandidaten .zweite-farbe { background: #0f766e; color: #fff; }
 .hilfetext { margin: 4px 0; padding: 8px 10px; border-left: 3px solid var(--hilfe); background: #faf5ff; font-size: 14px; }
 .hilfetext:empty { display: none; }
-.erklaerungslink { align-self: flex-start; color: var(--hilfe); font-weight: 600; }
-.erklaerungslink[hidden] { display: none; }
+.erklaerungslink { color: var(--hilfe); font-weight: 600; }
 
 /* Erklärungsseite einer Strategie (REQ-0030): legt sich über das Spiel. */
 .erklaerung { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: #fff; }

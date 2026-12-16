@@ -519,10 +519,13 @@ function zeichnen() {
   zeichneFeld(zellen, { spiel, markiert: zustand.markiert, ziffer: hervorgehobeneZiffer(zustand, spiel.werte), darstellung, hervorhebung,
     hilfe: hilfe && hilfeansicht(hilfe) });
   $('hilfetext').textContent = hilfe ? hilfetext(hilfe) : '';
-  // Verweis auf die Erklärungsseite der Strategie, in jeder Stufe (REQ-0030).
-  const strategie = hilfe?.hilfe.art === 'schritt' ? hilfe.hilfe.schritt.strategie : 0;
-  $('erklaerungslink').hidden = !strategie;
-  $('erklaerungslink').setAttribute('href', `#strategie-${strategie}`);
+  // In der ersten Stufe ist der Name der Strategie ein Verweis auf ihre Erklärungsseite (REQ-0030).
+  if (hilfe?.stufe === 'name' && hilfe.hilfe.art === 'schritt') {
+    const [vorn, name] = hilfetext(hilfe).split(': ');
+    const link = el('a', 'erklaerungslink', name) as HTMLAnchorElement;
+    link.href = `#strategie-${hilfe.hilfe.schritt.strategie}`;
+    $('hilfetext').replaceChildren(`${vorn}: `, link);
+  }
   $('naechster-schritt').textContent = knopftext(hilfe);
   ($('naechster-schritt') as HTMLButtonElement).disabled = !raetsel || geloest(spiel.werte);
   $('hilfe-schliessen').hidden = !hilfe;

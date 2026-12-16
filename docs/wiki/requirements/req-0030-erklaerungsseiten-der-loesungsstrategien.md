@@ -19,7 +19,7 @@ Jede umgesetzte Lösungsstrategie hat in der App eine Erklärungsseite mit Beisp
 - Verweise auf andere Strategien führen zu deren Erklärungsseite
 - Je Strategie mindestens 2 Beispiele, bei mehreren Varianten mindestens eines je Variante; die Beispiele sind die Testfälle aus dem Artikel, in dessen Reihenfolge
 - Ein Beispiel zeigt das Spielfeld mit allen Kandidaten und die Hervorhebung wie in Stufe 2b der Lösungshilfe ([REQ-0014](req-0014-schrittweise-hilfe.md)), dazu deren Text und das Ergebnis
-- Zeigt der Tipp eine Strategie, verweist ein Link auf ihre Erklärungsseite, in jeder Stufe
+- In der ersten Stufe des Tipps („Strategie: …“) ist der Name der Strategie ein Link auf ihre Erklärungsseite; die späteren Stufen zeigen keinen Link ([OPL-0061](../../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md))
 - Die Erklärungsseite legt sich über das Spiel; zurück führt ein Knopf oder die Zurück-Funktion des Browsers. Das Spiel bleibt unverändert, die Spielzeit läuft währenddessen nicht
 
 ## Siehe auch
@@ -28,6 +28,7 @@ Jede umgesetzte Lösungsstrategie hat in der App eine Erklärungsseite mit Beisp
 - [REQ-0014 Schrittweise Lösungshilfe](req-0014-schrittweise-hilfe.md)
 - [REQ-0015 Lösungsstrategien implementieren](req-0015-loesungsstrategien-implementieren.md)
 - [OPL-0060](../../ingest/3_processed/opl/opl-0060-erklaerungsseiten-der-loesungsstrategien.md) Erklärungsseiten der Lösungsstrategien
+- [OPL-0061](../../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md) Link nur auf dem Namen der Strategie
 
 ## Quellen
 

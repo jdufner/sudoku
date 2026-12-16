@@ -304,3 +304,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Neu: [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md) und [OPL-0060](../ingest/3_processed/opl/opl-0060-erklaerungsseiten-der-loesungsstrategien.md) auf Anweisung des Menschen
 - Zweites Beispiel ergänzt in [BUG+1](articles/bug-plus-1.md), [Unique Rectangles](articles/unique-rectangles-1.md), [Y-Wing](articles/y-wing.md), [W-Wing](articles/w-wing.md), [Swordfish](articles/swordfish.md) (Muster in Spalten), [XYZ-Wing](articles/xyz-wing.md), [XY-Chain](articles/xy-chain.md), [Jellyfish](articles/jellyfish.md) und [Extended Unique Rectangles](articles/extended-unique-rectangles.md) (Muster in Zeilen)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [EPIC-02](requirements/epics/epic-02-hilfsmittel.md), [Index](index.md)
+
+## [2026-12-16] update | Link nur auf dem Namen der Strategie
+
+- Neu: [OPL-0061](../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md) auf Anweisung des Menschen; ändert OPL-0060
+- Geändert: [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)

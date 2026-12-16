@@ -243,7 +243,8 @@ test.describe('Erklärungsseiten', () => {
     await zelle(page, 'B1').click();
     await page.keyboard.press('5');
     await page.locator('#naechster-schritt').click();
-    await page.locator('#erklaerungslink').click();
+    await expect(page.locator('#hilfetext')).toHaveText('Strategie: Naked Single');
+    await page.locator('#hilfetext').getByRole('link', { name: 'Naked Single' }).click();
     await expect(page.locator(seite)).toBeVisible();
     await expect(page.locator(seite).getByRole('heading', { level: 2 })).toHaveText('Singles');
     await expect(page.locator(`${seite} .erklaertext h3`).first()).toHaveText('Muster');
@@ -288,6 +289,7 @@ test.describe('Lösungshilfe', () => {
     await expect(page.locator('.zelle.hilfe')).toHaveCount(0);
     await page.locator(weiter).click();
     await expect(page.locator(text)).toContainText('Suche in Block 4');
+    await expect(page.locator(text).getByRole('link')).toHaveCount(0);
     await expect(page.locator('.zelle.hilfe')).toHaveCount(9);
     await page.locator(weiter).click();
     await expect(page.locator('.hilfskandidaten .muster')).toHaveText(['4', '4']);
