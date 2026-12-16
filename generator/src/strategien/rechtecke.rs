@@ -1,4 +1,4 @@
-use super::gemeinsam::{Schritt, Stand, gemeinsame_haeuser, gruppen, mit_kandidat};
+use super::gemeinsam::{Maske, Schritt, Stand, anzahl, gemeinsame_haeuser, gemeinsame_nachbarn, gruppen, mit_kandidat, ziffern};
 use crate::spielfeld::{HAEUSER, block, sieht};
 
 /// Unique Rectangle Typ 1: Drei Ecken enthalten nur a/b. Stünde a oder b auch in der vierten, gäbe es zwei Lösungen.
@@ -14,6 +14,65 @@ pub fn unique_rectangle_1(stand: &Stand) -> Option<Schritt> {
             let haeuser = (18..27).filter(|&b| ecken.iter().any(|i| HAEUSER[b].contains(i))).collect();
             let muster = Schritt { strategie: 8, haeuser, zellen: [paare, vec![vierte]].concat(), ziffern: m, ..Default::default() };
             return muster.entfernen([vierte], stand, m);
+        }
+    }
+    None
+}
+
+/// Unique Rectangles Typ 2–4: Der Boden sind zwei Ecken mit nur a/b auf einer Seite, das Dach die beiden anderen mit weiteren
+/// Kandidaten. Eine der Ziffern außer a/b muss im Dach stehen, sonst gäbe es zwei Lösungen. Je Rechteck Typ 2, 3, 4 der Reihe nach;
+/// das Dach liegt in einem Block (Typ 2, 3, 4) oder in zwei (2b, 3b, 4b), gesucht wird in allen Häusern, die es teilt.
+pub fn unique_rectangles_2(stand: &Stand) -> Option<Schritt> {
+    let k = &stand.kandidaten;
+    let rechtecke = rechtecke();
+    for m in gruppen(2) {
+        for ecken in &rechtecke {
+            if !ecken.iter().all(|&i| k[i] & m == m) {
+                continue;
+            }
+            let (boden, dach): (Vec<usize>, Vec<usize>) = ecken.iter().partition(|&&i| k[i] == m);
+            if boden.len() != 2 || gemeinsame_haeuser(&boden).is_empty() {
+                continue;
+            }
+            let bloecke: Vec<usize> = (18..27).filter(|&b| ecken.iter().any(|i| HAEUSER[b].contains(i))).collect();
+            let muster = |regel: u8, haeuser: &[usize], zellen: &[usize]| Schritt {
+                strategie: 21,
+                regel: Some(regel),
+                haeuser: [&bloecke[..], haeuser].concat(),
+                zellen: [&boden[..], &dach[..], zellen].concat(),
+                ziffern: m,
+                ..Default::default()
+            };
+            let extra: Maske = (k[dach[0]] | k[dach[1]]) & !m;
+            let geteilt = gemeinsame_haeuser(&dach);
+            // Typ 2: beide Dachzellen haben dieselbe eine Ziffer mehr.
+            if anzahl(extra) == 1
+                && dach.iter().all(|&i| k[i] & extra != 0)
+                && let Some(schritt) = muster(2, &[], &[]).entfernen(gemeinsame_nachbarn(&dach), stand, extra)
+            {
+                return Some(schritt);
+            }
+            // Typ 3: Die weiteren Ziffern bilden mit einer Zelle eines geteilten Hauses ein Paar.
+            if anzahl(extra) == 2 {
+                for &h in &geteilt {
+                    let Some(&partner) = HAEUSER[h].iter().find(|&&i| k[i] == extra) else { continue };
+                    let rest = HAEUSER[h].iter().copied().filter(|&i| !dach.contains(&i) && i != partner);
+                    if let Some(schritt) = muster(3, &[h], &[partner]).entfernen(rest, stand, extra) {
+                        return Some(schritt);
+                    }
+                }
+            }
+            // Typ 4: In einem geteilten Haus steht a nur im Dach; dann entfällt b dort.
+            for &h in &geteilt {
+                for d in ziffern(m) {
+                    if mit_kandidat(h, stand, 1 << d).len() != 2 {
+                        continue;
+                    }
+                    if let Some(schritt) = muster(4, &[h], &[]).entfernen(dach.clone(), stand, m & !(1 << d)) {
+                        return Some(schritt);
+                    }
+                }
+            }
         }
     }
     None

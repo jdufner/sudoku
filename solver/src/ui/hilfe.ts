@@ -1,6 +1,6 @@
 /** Stufen, Texte und Hervorhebungen der Lösungshilfe (REQ-0014). Ohne DOM. */
 import { hilfe, hilfskandidaten, type Hilfe, type Stufe } from '../core/hilfe';
-import { kandidatSchluessel, type Notizen, type Spiel } from '../core/spiel';
+import { kandidatSchluessel, notiert, type Notizen, type Spiel } from '../core/spiel';
 import { block, hauszellen, zellindex, zellname } from '../core/spielfeld';
 import type { Schritt, Wert } from '../core/strategien';
 import { ZIFFERN } from '../core/strategien/gemeinsam';
@@ -194,6 +194,25 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `Von den beiden Farben ist eine ganz richtig und die andere ganz falsch. ${regeln[schritt.regel!]}`,
       };
     }
+    case 21: {
+      const [f1, f2, d1, d2, partner] = zellen;
+      const [a, b] = ziffern;
+      const dach = `${d1} und ${d2}`;
+      const geteilt = haeuser[2];
+      const boden = `${f1} und ${f2} enthalten nur ${a} und ${b}. `;
+      const extra = notiert(hilfskandidaten(spiel), zellindex(d1)).concat(notiert(hilfskandidaten(spiel), zellindex(d2)))
+        .filter((d, k, alle) => !ziffern.includes(d) && alle.indexOf(d) === k).sort();
+      const regeln: Record<number, string> = {
+        2: `${dach} enthalten außer ${a} und ${b} nur die ${extra[0]}. Fehlte sie in beiden, ließen sich ${a} und ${b} im Rechteck vertauschen, und das Rätsel hätte zwei Lösungen. Die ${extra[0]} steht also in ${d1} oder ${d2} und entfällt in allen Zellen, die beide sehen.`,
+        3: `${dach} enthalten außer ${a} und ${b} noch ${liste(extra)}. Eine davon steht in ${d1} oder ${d2}, sonst hätte das Rätsel zwei Lösungen. Zusammen mit ${partner}, das nur ${liste(extra)} enthält, bilden sie in ${geteilt} ein Paar. ${liste(extra)} entfallen im Rest von ${geteilt}.`,
+        4: `In ${geteilt} kann die ${andere[0]} nur in ${dach} stehen. Stünde in der anderen Zelle die ${weg[0]}, ließen sich ${a} und ${b} im Rechteck vertauschen, und das Rätsel hätte zwei Lösungen. Die ${weg[0]} entfällt in ${dach}.`,
+      };
+      return {
+        name: 'Unique Rectangle', ortszellen: haeuser.slice(0, 2).flatMap(hauszellen), umgebung: geteilt ? hauszellen(geteilt) : [],
+        ort: `Suche in ${liste(haeuser.slice(0, 2))} nach einem Rechteck mit denselben zwei Ziffern, in dem zwei Ecken weitere Kandidaten haben.`,
+        muster: boden + regeln[schritt.regel!],
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -255,6 +274,6 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
 
 /** Ziffern, die in der Zelle zum Muster gehören: beim W-Wing in den mittleren Zellen nur die verbindende, bei der XY-Chain beide. */
 function musterziffern({ strategie, zellen, ziffern, entfernt }: Schritt, zelle: string): number[] {
-  if (strategie === 18) return ZIFFERN;
+  if (strategie === 18 || strategie === 21) return ZIFFERN;
   return strategie === 11 && zellen.slice(1, 3).includes(zelle) ? ziffern.filter(d => d !== entfernt[0].ziffer) : ziffern;
 }

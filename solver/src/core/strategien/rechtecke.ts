@@ -1,4 +1,4 @@
-import { BLOECKE, entfernen, gemeinsameHaeuser, gruppen, maske, mitKandidat, ZEILEN_UND_SPALTEN, ZIFFERN, sieht, type Strategie } from './gemeinsam';
+import { anzahl, BLOECKE, entfernen, gemeinsameHaeuser, gemeinsameNachbarn, gruppen, maske, mitKandidat, ZEILEN_UND_SPALTEN, ZIFFERN, sieht, type Strategie } from './gemeinsam';
 import { block } from '../spielfeld';
 
 const PAARE = gruppen(2);
@@ -18,6 +18,51 @@ export const uniqueRectangle1: Strategie = ({ kandidaten }) => {
       if (paare.length !== 3 || vierte === undefined) continue;
       const haeuser = BLOECKE.filter(b => ecken.some(i => b.includes(i)));
       return entfernen({ strategie: 8, haeuser, zellen: [...paare, vierte], ziffern }, [vierte], kandidaten, m);
+    }
+  }
+  return null;
+};
+
+/**
+ * Unique Rectangles Typ 2–4: Der Boden sind zwei Ecken mit nur a/b auf einer Seite, das Dach die beiden anderen mit weiteren
+ * Kandidaten. Eine der Ziffern außer a/b muss im Dach stehen, sonst gäbe es zwei Lösungen. Je Rechteck Typ 2, 3, 4 der Reihe nach;
+ * das Dach liegt in einem Block (Typ 2, 3, 4) oder in zwei (2b, 3b, 4b), gesucht wird in allen Häusern, die es teilt.
+ */
+export const uniqueRectangles2: Strategie = ({ kandidaten }) => {
+  for (const ziffern of PAARE) {
+    const m = maske(ziffern);
+    for (const ecken of RECHTECKE) {
+      if (!ecken.every(i => (kandidaten[i] & m) === m)) continue;
+      const boden = ecken.filter(i => kandidaten[i] === m);
+      const dach = ecken.filter(i => kandidaten[i] !== m);
+      if (boden.length !== 2 || !gemeinsameHaeuser(boden).length) continue;
+      const bloecke = BLOECKE.filter(b => ecken.some(i => b.includes(i)));
+      const muster = (regel: number, haeuser: number[][], zellen: number[] = []) =>
+        ({ strategie: 21, regel, haeuser: [...bloecke, ...haeuser], zellen: [...boden, ...dach, ...zellen], ziffern });
+      const extra = (kandidaten[dach[0]] | kandidaten[dach[1]]) & ~m;
+      const geteilt = gemeinsameHaeuser(dach);
+      // Typ 2: beide Dachzellen haben dieselbe eine Ziffer mehr.
+      if (anzahl(extra) === 1 && dach.every(i => kandidaten[i] & extra)) {
+        const schritt = entfernen(muster(2, []), gemeinsameNachbarn(...dach), kandidaten, extra);
+        if (schritt) return schritt;
+      }
+      // Typ 3: Die weiteren Ziffern bilden mit einer Zelle eines geteilten Hauses ein Paar.
+      if (anzahl(extra) === 2) {
+        for (const haus of geteilt) {
+          const partner = haus.find(i => kandidaten[i] === extra);
+          if (partner === undefined) continue;
+          const schritt = entfernen(muster(3, [haus], [partner]), haus.filter(i => !dach.includes(i) && i !== partner), kandidaten, extra);
+          if (schritt) return schritt;
+        }
+      }
+      // Typ 4: In einem geteilten Haus steht a nur im Dach; dann entfällt b dort.
+      for (const haus of geteilt) {
+        for (const d of ziffern) {
+          if (mitKandidat(haus, kandidaten, 1 << d).length !== 2) continue;
+          const schritt = entfernen(muster(4, [haus]), dach, kandidaten, m & ~(1 << d));
+          if (schritt) return schritt;
+        }
+      }
     }
   }
   return null;

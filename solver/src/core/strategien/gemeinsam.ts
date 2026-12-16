@@ -20,8 +20,9 @@ export interface Schritt {
   zellen: string[];
   /** Nur bei Simple Colouring: die Zellen je Farbe. */
   farben?: string[][];
-  /** Nur bei 3D Medusa: die Nummer der Regel und die Kandidaten je Farbe. */
+  /** Bei 3D Medusa die Nummer der Regel, bei Unique Rectangles 2+ der Typ. */
   regel?: number;
+  /** Nur bei 3D Medusa: die Kandidaten je Farbe. */
   kandidatenfarben?: Wert[][];
   ziffern: number[];
   gesetzt: Wert[];

@@ -248,3 +248,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; Grundform wie Swordfish mit vier Linien, Testfall mit dem `generator` unter 100.000 Rätseln gesucht
 - Neu: [Jellyfish](articles/jellyfish.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Swordfish](articles/swordfish.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu Unique Rectangles 2+ (Nr. 21)
+
+- Ohne neue Rohquelle; Typen 2, 3 und 4 mit ihren Lagen mit der verlinkten Seite von SudokuWiki abgeglichen, Testfälle mit dem `generator` gesucht
+- Neu: [Unique Rectangles 2+](articles/unique-rectangles-2.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Unique Rectangles 1](articles/unique-rectangles-1.md), [Index](index.md)

@@ -16,7 +16,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 24] = [
+const STRATEGIEN: [Strategie; 25] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -41,10 +41,11 @@ const STRATEGIEN: [Strategie; 24] = [
     ketten::xy_chain,
     medusa::medusa,
     |s| fische::fisch(s, 20, 4), // Jellyfish
+    rechtecke::unique_rectangles_2,
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
-const NAMEN: [&str; 20] = [
+const NAMEN: [&str; 21] = [
     "Singles",
     "Naked Pairs + Hidden Pairs",
     "Pointing Pairs",
@@ -65,6 +66,7 @@ const NAMEN: [&str; 20] = [
     "XY-Chain",
     "3D Medusa",
     "Jellyfish",
+    "Unique Rectangles 2+",
 ];
 
 pub fn strategiename(nummer: u8) -> &'static str {

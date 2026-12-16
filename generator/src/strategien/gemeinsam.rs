@@ -63,8 +63,9 @@ pub struct Schritt {
     pub zellen: Vec<usize>,
     /// Nur bei Simple Colouring: die Zellen je Farbe.
     pub farben: Option<[Vec<usize>; 2]>,
-    /// Nur bei 3D Medusa: die Nummer der Regel und die Kandidaten je Farbe.
+    /// Bei 3D Medusa die Nummer der Regel, bei Unique Rectangles 2+ der Typ.
     pub regel: Option<u8>,
+    /// Nur bei 3D Medusa: die Kandidaten je Farbe.
     pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,
     /// Ziffern des Musters.
     pub ziffern: Maske,

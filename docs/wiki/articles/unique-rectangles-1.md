@@ -3,7 +3,7 @@ titel: Unique Rectangles 1
 typ: strategie
 tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-16
 ---
 
 # Unique Rectangles 1
@@ -66,6 +66,7 @@ Ausgangsstand, erwarteter Schritt in [08-unique-rectangle.json](../../../testdat
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [BUG+1](bug-plus-1.md)
+- [Unique Rectangles 2+](unique-rectangles-2.md) für Rechtecke mit zwei Ecken mit weiteren Kandidaten
 
 ## Quellen
 
