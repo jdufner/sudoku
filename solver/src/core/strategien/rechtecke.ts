@@ -69,6 +69,36 @@ export const uniqueRectangles2: Strategie = ({ kandidaten }) => {
 };
 
 /**
+ * Muster aus zwei Linien und drei kreuzenden Linien, deren Inhalte sich vertauschen lassen, ohne ein Haus zu verletzen: Die
+ * beiden Linien liegen in einer Etage bzw. einem Turm, oder die drei kreuzenden in einem. Erst Zeilenpaare, dann Spaltenpaare.
+ */
+const linien = (n: number) => gruppen(n).map(g => g.map(d => d - 1));
+const ERWEITERT = [false, true].flatMap(spalten => linien(2).flatMap(([l1, l2]) => linien(3)
+  .filter(([q1, , q3]) => Math.floor(l1 / 3) === Math.floor(l2 / 3) || Math.floor(q1 / 3) === Math.floor(q3 / 3))
+  .map(quer => {
+    const zelle = (l: number, q: number) => spalten ? q * 9 + l : l * 9 + q;
+    const offset = spalten ? 9 : 0;
+    return { linien: [l1, l2].map(l => l + offset), quer: quer.map(q => q + 9 - offset), zellen: [l1, l2].flatMap(l => quer.map(q => zelle(l, q))).sort((a, b) => a - b) };
+  })));
+
+/**
+ * Extended Unique Rectangle Typ 1: Fünf der sechs Zellen enthalten zusammen nur drei Ziffern. Stünde auch in der sechsten
+ * eine davon, ließen sich die beiden Linien in diesen Zellen vertauschen, und das Rätsel hätte zwei Lösungen.
+ */
+export const extendedUniqueRectangle: Strategie = ({ kandidaten }) => {
+  for (const { linien, quer, zellen } of ERWEITERT) {
+    if (zellen.some(i => !kandidaten[i])) continue;
+    for (const x of zellen) {
+      const fuenf = zellen.filter(i => i !== x);
+      const m = fuenf.reduce((u, i) => u | kandidaten[i], 0);
+      if (anzahl(m) !== 3 || !(kandidaten[x] & m) || !(kandidaten[x] & ~m)) continue;
+      return entfernen({ strategie: 23, haeuser: [...linien, ...quer].map(h => ZEILEN_UND_SPALTEN[h]), zellen: [...fuenf, x], ziffern: ZIFFERN.filter(d => m & (1 << d)) }, [x], kandidaten, m);
+    }
+  }
+  return null;
+};
+
+/**
  * Rectangle Elimination: Die Ziffer hat auf einer Linie nur zwei Plätze, Partner und Angel. Stünde sie in einer dritten
  * Zelle auf der Querlinie der Angel, stünde sie auch im Partner, und im Block der vierten Ecke bliebe kein Platz für sie.
  */

@@ -5,7 +5,7 @@ import { xCycles, xyChain } from './ketten';
 import { medusa } from './medusa';
 import { chuteRemotePairs, wWing, xyzWing, yWing } from './fluegel';
 import type { Schritt, Stand, Strategie } from './gemeinsam';
-import { rectangleElimination, uniqueRectangle1, uniqueRectangles2 } from './rechtecke';
+import { extendedUniqueRectangle, rectangleElimination, uniqueRectangle1, uniqueRectangles2 } from './rechtecke';
 import { boxLineReduction, pointingPairs } from './schnittmenge';
 import { hiddenSingle, nakedSingle } from './singles';
 import { hidden, naked } from './zifferngruppen';
@@ -35,6 +35,7 @@ const STRATEGIEN: Strategie[] = [
   medusa, // 19
   fisch(20, 4), // Jellyfish
   uniqueRectangles2, // 21
+  extendedUniqueRectangle, // 23
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

@@ -1,4 +1,4 @@
-use super::gemeinsam::{Maske, Schritt, Stand, anzahl, gemeinsame_haeuser, gemeinsame_nachbarn, gruppen, mit_kandidat, ziffern};
+use super::gemeinsam::{Maske, Schritt, Stand, anzahl, auswahlen, gemeinsame_haeuser, gemeinsame_nachbarn, gruppen, mit_kandidat, ziffern};
 use crate::spielfeld::{HAEUSER, block, sieht};
 
 /// Unique Rectangle Typ 1: Drei Ecken enthalten nur a/b. Stünde a oder b auch in der vierten, gäbe es zwei Lösungen.
@@ -73,6 +73,49 @@ pub fn unique_rectangles_2(stand: &Stand) -> Option<Schritt> {
                     }
                 }
             }
+        }
+    }
+    None
+}
+
+/// Muster aus zwei Linien und drei kreuzenden Linien, deren Inhalte sich vertauschen lassen, ohne ein Haus zu verletzen: Die
+/// beiden Linien liegen in einer Etage bzw. einem Turm, oder die drei kreuzenden in einem. Erst Zeilenpaare, dann Spaltenpaare.
+/// Je Muster die Häuser (Linien, dann kreuzende) und die Zellen zeilenweise.
+fn erweitert() -> Vec<(Vec<usize>, Vec<usize>)> {
+    let mut alle = vec![];
+    for spalten in [false, true] {
+        let offset = if spalten { 9 } else { 0 };
+        for l in auswahlen(&[0, 1, 2, 3, 4, 5, 6, 7, 8], 2) {
+            for q in auswahlen(&[0, 1, 2, 3, 4, 5, 6, 7, 8], 3) {
+                if l[0] / 3 != l[1] / 3 && q[0] / 3 != q[2] / 3 {
+                    continue;
+                }
+                let mut zellen: Vec<usize> = l.iter().flat_map(|&a| q.iter().map(move |&b| if spalten { b * 9 + a } else { a * 9 + b })).collect();
+                zellen.sort_unstable();
+                let haeuser = l.iter().map(|&a| a + offset).chain(q.iter().map(|&b| b + 9 - offset)).collect();
+                alle.push((haeuser, zellen));
+            }
+        }
+    }
+    alle
+}
+
+/// Extended Unique Rectangle Typ 1: Fünf der sechs Zellen enthalten zusammen nur drei Ziffern. Stünde auch in der sechsten
+/// eine davon, ließen sich die beiden Linien in diesen Zellen vertauschen, und das Rätsel hätte zwei Lösungen.
+pub fn extended_unique_rectangle(stand: &Stand) -> Option<Schritt> {
+    let k = &stand.kandidaten;
+    for (haeuser, zellen) in erweitert() {
+        if zellen.iter().any(|&i| k[i] == 0) {
+            continue;
+        }
+        for &x in &zellen {
+            let fuenf: Vec<usize> = zellen.iter().copied().filter(|&i| i != x).collect();
+            let m: Maske = fuenf.iter().fold(0, |u, &i| u | k[i]);
+            if anzahl(m) != 3 || k[x] & m == 0 || k[x] & !m == 0 {
+                continue;
+            }
+            let muster = Schritt { strategie: 23, haeuser: haeuser.clone(), zellen: [fuenf, vec![x]].concat(), ziffern: m, ..Default::default() };
+            return muster.entfernen([x], stand, m);
         }
     }
     None

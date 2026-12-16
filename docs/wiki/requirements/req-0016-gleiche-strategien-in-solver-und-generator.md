@@ -72,6 +72,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 18 | XY-Chain | je Verbindung das erste gemeinsame Haus, in der Reihenfolge der Kette | die Kette ab der Startzelle |
 | 19 | 3D Medusa | Regel 2: Haus mit doppelter Farbe; sonst leer | Regel 1 und 6: die Zelle; Regel 3: die Zellen, zeilenweise; sonst leer. Zusätzlich `regel` und `kandidatenfarben` |
 | 21 | Unique Rectangles 2+ | die beiden Blöcke; bei Typ 3 und 4 dazu das geteilte Haus | Boden, Dach, bei Typ 3 die Zelle mit dem Paar. Zusätzlich `regel` mit dem Typ |
+| 23 | Extended Unique Rectangles | die beiden Linien, dann die drei kreuzenden | die fünf Zellen zeilenweise, dann die sechste |
 
 ## Siehe auch
 

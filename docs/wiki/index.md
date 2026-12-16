@@ -26,6 +26,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [X-Wing](articles/x-wing.md) — Eine Ziffer steht in zwei Linien nur an denselben zwei Stellen.
 - [Unique Rectangles 1](articles/unique-rectangles-1.md) — Vier Zellen im Rechteck mit denselben zwei Kandidaten ergäben zwei Lösungen.
 - [Unique Rectangles 2+](articles/unique-rectangles-2.md) — Typ 2–4: Zwei Ecken des Rechtecks haben weitere Kandidaten, eine davon muss dort stehen.
+- [Extended Unique Rectangles](articles/extended-unique-rectangles.md) — Sechs Zellen in 2×3 mit drei Ziffern ergäben zwei Lösungen.
 - [Chute Remote Pairs](articles/chute-remote-pairs.md) — Zwei gleiche Paare in einer Etage oder einem Turm; der dritte Block verrät, ob sie verschieden sind.
 - [Y-Wing](articles/y-wing.md) — Drei Zellen mit je zwei Kandidaten; jede Möglichkeit der mittleren führt zur selben Ziffer.
 - [W-Wing](articles/w-wing.md) — Zwei gleiche Paare, über ein Haus mit nur zwei Plätzen einer Ziffer verbunden.

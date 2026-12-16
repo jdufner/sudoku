@@ -254,3 +254,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Ohne neue Rohquelle; Typen 2, 3 und 4 mit ihren Lagen mit der verlinkten Seite von SudokuWiki abgeglichen, Testfälle mit dem `generator` gesucht
 - Neu: [Unique Rectangles 2+](articles/unique-rectangles-2.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Unique Rectangles 1](articles/unique-rectangles-1.md), [Index](index.md)
+
+## [2026-12-16] ingest | Artikel zu Extended Unique Rectangles (Nr. 23)
+
+- Ohne neue Rohquelle; SudokuWiki beschreibt Typ 1 nur an Beispielen, die Bedingung für die Lage ist im Artikel aus der Begründung hergeleitet; Testfall mit dem `generator` gesucht
+- Neu: [Extended Unique Rectangles](articles/extended-unique-rectangles.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [Unique Rectangles 2+](articles/unique-rectangles-2.md), [Index](index.md)

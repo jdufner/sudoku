@@ -213,6 +213,16 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: boden + regeln[schritt.regel!],
       };
     }
+    case 23: {
+      const linien = haeuser.slice(0, 2);
+      const x = zellen[5];
+      const art = haeuser[2].startsWith('Spalte') ? 'Spalten' : 'Zeilen';
+      return {
+        name: 'Extended Unique Rectangle', ortszellen: linien.flatMap(hauszellen), umgebung: [],
+        ort: `Suche in ${liste(linien)} sechs Zellen in drei ${art}, von denen fünf zusammen nur drei Ziffern enthalten.`,
+        muster: `${liste(zellen.slice(0, 5))} enthalten nur ${liste(ziffern)}. Stünde auch in ${x} eine davon, ließen sich ${liste(linien)} in den sechs Zellen vertauschen, und das Rätsel hätte zwei Lösungen. ${liste(weg)} ${weg.length === 1 ? 'entfällt' : 'entfallen'} in ${x}.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
