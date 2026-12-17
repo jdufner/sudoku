@@ -38,4 +38,4 @@ npm run build     # Typprüfung und Build nach dist/
 
 ## Veröffentlichung
 
-Jeder Push auf `main` im öffentlichen Spiegel auf GitHub startet `.github/workflows/pages.yml`: Unit- und Browsertests, Build und Veröffentlichung auf GitHub Pages unter `https://jdufner.github.io/sudoku_html/` ([OPL-0063](../docs/ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)). Gepusht wird lokal zusätzlich auf das Remote `github`. Schlägt ein Schritt fehl, bleibt die bisherige Version online.
+Jeder Push auf `main` im öffentlichen Spiegel auf GitHub startet `.github/workflows/pages.yml`: Unit- und Browsertests, Build und Veröffentlichung auf GitHub Pages unter `https://jdufner.github.io/sudoku/` ([OPL-0063](../docs/ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)). Gepusht wird lokal zusätzlich auf das Remote `github`. Schlägt ein Schritt fehl, bleibt die bisherige Version online.

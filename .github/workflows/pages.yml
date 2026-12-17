@@ -1,5 +1,5 @@
 # Baut und testet den solver bei jedem Push auf main und veröffentlicht ihn auf GitHub Pages (REQ-0003, OPL-0063),
-# unter https://jdufner.github.io/sudoku_html/.
+# unter https://jdufner.github.io/sudoku/.
 name: Pages
 
 on:

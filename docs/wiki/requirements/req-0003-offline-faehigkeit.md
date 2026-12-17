@@ -22,7 +22,7 @@ Das Spiel funktioniert ohne Netzwerkverbindung.
 - Vom Startbildschirm gestartet läuft das Spiel als eigene App ohne Adressleiste des Browsers, unter Android und iOS
 - Startadresse und Symbole funktionieren auch unter einem Unterpfad (GitHub Pages)
 - Hosting auf GitHub Pages; das Repository wird dazu öffentlich auf GitHub gespiegelt, GitHub Actions baut und veröffentlicht die App
-- Erreichbar unter `https://jdufner.github.io/sudoku_html/`, ohne eigene Domain ([OPL-0063](../../ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)); jeder Push auf `main` testet, baut und veröffentlicht die App, schlägt ein Test fehl, bleibt die bisherige Version online ([OPL-0062](../../ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md))
+- Erreichbar unter `https://jdufner.github.io/sudoku/`, ohne eigene Domain ([OPL-0063](../../ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)); jeder Push auf `main` testet, baut und veröffentlicht die App, schlägt ein Test fehl, bleibt die bisherige Version online ([OPL-0062](../../ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md))
 
 ## Siehe auch
 
