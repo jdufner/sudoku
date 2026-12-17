@@ -314,3 +314,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0062](../ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md) auf Anweisung des Menschen
 - Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
+
+## [2026-12-17] update | GitHub Pages ohne eigene Domain
+
+- Neu: [OPL-0063](../ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md) auf Anweisung des Menschen; ändert die Adresse aus OPL-0062
+- Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)

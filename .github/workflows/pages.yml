@@ -1,5 +1,5 @@
-# Baut und testet den solver bei jedem Push auf main und veröffentlicht ihn auf GitHub Pages (REQ-0003, OPL-0062).
-# Die Adresse sudoku.jdufner.de steht in den Einstellungen des Repositorys unter Pages, nicht in einer Datei.
+# Baut und testet den solver bei jedem Push auf main und veröffentlicht ihn auf GitHub Pages (REQ-0003, OPL-0063),
+# unter https://jdufner.github.io/sudoku_html/.
 name: Pages
 
 on:
