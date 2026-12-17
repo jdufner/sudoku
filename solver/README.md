@@ -35,3 +35,7 @@ npm run build     # Typprüfung und Build nach dist/
 ## Offline-Betrieb
 
 `npm run build` erzeugt mit `vite-plugin-pwa` einen Service Worker, der alle Dateien der App vorhält. Er läuft nur über HTTPS oder auf `localhost` und nicht im Entwicklungsserver; zum Ausprobieren `npm run build && npm run preview`. Eine neue Version gilt erst, wenn die App ganz geschlossen und neu geöffnet wurde ([OPL-0039](../docs/ingest/3_processed/opl/opl-0039-aktualisierung-der-app.md)).
+
+## Veröffentlichung
+
+Jeder Push auf `main` im öffentlichen Spiegel auf GitHub startet `.github/workflows/pages.yml`: Unit- und Browsertests, Build und Veröffentlichung auf GitHub Pages unter `https://sudoku.jdufner.de` ([OPL-0062](../docs/ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md)). Schlägt ein Schritt fehl, bleibt die bisherige Version online.

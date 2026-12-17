@@ -309,3 +309,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0061](../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md) auf Anweisung des Menschen; ändert OPL-0060
 - Geändert: [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)
+
+## [2026-12-17] update | Veröffentlichung unter sudoku.jdufner.de
+
+- Neu: [OPL-0062](../ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md) auf Anweisung des Menschen
+- Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
