@@ -6,7 +6,7 @@ describe('Erklärungsseiten', () => {
   const alle = erklaerungen();
 
   it('gibt es für jede umgesetzte Strategie', () => {
-    expect([...alle.keys()]).toEqual([...Array(26).keys()].map(k => k + 1).filter(n => n !== 22));
+    expect([...alle.keys()]).toEqual([...[...Array(26).keys()].map(k => k + 1).filter(n => n !== 22), 30]);
   });
 
   it('heißen wie in der Liste der Lösungsstrategien', () => {

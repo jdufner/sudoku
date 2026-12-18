@@ -55,6 +55,9 @@ pub fn monatsdatei(monat: Monat, muster: Muster, vorgaben: &[Vorgabe], startwert
     if let Some(v) = vorgaben.iter().find(|v| vorgaben.iter().filter(|w| w.grad == v.grad).count() > 1) {
         return Err(format!("Der Grad „{}“ ist mehrfach angegeben.", v.grad.name()));
     }
+    if let Some(v) = vorgaben.iter().find(|v| !Grad::MONAT.contains(&v.grad)) {
+        return Err(format!("Der Grad „{}“ gehört noch nicht zur Monatsdatei.", v.grad.name()));
+    }
     let zufall = &mut Zufall::neu(startwert);
     let mut tage = Map::new();
     let muster_name = muster.to_possible_value().expect("jedes Muster hat einen Namen").get_name().to_string();
@@ -65,7 +68,7 @@ pub fn monatsdatei(monat: Monat, muster: Muster, vorgaben: &[Vorgabe], startwert
     tage.insert("erzeugung".into(), erzeugung);
     for tag in 1..=monat.tage() {
         let mut raetsel = Map::new();
-        for grad in Grad::ALLE {
+        for grad in Grad::MONAT {
             let feld = match vorgabe(grad) {
                 None => erzeuge(grad, muster, zufall),
                 Some(v) => erzeuge_nach(&[*v], muster, zufall).map(|(feld, _)| feld).ok_or_else(|| {
@@ -148,12 +151,13 @@ mod tests {
     }
 
     #[test]
-    fn weist_mehrere_vorgaben_fuer_einen_grad_ab() {
+    fn weist_unpassende_vorgaben_ab() {
         let datei = |vorgaben: &[&str]| {
             let vorgaben: Vec<Vorgabe> = vorgaben.iter().map(|v| v.parse().unwrap()).collect();
             monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, &vorgaben, 1)
         };
         assert!(datei(&["mittel,2", "mittel,3"]).unwrap_err().contains("mehrfach"));
         assert!(datei(&["mittel,2", "mittel,2"]).is_err(), "auch gleiche Angaben");
+        assert!(datei(&["extrem"]).unwrap_err().contains("Monatsdatei"));
     }
 }

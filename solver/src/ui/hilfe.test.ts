@@ -92,6 +92,8 @@ describe('Hilfetexte', () => {
     ['18-xy-chain-fuenf-zellen', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 2 in F3, ist F3 8, F4 3, I4 7, I6 9 und E6 2. Also ist F3 oder E6 eine 2. Die 2 entfällt in allen Zellen, die F3 und E6 sehen.', 'Ausgeschlossen: 2 in E3, F5.'],
     ['20-jellyfish-2', 'Jellyfish', 'Suche in Zeile 1, Zeile 6, Zeile 8 und Zeile 9 nach einer Ziffer, die dort nur in vier Spalten stehen kann.', 'Die 8 kann in Zeile 1, Zeile 6, Zeile 8 und Zeile 9 nur in Spalte A, Spalte D, Spalte F und Spalte I stehen. Sie entfällt im Rest von Spalte A, Spalte D, Spalte F und Spalte I.', 'Ausgeschlossen: 8 in I2, I3, F5, I5.'],
     ['23-extended-unique-rectangle-zeilen', 'Extended Unique Rectangle', 'Suche in Zeile 8 und Zeile 9 sechs Zellen in drei Spalten, von denen fünf zusammen nur drei Ziffern enthalten.', 'B8, F8, B9, F9 und H9 enthalten nur 2, 3 und 6. Stünde auch in H8 eine davon, ließen sich Zeile 8 und Zeile 9 in den sechs Zellen vertauschen, und das Rätsel hätte zwei Lösungen. 3 und 6 entfallen in H8.', 'Ausgeschlossen: 3 in H8 und 6 in H8.'],
+    ['30-finned-x-wing', 'Finned X-Wing', 'Suche in Zeile 6 und Zeile 8 nach einer Ziffer, die dort fast nur in zwei Spalten stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.', 'Steht die 4 nicht in den Flossen G6 und I6, steht sie in Zeile 6 und Zeile 8 nur in Spalte E und Spalte H und entfällt im Rest von Spalte E und Spalte H. Sonst steht sie in Block 6 in einer Flosse. In beiden Fällen entfällt sie in H4.', 'Ausgeschlossen: 4 in H4.'],
+    ['30-finned-x-wing-spalten', 'Finned X-Wing', 'Suche in Spalte B und Spalte D nach einer Ziffer, die dort fast nur in zwei Zeilen stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.', 'Steht die 3 nicht in der Flosse B4, steht sie in Spalte B und Spalte D nur in Zeile 2 und Zeile 6 und entfällt im Rest von Zeile 2 und Zeile 6. Sonst steht sie in Block 4 in einer Flosse. In beiden Fällen entfällt sie in A6.', 'Ausgeschlossen: 3 in A6.'],
     ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
@@ -144,6 +146,12 @@ describe('hilfeansicht', () => {
   it('kennzeichnet bei der XY-Chain beide Kandidaten jeder Zelle', () => {
     expect(ansicht('18-xy-chain', 'muster')!.muster)
       .toEqual(new Set([['G6', 3], ['G6', 5], ['D6', 3], ['D6', 8], ['D7', 8], ['D7', 9], ['E9', 5], ['E9', 9]].map(([z, d]) => schluessel(z as string, d as number))));
+  });
+  it('trennt beim Finned X-Wing die Flossen von den Ecken', () => {
+    const a = ansicht('30-finned-x-wing', 'muster')!;
+    expect(a.muster).toEqual(new Set(['E6', 'H6', 'E8', 'H8'].map(z => schluessel(z, 4))));
+    expect(a.zweiteFarbe).toEqual(new Set(['G6', 'I6'].map(z => schluessel(z, 4))));
+    expect(a.entfernt).toEqual(new Set([schluessel('H4', 4)]));
   });
   it('trennt beim Simple Colouring die beiden Farben', () => {
     const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;

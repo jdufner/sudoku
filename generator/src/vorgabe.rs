@@ -66,7 +66,7 @@ mod tests {
 
     #[test]
     fn weist_ungueltige_vorgaben_ab() {
-        for falsch in ["", "extrem", "mittel,", "mittel,x", "mittel,0", "mittel,-1", "mittel,5,3", "mittel,1,2,3"] {
+        for falsch in ["", "unmöglich", "mittel,", "mittel,x", "mittel,0", "mittel,-1", "mittel,5,3", "mittel,1,2,3"] {
             assert!(falsch.parse::<Vorgabe>().is_err(), "{falsch}");
         }
     }

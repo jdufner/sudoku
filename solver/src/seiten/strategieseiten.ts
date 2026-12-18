@@ -56,7 +56,7 @@ export function strategieseiten(stil: string): Map<string, string> {
     return strategien.length === 0 ? [] : [el('h2', '', GRADNAMEN[grad]),
       el('ul', '', ...strategien.map(e => el('li', '', verweis(dateiname(e), e.name), el('p', '', kurzbeschreibung(e.text)))))];
   });
-  const einleitung = 'Alle Lösungsstrategien des Spiels, vom leichten zum schwierigen Grad, jede mit Erklärung und Beispielen.';
+  const einleitung = 'Alle Lösungsstrategien des Spiels, nach Schwierigkeitsgrad geordnet, jede mit Erklärung und Beispielen.';
   const seiten = new Map([['index.html', seite('Lösungsstrategien für Sudoku', einleitung, stil, [verweis('../', '‹ Zum Spiel')],
     [el('h1', '', 'Lösungsstrategien für Sudoku'), el('p', '', einleitung), ...gruppen])]]);
   for (const e of alle.values()) {

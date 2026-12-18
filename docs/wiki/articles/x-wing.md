@@ -80,6 +80,7 @@ Ausgangsstand, erwarteter Schritt in [07-x-wing-spalten.json](../../../testdaten
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Swordfish](swordfish.md)
 - [Box/Line Reduction](box-line-reduction.md)
+- [Finned X-Wing](finned-x-wing.md) erlaubt zusätzliche Plätze in einem Block.
 
 ## Quellen
 

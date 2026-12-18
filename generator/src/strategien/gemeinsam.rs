@@ -69,6 +69,8 @@ pub struct Schritt {
     pub gruppen: Option<Vec<Vec<usize>>>,
     /// Nur bei 3D Medusa: die Kandidaten je Farbe.
     pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,
+    /// Nur bei Finned X-Wing: die Flossen, zeilenweise; sie stehen auch in zellen.
+    pub flossen: Option<Vec<usize>>,
     /// Ziffern des Musters.
     pub ziffern: Maske,
     pub gesetzt: Vec<(usize, u8)>,
@@ -127,6 +129,9 @@ impl Schritt {
         }
         if let Some(gruppen) = &self.gruppen {
             json["gruppen"] = gruppen.iter().map(|g| namen(g)).collect::<Vec<_>>().into();
+        }
+        if let Some(flossen) = &self.flossen {
+            json["flossen"] = namen(flossen).into();
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();

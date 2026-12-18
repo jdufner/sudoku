@@ -62,7 +62,7 @@ Jedes der 10 Rätsel braucht mindestens 5 Anwendungen mittlerer Strategien, davo
 
 | Option | Wirkung |
 |---|---|
-| `--grad GRAD[,VERSCHIEDENE[,GESAMT]]` | Mindestwerte für `leicht`, `mittel` oder `schwierig`; mehrfach möglich, der höchste Grad ist der des Rätsels. Ohne Zahlen genügt eine Strategie |
+| `--grad GRAD[,VERSCHIEDENE[,GESAMT]]` | Mindestwerte für `leicht`, `mittel`, `schwierig` oder `extrem`; mehrfach möglich, der höchste Grad ist der des Rätsels. Ohne Zahlen genügt eine Strategie |
 | `--anzahl ZAHL` | Anzahl der Rätsel, sonst 1 |
 | `--muster`, `--startwert` | wie bei `monat` |
 
@@ -90,5 +90,5 @@ Führen die vorhandenen Strategien nicht bis zur Lösung, ist der Grad „unbeka
 - `src/vorgabe.rs` – Mindestzahl der Strategien je Grad für den Befehl `raetsel`
 - `src/loeser.rs` – Backtracking-Löser
 - `src/grad.rs` – Schwierigkeitsgrad und Anzahl der Schritte je Strategie; ein neuer Grad kommt hier dazu, sobald seine Strategien da sind
-- `src/strategien` – [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) Nr. 1–21 und 23–26, aufgeteilt wie in `solver/src/core/strategien`
+- `src/strategien` – [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) Nr. 1–21, 23–26 und 30, aufgeteilt wie in `solver/src/core/strategien`
 - `tests/testdaten.rs` – gemeinsame Testfälle mit dem `solver` aus `../testdaten/strategien` ([REQ-0016](../docs/wiki/requirements/req-0016-gleiche-strategien-in-solver-und-generator.md))

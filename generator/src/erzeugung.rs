@@ -71,7 +71,7 @@ mod tests {
     fn raetsel(muster: Muster) -> Vec<Spielfeld> {
         let mut zufall = Zufall::neu(1);
         let mut alle = vec![];
-        for grad in Grad::ALLE {
+        for grad in Grad::MONAT {
             for _ in 0..5 {
                 let feld = erzeuge(grad, muster, &mut zufall);
                 assert!(eindeutig(&feld));

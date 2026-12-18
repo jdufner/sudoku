@@ -26,6 +26,8 @@ export interface Schritt {
   kandidatenfarben?: Wert[][];
   /** Nur bei Aligned Pair Exclusion: die ausschließenden Gruppen, je zeilenweise. */
   gruppen?: string[][];
+  /** Nur bei Finned X-Wing: die Flossen, zeilenweise; sie stehen auch in zellen. */
+  flossen?: string[];
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -72,15 +74,17 @@ interface Muster {
   regel?: number;
   kandidatenfarben?: Wert[][];
   gruppen?: number[][];
+  flossen?: number[];
   ziffern: number[];
 }
 
-const benannt = ({ haeuser, zellen, farben, gruppen, ...rest }: Muster) => ({
+const benannt = ({ haeuser, zellen, farben, gruppen, flossen, ...rest }: Muster) => ({
   ...rest,
   haeuser: haeuser.map(haus => hausname(HAEUSER.indexOf(haus))),
   zellen: zellen.map(zellname),
   ...(farben && { farben: farben.map(f => f.map(zellname)) }),
   ...(gruppen && { gruppen: gruppen.map(g => g.map(zellname)) }),
+  ...(flossen && { flossen: flossen.map(zellname) }),
 });
 
 /** Schritt, der eine Ziffer setzt. */

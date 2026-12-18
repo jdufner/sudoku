@@ -3,17 +3,20 @@ use std::collections::BTreeMap;
 use crate::spielfeld::Spielfeld;
 use crate::strategien::{Stand, naechster_schritt};
 
-/// Schwierigkeitsgrade, für die es schon Strategien gibt; die übrigen folgen mit Nr. 27–42 (REQ-0015).
+/// Schwierigkeitsgrade, für die es schon Strategien gibt; Letzter Ausweg folgt mit Nr. 42 (REQ-0015).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Grad {
     Leicht,
     Mittel,
     Schwierig,
+    Extrem,
 }
 
 impl Grad {
-    /// Grade der Monatsdatei; Schwierig, seit seine Strategien Nr. 17–26 vollständig sind (ohne Nr. 22, OPL-0055, OPL-0056).
-    pub const ALLE: [Grad; 3] = [Grad::Leicht, Grad::Mittel, Grad::Schwierig];
+    pub const ALLE: [Grad; 4] = [Grad::Leicht, Grad::Mittel, Grad::Schwierig, Grad::Extrem];
+
+    /// Grade der Monatsdatei; Extrem folgt, sobald seine Strategien vollständig sind (OPL-0066).
+    pub const MONAT: [Grad; 3] = [Grad::Leicht, Grad::Mittel, Grad::Schwierig];
 
     /// Schlüssel in der Monatsdatei.
     pub fn name(self) -> &'static str {
@@ -21,6 +24,7 @@ impl Grad {
             Grad::Leicht => "leicht",
             Grad::Mittel => "mittel",
             Grad::Schwierig => "schwierig",
+            Grad::Extrem => "extrem",
         }
     }
 
@@ -29,7 +33,8 @@ impl Grad {
         match nummer {
             0..=5 => Grad::Leicht,
             6..=16 => Grad::Mittel,
-            _ => Grad::Schwierig,
+            17..=26 => Grad::Schwierig,
+            _ => Grad::Extrem,
         }
     }
 }
