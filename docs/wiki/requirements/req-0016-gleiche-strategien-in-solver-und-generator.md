@@ -76,6 +76,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 24 | Hidden Unique Rectangles | die beiden Blöcke, dann die Häuser der starken Verbindungen | Typ 1: Ecke mit zwei Kandidaten, ihre Nachbarecken, Zielzelle; Typ 2: Boden, Dach neben der verbundenen Bodenzelle, Zielzelle. Zusätzlich `regel` mit dem Typ |
 | 25 | WXYZ-Wing | die beiden sich schneidenden Häuser | die vier Zellen, zeilenweise |
 | 26 | Aligned Pair Exclusion | das Haus des Paars | die beiden Zellen. Zusätzlich `gruppen` mit den ausschließenden Gruppen |
+| 27 | Grouped X-Cycles | wie bei Nr. 17, je Verbindung zweier Glieder | alle Zellen der Kette ab der Startzelle, jede einmal. Zusätzlich `kette` mit den Zellen je Glied |
 | 30, 31 | Finned X-Wing, Finned Swordfish | Linien des Musters, kreuzende Linien, Block der Flossen | Ecken und Flossen, zeilenweise. Zusätzlich `flossen` |
 
 ## Siehe auch

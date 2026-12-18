@@ -1,7 +1,7 @@
 import { bugPlus1 } from './bug';
 import { simpleColouring } from './faerbung';
 import { fisch, flossenfisch } from './fische';
-import { xCycles, xyChain } from './ketten';
+import { groupedXCycles, xCycles, xyChain } from './ketten';
 import { alignedPairExclusion } from './ape';
 import { medusa } from './medusa';
 import { chuteRemotePairs, wWing, wxyzWing, xyzWing, yWing } from './fluegel';
@@ -21,7 +21,7 @@ export const STRATEGIENAMEN: Record<number, string> = {
   13: 'Simple Colouring', 14: 'Naked Quads + Hidden Quads', 15: 'Swordfish', 16: 'XYZ-Wing',
   17: 'X-Cycles', 18: 'XY-Chain', 19: '3D Medusa', 20: 'Jellyfish',
   21: 'Unique Rectangles 2+', 23: 'Extended Unique Rectangles', 24: 'Hidden Unique Rectangles', 25: 'WXYZ-Wing',
-  26: 'Aligned Pair Exclusion', 30: 'Finned X-Wing', 31: 'Finned Swordfish',
+  26: 'Aligned Pair Exclusion', 27: 'Grouped X-Cycles', 30: 'Finned X-Wing', 31: 'Finned Swordfish',
 };
 
 /** Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046). */
@@ -53,6 +53,7 @@ const STRATEGIEN: Strategie[] = [
   alignedPairExclusion, // 26
   flossenfisch(30, 2), // Finned X-Wing
   flossenfisch(31, 3), // Finned Swordfish
+  groupedXCycles, // 27, erst nach 30 und 31 (OPL-0066)
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

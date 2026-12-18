@@ -28,6 +28,8 @@ export interface Schritt {
   gruppen?: string[][];
   /** Nur bei Finned X-Wing und Finned Swordfish: die Flossen, zeilenweise; sie stehen auch in zellen. */
   flossen?: string[];
+  /** Nur bei Grouped X-Cycles: die Glieder der Kette ab dem Start, je zeilenweise; mehrere Zellen sind eine Gruppe. */
+  kette?: string[][];
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -75,16 +77,18 @@ interface Muster {
   kandidatenfarben?: Wert[][];
   gruppen?: number[][];
   flossen?: number[];
+  kette?: number[][];
   ziffern: number[];
 }
 
-const benannt = ({ haeuser, zellen, farben, gruppen, flossen, ...rest }: Muster) => ({
+const benannt = ({ haeuser, zellen, farben, gruppen, flossen, kette, ...rest }: Muster) => ({
   ...rest,
   haeuser: haeuser.map(haus => hausname(HAEUSER.indexOf(haus))),
   zellen: zellen.map(zellname),
   ...(farben && { farben: farben.map(f => f.map(zellname)) }),
   ...(gruppen && { gruppen: gruppen.map(g => g.map(zellname)) }),
   ...(flossen && { flossen: flossen.map(zellname) }),
+  ...(kette && { kette: kette.map(g => g.map(zellname)) }),
 });
 
 /** Schritt, der eine Ziffer setzt. */

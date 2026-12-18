@@ -259,6 +259,19 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${p} und ${q} sehen sich, haben also verschiedene Ziffern. Zusammen dürfen sie außerdem keiner Gruppe aus n Zellen mit n+1 Kandidaten, die sie sehen, zwei Ziffern nehmen: ${liste(schritt.gruppen!.map(gruppe))}. Damit ${mehrere ? 'passen' : 'passt'} ${weg} zu keinem Kandidaten der anderen Zelle und ${mehrere ? 'entfallen' : 'entfällt'}.`,
       };
     }
+    case 27: {
+      const kette = schritt.kette!.map(glied => glied.join('/'));
+      const [c, ...rest] = kette;
+      const ort = 'Suche eine geschlossene Kette für eine Ziffer wie beim X-Cycle. Als ein Glied zählen auch zwei oder drei Zellen, die in einer Linie und im selben Block liegen.';
+      const allgemein = { name: 'Grouped X-Cycle', ort, ortszellen: zellen.map(zellindex), umgebung: [] };
+      if (schritt.gesetzt.length) return { ...allgemein, muster: `Fehlte die ${z} in ${c}, ${verlauf(rest, true)} und stünde damit doch in ${c}. ${c} ist also ${z}.` };
+      if (kette.length % 2) return { ...allgemein, muster: `Stünde die ${z} in ${c}, ${verlauf(rest, false)} und fehlte damit auch in ${c}. Sie entfällt in ${c}.` };
+      const jede = (ab: number) => liste(kette.filter((_, k) => k % 2 === ab));
+      return {
+        ...allgemein,
+        muster: `Die Kette ${liste(kette)} schließt sich. Die ${z} steht deshalb entweder in ${jede(0)} oder in ${jede(1)}. Sie entfällt in allen Zellen, die zwei benachbarte Glieder der Kette ganz sehen.`,
+      };
+    }
     case 30: case 31: {
       const n = (haeuser.length - 1) / 2;
       const basis = haeuser.slice(0, n);

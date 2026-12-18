@@ -35,7 +35,7 @@ Eine Kette führt abwechselnd über starke und schwache Verbindungen und kehrt z
 - Regel 2: Die Ziffer wird in der Startzelle gesetzt.
 - Regel 3: Die Ziffer wird aus der Startzelle entfernt.
 
-Gruppierte Zellen gehören nicht dazu; sie sind Teil von Nr. 27 Grouped X-Cycles ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
+Gruppierte Zellen gehören nicht dazu; sie sind Teil von Nr. 27 [Grouped X-Cycles](grouped-x-cycles.md) ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
 
 ## Suchreihenfolge
 

@@ -31,7 +31,7 @@ Die Ziffer wird aus den Zellen entfernt, die im Block der Flossen und zugleich i
 
 ## Suchreihenfolge
 
-Ziffern 1–9, je Ziffer erst Paare aus Zeilen (1/2, 1/3, …), dann aus Spalten. Je Paar werden die kreuzenden Linien, in denen mindestens eine Zelle des Paars die Ziffer enthält, ebenfalls paarweise in ihrer Reihenfolge geprüft. Nr. 30 wird vor Nr. 27 gesucht, weil ein Grouped X-Cycle jeden Finned X-Wing mit erfasst.
+Ziffern 1–9, je Ziffer erst Paare aus Zeilen (1/2, 1/3, …), dann aus Spalten. Je Paar werden die kreuzenden Linien, in denen mindestens eine Zelle des Paars die Ziffer enthält, ebenfalls paarweise in ihrer Reihenfolge geprüft. Nr. 30 wird vor Nr. 27 gesucht, weil ein [Grouped X-Cycle](grouped-x-cycles.md) jeden Finned X-Wing mit erfasst.
 
 Unter 8.604 zufälligen minimalen Rätseln kam der Finned X-Wing in 98 vor; 14 davon ließen sich damit lösen.
 

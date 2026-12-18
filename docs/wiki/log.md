@@ -383,3 +383,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [Finned Swordfish](articles/finned-swordfish.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [Finned X-Wing](articles/finned-x-wing.md), [Swordfish](articles/swordfish.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-18] update | Grouped X-Cycles (Nr. 27)
+
+- Neu: [Grouped X-Cycles](articles/grouped-x-cycles.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [X-Cycles](articles/x-cycles.md), [Finned X-Wing](articles/finned-x-wing.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)

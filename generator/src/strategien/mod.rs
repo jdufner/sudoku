@@ -17,7 +17,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 31] = [
+const STRATEGIEN: [Strategie; 32] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -49,6 +49,7 @@ const STRATEGIEN: [Strategie; 31] = [
     ape::aligned_pair_exclusion,
     |s| fische::flossenfisch(s, 30, 2), // Finned X-Wing
     |s| fische::flossenfisch(s, 31, 3), // Finned Swordfish
+    ketten::grouped_x_cycles, // Nr. 27, erst nach 30 und 31 (OPL-0066)
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
@@ -79,8 +80,8 @@ const NAMEN: [&str; 31] = [
     "Hidden Unique Rectangles",
     "WXYZ-Wing",
     "Aligned Pair Exclusion",
-    "", // Nr. 27–29 noch nicht umgesetzt (OPL-0066)
-    "",
+    "Grouped X-Cycles",
+    "", // Nr. 28 und 29 zurückgestellt (OPL-0066)
     "",
     "Finned X-Wing",
     "Finned Swordfish",

@@ -1,39 +1,58 @@
-use super::gemeinsam::{Maske, Schritt, Stand, gemeinsame_nachbarn, mit_kandidat};
+use super::gemeinsam::{Maske, Schritt, Stand, auswahlen, gemeinsame_nachbarn, mit_kandidat};
 use crate::spielfeld::{HAEUSER, ZELLEN, sieht};
 
-/// Zellen mit der Ziffer und ihre Verbindungen: stark, wenn ein Haus die Ziffer nur in beiden hat; schwach, wenn sie sich sehen.
+/// Glieder einer Kette: die einzelnen Zellen mit der Ziffer, zeilenweise. Mit Gruppen danach auch je zwei oder drei solche Zellen
+/// im Schnitt einer Linie mit einem Block, geordnet nach ihren Zellen.
+fn kettenglieder(stand: &Stand, m: Maske, mit_gruppen: bool) -> Vec<Vec<usize>> {
+    let mut glieder: Vec<Vec<usize>> = (0..ZELLEN).filter(|&i| stand.kandidaten[i] & m != 0).map(|i| vec![i]).collect();
+    if mit_gruppen {
+        let mut gruppen = vec![];
+        for linie in 0..18 {
+            for block in 18..27 {
+                let mut schnitt = mit_kandidat(linie, stand, m);
+                schnitt.retain(|i| HAEUSER[block].contains(i));
+                gruppen.extend(auswahlen(&schnitt, 2));
+                gruppen.extend(auswahlen(&schnitt, 3));
+            }
+        }
+        gruppen.sort_unstable();
+        glieder.extend(gruppen);
+    }
+    glieder
+}
+
+/// Ob das Haus mit diesen Plätzen die Ziffer nur in den beiden Gliedern hat.
+fn ist_stark(plaetze: &[usize], a: &[usize], b: &[usize]) -> bool {
+    plaetze.len() == a.len() + b.len() && plaetze.iter().all(|i| a.contains(i) != b.contains(i))
+}
+
+/// Verbindungen je Glied: stark, wenn ein Haus die Ziffer nur in beiden hat; schwach, wenn jede Zelle des einen jede des anderen sieht.
 struct Verbindungen {
-    zellen: Vec<usize>,
     stark: Vec<Vec<usize>>,
     schwach: Vec<Vec<usize>>,
 }
 
-fn verbindungen(stand: &Stand, m: Maske) -> Verbindungen {
-    let zellen: Vec<usize> = (0..ZELLEN).filter(|&i| stand.kandidaten[i] & m != 0).collect();
-    let mut stark = vec![vec![]; ZELLEN];
-    for haus in 0..27 {
-        if let [a, b] = mit_kandidat(haus, stand, m)[..] {
-            stark[a].push(b);
-            stark[b].push(a);
-        }
-    }
-    stark.iter_mut().for_each(|s| {
-        s.sort_unstable();
-        s.dedup();
-    });
-    let schwach = (0..ZELLEN).map(|i| zellen.iter().copied().filter(|&j| sieht(i, j)).collect()).collect();
-    Verbindungen { zellen, stark, schwach }
+fn verbindungen(glieder: &[Vec<usize>], plaetze: &[Vec<usize>]) -> Verbindungen {
+    let sehen_sich = |a: &[usize], b: &[usize]| a.iter().all(|&i| b.iter().all(|&j| sieht(i, j)));
+    let schwach: Vec<Vec<usize>> =
+        glieder.iter().map(|a| (0..glieder.len()).filter(|&n| sehen_sich(a, &glieder[n])).collect()).collect();
+    let stark = glieder
+        .iter()
+        .zip(&schwach)
+        .map(|(a, s)| s.iter().copied().filter(|&n| plaetze.iter().any(|p| ist_stark(p, a, &glieder[n]))).collect())
+        .collect();
+    Verbindungen { stark, schwach }
 }
 
-/// Kürzeste abwechselnde Kette als Breitensuche über Zustände: Zelle und ob die Ziffer dort steht. Von „steht nicht“ führt eine
-/// starke Verbindung zu „steht“, von „steht“ eine schwache zu „steht nicht“. Liefert die Zellen ab der Startzelle ohne deren
+/// Kürzeste abwechselnde Kette als Breitensuche über Zustände: Glied und ob die Ziffer dort steht. Von „steht nicht“ führt eine
+/// starke Verbindung zu „steht“, von „steht“ eine schwache zu „steht nicht“. Liefert die Glieder ab dem Start ohne dessen
 /// Wiederholung am Ende. Mit erster ist der erste Schritt festgelegt, und die Kette darf nicht über ihn zurückführen.
 fn suche(v: &Verbindungen, start: usize, steht: bool, ziel_steht: bool, erster: Option<usize>) -> Option<Vec<usize>> {
     let schluessel = |i: usize, s: bool| i * 2 + s as usize;
     let ziel = schluessel(start, ziel_steht);
     let start_key = schluessel(start, steht);
-    let mut vorher = [usize::MAX; ZELLEN * 2];
-    let mut besucht = [false; ZELLEN * 2];
+    let mut vorher = vec![usize::MAX; v.stark.len() * 2];
+    let mut besucht = vec![false; v.stark.len() * 2];
     besucht[start_key] = true;
     let mut schlange = vec![start_key];
     if let Some(e) = erster {
@@ -69,52 +88,72 @@ fn suche(v: &Verbindungen, start: usize, steht: bool, ziel_steht: bool, erster: 
     None
 }
 
-/// Häuser der Verbindungen zwischen benachbarten Zellen der geschlossenen Kette; stark gibt an, ob die erste Verbindung stark ist.
-fn verbindungshaeuser(kette: &[usize], stand: &Stand, m: Maske, stark: bool) -> Vec<usize> {
+/// Häuser der Verbindungen zwischen benachbarten Gliedern der geschlossenen Kette; stark gibt an, ob die erste Verbindung stark ist.
+fn verbindungshaeuser(kette: &[Vec<usize>], plaetze: &[Vec<usize>], stark: bool) -> Vec<usize> {
     (0..kette.len())
         .map(|k| {
-            let (i, j) = (kette[k], kette[(k + 1) % kette.len()]);
-            let ist_stark = (k % 2 == 0) == stark;
+            let (a, b) = (&kette[k], &kette[(k + 1) % kette.len()]);
+            let starke_verbindung = (k % 2 == 0) == stark;
             (0..27)
-                .find(|&h| HAEUSER[h].contains(&i) && HAEUSER[h].contains(&j) && (!ist_stark || mit_kandidat(h, stand, m).len() == 2))
+                .find(|&h| if starke_verbindung { ist_stark(&plaetze[h], a, b) } else { a.iter().chain(b).all(|i| HAEUSER[h].contains(i)) })
                 .unwrap()
         })
         .collect()
 }
 
-/// X-Cycles nach den Nice-Loop-Regeln: Regel 1, geschlossene Schleife: Von zwei benachbarten Zellen ist genau eine richtig.
-/// Regel 2: Fehlte die Ziffer in der Startzelle, stünde sie am Ende doch dort. Regel 3: Stünde sie dort, fehlte sie am Ende.
-/// Je Ziffer gilt die kürzeste Kette, bei gleicher Länge die erste Startzelle, dort Regel 1 vor 2 vor 3 (OPL-0057).
 pub fn x_cycles(stand: &Stand) -> Option<Schritt> {
+    zyklen(stand, 17, false)
+}
+
+pub fn grouped_x_cycles(stand: &Stand) -> Option<Schritt> {
+    zyklen(stand, 27, true)
+}
+
+/// X-Cycles und Grouped X-Cycles nach den Nice-Loop-Regeln: Regel 1, geschlossene Schleife: Von zwei benachbarten Gliedern ist
+/// genau eines richtig. Regel 2: Fehlte die Ziffer im Startglied, stünde sie am Ende doch dort. Regel 3: Stünde sie dort, fehlte
+/// sie am Ende. Regel 2 und 3 beginnen nur an einzelnen Zellen: Ab einer Gruppe brächten sie nichts, was nicht eine gleich kurze
+/// Kette ab einer einzelnen Zelle ergibt.
+/// Je Ziffer gilt die kürzeste Kette, bei gleicher Länge das erste Startglied, dort Regel 1 vor 2 vor 3 (OPL-0057).
+fn zyklen(stand: &Stand, strategie: u8, mit_gruppen: bool) -> Option<Schritt> {
     for d in 1..=9u8 {
         let m = 1 << d;
-        let v = verbindungen(stand, m);
-        let mut beste: Option<Schritt> = None;
-        let mut nimm = |kette: Option<Vec<usize>>, stark: bool, schritt: &dyn Fn(&[usize], Schritt) -> Option<Schritt>| {
-            let Some(kette) = kette else { return };
-            if beste.as_ref().is_some_and(|b| b.zellen.len() <= kette.len()) {
+        let glieder = kettenglieder(stand, m, mit_gruppen);
+        let plaetze: Vec<Vec<usize>> = (0..27).map(|h| mit_kandidat(h, stand, m)).collect();
+        let v = verbindungen(&glieder, &plaetze);
+        let mut beste: Option<(usize, Schritt)> = None;
+        let mut nimm = |nummern: Option<Vec<usize>>, stark: bool, schritt: &dyn Fn(&[Vec<usize>], Schritt) -> Option<Schritt>| {
+            let Some(nummern) = nummern else { return };
+            if beste.as_ref().is_some_and(|(laenge, _)| *laenge <= nummern.len()) {
                 return;
             }
-            let muster =
-                Schritt { strategie: 17, haeuser: verbindungshaeuser(&kette, stand, m, stark), zellen: kette.clone(), ziffern: m, ..Default::default() };
+            let kette: Vec<Vec<usize>> = nummern.iter().map(|&n| glieder[n].clone()).collect();
+            let mut zellen = vec![];
+            for &i in kette.iter().flatten() {
+                if !zellen.contains(&i) {
+                    zellen.push(i);
+                }
+            }
+            let haeuser = verbindungshaeuser(&kette, &plaetze, stark);
+            let muster = Schritt { strategie, haeuser, zellen, kette: mit_gruppen.then(|| kette.clone()), ziffern: m, ..Default::default() };
             if let Some(gefunden) = schritt(&kette, muster) {
-                beste = Some(gefunden);
+                beste = Some((kette.len(), gefunden));
             }
         };
-        for &c in &v.zellen {
+        for (c, start) in glieder.iter().enumerate() {
             for &erster in &v.stark[c] {
                 nimm(suche(&v, c, false, false, Some(erster)), true, &|kette, muster| {
                     let ziele = (0..kette.len())
-                        .flat_map(|k| gemeinsame_nachbarn(&[kette[k], kette[(k + 1) % kette.len()]]))
-                        .filter(|i| !kette.contains(i));
+                        .flat_map(|k| gemeinsame_nachbarn(&[kette[k].as_slice(), &kette[(k + 1) % kette.len()]].concat()));
                     muster.entfernen(ziele, stand, m)
                 });
             }
-            nimm(suche(&v, c, false, true, None), true, &|_, muster| Some(muster.setzen(c, d)));
-            nimm(suche(&v, c, true, false, None), false, &|_, muster| muster.entfernen([c], stand, m));
+            if let [i] = start[..] {
+                nimm(suche(&v, c, false, true, None), true, &|_, muster| Some(muster.setzen(i, d)));
+                nimm(suche(&v, c, true, false, None), false, &|_, muster| muster.entfernen([i], stand, m));
+            }
         }
-        if beste.is_some() {
-            return beste;
+        if let Some((_, schritt)) = beste {
+            return Some(schritt);
         }
     }
     None

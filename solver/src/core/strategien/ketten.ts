@@ -1,33 +1,41 @@
 import type { Notizen } from '../spiel';
 import { HAEUSER } from '../spielfeld';
-import { ALLE_ZELLEN, anzahl, entfernen, gemeinsameNachbarn, mitKandidat, setzen, sieht, ZIFFERN, type Schritt, type Strategie } from './gemeinsam';
-
-/** Zellen mit der Ziffer und ihre Verbindungen: stark, wenn ein Haus die Ziffer nur in beiden hat; schwach, wenn sie sich sehen. */
-function verbindungen(kandidaten: Notizen, m: number) {
-  const zellen = ALLE_ZELLEN.filter(i => kandidaten[i] & m);
-  const stark = new Map(zellen.map(i => [i, new Set<number>()]));
-  for (const haus of HAEUSER) {
-    const plaetze = mitKandidat(haus, kandidaten, m);
-    if (plaetze.length === 2) {
-      stark.get(plaetze[0])!.add(plaetze[1]);
-      stark.get(plaetze[1])!.add(plaetze[0]);
-    }
-  }
-  return {
-    zellen,
-    stark: new Map([...stark].map(([i, s]) => [i, [...s].sort((a, b) => a - b)])),
-    schwach: new Map(zellen.map(i => [i, zellen.filter(j => sieht(i, j))])),
-  };
-}
-
-type Verbindungen = ReturnType<typeof verbindungen>;
+import { auswahlen } from './fische';
+import { ALLE_ZELLEN, anzahl, BLOECKE, entfernen, gemeinsameNachbarn, mitKandidat, setzen, sieht, ZEILEN_UND_SPALTEN, ZIFFERN, type Schritt, type Strategie } from './gemeinsam';
 
 /**
- * Kürzeste abwechselnde Kette als Breitensuche über Zustände: Zelle und ob die Ziffer dort steht. Von „steht nicht“ führt eine
- * starke Verbindung zu „steht“, von „steht“ eine schwache zu „steht nicht“. Liefert die Zellen ab der Startzelle ohne deren
+ * Glieder einer Kette: die einzelnen Zellen mit der Ziffer, zeilenweise. Mit Gruppen danach auch je zwei oder drei solche Zellen
+ * im Schnitt einer Linie mit einem Block, geordnet nach ihren Zellen.
+ */
+function kettenglieder(kandidaten: Notizen, m: number, mitGruppen: boolean): number[][] {
+  const einzelne = mitKandidat(ALLE_ZELLEN, kandidaten, m).map(i => [i]);
+  if (!mitGruppen) return einzelne;
+  const gruppen = ZEILEN_UND_SPALTEN.flatMap(linie => BLOECKE.flatMap(block => {
+    const schnitt = mitKandidat(linie.filter(i => block.includes(i)), kandidaten, m);
+    return [...auswahlen(schnitt, 2), ...auswahlen(schnitt, 3)];
+  }));
+  const vergleich = (a: number[], b: number[]) => a[0] - b[0] || a[1] - b[1] || (a[2] ?? -1) - (b[2] ?? -1);
+  return [...einzelne, ...gruppen.sort(vergleich)];
+}
+
+/** Ob das Haus mit diesen Plätzen die Ziffer nur in den beiden Gliedern hat. */
+const istStark = (plaetze: number[], a: number[], b: number[]) =>
+  plaetze.length === a.length + b.length && plaetze.every(i => a.includes(i) !== b.includes(i));
+
+/** Verbindungen je Glied: stark, wenn ein Haus die Ziffer nur in beiden hat; schwach, wenn jede Zelle des einen jede des anderen sieht. */
+function verbindungen(glieder: number[][], plaetze: number[][]) {
+  const nummern = [...glieder.keys()];
+  const schwach = glieder.map(a => nummern.filter(n => a.every(i => glieder[n].every(j => sieht(i, j)))));
+  const stark = glieder.map((a, k) => schwach[k].filter(n => plaetze.some(p => istStark(p, a, glieder[n]))));
+  return { stark, schwach };
+}
+
+/**
+ * Kürzeste abwechselnde Kette als Breitensuche über Zustände: Glied und ob die Ziffer dort steht. Von „steht nicht“ führt eine
+ * starke Verbindung zu „steht“, von „steht“ eine schwache zu „steht nicht“. Liefert die Glieder ab dem Start ohne dessen
  * Wiederholung am Ende. Mit erster ist der erste Schritt festgelegt, und die Kette darf nicht über ihn zurückführen.
  */
-function suche({ stark, schwach }: Verbindungen, start: number, steht: boolean, zielSteht: boolean, erster?: number): number[] | null {
+function suche({ stark, schwach }: ReturnType<typeof verbindungen>, start: number, steht: boolean, zielSteht: boolean, erster?: number): number[] | null {
   const schluessel = (i: number, s: boolean) => i * 2 + (s ? 1 : 0);
   const ziel = schluessel(start, zielSteht);
   const vorher = new Map<number, number>();
@@ -41,14 +49,14 @@ function suche({ stark, schwach }: Verbindungen, start: number, steht: boolean, 
     schlange = [k];
   }
   const kette = (k: number) => {
-    const zellen = [];
-    for (let s: number | undefined = k; s !== undefined; s = vorher.get(s)) zellen.unshift(s >> 1);
-    return zellen;
+    const glieder = [];
+    for (let s: number | undefined = k; s !== undefined; s = vorher.get(s)) glieder.unshift(s >> 1);
+    return glieder;
   };
   for (let n = 0; n < schlange.length; n++) {
     const k = schlange[n];
     const [i, s] = [k >> 1, (k & 1) === 1];
-    for (const j of (s ? schwach : stark).get(i)!) {
+    for (const j of (s ? schwach : stark)[i]) {
       const t = schluessel(j, !s);
       if (t === ziel && !(erster !== undefined && n === 0)) return kette(k);
       if (besucht.has(t)) continue;
@@ -60,46 +68,52 @@ function suche({ stark, schwach }: Verbindungen, start: number, steht: boolean, 
   return null;
 }
 
-/** Häuser der Verbindungen zwischen benachbarten Zellen der geschlossenen Kette; stark gibt an, ob die erste Verbindung stark ist. */
-function verbindungshaeuser(kette: number[], kandidaten: Notizen, m: number, stark: boolean): number[][] {
-  return kette.map((i, k) => {
-    const j = kette[(k + 1) % kette.length];
-    const enthaelt = (haus: number[]) => haus.includes(i) && haus.includes(j);
-    const istStark = (k % 2 === 0) === stark;
-    return HAEUSER.find(haus => enthaelt(haus) && (!istStark || mitKandidat(haus, kandidaten, m).length === 2))!;
+/** Häuser der Verbindungen zwischen benachbarten Gliedern der geschlossenen Kette; stark gibt an, ob die erste Verbindung stark ist. */
+function verbindungshaeuser(kette: number[][], plaetze: number[][], stark: boolean): number[][] {
+  return kette.map((a, k) => {
+    const b = kette[(k + 1) % kette.length];
+    const starkeVerbindung = (k % 2 === 0) === stark;
+    return HAEUSER.find((haus, h) => starkeVerbindung ? istStark(plaetze[h], a, b) : [...a, ...b].every(i => haus.includes(i)))!;
   });
 }
 
 /**
- * X-Cycles nach den Nice-Loop-Regeln: Regel 1, geschlossene Schleife: Von zwei benachbarten Zellen ist genau eine richtig.
- * Regel 2: Fehlte die Ziffer in der Startzelle, stünde sie am Ende doch dort. Regel 3: Stünde sie dort, fehlte sie am Ende.
- * Je Ziffer gilt die kürzeste Kette, bei gleicher Länge die erste Startzelle, dort Regel 1 vor 2 vor 3 (OPL-0057).
+ * X-Cycles und Grouped X-Cycles nach den Nice-Loop-Regeln: Regel 1, geschlossene Schleife: Von zwei benachbarten Gliedern ist
+ * genau eines richtig. Regel 2: Fehlte die Ziffer im Startglied, stünde sie am Ende doch dort. Regel 3: Stünde sie dort, fehlte
+ * sie am Ende. Regel 2 und 3 beginnen nur an einzelnen Zellen: Ab einer Gruppe brächten sie nichts, was nicht eine gleich kurze
+ * Kette ab einer einzelnen Zelle ergibt.
+ * Je Ziffer gilt die kürzeste Kette, bei gleicher Länge das erste Startglied, dort Regel 1 vor 2 vor 3 (OPL-0057).
  */
-export const xCycles: Strategie = ({ kandidaten }) => {
+const zyklen = (strategie: number, mitGruppen: boolean): Strategie => ({ kandidaten }) => {
   for (const ziffer of ZIFFERN) {
     const m = 1 << ziffer;
-    const v = verbindungen(kandidaten, m);
+    const glieder = kettenglieder(kandidaten, m, mitGruppen);
+    const plaetze = HAEUSER.map(haus => mitKandidat(haus, kandidaten, m));
+    const v = verbindungen(glieder, plaetze);
     let beste: { laenge: number; schritt: Schritt } | null = null;
-    const nimm = (kette: number[] | null, stark: boolean, schritt: (kette: number[], muster: Parameters<typeof setzen>[0]) => Schritt | null) => {
-      if (!kette || (beste && beste.laenge <= kette.length)) return;
-      const muster = { strategie: 17, haeuser: verbindungshaeuser(kette, kandidaten, m, stark), zellen: kette, ziffern: [ziffer] };
-      const gefunden = schritt(kette, muster);
+    const nimm = (nummern: number[] | null, stark: boolean, schritt: (kette: number[][], muster: Parameters<typeof setzen>[0]) => Schritt | null) => {
+      if (!nummern || (beste && beste.laenge <= nummern.length)) return;
+      const kette = nummern.map(n => glieder[n]);
+      const haeuser = verbindungshaeuser(kette, plaetze, stark);
+      const gefunden = schritt(kette, { strategie, haeuser, zellen: [...new Set(kette.flat())], ...(mitGruppen && { kette }), ziffern: [ziffer] });
       if (gefunden) beste = { laenge: kette.length, schritt: gefunden };
     };
-    for (const c of v.zellen) {
-      for (const erster of v.stark.get(c)!) {
-        nimm(suche(v, c, false, false, erster), true, (kette, muster) => {
-          const ziele = kette.flatMap((i, k) => gemeinsameNachbarn(i, kette[(k + 1) % kette.length])).filter(i => !kette.includes(i));
-          return entfernen(muster, ziele, kandidaten, m);
-        });
+    for (const [c, start] of glieder.entries()) {
+      for (const erster of v.stark[c]) {
+        nimm(suche(v, c, false, false, erster), true, (kette, muster) =>
+          entfernen(muster, kette.flatMap((a, k) => gemeinsameNachbarn(...a, ...kette[(k + 1) % kette.length])), kandidaten, m));
       }
-      nimm(suche(v, c, false, true), true, (_, muster) => setzen(muster, c, ziffer));
-      nimm(suche(v, c, true, false), false, (_, muster) => entfernen(muster, [c], kandidaten, m));
+      if (start.length > 1) continue;
+      nimm(suche(v, c, false, true), true, (_, muster) => setzen(muster, start[0], ziffer));
+      nimm(suche(v, c, true, false), false, (_, muster) => entfernen(muster, start, kandidaten, m));
     }
     if (beste) return (beste as { schritt: Schritt }).schritt;
   }
   return null;
 };
+
+export const xCycles = zyklen(17, false);
+export const groupedXCycles = zyklen(27, true);
 
 /** Die andere Ziffer einer Zelle mit zwei Kandidaten. */
 const andere = (kandidaten: Notizen, i: number, d: number) => ZIFFERN.find(z => z !== d && kandidaten[i] & (1 << z))!;

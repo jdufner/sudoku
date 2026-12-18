@@ -4,7 +4,7 @@ const ZEILEN = ZEILEN_UND_SPALTEN.slice(0, 9);
 const SPALTEN = ZEILEN_UND_SPALTEN.slice(9);
 
 /** Alle Auswahlen von n Elementen in ihrer Reihenfolge. */
-const auswahlen = <T>(alle: T[], n: number): T[][] =>
+export const auswahlen = <T>(alle: T[], n: number): T[][] =>
   n === 0 ? [[]] : alle.flatMap((x, k) => auswahlen(alle.slice(k + 1), n - 1).map(rest => [x, ...rest]));
 
 /**

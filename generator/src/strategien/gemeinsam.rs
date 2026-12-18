@@ -71,6 +71,8 @@ pub struct Schritt {
     pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,
     /// Nur bei Finned X-Wing und Finned Swordfish: die Flossen, zeilenweise; sie stehen auch in zellen.
     pub flossen: Option<Vec<usize>>,
+    /// Nur bei Grouped X-Cycles: die Glieder der Kette ab dem Start, je zeilenweise; mehrere Zellen sind eine Gruppe.
+    pub kette: Option<Vec<Vec<usize>>>,
     /// Ziffern des Musters.
     pub ziffern: Maske,
     pub gesetzt: Vec<(usize, u8)>,
@@ -132,6 +134,9 @@ impl Schritt {
         }
         if let Some(flossen) = &self.flossen {
             json["flossen"] = namen(flossen).into();
+        }
+        if let Some(kette) = &self.kette {
+            json["kette"] = kette.iter().map(|g| namen(g)).collect::<Vec<_>>().into();
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();
