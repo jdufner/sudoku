@@ -27,6 +27,19 @@
         "Rectangle Elimination": 1,
         "XY-Chain": 1
       }
+    },
+    "extrem": {
+      "raetsel": "86..7..9....5......178..2.51.8........94.56........5.95.6..832......3....2..5..87",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Pointing Pairs": 1,
+        "Box/Line Reduction": 1,
+        "3D Medusa": 1,
+        "Hidden Unique Rectangles": 2,
+        "Aligned Pair Exclusion": 2,
+        "Finned X-Wing": 1
+      }
     }
   },
   "2027-01-02": {
@@ -54,6 +67,21 @@
         "Chute Remote Pairs": 1,
         "Rectangle Elimination": 1,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": ".1...2.....4.697........8.2.6.9...2.1.9...6.5.5...6.3.8.5........721.3.....4...8.",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 3,
+        "Pointing Pairs": 5,
+        "Box/Line Reduction": 1,
+        "X-Wing": 1,
+        "Hidden Unique Rectangles": 2,
+        "WXYZ-Wing": 2,
+        "Aligned Pair Exclusion": 2,
+        "Finned X-Wing": 1,
+        "Alternating Inference Chains": 1
       }
     }
   },
@@ -86,6 +114,19 @@
         "X-Cycles": 1,
         "XY-Chain": 1
       }
+    },
+    "extrem": {
+      "raetsel": ".....2..3...95.2...14.3....4..2.8.61.........56.4.3..2....8.67...5.29...9..1.....",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Pointing Pairs": 3,
+        "X-Wing": 1,
+        "W-Wing": 1,
+        "Aligned Pair Exclusion": 4,
+        "Alternating Inference Chains": 5,
+        "Almost Locked Sets": 2
+      }
     }
   },
   "2027-01-04": {
@@ -117,6 +158,17 @@
         "XY-Chain": 3,
         "WXYZ-Wing": 1
       }
+    },
+    "extrem": {
+      "raetsel": "3.2......5..7139...9..8....8..14.5...3.....1...5.62..9....7..3...3526..7......2.6",
+      "strategien": {
+        "Singles": 53,
+        "Pointing Pairs": 2,
+        "Hidden Unique Rectangles": 1,
+        "Aligned Pair Exclusion": 2,
+        "Finned Swordfish": 1,
+        "Alternating Inference Chains": 1
+      }
     }
   },
   "2027-01-05": {
@@ -147,6 +199,22 @@
         "Rectangle Elimination": 1,
         "XY-Chain": 1
       }
+    },
+    "extrem": {
+      "raetsel": "...95.....6.....8..74..85...53..1.6....8.4....4.6..92...94..15..3.....4.....12...",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 2,
+        "Pointing Pairs": 3,
+        "Chute Remote Pairs": 1,
+        "W-Wing": 1,
+        "Rectangle Elimination": 3,
+        "X-Cycles": 1,
+        "XY-Chain": 1,
+        "WXYZ-Wing": 2,
+        "Aligned Pair Exclusion": 1,
+        "Alternating Inference Chains": 5
+      }
     }
   },
   "2027-01-06": {
@@ -173,6 +241,17 @@
         "Rectangle Elimination": 1,
         "XYZ-Wing": 1,
         "Aligned Pair Exclusion": 4
+      }
+    },
+    "extrem": {
+      "raetsel": ".543..92......28.528..........7.5.6...2...4...6.9.1..........836.81......43..761.",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 4,
+        "Pointing Pairs": 4,
+        "Aligned Pair Exclusion": 2,
+        "Finned X-Wing": 1,
+        "Alternating Inference Chains": 1
       }
     }
   },
@@ -201,6 +280,20 @@
         "Pointing Pairs": 1,
         "Box/Line Reduction": 1,
         "XY-Chain": 2
+      }
+    },
+    "extrem": {
+      "raetsel": "....2.7....36..28......5.6...5..7.9.9.......1.3.8..6...6.5......12..98....4.8....",
+      "strategien": {
+        "Singles": 57,
+        "Naked Pairs + Hidden Pairs": 3,
+        "Pointing Pairs": 1,
+        "X-Wing": 1,
+        "Y-Wing": 1,
+        "XYZ-Wing": 1,
+        "WXYZ-Wing": 2,
+        "Aligned Pair Exclusion": 1,
+        "Alternating Inference Chains": 2
       }
     }
   },
@@ -233,6 +326,22 @@
         "Rectangle Elimination": 1,
         "XY-Chain": 4,
         "Unique Rectangles 2+": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "....7..3...63.45....3...61.3.1..2.5...........4.5..3.6.84...1....24.78...7..9....",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 5,
+        "Pointing Pairs": 6,
+        "Box/Line Reduction": 4,
+        "Y-Wing": 1,
+        "3D Medusa": 1,
+        "Aligned Pair Exclusion": 1,
+        "Grouped X-Cycles": 2,
+        "Finned X-Wing": 2,
+        "Finned Swordfish": 1,
+        "Alternating Inference Chains": 3
       }
     }
   },
@@ -269,6 +378,19 @@
         "X-Cycles": 2,
         "XY-Chain": 2
       }
+    },
+    "extrem": {
+      "raetsel": "..18.3.5.3...6.....7....1..83.9....6.9.....7.4....7.82..3....4.....1...5.1.5.47..",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 4,
+        "Pointing Pairs": 2,
+        "Box/Line Reduction": 3,
+        "Rectangle Elimination": 1,
+        "WXYZ-Wing": 1,
+        "Aligned Pair Exclusion": 5,
+        "Alternating Inference Chains": 2
+      }
     }
   },
   "2027-01-10": {
@@ -299,6 +421,17 @@
         "W-Wing": 2,
         "XYZ-Wing": 1,
         "X-Cycles": 1
+      }
+    },
+    "extrem": {
+      "raetsel": ".8..75...6.58...9.1....3...84.........34.69.........42...2....3.7...82.1...56..7.",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Pointing Pairs": 3,
+        "Box/Line Reduction": 3,
+        "Aligned Pair Exclusion": 2,
+        "Alternating Inference Chains": 3
       }
     }
   },
@@ -331,6 +464,24 @@
         "Rectangle Elimination": 3,
         "X-Cycles": 2
       }
+    },
+    "extrem": {
+      "raetsel": "63...5....148....5.....146..6...3...9..627..3...5...1..261.....5....613....7...86",
+      "strategien": {
+        "Singles": 52,
+        "Naked Pairs + Hidden Pairs": 4,
+        "Pointing Pairs": 6,
+        "Box/Line Reduction": 2,
+        "Y-Wing": 1,
+        "W-Wing": 2,
+        "Rectangle Elimination": 5,
+        "XY-Chain": 1,
+        "3D Medusa": 1,
+        "WXYZ-Wing": 1,
+        "Aligned Pair Exclusion": 2,
+        "Grouped X-Cycles": 1,
+        "Alternating Inference Chains": 5
+      }
     }
   },
   "2027-01-12": {
@@ -360,6 +511,19 @@
         "Y-Wing": 1,
         "W-Wing": 1,
         "XY-Chain": 4
+      }
+    },
+    "extrem": {
+      "raetsel": "...31....98....4...1..958...7...3..5....2....6..7...4...254..6...5....37....32...",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 2,
+        "Pointing Pairs": 4,
+        "X-Wing": 1,
+        "Rectangle Elimination": 1,
+        "Hidden Unique Rectangles": 1,
+        "Aligned Pair Exclusion": 3,
+        "Alternating Inference Chains": 1
       }
     }
   },
@@ -392,6 +556,23 @@
         "Chute Remote Pairs": 1,
         "X-Cycles": 1,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "..4..2...8...9...52.3615....4....5..78.....62..5....3....2568.36...7...9...9..2..",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 6,
+        "Pointing Pairs": 5,
+        "Box/Line Reduction": 1,
+        "Unique Rectangles 1": 1,
+        "Chute Remote Pairs": 1,
+        "XYZ-Wing": 1,
+        "XY-Chain": 1,
+        "Aligned Pair Exclusion": 1,
+        "Grouped X-Cycles": 2,
+        "Finned Swordfish": 1,
+        "Alternating Inference Chains": 1
       }
     }
   },
@@ -427,6 +608,21 @@
         "XYZ-Wing": 1,
         "XY-Chain": 1
       }
+    },
+    "extrem": {
+      "raetsel": "1..8.3....824.....6...1.....9...1.25.18...37.32.7...1.....6...8.....724....1.9..3",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 2,
+        "Pointing Pairs": 3,
+        "Box/Line Reduction": 2,
+        "Rectangle Elimination": 1,
+        "X-Cycles": 1,
+        "XY-Chain": 3,
+        "3D Medusa": 4,
+        "Aligned Pair Exclusion": 1,
+        "Alternating Inference Chains": 2
+      }
     }
   },
   "2027-01-15": {
@@ -457,6 +653,16 @@
         "Rectangle Elimination": 2,
         "XY-Chain": 5
       }
+    },
+    "extrem": {
+      "raetsel": "6...8.1....3..1.9......324.3..6..7......5......1..8..9.768......4.1..8....2.7...4",
+      "strategien": {
+        "Singles": 56,
+        "Naked Pairs + Hidden Pairs": 2,
+        "Pointing Pairs": 4,
+        "X-Cycles": 1,
+        "Alternating Inference Chains": 4
+      }
     }
   },
   "2027-01-16": {
@@ -483,6 +689,23 @@
         "Pointing Pairs": 1,
         "Unique Rectangles 1": 1,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "9...5..1...14...63.4........983..4......2......3..687........4.73...81...1..3...5",
+      "strategien": {
+        "Singles": 56,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Pointing Pairs": 4,
+        "Box/Line Reduction": 2,
+        "Y-Wing": 1,
+        "Rectangle Elimination": 3,
+        "XYZ-Wing": 1,
+        "XY-Chain": 1,
+        "Aligned Pair Exclusion": 4,
+        "Grouped X-Cycles": 1,
+        "Finned X-Wing": 1,
+        "Alternating Inference Chains": 2
       }
     }
   },
@@ -515,6 +738,20 @@
         "XYZ-Wing": 1,
         "XY-Chain": 3
       }
+    },
+    "extrem": {
+      "raetsel": "9.1..2.4.....8..7....7.3...4...95..8..5...2..6..12...7...8.4....9..1.....5.2..1.6",
+      "strategien": {
+        "Singles": 54,
+        "Naked Pairs + Hidden Pairs": 2,
+        "Pointing Pairs": 1,
+        "BUG+1": 1,
+        "X-Wing": 1,
+        "W-Wing": 1,
+        "Rectangle Elimination": 2,
+        "X-Cycles": 1,
+        "Alternating Inference Chains": 2
+      }
     }
   },
   "2027-01-18": {
@@ -542,6 +779,22 @@
         "Unique Rectangles 1": 1,
         "XY-Chain": 3
       }
+    },
+    "extrem": {
+      "raetsel": ".4......61.7....5..8...71......62..1.964.587.8..97......81...4..1....3.52......1.",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 3,
+        "Pointing Pairs": 2,
+        "Box/Line Reduction": 1,
+        "Unique Rectangles 1": 1,
+        "Rectangle Elimination": 1,
+        "3D Medusa": 1,
+        "Hidden Unique Rectangles": 2,
+        "WXYZ-Wing": 2,
+        "Aligned Pair Exclusion": 1,
+        "Alternating Inference Chains": 1
+      }
     }
   },
   "2027-01-19": {
@@ -568,6 +821,17 @@
         "Rectangle Elimination": 1,
         "XY-Chain": 2
       }
+    },
+    "extrem": {
+      "raetsel": ".5...2.483.1...6.......9..1.9...1..7..3...5..2..5...1.9..7.......8...9.667.1...5.",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Box/Line Reduction": 1,
+        "Unique Rectangles 2+": 1,
+        "Aligned Pair Exclusion": 1,
+        "Alternating Inference Chains": 1
+      }
     }
   },
   "2027-01-20": {
@@ -592,6 +856,22 @@
         "Singles": 55,
         "Naked Pairs + Hidden Pairs": 1,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "...5...6...13..27.9..82...1.......322.7...8.534.......1...92..3.39..81...6...3...",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 5,
+        "Pointing Pairs": 6,
+        "Box/Line Reduction": 2,
+        "Chute Remote Pairs": 1,
+        "Rectangle Elimination": 2,
+        "X-Cycles": 1,
+        "XY-Chain": 1,
+        "Unique Rectangles 2+": 1,
+        "Aligned Pair Exclusion": 2,
+        "Alternating Inference Chains": 2
       }
     }
   },
@@ -625,6 +905,19 @@
         "WXYZ-Wing": 2,
         "Aligned Pair Exclusion": 3
       }
+    },
+    "extrem": {
+      "raetsel": "3..9..7.....68....5....71....68...7.9.3.5.6.8.1...65....42....7....49.....2..8..4",
+      "strategien": {
+        "Singles": 54,
+        "Naked Pairs + Hidden Pairs": 4,
+        "Pointing Pairs": 5,
+        "Box/Line Reduction": 1,
+        "Chute Remote Pairs": 1,
+        "Rectangle Elimination": 2,
+        "Unique Rectangles 2+": 1,
+        "Alternating Inference Chains": 1
+      }
     }
   },
   "2027-01-22": {
@@ -653,6 +946,18 @@
         "Y-Wing": 2,
         "Rectangle Elimination": 1,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "7..6.......6472....49.......6...87.987.....313.57...8.......54....3291.......4..2",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Pointing Pairs": 4,
+        "W-Wing": 1,
+        "Hidden Unique Rectangles": 1,
+        "Aligned Pair Exclusion": 2,
+        "Alternating Inference Chains": 2
       }
     }
   },
@@ -684,6 +989,22 @@
         "Rectangle Elimination": 1,
         "X-Cycles": 1
       }
+    },
+    "extrem": {
+      "raetsel": "......62.....53.4..1.6....8..3.719.....4.9.....523.8..4....7.3..5.96.....61......",
+      "strategien": {
+        "Singles": 55,
+        "Pointing Pairs": 6,
+        "Box/Line Reduction": 1,
+        "Y-Wing": 3,
+        "W-Wing": 1,
+        "Rectangle Elimination": 2,
+        "Simple Colouring": 1,
+        "X-Cycles": 1,
+        "XY-Chain": 3,
+        "Hidden Unique Rectangles": 1,
+        "Alternating Inference Chains": 2
+      }
     }
   },
   "2027-01-24": {
@@ -713,6 +1034,22 @@
         "Rectangle Elimination": 2,
         "XY-Chain": 5
       }
+    },
+    "extrem": {
+      "raetsel": "6....3..258..2..3...47...9...6.31..7.........1..97.6...9...78...6..5..498..4....5",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 4,
+        "Pointing Pairs": 6,
+        "Box/Line Reduction": 1,
+        "X-Wing": 1,
+        "Chute Remote Pairs": 1,
+        "Y-Wing": 2,
+        "Rectangle Elimination": 2,
+        "XYZ-Wing": 1,
+        "Hidden Unique Rectangles": 1,
+        "Alternating Inference Chains": 2
+      }
     }
   },
   "2027-01-25": {
@@ -739,6 +1076,26 @@
         "Rectangle Elimination": 2,
         "XYZ-Wing": 1,
         "XY-Chain": 2
+      }
+    },
+    "extrem": {
+      "raetsel": "7...5..1....74.6....91....5.3......2.825.146.5......8.4....71....6.14....1..6...8",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 4,
+        "Pointing Pairs": 2,
+        "Box/Line Reduction": 3,
+        "Naked Triples + Hidden Triples": 1,
+        "X-Wing": 1,
+        "Chute Remote Pairs": 2,
+        "Rectangle Elimination": 4,
+        "XY-Chain": 2,
+        "3D Medusa": 2,
+        "Hidden Unique Rectangles": 1,
+        "WXYZ-Wing": 1,
+        "Aligned Pair Exclusion": 2,
+        "Finned Swordfish": 1,
+        "Alternating Inference Chains": 6
       }
     }
   },
@@ -770,6 +1127,24 @@
         "Hidden Unique Rectangles": 1,
         "Aligned Pair Exclusion": 3
       }
+    },
+    "extrem": {
+      "raetsel": "...7.....2.35...1.74...9....6....85...14.89...79....4....8...64.8...23.1.....5...",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 2,
+        "Pointing Pairs": 7,
+        "Box/Line Reduction": 1,
+        "X-Wing": 1,
+        "Y-Wing": 2,
+        "Rectangle Elimination": 1,
+        "XY-Chain": 4,
+        "3D Medusa": 2,
+        "Hidden Unique Rectangles": 1,
+        "WXYZ-Wing": 1,
+        "Aligned Pair Exclusion": 2,
+        "Alternating Inference Chains": 7
+      }
     }
   },
   "2027-01-27": {
@@ -797,6 +1172,25 @@
         "W-Wing": 1,
         "X-Cycles": 1,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "9.48.....6.7.......5.6.2.....372..9...1...2...8..395.....3.4.8.......4.2.....57.6",
+      "strategien": {
+        "Singles": 55,
+        "Naked Pairs + Hidden Pairs": 1,
+        "Pointing Pairs": 5,
+        "Naked Triples + Hidden Triples": 2,
+        "Chute Remote Pairs": 1,
+        "Y-Wing": 2,
+        "W-Wing": 1,
+        "Rectangle Elimination": 1,
+        "XY-Chain": 2,
+        "3D Medusa": 2,
+        "Hidden Unique Rectangles": 2,
+        "Aligned Pair Exclusion": 3,
+        "Alternating Inference Chains": 4,
+        "Almost Locked Sets": 1
       }
     }
   },
@@ -831,6 +1225,23 @@
         "XYZ-Wing": 1,
         "XY-Chain": 1
       }
+    },
+    "extrem": {
+      "raetsel": ".4...6..........57.1.3..64.29.68...3..6.3.4..8...15.62.83..9.2.46..........4...3.",
+      "strategien": {
+        "Singles": 52,
+        "Naked Pairs + Hidden Pairs": 5,
+        "Pointing Pairs": 2,
+        "Box/Line Reduction": 1,
+        "Y-Wing": 2,
+        "W-Wing": 1,
+        "Rectangle Elimination": 6,
+        "Simple Colouring": 2,
+        "Swordfish": 1,
+        "X-Cycles": 2,
+        "XY-Chain": 4,
+        "Finned Swordfish": 1
+      }
     }
   },
   "2027-01-29": {
@@ -859,6 +1270,22 @@
         "W-Wing": 1,
         "Rectangle Elimination": 2,
         "XY-Chain": 1
+      }
+    },
+    "extrem": {
+      "raetsel": "..4.89....982.....6..4.....81..5...99.2...4.57...2..61.....7..3.....275....34.8..",
+      "strategien": {
+        "Singles": 53,
+        "Naked Pairs + Hidden Pairs": 3,
+        "Pointing Pairs": 2,
+        "Naked Triples + Hidden Triples": 1,
+        "X-Wing": 1,
+        "Chute Remote Pairs": 1,
+        "Rectangle Elimination": 1,
+        "XY-Chain": 1,
+        "Unique Rectangles 2+": 1,
+        "Finned X-Wing": 1,
+        "Alternating Inference Chains": 3
       }
     }
   },
@@ -889,6 +1316,18 @@
         "Rectangle Elimination": 1,
         "XY-Chain": 4
       }
+    },
+    "extrem": {
+      "raetsel": "6..35..18..9...6...5...2....8..1...9..2...7..4...8..6....9...3...8...4..76..41..2",
+      "strategien": {
+        "Singles": 55,
+        "Pointing Pairs": 6,
+        "Rectangle Elimination": 1,
+        "XY-Chain": 2,
+        "3D Medusa": 1,
+        "Aligned Pair Exclusion": 11,
+        "Alternating Inference Chains": 5
+      }
     }
   },
   "2027-01-31": {
@@ -917,6 +1356,20 @@
         "Rectangle Elimination": 2,
         "X-Cycles": 2,
         "XY-Chain": 2
+      }
+    },
+    "extrem": {
+      "raetsel": "....38..4..1....8.4..7.......4.7.91..958.146..83.6.7.......3..2.1....8..8..64....",
+      "strategien": {
+        "Singles": 53,
+        "Pointing Pairs": 3,
+        "Box/Line Reduction": 2,
+        "XYZ-Wing": 1,
+        "3D Medusa": 1,
+        "Unique Rectangles 2+": 1,
+        "Hidden Unique Rectangles": 1,
+        "Grouped X-Cycles": 1,
+        "Alternating Inference Chains": 3
       }
     }
   }

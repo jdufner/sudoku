@@ -15,9 +15,6 @@ pub enum Grad {
 impl Grad {
     pub const ALLE: [Grad; 4] = [Grad::Leicht, Grad::Mittel, Grad::Schwierig, Grad::Extrem];
 
-    /// Grade der Monatsdatei; Extrem gehört noch nicht dazu (OPL-0066).
-    pub const MONAT: [Grad; 3] = [Grad::Leicht, Grad::Mittel, Grad::Schwierig];
-
     /// Schlüssel in der Monatsdatei.
     pub fn name(self) -> &'static str {
         match self {

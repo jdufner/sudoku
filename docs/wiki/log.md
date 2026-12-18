@@ -403,3 +403,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [Sue-De-Coq](articles/sue-de-coq.md); damit sind alle vorgesehenen extremen Strategien umgesetzt
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-19] update | Extreme Rätsel in der Monatsdatei
+
+- Geklärt: [OPL-0074](../ingest/3_processed/opl/opl-0074-extreme-raetsel-in-der-monatsdatei.md)
+- Geändert: [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)

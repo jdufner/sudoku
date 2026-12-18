@@ -49,14 +49,12 @@ impl FromStr for Monat {
 
 /// Erzeugt den Inhalt der Monatsdatei. Jede Vorgabe gilt für die Rätsel ihres Grads (OPL-0070). Vorne stehen Startwert, Muster und
 /// Vorgaben, damit sich die Datei genau so neu erzeugen lässt; den Startwert als Text, weil JavaScript so große Zahlen nicht genau
-/// darstellt.
+/// darstellt. Die extremen Rätsel entstehen nach allen anderen, damit diese zum selben Startwert gleich bleiben wie vor der
+/// Einführung des Grads (OPL-0074).
 pub fn monatsdatei(monat: Monat, muster: Muster, vorgaben: &[Vorgabe], startwert: u64) -> Result<Value, String> {
     let vorgabe = |grad| vorgaben.iter().find(|v| v.grad == grad);
     if let Some(v) = vorgaben.iter().find(|v| vorgaben.iter().filter(|w| w.grad == v.grad).count() > 1) {
         return Err(format!("Der Grad „{}“ ist mehrfach angegeben.", v.grad.name()));
-    }
-    if let Some(v) = vorgaben.iter().find(|v| !Grad::MONAT.contains(&v.grad)) {
-        return Err(format!("Der Grad „{}“ gehört noch nicht zur Monatsdatei.", v.grad.name()));
     }
     let zufall = &mut Zufall::neu(startwert);
     let mut tage = Map::new();
@@ -66,18 +64,20 @@ pub fn monatsdatei(monat: Monat, muster: Muster, vorgaben: &[Vorgabe], startwert
         erzeugung["grad"] = vorgaben.iter().map(Vorgabe::to_string).collect();
     }
     tage.insert("erzeugung".into(), erzeugung);
-    for tag in 1..=monat.tage() {
-        let mut raetsel = Map::new();
-        for grad in Grad::MONAT {
-            let feld = match vorgabe(grad) {
-                None => erzeuge(grad, muster, zufall),
-                Some(v) => erzeuge_nach(&[*v], muster, zufall).map(|(feld, _)| feld).ok_or_else(|| {
-                    format!("Für den {tag}. Tag in {MAX_VERSUCHE} Versuchen kein Rätsel zu „{v}“ gefunden. Niedrigere Zahlen bei --grad helfen.")
-                })?,
-            };
-            raetsel.insert(grad.name().into(), eintrag(&feld));
+    let (extrem, uebrige): (Vec<Grad>, Vec<Grad>) = Grad::ALLE.into_iter().partition(|&g| g == Grad::Extrem);
+    for grade in [uebrige, extrem] {
+        for tag in 1..=monat.tage() {
+            let raetsel = tage.entry(format!("{monat}-{tag:02}")).or_insert_with(|| json!({}));
+            for &grad in &grade {
+                let feld = match vorgabe(grad) {
+                    None => erzeuge(grad, muster, zufall),
+                    Some(v) => erzeuge_nach(&[*v], muster, zufall).map(|(feld, _)| feld).ok_or_else(|| {
+                        format!("Für den {tag}. Tag in {MAX_VERSUCHE} Versuchen kein Rätsel zu „{v}“ gefunden. Niedrigere Zahlen bei --grad helfen.")
+                    })?,
+                };
+                raetsel[grad.name()] = eintrag(&feld);
+            }
         }
-        tage.insert(format!("{monat}-{tag:02}"), raetsel.into());
     }
     Ok(tage.into())
 }
@@ -130,7 +130,7 @@ mod tests {
         assert_eq!(tage.len(), 28);
         assert_eq!(tage[0].0, "2027-02-01");
         for (_, tag) in tage {
-            assert_eq!(tag.as_object().unwrap().keys().collect::<Vec<_>>(), ["leicht", "mittel", "schwierig"]);
+            assert_eq!(tag.as_object().unwrap().keys().collect::<Vec<_>>(), ["leicht", "mittel", "schwierig", "extrem"]);
             assert_eq!(tag["leicht"]["raetsel"].as_str().unwrap().len(), 81);
         }
     }
@@ -151,13 +151,12 @@ mod tests {
     }
 
     #[test]
-    fn weist_unpassende_vorgaben_ab() {
+    fn weist_mehrere_vorgaben_fuer_einen_grad_ab() {
         let datei = |vorgaben: &[&str]| {
             let vorgaben: Vec<Vorgabe> = vorgaben.iter().map(|v| v.parse().unwrap()).collect();
             monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, &vorgaben, 1)
         };
         assert!(datei(&["mittel,2", "mittel,3"]).unwrap_err().contains("mehrfach"));
         assert!(datei(&["mittel,2", "mittel,2"]).is_err(), "auch gleiche Angaben");
-        assert!(datei(&["extrem"]).unwrap_err().contains("Monatsdatei"));
     }
 }

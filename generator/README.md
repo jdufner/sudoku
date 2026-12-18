@@ -16,7 +16,7 @@ cargo test                               # Tests
 
 ### monat
 
-Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes, ein mittleres und ein schwieriges Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
+Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes, ein mittleres, ein schwieriges und ein extremes Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
 
 ```json
 {
@@ -36,7 +36,7 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 }
 ```
 
-(Beispiel gekürzt.) `erzeugung` nennt Startwert, Muster und die Angaben zu `--grad`; mit denselben Werten entsteht dieselbe Datei noch einmal ([OPL-0058](../docs/ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md)).
+(Beispiel gekürzt.) `erzeugung` nennt Startwert, Muster und die Angaben zu `--grad`; mit denselben Werten entsteht dieselbe Datei noch einmal ([OPL-0058](../docs/ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md)). Extreme Rätsel gibt es ab Januar 2027 ([OPL-0074](../docs/ingest/3_processed/opl/opl-0074-extreme-raetsel-in-der-monatsdatei.md)).
 
 | Option | Wirkung |
 |---|---|
@@ -48,7 +48,7 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 | `--ziel VERZEICHNIS` | Anderes Verzeichnis |
 | `--force` | Vorhandene Datei überschreiben |
 
-Ein Monat mit `--grad mittel,4,6 --grad schwierig,2,4` dauert knapp eine Minute, mit höheren Zahlen deutlich länger. Findet sich für einen Tag in 30.000 Versuchen kein Rätsel, bricht das Programm ab und schreibt keine Datei.
+Ein Monat mit `--grad mittel,4,6 --grad schwierig,2,4` dauert gut eine Minute, mit höheren Zahlen deutlich länger. Findet sich für einen Tag in 30.000 Versuchen kein Rätsel, bricht das Programm ab und schreibt keine Datei.
 
 ### raetsel
 

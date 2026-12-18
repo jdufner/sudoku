@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0020: Monatliches Release mit Tagesrätseln
@@ -16,7 +16,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 
 - Ein Release je Monat
 - `solver` und `generator` tragen dieselbe Version nach Datum, z. B. `2026.12.0` für die erste Veröffentlichung im Dezember 2026 ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md))
-- Je Tag Rätsel in jedem Schwierigkeitsgrad; Grade, deren Strategien noch fehlen, fehlen vorerst auch in der Datei
+- Je Tag Rätsel in jedem Schwierigkeitsgrad; Grade, deren Strategien noch fehlen, fehlen vorerst auch in der Datei; Extrem gibt es ab Januar 2027 ([OPL-0074](../../ingest/3_processed/opl/opl-0074-extreme-raetsel-in-der-monatsdatei.md))
 - Der `generator` erzeugt die Rätsel des Releases, der `solver` liefert sie aus
 - Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad dem Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) (Feld `raetsel`), ohne Lösung; der `solver` berechnet sie selbst
 - Das Feld `strategien` nennt je Rätsel die nötigen [Lösungsstrategien](../articles/loesungsstrategien.md) mit der Anzahl ihrer Schritte, gezählt wie in [REQ-0019](req-0019-raetsel-in-schwierigkeitsgraden.md), z. B. `{ "Singles": 57, "X-Wing": 1 }`; Namen und Reihenfolge wie in der Übersicht. Der `solver` wertet es bisher nicht aus.
