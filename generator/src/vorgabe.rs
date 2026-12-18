@@ -29,7 +29,7 @@ impl FromStr for Vorgabe {
             format!("Den Grad „{}“ gibt es nicht. Möglich sind {}.", teile[0], Grad::ALLE.map(Grad::name).join(", "))
         })?;
         if teile.len() > 3 {
-            return Err("Nach dem Grad sind höchstens zwei Zahlen möglich, z. B. schwierig,3,5.".into());
+            return Err("Nach dem Grad sind höchstens zwei Zahlen möglich, z. B. mittel,3,5.".into());
         }
         let zahlen = teile[1..]
             .iter()
@@ -51,24 +51,24 @@ mod tests {
     #[test]
     fn liest_grad_und_zahlen() {
         let vorgabe = |grad, verschiedene, gesamt| Ok(Vorgabe { grad, verschiedene, gesamt });
-        assert_eq!("schwierig,3,5".parse(), vorgabe(Grad::Schwierig, 3, 5));
-        assert_eq!("teuflisch,2".parse(), vorgabe(Grad::Teuflisch, 2, 2));
+        assert_eq!("mittel,3,5".parse(), vorgabe(Grad::Mittel, 3, 5));
+        assert_eq!("schwierig,2".parse(), vorgabe(Grad::Schwierig, 2, 2));
         assert_eq!("leicht".parse(), vorgabe(Grad::Leicht, 1, 1));
     }
 
     #[test]
     fn weist_ungueltige_vorgaben_ab() {
-        for falsch in ["", "extrem", "schwierig,", "schwierig,x", "schwierig,0", "schwierig,-1", "schwierig,5,3", "schwierig,1,2,3"] {
+        for falsch in ["", "extrem", "mittel,", "mittel,x", "mittel,0", "mittel,-1", "mittel,5,3", "mittel,1,2,3"] {
             assert!(falsch.parse::<Vorgabe>().is_err(), "{falsch}");
         }
     }
 
     #[test]
     fn zaehlt_verschiedene_und_alle_anwendungen_des_grads() {
-        // Zweimal Nr. 7 und einmal Nr. 10 sind schwierig, Nr. 18 ist teuflisch.
-        let bewertung = Bewertung { grad: Some(Grad::Teuflisch), anwendungen: [(1, 50), (7, 2), (10, 1), (18, 4)].into() };
+        // Zweimal Nr. 7 und einmal Nr. 10 sind mittel, Nr. 18 ist schwierig.
+        let bewertung = Bewertung { grad: Some(Grad::Schwierig), anwendungen: [(1, 50), (7, 2), (10, 1), (18, 4)].into() };
         let erfuellt = |v: &str| v.parse::<Vorgabe>().unwrap().erfuellt(&bewertung);
-        assert!(erfuellt("schwierig,2,3") && erfuellt("teuflisch,1,4"));
-        assert!(!erfuellt("schwierig,3") && !erfuellt("schwierig,2,4") && !erfuellt("teuflisch,2"));
+        assert!(erfuellt("mittel,2,3") && erfuellt("schwierig,1,4"));
+        assert!(!erfuellt("mittel,3") && !erfuellt("mittel,2,4") && !erfuellt("schwierig,2"));
     }
 }

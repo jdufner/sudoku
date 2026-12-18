@@ -7,7 +7,10 @@ import { GRADE, type Grad, type Raetsel } from './raetsel';
  * Version des Formats (OPL-0045). Nach einer Änderung, mit der ältere Stände nicht mehr lesbar wären,
  * erhöhen und die älteren in laden umwandeln.
  */
-const VERSION = 1;
+const VERSION = 2;
+
+/** Namen der Grade in Version 1, die jetzt anders heißen (OPL-0067). */
+const GRADE_V1: Record<string, Grad> = { schwierig: 'mittel', teuflisch: 'schwierig' };
 
 /** Gespeichertes Spiel als JSON (REQ-0006); der Verlauf für „Rückgängig“ gehört nicht dazu. */
 interface Spielstand {
@@ -77,7 +80,8 @@ export function laden(json: string): Gespeichert | null {
   try {
     const stand = JSON.parse(json) as Spielstand;
     const { version = 1 } = stand;
-    if (version !== VERSION) return null;
+    if (version !== 1 && version !== VERSION) return null;
+    if (version === 1 && stand.grad) stand.grad = GRADE_V1[stand.grad] ?? stand.grad;
     const vorgaben = parse(stand.raetsel);
     const werte = parse(stand.ziffern);
     if (vorgaben.some((d, i) => d !== 0 && d !== werte[i])) return null;

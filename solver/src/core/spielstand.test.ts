@@ -45,11 +45,19 @@ describe('Spielstand', () => {
     expect(laden(JSON.stringify(alt))).toMatchObject({ spiel: neuesSpiel(vorgaben), zeit: 0 });
   });
   it('hält die Version fest und liest Stände von vor der Einführung', () => {
-    expect(JSON.parse(json()).version).toBe(1);
+    expect(JSON.parse(json()).version).toBe(2);
     expect(laden(mit({ version: undefined }))).toEqual(laden(json()));
   });
+  it('übersetzt die Grade der Version 1 und nur diese', () => {
+    const grad = (felder: object) => laden(mit(felder))?.raetsel.grad;
+    expect(grad({ version: 1, grad: 'schwierig' })).toBe('mittel');
+    expect(grad({ version: undefined, grad: 'teuflisch' })).toBe('schwierig');
+    expect(grad({ version: 1, grad: 'leicht' })).toBe('leicht');
+    expect(grad({ version: 2, grad: 'schwierig' })).toBe('schwierig');
+    expect(grad({ version: 2, grad: 'teuflisch' })).toBeUndefined();
+  });
   it('verwirft Stände einer neueren oder ungültigen Version', () => {
-    for (const version of [2, 0, 1.5, '1', null]) expect(laden(mit({ version }))).toBeNull();
+    for (const version of [3, 0, 1.5, '1', null]) expect(laden(mit({ version }))).toBeNull();
   });
   it('verwirft Unlesbares', () => {
     for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ ausgeschlossen: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),

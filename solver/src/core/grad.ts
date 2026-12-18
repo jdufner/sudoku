@@ -6,7 +6,7 @@ import { geloest } from './spielstand';
 import { naechsterSchritt } from './strategien';
 
 /** Höchste Nummer der Strategien je Grad. */
-const BIS: [Grad, number][] = [['leicht', 5], ['schwierig', 16], ['teuflisch', 26], ['extrem', 41], ['letzter-ausweg', 42]];
+const BIS: [Grad, number][] = [['leicht', 5], ['mittel', 16], ['schwierig', 26], ['extrem', 41], ['letzter-ausweg', 42]];
 
 /** Grad der schwierigsten nötigen Strategie (OPL-0002); null, wenn die vorhandenen Strategien nicht bis zur Lösung führen. */
 export function ermittleGrad(vorgaben: Spielfeld): Grad | null {

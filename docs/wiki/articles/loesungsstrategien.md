@@ -10,7 +10,7 @@ aktualisiert: 2026-12-18
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten, schwierigen und teuflischen Strategien (Nr. 1–21 und 23–26) haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien werden zunächst Nr. 27, 30–33 und 35 umgesetzt; Nr. 28, 29, 34 und 36–41 sind zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien werden zunächst Nr. 27, 30–33 und 35 umgesetzt; Nr. 28, 29, 34 und 36–41 sind zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
@@ -19,27 +19,27 @@ Die leichten, schwierigen und teuflischen Strategien (Nr. 1–21 und 23–26) ha
 | 3 | [Pointing Pairs](pointing-pairs.md) | Leicht | [Intersection_Removal](https://www.sudokuwiki.org/Intersection_Removal) |
 | 4 | [Box/Line Reduction](box-line-reduction.md) | Leicht | [Intersection_Removal#LBR](https://www.sudokuwiki.org/Intersection_Removal#LBR) |
 | 5 | [Naked Triples + Hidden Triples](naked-und-hidden-triples.md) | Leicht | [Naked_Candidates#NT](https://www.sudokuwiki.org/Naked_Candidates#NT) / [Hidden_Candidates#HT](https://www.sudokuwiki.org/Hidden_Candidates#HT) |
-| 6 | [BUG+1](bug-plus-1.md) | Schwierig | [BUG](https://www.sudokuwiki.org/BUG) |
-| 7 | [X-Wing](x-wing.md) | Schwierig | [X_Wing_Strategy](https://www.sudokuwiki.org/X_Wing_Strategy) |
-| 8 | [Unique Rectangles 1](unique-rectangles-1.md) | Schwierig | [Unique_Rectangles](https://www.sudokuwiki.org/Unique_Rectangles) |
-| 9 | [Chute Remote Pairs](chute-remote-pairs.md) | Schwierig | [Chute_Remote_Pairs](https://www.sudokuwiki.org/Chute_Remote_Pairs) |
-| 10 | [Y-Wing](y-wing.md) | Schwierig | [Y_Wing_Strategy](https://www.sudokuwiki.org/Y_Wing_Strategy) |
-| 11 | [W-Wing](w-wing.md) | Schwierig | [W_Wing_Strategy](https://www.sudokuwiki.org/W_Wing_Strategy) |
-| 12 | [Rectangle Elimination](rectangle-elimination.md) | Schwierig | [Rectangle_Elimination](https://www.sudokuwiki.org/Rectangle_Elimination) |
-| 13 | [Simple Colouring](simple-colouring.md) | Schwierig | [Simple_Colouring](https://www.sudokuwiki.org/Simple_Colouring) |
-| 14 | [Naked Quads + Hidden Quads](naked-und-hidden-quads.md) | Schwierig | [Naked_Candidates#NQ](https://www.sudokuwiki.org/Naked_Candidates#NQ) / [Hidden_Candidates#HQ](https://www.sudokuwiki.org/Hidden_Candidates#HQ) |
-| 15 | [Swordfish](swordfish.md) | Schwierig | [Sword_Fish_Strategy](https://www.sudokuwiki.org/Sword_Fish_Strategy) |
-| 16 | [XYZ-Wing](xyz-wing.md) | Schwierig | [XYZ_Wing](https://www.sudokuwiki.org/XYZ_Wing) |
-| 17 | [X-Cycles](x-cycles.md) | Teuflisch | [X_Cycles](https://www.sudokuwiki.org/X_Cycles) |
-| 18 | [XY-Chain](xy-chain.md) | Teuflisch | [XY_Chains](https://www.sudokuwiki.org/XY_Chains) |
-| 19 | [3D Medusa](3d-medusa.md) | Teuflisch | [3D_Medusa](https://www.sudokuwiki.org/3D_Medusa) |
-| 20 | [Jellyfish](jellyfish.md) | Teuflisch | [Jelly_Fish_Strategy](https://www.sudokuwiki.org/Jelly_Fish_Strategy) |
-| 21 | [Unique Rectangles 2+](unique-rectangles-2.md) | Teuflisch | [Unique_Rectangles](https://www.sudokuwiki.org/Unique_Rectangles) |
-| 22 | Various static patterns | Teuflisch | [Static_Patterns](https://www.sudokuwiki.org/Static_Patterns) |
-| 23 | [Extended Unique Rectangles](extended-unique-rectangles.md) | Teuflisch | [Extended_Unique_Rectangles](https://www.sudokuwiki.org/Extended_Unique_Rectangles) |
-| 24 | [Hidden Unique Rectangles](hidden-unique-rectangles.md) | Teuflisch | [Hidden_Unique_Rectangles](https://www.sudokuwiki.org/Hidden_Unique_Rectangles) |
-| 25 | [WXYZ-Wing](wxyz-wing.md) | Teuflisch | [WXYZ_Wing](https://www.sudokuwiki.org/WXYZ_Wing) |
-| 26 | [Aligned Pair Exclusion](aligned-pair-exclusion.md) | Teuflisch | [Aligned_Pair_Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion) |
+| 6 | [BUG+1](bug-plus-1.md) | Mittel | [BUG](https://www.sudokuwiki.org/BUG) |
+| 7 | [X-Wing](x-wing.md) | Mittel | [X_Wing_Strategy](https://www.sudokuwiki.org/X_Wing_Strategy) |
+| 8 | [Unique Rectangles 1](unique-rectangles-1.md) | Mittel | [Unique_Rectangles](https://www.sudokuwiki.org/Unique_Rectangles) |
+| 9 | [Chute Remote Pairs](chute-remote-pairs.md) | Mittel | [Chute_Remote_Pairs](https://www.sudokuwiki.org/Chute_Remote_Pairs) |
+| 10 | [Y-Wing](y-wing.md) | Mittel | [Y_Wing_Strategy](https://www.sudokuwiki.org/Y_Wing_Strategy) |
+| 11 | [W-Wing](w-wing.md) | Mittel | [W_Wing_Strategy](https://www.sudokuwiki.org/W_Wing_Strategy) |
+| 12 | [Rectangle Elimination](rectangle-elimination.md) | Mittel | [Rectangle_Elimination](https://www.sudokuwiki.org/Rectangle_Elimination) |
+| 13 | [Simple Colouring](simple-colouring.md) | Mittel | [Simple_Colouring](https://www.sudokuwiki.org/Simple_Colouring) |
+| 14 | [Naked Quads + Hidden Quads](naked-und-hidden-quads.md) | Mittel | [Naked_Candidates#NQ](https://www.sudokuwiki.org/Naked_Candidates#NQ) / [Hidden_Candidates#HQ](https://www.sudokuwiki.org/Hidden_Candidates#HQ) |
+| 15 | [Swordfish](swordfish.md) | Mittel | [Sword_Fish_Strategy](https://www.sudokuwiki.org/Sword_Fish_Strategy) |
+| 16 | [XYZ-Wing](xyz-wing.md) | Mittel | [XYZ_Wing](https://www.sudokuwiki.org/XYZ_Wing) |
+| 17 | [X-Cycles](x-cycles.md) | Schwierig | [X_Cycles](https://www.sudokuwiki.org/X_Cycles) |
+| 18 | [XY-Chain](xy-chain.md) | Schwierig | [XY_Chains](https://www.sudokuwiki.org/XY_Chains) |
+| 19 | [3D Medusa](3d-medusa.md) | Schwierig | [3D_Medusa](https://www.sudokuwiki.org/3D_Medusa) |
+| 20 | [Jellyfish](jellyfish.md) | Schwierig | [Jelly_Fish_Strategy](https://www.sudokuwiki.org/Jelly_Fish_Strategy) |
+| 21 | [Unique Rectangles 2+](unique-rectangles-2.md) | Schwierig | [Unique_Rectangles](https://www.sudokuwiki.org/Unique_Rectangles) |
+| 22 | Various static patterns | Schwierig | [Static_Patterns](https://www.sudokuwiki.org/Static_Patterns) |
+| 23 | [Extended Unique Rectangles](extended-unique-rectangles.md) | Schwierig | [Extended_Unique_Rectangles](https://www.sudokuwiki.org/Extended_Unique_Rectangles) |
+| 24 | [Hidden Unique Rectangles](hidden-unique-rectangles.md) | Schwierig | [Hidden_Unique_Rectangles](https://www.sudokuwiki.org/Hidden_Unique_Rectangles) |
+| 25 | [WXYZ-Wing](wxyz-wing.md) | Schwierig | [WXYZ_Wing](https://www.sudokuwiki.org/WXYZ_Wing) |
+| 26 | [Aligned Pair Exclusion](aligned-pair-exclusion.md) | Schwierig | [Aligned_Pair_Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion) |
 | 27 | Grouped X-Cycles | Extrem | [Grouped_X_Cycles](https://www.sudokuwiki.org/Grouped_X_Cycles) |
 | 28 | Forcing Nets | Extrem | [Forcing_Nets](https://www.sudokuwiki.org/Forcing_Nets) |
 | 29 | Exocet | Extrem | [Exocet](https://www.sudokuwiki.org/Exocet) |
@@ -68,12 +68,14 @@ Jeder Artikel beschreibt Muster, Begründung, Eliminierung (bei Singles und BUG+
 - **Lösungshilfe:** Stufen gemäß [REQ-0014](../requirements/req-0014-schrittweise-hilfe.md); die zweite ist geteilt: 2a nennt den Ort, 2b das vollständige Muster.
 - **Testfälle:** Ausgangsstand (Ziffern in [Kurzschreibweise](kurzschreibweise.md)) und erwarteter Schritt; Schnittstelle, Ablauf und JSON-Felder stehen in [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), festgelegt in [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md). Der Schritt ist der erste, der nach der Suchreihenfolge gefunden wird. Alle Rätsel sind eindeutig lösbar. Zum Ansehen den Ausgangsstand im `solver` importieren und „Tipp anzeigen“ wählen. Die App zeigt jeden Artikel als Erklärungsseite; die Testfälle sind dort in der Reihenfolge des Artikels die Beispiele, je Variante mindestens eines ([REQ-0030](../requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)).
 
-Für die schwierigen Strategien gelten zusätzlich:
+Die Titel von OPL-0049 und OPL-0055 verwenden noch die alten Namen der Grade ([OPL-0067](../../ingest/3_processed/opl/opl-0067-umbenennung-der-schwierigkeitsgrade.md)).
+
+Für die mittleren Strategien gelten zusätzlich:
 
 - [OPL-0049](../../ingest/3_processed/opl/opl-0049-umfang-der-schwierigen-strategien.md) Umfang der schwierigen Strategien
 - [OPL-0050](../../ingest/3_processed/opl/opl-0050-suchreihenfolge-und-json-ab-nr-6.md) Suchreihenfolge und JSON-Felder ab Nr. 6
 
-Für die teuflischen Strategien gelten zusätzlich:
+Für die schwierigen Strategien gelten zusätzlich:
 
 - [OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md) Umfang der teuflischen Strategien
 - [OPL-0057](../../ingest/3_processed/opl/opl-0057-suche-nach-ketten.md) Suche nach Ketten

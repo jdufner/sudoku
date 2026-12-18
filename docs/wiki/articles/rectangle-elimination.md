@@ -1,14 +1,14 @@
 ---
 titel: Rectangle Elimination
 typ: strategie
-tags: [strategie, schwierig, rechteck]
+tags: [strategie, mittel, rechteck]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-18
 ---
 
 # Rectangle Elimination
 
-Strategie Nr. 12, Grad [Schwierig](schwierigkeitsgrade.md). Eine Ziffer würde, an einer Stelle gesetzt, in einem ganzen Block keinen Platz mehr lassen. Die Strategie deckt auch die als „Empty Rectangle“ bekannten Muster ab.
+Strategie Nr. 12, Grad [Mittel](schwierigkeitsgrade.md). Eine Ziffer würde, an einer Stelle gesetzt, in einem ganzen Block keinen Platz mehr lassen. Die Strategie deckt auch die als „Empty Rectangle“ bekannten Muster ab.
 
 ## Muster
 

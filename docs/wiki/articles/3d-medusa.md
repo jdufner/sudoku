@@ -1,14 +1,14 @@
 ---
 titel: 3D Medusa
 typ: strategie
-tags: [strategie, teuflisch, faerbung]
+tags: [strategie, schwierig, faerbung]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # 3D Medusa
 
-Strategie Nr. 19, Grad [Teuflisch](schwierigkeitsgrade.md). Erweitert [Simple Colouring](simple-colouring.md) von einer Ziffer auf alle: Ein Netz aus [Kandidaten](kandidat.md) wird in zwei Farben gefärbt. Eine Farbe ist ganz richtig, die andere ganz falsch.
+Strategie Nr. 19, Grad [Schwierig](schwierigkeitsgrade.md). Erweitert [Simple Colouring](simple-colouring.md) von einer Ziffer auf alle: Ein Netz aus [Kandidaten](kandidat.md) wird in zwei Farben gefärbt. Eine Farbe ist ganz richtig, die andere ganz falsch.
 
 ## Muster
 

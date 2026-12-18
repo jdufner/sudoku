@@ -1,14 +1,14 @@
 ---
 titel: Aligned Pair Exclusion
 typ: strategie
-tags: [strategie, teuflisch]
+tags: [strategie, schwierig]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Aligned Pair Exclusion
 
-Strategie Nr. 26, Grad [Teuflisch](schwierigkeitsgrade.md). Prüft alle Kombinationen der [Kandidaten](kandidat.md) zweier Zellen eines Hauses. Ein Kandidat, der zu keinem Kandidaten der anderen Zelle passt, entfällt. Umgesetzt ist Typ 1: Zellpaar im selben Haus, ausgeschlossen durch Zellen mit zwei Kandidaten und Almost Locked Sets bis 3 Zellen ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
+Strategie Nr. 26, Grad [Schwierig](schwierigkeitsgrade.md). Prüft alle Kombinationen der [Kandidaten](kandidat.md) zweier Zellen eines Hauses. Ein Kandidat, der zu keinem Kandidaten der anderen Zelle passt, entfällt. Umgesetzt ist Typ 1: Zellpaar im selben Haus, ausgeschlossen durch Zellen mit zwei Kandidaten und Almost Locked Sets bis 3 Zellen ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
 
 ## Muster
 
@@ -35,7 +35,7 @@ Häuser in ihrer Reihenfolge, je Haus die Paare zeilenweise. Ein Paar, das in zw
 
 Der Schritt nennt das Haus und die beiden Zellen. Im Feld `gruppen` stehen die Gruppen, die die entfernten Kandidaten ausschließen, in der Reihenfolge ihrer ersten Verwendung.
 
-APE ist unter den teuflischen Strategien die häufigste: Unter 20.000 zufälligen minimalen Rätseln wurde sie 3154-mal angewandt, fast immer mit einer Gruppe aus 2 oder 3 Zellen.
+APE ist unter den schwierigen Strategien die häufigste: Unter 20.000 zufälligen minimalen Rätseln wurde sie 3154-mal angewandt, fast immer mit einer Gruppe aus 2 oder 3 Zellen.
 
 ## Lösungshilfe
 

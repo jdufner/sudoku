@@ -19,7 +19,7 @@ import {
 import { baueFeld, zeichneFeld } from './feld';
 import { ermittleImHintergrund } from './grad';
 import { beginnen, hilfeansicht, hilfetext, knopftext, type Hilfezustand } from './hilfe';
-import { alleSpiele, lesen, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
+import { alleSpiele, lesen, lesenSpiel, schreiben, speicherFehler, spielSchluessel, wandleAlteSpieleUm } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
 import { modussymbole } from './symbole';
 import { Timer } from './timer';
@@ -583,6 +583,7 @@ function erstesRaetsel(): Raetsel | undefined {
 }
 
 async function starten() {
+  wandleAlteSpieleUm();
   monat = await ladeMonat();
   const erstes = erstesRaetsel();
   if (erstes) setzeSpiel(erstes);

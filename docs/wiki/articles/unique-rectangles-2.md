@@ -1,14 +1,14 @@
 ---
 titel: Unique Rectangles 2+
 typ: strategie
-tags: [strategie, teuflisch, eindeutigkeit]
+tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Unique Rectangles 2+
 
-Strategie Nr. 21, Grad [Teuflisch](schwierigkeitsgrade.md). Erweitert [Unique Rectangles 1](unique-rectangles-1.md) auf Rechtecke, in denen zwei Ecken weitere [Kandidaten](kandidat.md) haben. Umgesetzt sind Typ 2, 3 (mit Paar) und 4, jeweils in beiden Lagen; nicht Typ 2C, 2D, Typ 3 mit Tripel und Typ 5 ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
+Strategie Nr. 21, Grad [Schwierig](schwierigkeitsgrade.md). Erweitert [Unique Rectangles 1](unique-rectangles-1.md) auf Rechtecke, in denen zwei Ecken weitere [Kandidaten](kandidat.md) haben. Umgesetzt sind Typ 2, 3 (mit Paar) und 4, jeweils in beiden Lagen; nicht Typ 2C, 2D, Typ 3 mit Tripel und Typ 5 ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
 
 ## Muster
 

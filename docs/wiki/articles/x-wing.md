@@ -1,14 +1,14 @@
 ---
 titel: X-Wing
 typ: strategie
-tags: [strategie, schwierig, fisch]
+tags: [strategie, mittel, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-18
 ---
 
 # X-Wing
 
-Strategie Nr. 7, Grad [Schwierig](schwierigkeitsgrade.md). Eine Ziffer steht in zwei parallelen Linien nur an denselben zwei Stellen. Daraus folgt, wo sie in den kreuzenden Linien steht.
+Strategie Nr. 7, Grad [Mittel](schwierigkeitsgrade.md). Eine Ziffer steht in zwei parallelen Linien nur an denselben zwei Stellen. Daraus folgt, wo sie in den kreuzenden Linien steht.
 
 ## Muster
 

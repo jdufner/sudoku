@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [handy-prototyp]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0027: Tagesrätsel auswählen
@@ -19,7 +19,7 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 - Die Detailansicht zeigt je Tag und Schwierigkeitsgrad den Status: gelöst (mit Zeit), begonnen (mit bisheriger Zeit) oder offen
 - Ein Tipp auf einen Schwierigkeitsgrad startet bzw. öffnet das Rätsel
 - „‹ Titel“ (Handy) bzw. „‹ Kurze Liste“ (Desktop) führt zurück zur Liste
-- Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste leichte Tagesrätsel bis heute, sonst das neueste leichte bis heute, sonst das zuletzt gespielte Spiel; schwierige und teuflische Rätsel öffnet nur der Spieler ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md))
+- Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste leichte Tagesrätsel bis heute, sonst das neueste leichte bis heute, sonst das zuletzt gespielte Spiel; mittlere und schwierige Rätsel öffnet nur der Spieler ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md))
 - Fehlen die Rätsel des aktuellen Monats, gelten die letzten vorhandenen der 11 Monate davor
 - Werden keine Rätsel gefunden und ist kein Spiel geöffnet, verweist eine Meldung unter dem Spielfeld auf den Import ([REQ-0008](req-0008-import-export.md))
 

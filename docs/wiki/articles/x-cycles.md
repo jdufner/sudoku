@@ -1,14 +1,14 @@
 ---
 titel: X-Cycles
 typ: strategie
-tags: [strategie, teuflisch, kette]
+tags: [strategie, schwierig, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # X-Cycles
 
-Strategie Nr. 17, Grad [Teuflisch](schwierigkeitsgrade.md). Eine Kette verbindet Plätze einer einzigen Ziffer abwechselnd über zwei Arten von Verbindungen. Schließt sie sich, folgt daraus eine Ziffer oder eine Eliminierung. Die Regeln heißen bei SudokuWiki „Nice Loops“.
+Strategie Nr. 17, Grad [Schwierig](schwierigkeitsgrade.md). Eine Kette verbindet Plätze einer einzigen Ziffer abwechselnd über zwei Arten von Verbindungen. Schließt sie sich, folgt daraus eine Ziffer oder eine Eliminierung. Die Regeln heißen bei SudokuWiki „Nice Loops“.
 
 ## Muster
 

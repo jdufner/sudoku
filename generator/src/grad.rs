@@ -7,20 +7,20 @@ use crate::strategien::{Stand, naechster_schritt};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Grad {
     Leicht,
+    Mittel,
     Schwierig,
-    Teuflisch,
 }
 
 impl Grad {
-    /// Grade der Monatsdatei; Teuflisch, seit seine Strategien Nr. 17–26 vollständig sind (ohne Nr. 22, OPL-0055, OPL-0056).
-    pub const ALLE: [Grad; 3] = [Grad::Leicht, Grad::Schwierig, Grad::Teuflisch];
+    /// Grade der Monatsdatei; Schwierig, seit seine Strategien Nr. 17–26 vollständig sind (ohne Nr. 22, OPL-0055, OPL-0056).
+    pub const ALLE: [Grad; 3] = [Grad::Leicht, Grad::Mittel, Grad::Schwierig];
 
     /// Schlüssel in der Monatsdatei.
     pub fn name(self) -> &'static str {
         match self {
             Grad::Leicht => "leicht",
+            Grad::Mittel => "mittel",
             Grad::Schwierig => "schwierig",
-            Grad::Teuflisch => "teuflisch",
         }
     }
 
@@ -28,8 +28,8 @@ impl Grad {
     pub fn der_strategie(nummer: u8) -> Grad {
         match nummer {
             0..=5 => Grad::Leicht,
-            6..=16 => Grad::Schwierig,
-            _ => Grad::Teuflisch,
+            6..=16 => Grad::Mittel,
+            _ => Grad::Schwierig,
         }
     }
 }
@@ -87,9 +87,9 @@ mod tests {
     #[test]
     fn die_schwierigste_strategie_bestimmt_den_grad() {
         // Ausgangsstand von testdaten/strategien/13-colouring-farbe-doppelt.json
-        let schwierig = bewertung("4.57.321612..4.537376215498..3467125754921863261358749.32.74.5154.1....2.1.5.2..4");
-        assert_eq!(schwierig.grad, Some(Grad::Schwierig));
-        assert_eq!(schwierig.anwendungen[&13], 1);
+        let mittel = bewertung("4.57.321612..4.537376215498..3467125754921863261358749.32.74.5154.1....2.1.5.2..4");
+        assert_eq!(mittel.grad, Some(Grad::Mittel));
+        assert_eq!(mittel.anwendungen[&13], 1);
     }
 
     #[test]

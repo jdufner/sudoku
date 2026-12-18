@@ -1,14 +1,14 @@
 ---
 titel: Chute Remote Pairs
 typ: strategie
-tags: [strategie, schwierig, paar]
+tags: [strategie, mittel, paar]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-18
 ---
 
 # Chute Remote Pairs
 
-Strategie Nr. 9, Grad [Schwierig](schwierigkeitsgrade.md). Zwei Zellen mit denselben zwei [Kandidaten](kandidat.md) sehen sich nicht, liegen aber in derselben Etage oder demselben Turm ([Spielfeld](spielfeld.md)). Der dritte Block verrät, ob sie verschieden sein müssen. „Chute“ ist der englische Oberbegriff für Etage und Turm.
+Strategie Nr. 9, Grad [Mittel](schwierigkeitsgrade.md). Zwei Zellen mit denselben zwei [Kandidaten](kandidat.md) sehen sich nicht, liegen aber in derselben Etage oder demselben Turm ([Spielfeld](spielfeld.md)). Der dritte Block verrät, ob sie verschieden sein müssen. „Chute“ ist der englische Oberbegriff für Etage und Turm.
 
 ## Muster
 

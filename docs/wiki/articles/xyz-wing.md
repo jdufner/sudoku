@@ -1,14 +1,14 @@
 ---
 titel: XYZ-Wing
 typ: strategie
-tags: [strategie, schwierig, fluegel]
+tags: [strategie, mittel, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # XYZ-Wing
 
-Strategie Nr. 16, Grad [Schwierig](schwierigkeitsgrade.md). Der XYZ-Wing erweitert den [Y-Wing](y-wing.md): Auch die mittlere Zelle kann die gesuchte Ziffer enthalten.
+Strategie Nr. 16, Grad [Mittel](schwierigkeitsgrade.md). Der XYZ-Wing erweitert den [Y-Wing](y-wing.md): Auch die mittlere Zelle kann die gesuchte Ziffer enthalten.
 
 ## Muster
 

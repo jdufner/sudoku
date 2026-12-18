@@ -1,14 +1,14 @@
 ---
 titel: W-Wing
 typ: strategie
-tags: [strategie, schwierig, fluegel]
+tags: [strategie, mittel, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # W-Wing
 
-Strategie Nr. 11, Grad [Schwierig](schwierigkeitsgrade.md). Zwei Zellen mit denselben zwei [Kandidaten](kandidat.md) sehen sich nicht, sind aber über ein drittes [Haus](haus.md) verbunden.
+Strategie Nr. 11, Grad [Mittel](schwierigkeitsgrade.md). Zwei Zellen mit denselben zwei [Kandidaten](kandidat.md) sehen sich nicht, sind aber über ein drittes [Haus](haus.md) verbunden.
 
 ## Muster
 

@@ -1,14 +1,14 @@
 ---
 titel: Swordfish
 typ: strategie
-tags: [strategie, schwierig, fisch]
+tags: [strategie, mittel, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Swordfish
 
-Strategie Nr. 15, Grad [Schwierig](schwierigkeitsgrade.md). Der Swordfish erweitert den [X-Wing](x-wing.md) von zwei auf drei Linien.
+Strategie Nr. 15, Grad [Mittel](schwierigkeitsgrade.md). Der Swordfish erweitert den [X-Wing](x-wing.md) von zwei auf drei Linien.
 
 ## Muster
 

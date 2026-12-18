@@ -1,14 +1,14 @@
 ---
 titel: Y-Wing
 typ: strategie
-tags: [strategie, schwierig, fluegel]
+tags: [strategie, mittel, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Y-Wing
 
-Strategie Nr. 10, Grad [Schwierig](schwierigkeitsgrade.md). Drei Zellen mit je zwei [Kandidaten](kandidat.md) aus drei Ziffern. Von einer mittleren Zelle aus führt jede Möglichkeit zur selben Ziffer. Die Strategie heißt auch XY-Wing.
+Strategie Nr. 10, Grad [Mittel](schwierigkeitsgrade.md). Drei Zellen mit je zwei [Kandidaten](kandidat.md) aus drei Ziffern. Von einer mittleren Zelle aus führt jede Möglichkeit zur selben Ziffer. Die Strategie heißt auch XY-Wing.
 
 ## Muster
 

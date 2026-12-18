@@ -1,14 +1,14 @@
 ---
 titel: BUG+1
 typ: strategie
-tags: [strategie, schwierig, eindeutigkeit]
+tags: [strategie, mittel, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # BUG+1
 
-Strategie Nr. 6, Grad [Schwierig](schwierigkeitsgrade.md). BUG steht für „Bivalue Universal Grave“: ein Stand, in dem alle leeren Zellen zwei [Kandidaten](kandidat.md) haben. Ein solcher Stand kommt in einem eindeutig lösbaren Rätsel nicht vor. Die Strategie setzt wie [Singles](singles.md) eine Ziffer.
+Strategie Nr. 6, Grad [Mittel](schwierigkeitsgrade.md). BUG steht für „Bivalue Universal Grave“: ein Stand, in dem alle leeren Zellen zwei [Kandidaten](kandidat.md) haben. Ein solcher Stand kommt in einem eindeutig lösbaren Rätsel nicht vor. Die Strategie setzt wie [Singles](singles.md) eine Ziffer.
 
 ## Muster
 

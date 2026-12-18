@@ -210,7 +210,7 @@ test.describe('Ziffer → Zelle', () => {
   });
 });
 
-const BUG = '926851347..72436.9.43679.25439586271765412938281937564.7239.4.63981647526.472..93'; // schwierig
+const BUG = '926851347..72436.9.43679.25439586271765412938281937564.7239.4.63981647526.472..93'; // mittel
 
 test.describe('Hilfe, Hervorhebung und Zurücksetzen', () => {
   test.beforeEach(({ page }) => starte(page));
@@ -429,8 +429,8 @@ test.describe('Spiele', () => {
     const feld = page.getByLabel('Rätsel in Kurzschreibweise');
     await feld.fill(BUG);
     await feld.press('Enter');
-    await expect(page.locator(raetsel)).toHaveText('Import · Schwierig');
-    await expect(page.locator('#bisherige')).toContainText('Import · Schwierig');
+    await expect(page.locator(raetsel)).toHaveText('Import · Mittel');
+    await expect(page.locator('#bisherige')).toContainText('Import · Mittel');
     // Ein Stand ohne Grad, wie ihn ältere Versionen gespeichert haben, erhält ihn beim Öffnen; das Datum bleibt.
     const stand = () => page.evaluate(s => JSON.parse(localStorage.getItem(s)!), `sudoku.spiel.import.${BUG}`);
     await page.locator('#tagesraetsel .mehr').click();
@@ -439,7 +439,7 @@ test.describe('Spiele', () => {
     const alt = JSON.stringify({ ...await stand(), grad: undefined, datum });
     await page.evaluate(([s, a]) => localStorage.setItem(s, a), [`sudoku.spiel.import.${BUG}`, alt]);
     await page.locator('#bisherige').getByRole('button', { name: 'Import' }).click();
-    await expect.poll(stand).toMatchObject({ grad: 'schwierig', datum });
+    await expect.poll(stand).toMatchObject({ grad: 'mittel', datum });
   });
 
   test('lässt den Grad offen, wenn die Strategien nicht reichen', async ({ page }) => {
@@ -460,6 +460,24 @@ test.describe('Spiele', () => {
     await expect(zelle(page, 'B1')).toHaveText('5');
     await page.clock.runFor(5_000);
     await expect(page.locator(raetsel)).toHaveText('Import · Grad unbekannt');
+  });
+
+  test('wandelt Spiele mit den alten Namen der Grade einmalig um', async ({ page }) => {
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await page.evaluate(() => {
+      const stand = JSON.parse(localStorage.getItem('sudoku.spiel.2026-12-13.leicht')!);
+      for (const [grad, zeit] of [['schwierig', 11], ['teuflisch', 22]] as const) {
+        localStorage.setItem(`sudoku.spiel.2026-12-01.${grad}`, JSON.stringify({ ...stand, version: 1, tag: '2026-12-01', grad, zeit }));
+      }
+    });
+    for (let i = 0; i < 2; i++) {
+      await page.reload();
+      await expect(page.getByRole('gridcell')).toHaveCount(81);
+      const spiele = await page.evaluate(() => Object.keys(localStorage).filter(s => s.startsWith('sudoku.spiel.2026-12-01')).sort()
+        .map(s => { const { version, grad, zeit } = JSON.parse(localStorage.getItem(s)!); return [s.split('.').at(-1), version, grad, zeit]; }));
+      expect(spiele).toEqual([['mittel', 2, 'mittel', 11], ['schwierig', 2, 'schwierig', 22]]);
+    }
   });
 
   test('meldet unlesbare Stände und lässt sie beim Ansehen des Rätsels stehen', async ({ page }) => {
@@ -500,7 +518,7 @@ test.describe('Spiele', () => {
     await expect(page.locator('.hilfskandidaten .muster').first()).toBeVisible();
     expect(await stand()).toBe('kaputt');
     await page.keyboard.press('h');
-    expect(JSON.parse((await stand())!)).toMatchObject({ version: 1, hilfestufe: 'fertig' });
+    expect(JSON.parse((await stand())!)).toMatchObject({ version: 2, hilfestufe: 'fertig' });
   });
 
   test('lässt einen unlesbaren Stand beim Import bis zum ersten Zug stehen', async ({ page }) => {
@@ -513,7 +531,7 @@ test.describe('Spiele', () => {
     expect(await stand()).toBe('kaputt');
     await zelle(page, 'B1').click();
     await page.keyboard.press('5');
-    expect(JSON.parse((await stand())!)).toMatchObject({ version: 1, herkunft: 'import' });
+    expect(JSON.parse((await stand())!)).toMatchObject({ version: 2, herkunft: 'import' });
   });
 
   test('behält den Stand eines ersetzten Tagesrätsels beim Ansehen des neuen', async ({ page }) => {

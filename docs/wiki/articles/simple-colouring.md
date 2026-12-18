@@ -1,14 +1,14 @@
 ---
 titel: Simple Colouring
 typ: strategie
-tags: [strategie, schwierig, faerbung, kette]
+tags: [strategie, mittel, faerbung, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Simple Colouring
 
-Strategie Nr. 13, Grad [Schwierig](schwierigkeitsgrade.md). Hat eine Ziffer in einem [Haus](haus.md) nur zwei Plätze, ist genau einer davon richtig. Aus solchen Paaren entsteht eine Kette, die man abwechselnd in zwei Farben färbt.
+Strategie Nr. 13, Grad [Mittel](schwierigkeitsgrade.md). Hat eine Ziffer in einem [Haus](haus.md) nur zwei Plätze, ist genau einer davon richtig. Aus solchen Paaren entsteht eine Kette, die man abwechselnd in zwei Farben färbt.
 
 ## Muster
 

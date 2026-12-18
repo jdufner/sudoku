@@ -116,11 +116,11 @@ mod tests {
 
     #[test]
     fn erfuellt_alle_vorgaben_zugleich() {
-        let vorgaben = ["teuflisch,2,3", "schwierig,2,3"].map(|v| v.parse::<Vorgabe>().unwrap());
+        let vorgaben = ["schwierig,2,3", "mittel,2,3"].map(|v| v.parse::<Vorgabe>().unwrap());
         let (feld, bewertung) = erzeuge_nach(&vorgaben, Muster::Symmetrisch, &mut Zufall::neu(1)).unwrap();
         assert!(eindeutig(&feld));
         assert_eq!(bewertung, bewerte(&feld));
-        assert_eq!(bewertung.grad, Some(Grad::Teuflisch));
+        assert_eq!(bewertung.grad, Some(Grad::Schwierig));
         assert!(vorgaben.iter().all(|v| v.erfuellt(&bewertung)));
     }
 }

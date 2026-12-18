@@ -59,7 +59,7 @@ struct MonatArgumente {
 
 #[derive(Args)]
 struct RaetselArgumente {
-    /// Grad und wie viele seiner Strategien mindestens nötig sind: verschiedene und Anwendungen insgesamt, z. B. schwierig,3,5.
+    /// Grad und wie viele seiner Strategien mindestens nötig sind: verschiedene und Anwendungen insgesamt, z. B. mittel,3,5.
     /// Mehrfach angegeben erfüllt jedes Rätsel alle Vorgaben zugleich; der höchste Grad ist der des Rätsels
     #[arg(long = "grad", value_name = "GRAD[,VERSCHIEDENE[,GESAMT]]", required = true)]
     vorgaben: Vec<Vorgabe>,
@@ -166,7 +166,7 @@ mod tests {
     fn nennt_die_strategien_je_grad() {
         let raetsel = parse("79.5....6....6..29......3.....71..8.3.......7.1..98.....3......56..8....4....9.61").unwrap();
         let erwartet = "  leicht: Singles 57, Naked Pairs + Hidden Pairs 3, Pointing Pairs 3, Box/Line Reduction 3\n  \
-            schwierig: X-Wing 1, Chute Remote Pairs 1, Y-Wing 1, W-Wing 2, Rectangle Elimination 1, XYZ-Wing 1";
+            mittel: X-Wing 1, Chute Remote Pairs 1, Y-Wing 1, W-Wing 2, Rectangle Elimination 1, XYZ-Wing 1";
         assert_eq!(beschreibe_strategien(&bewerte(&raetsel)), erwartet);
     }
 

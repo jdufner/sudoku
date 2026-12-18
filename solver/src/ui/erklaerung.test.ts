@@ -31,7 +31,7 @@ titel: Test
 
 # Test
 
-Strategie Nr. 15, Grad [Schwierig](schwierigkeitsgrade.md). Wie der [X-Wing](x-wing.md#muster) ([OPL-0055](../../ingest/opl-0055.md)).
+Strategie Nr. 15, Grad [Mittel](schwierigkeitsgrade.md). Wie der [X-Wing](x-wing.md#muster) ([OPL-0055](../../ingest/opl-0055.md)).
 
 ## Muster
 
@@ -47,7 +47,7 @@ Weil.
 `;
 
   it('lässt Kopf, Titel und Abschnitte für Entwickler weg und ersetzt Verweise', () => {
-    expect(spielertext(artikel, seiten)).toBe(`Strategie Nr. 15, Grad Schwierig. Wie der [X-Wing](#strategie-7).
+    expect(spielertext(artikel, seiten)).toBe(`Strategie Nr. 15, Grad Mittel. Wie der [X-Wing](#strategie-7).
 
 ## Muster
 
@@ -59,7 +59,7 @@ Weil.`);
   });
 
   it('liest Strategien und Beispiele in der Reihenfolge der Quelle', () => {
-    expect(strategienAus('| 7 | [X-Wing](x-wing.md) | Schwierig |\n| 22 | Various | Teuflisch |\n| 1 | [Singles](singles.md) | Leicht |'))
+    expect(strategienAus('| 7 | [X-Wing](x-wing.md) | Mittel |\n| 22 | Various | Schwierig |\n| 1 | [Singles](singles.md) | Leicht |'))
       .toEqual([{ nummer: 7, name: 'X-Wing', datei: 'x-wing.md' }, { nummer: 1, name: 'Singles', datei: 'singles.md' }]);
     expect(beispielnamen('[b.json](../../../testdaten/strategien/07-b.json) und [a](../../../testdaten/strategien/07-a.json), wieder 07-b: (../../../testdaten/strategien/07-b.json)'))
       .toEqual(['07-b', '07-a']);

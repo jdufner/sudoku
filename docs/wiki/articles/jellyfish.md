@@ -1,14 +1,14 @@
 ---
 titel: Jellyfish
 typ: strategie
-tags: [strategie, teuflisch, fisch]
+tags: [strategie, schwierig, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Jellyfish
 
-Strategie Nr. 20, Grad [Teuflisch](schwierigkeitsgrade.md). Der Jellyfish erweitert den [Swordfish](swordfish.md) von drei auf vier Linien. Umgesetzt ist die Grundform ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
+Strategie Nr. 20, Grad [Schwierig](schwierigkeitsgrade.md). Der Jellyfish erweitert den [Swordfish](swordfish.md) von drei auf vier Linien. Umgesetzt ist die Grundform ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
 
 ## Muster
 

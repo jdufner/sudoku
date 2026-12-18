@@ -1,14 +1,14 @@
 ---
 titel: Extended Unique Rectangles
 typ: strategie
-tags: [strategie, teuflisch, eindeutigkeit]
+tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Extended Unique Rectangles
 
-Strategie Nr. 23, Grad [Teuflisch](schwierigkeitsgrade.md). Erweitert [Unique Rectangles 1](unique-rectangles-1.md) vom Rechteck aus 2×2 Zellen mit zwei Ziffern auf 2×3 Zellen mit drei Ziffern. Umgesetzt ist Typ 1 ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
+Strategie Nr. 23, Grad [Schwierig](schwierigkeitsgrade.md). Erweitert [Unique Rectangles 1](unique-rectangles-1.md) vom Rechteck aus 2×2 Zellen mit zwei Ziffern auf 2×3 Zellen mit drei Ziffern. Umgesetzt ist Typ 1 ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
 
 ## Muster
 

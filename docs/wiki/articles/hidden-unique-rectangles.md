@@ -1,14 +1,14 @@
 ---
 titel: Hidden Unique Rectangles
 typ: strategie
-tags: [strategie, teuflisch, eindeutigkeit]
+tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Hidden Unique Rectangles
 
-Strategie Nr. 24, Grad [Teuflisch](schwierigkeitsgrade.md). Wie [Unique Rectangles 1](unique-rectangles-1.md) und [2+](unique-rectangles-2.md), aber die weiteren Kandidaten stören nicht: Starke Verbindungen zeigen, dass eine Ziffer das Rechteck schließen würde. Umgesetzt sind Typ 1, 2 und 2b ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
+Strategie Nr. 24, Grad [Schwierig](schwierigkeitsgrade.md). Wie [Unique Rectangles 1](unique-rectangles-1.md) und [2+](unique-rectangles-2.md), aber die weiteren Kandidaten stören nicht: Starke Verbindungen zeigen, dass eine Ziffer das Rechteck schließen würde. Umgesetzt sind Typ 1, 2 und 2b ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)).
 
 ## Muster
 

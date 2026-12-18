@@ -1,14 +1,14 @@
 ---
 titel: WXYZ-Wing
 typ: strategie
-tags: [strategie, teuflisch, fluegel]
+tags: [strategie, schwierig, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # WXYZ-Wing
 
-Strategie Nr. 25, Grad [Teuflisch](schwierigkeitsgrade.md). Erweitert den [XYZ-Wing](xyz-wing.md) von drei auf vier Zellen und Ziffern. Umgesetzt ist Typ 1 in der allgemeinen Form ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)); nicht Typ 2.
+Strategie Nr. 25, Grad [Schwierig](schwierigkeitsgrade.md). Erweitert den [XYZ-Wing](xyz-wing.md) von drei auf vier Zellen und Ziffern. Umgesetzt ist Typ 1 in der allgemeinen Form ([OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md)); nicht Typ 2.
 
 ## Muster
 

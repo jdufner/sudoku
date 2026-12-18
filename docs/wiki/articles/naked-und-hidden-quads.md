@@ -1,14 +1,14 @@
 ---
 titel: Naked Quads und Hidden Quads
 typ: strategie
-tags: [strategie, schwierig, quad]
+tags: [strategie, mittel, quad]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-18
 ---
 
 # Naked Quads und Hidden Quads
 
-Strategie Nr. 14, Grad [Schwierig](schwierigkeitsgrade.md). Vier Ziffern belegen gemeinsam vier Zellen eines [Hauses](haus.md). Die Strategie erweitert [Naked Triples und Hidden Triples](naked-und-hidden-triples.md) um eine Ziffer und eine Zelle.
+Strategie Nr. 14, Grad [Mittel](schwierigkeitsgrade.md). Vier Ziffern belegen gemeinsam vier Zellen eines [Hauses](haus.md). Die Strategie erweitert [Naked Triples und Hidden Triples](naked-und-hidden-triples.md) um eine Ziffer und eine Zelle.
 
 ## Muster
 

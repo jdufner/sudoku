@@ -6,7 +6,7 @@ import { $, el, knopf } from './dom';
 /** Höchstens so viele Einträge zeigen die Listen; der Rest steht in der Detailansicht (OPL-0015). */
 const KURZ = 5;
 const GRADNAMEN: Record<Grad, string> = {
-  leicht: 'Leicht', schwierig: 'Schwierig', teuflisch: 'Teuflisch', extrem: 'Extrem', 'letzter-ausweg': 'Letzter Ausweg',
+  leicht: 'Leicht', mittel: 'Mittel', schwierig: 'Schwierig', extrem: 'Extrem', 'letzter-ausweg': 'Letzter Ausweg',
 };
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 

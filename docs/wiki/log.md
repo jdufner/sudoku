@@ -334,3 +334,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: [OPL-0066](../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md) (zunächst Nr. 27, 30–33 und 35 im Grundmuster; Nr. 30 und 31 vor Nr. 27)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0015](requirements/req-0015-loesungsstrategien-implementieren.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-18] update | Umbenennung der Schwierigkeitsgrade
+
+- Neu: [OPL-0067](../ingest/3_processed/opl/opl-0067-umbenennung-der-schwierigkeitsgrade.md) auf Anweisung des Menschen: Schwierig heißt jetzt Mittel, Teuflisch heißt Schwierig
+- Geändert: [Schwierigkeitsgrade](articles/schwierigkeitsgrade.md), [Lösungsstrategien](articles/loesungsstrategien.md), die Artikel zu Nr. 6–21 und 23–26, [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)

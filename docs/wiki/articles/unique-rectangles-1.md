@@ -1,14 +1,14 @@
 ---
 titel: Unique Rectangles 1
 typ: strategie
-tags: [strategie, schwierig, eindeutigkeit]
+tags: [strategie, mittel, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Unique Rectangles 1
 
-Strategie Nr. 8, Grad [Schwierig](schwierigkeitsgrade.md). Vier Zellen im Rechteck mit denselben zwei [Kandidaten](kandidat.md) ergäben zwei Lösungen. Deshalb muss mindestens eine davon etwas anderes enthalten. Nr. 8 umfasst nur Typ 1; die weiteren Typen folgen als Nr. 21.
+Strategie Nr. 8, Grad [Mittel](schwierigkeitsgrade.md). Vier Zellen im Rechteck mit denselben zwei [Kandidaten](kandidat.md) ergäben zwei Lösungen. Deshalb muss mindestens eine davon etwas anderes enthalten. Nr. 8 umfasst nur Typ 1; die weiteren Typen folgen als Nr. 21.
 
 ## Muster
 

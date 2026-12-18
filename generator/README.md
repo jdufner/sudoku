@@ -6,7 +6,7 @@ Erzeugt die Tagesrätsel eines Monats für den [`solver`](../solver/README.md) u
 
 ```
 cargo run --release -- monat 2027-01     # Rätsel für Januar 2027 erzeugen
-cargo run --release -- raetsel --grad schwierig,3,5  # einzelne Rätsel erzeugen
+cargo run --release -- raetsel --grad mittel,3,5  # einzelne Rätsel erzeugen
 cargo run --release -- grad <Rätsel>     # Grad eines Rätsels bestimmen
 cargo run --release -- monat --help      # alle Optionen
 cargo test                               # Tests
@@ -14,7 +14,7 @@ cargo test                               # Tests
 
 ### monat
 
-Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes, ein schwieriges und ein teuflisches Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
+Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein leichtes, ein mittleres und ein schwieriges Rätsel, jeweils mit der Anzahl der Schritte je nötiger Lösungsstrategie:
 
 ```json
 {
@@ -23,7 +23,7 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
     "muster": "symmetrisch"
   },
   "2027-01-01": {
-    "schwierig": {
+    "mittel": {
       "raetsel": "..3.1..6....9.....5.1....79.1.28..9...........7..31.5.96....4.2.....3....5..4.9..",
       "strategien": {
         "Singles": 57,
@@ -50,14 +50,14 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 Gibt Rätsel in [Kurzschreibweise](../docs/wiki/articles/kurzschreibweise.md) aus, die sich im Spiel importieren lassen, und darunter ihre Strategien je Grad ([OPL-0065](../docs/ingest/3_processed/opl/opl-0065-raetsel-mit-mehreren-schwierigen-strategien.md)):
 
 ```
-cargo run --release -- raetsel --grad schwierig,3,5 --grad teuflisch,2,4 --anzahl 10
+cargo run --release -- raetsel --grad mittel,3,5 --grad schwierig,2,4 --anzahl 10
 ```
 
-Jedes der 10 Rätsel braucht mindestens 5 Anwendungen schwieriger Strategien, davon 3 verschiedene, und zugleich mindestens 4 Anwendungen teuflischer Strategien, davon 2 verschiedene.
+Jedes der 10 Rätsel braucht mindestens 5 Anwendungen mittlerer Strategien, davon 3 verschiedene, und zugleich mindestens 4 Anwendungen schwieriger Strategien, davon 2 verschiedene.
 
 | Option | Wirkung |
 |---|---|
-| `--grad GRAD[,VERSCHIEDENE[,GESAMT]]` | Mindestwerte für `leicht`, `schwierig` oder `teuflisch`; mehrfach möglich, der höchste Grad ist der des Rätsels. Ohne Zahlen genügt eine Strategie |
+| `--grad GRAD[,VERSCHIEDENE[,GESAMT]]` | Mindestwerte für `leicht`, `mittel` oder `schwierig`; mehrfach möglich, der höchste Grad ist der des Rätsels. Ohne Zahlen genügt eine Strategie |
 | `--anzahl ZAHL` | Anzahl der Rätsel, sonst 1 |
 | `--muster`, `--startwert` | wie bei `monat` |
 
@@ -68,7 +68,7 @@ Je höher die Zahlen, desto länger dauert es; nach 30.000 Versuchen ohne Treffe
 Erwartet ein Rätsel in [Kurzschreibweise](../docs/wiki/articles/kurzschreibweise.md) und nennt den Grad und die Anzahl der Schritte je Lösungsstrategie:
 
 ```
-Grad: schwierig
+Grad: mittel
 
 Anzahl  Nr.  Strategie
     20    1  Singles

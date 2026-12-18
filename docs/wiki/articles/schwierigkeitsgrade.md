@@ -3,7 +3,7 @@ titel: Schwierigkeitsgrade
 typ: begriff
 tags: [schwierigkeit, strategie]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-10
+aktualisiert: 2026-12-18
 ---
 
 # Schwierigkeitsgrade
@@ -13,10 +13,12 @@ Rätsel werden in fünf Schwierigkeitsgraden angeboten. Je höher der Grad, dest
 | Grad | Strategien (Nr.) |
 |---|---|
 | Leicht | 1–5 |
-| Schwierig | 6–16 |
-| Teuflisch | 17–26 |
+| Mittel | 6–16 |
+| Schwierig | 17–26 |
 | Extrem | 27–41 |
 | Letzter Ausweg | 42 |
+
+Bis zum 2026-12-18 hieß Mittel „Schwierig“ und Schwierig „Teuflisch“; ältere offene Punkte, Log und Rohquellen verwenden noch die alten Namen ([OPL-0067](../../ingest/3_processed/opl/opl-0067-umbenennung-der-schwierigkeitsgrade.md)).
 
 ## Schwierigkeitsgrad eines Rätsels
 

@@ -1,7 +1,7 @@
 import { loesungen } from './backtracking';
 import { konflikte, parse, zellname, type Spielfeld } from './spielfeld';
 
-export const GRADE = ['leicht', 'schwierig', 'teuflisch', 'extrem', 'letzter-ausweg'] as const;
+export const GRADE = ['leicht', 'mittel', 'schwierig', 'extrem', 'letzter-ausweg'] as const;
 export type Grad = (typeof GRADE)[number];
 
 /** Ein Eintrag der Monatsdatei, das Rätsel in Kurzschreibweise. */

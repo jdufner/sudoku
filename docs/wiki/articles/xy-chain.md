@@ -1,14 +1,14 @@
 ---
 titel: XY-Chain
 typ: strategie
-tags: [strategie, teuflisch, kette]
+tags: [strategie, schwierig, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # XY-Chain
 
-Strategie Nr. 18, Grad [Teuflisch](schwierigkeitsgrade.md). Eine Kette aus Zellen mit je zwei [Kandidaten](kandidat.md) zeigt, dass eine Ziffer an einem ihrer beiden Enden steht. Der [Y-Wing](y-wing.md) ist eine XY-Chain aus drei Zellen.
+Strategie Nr. 18, Grad [Schwierig](schwierigkeitsgrade.md). Eine Kette aus Zellen mit je zwei [Kandidaten](kandidat.md) zeigt, dass eine Ziffer an einem ihrer beiden Enden steht. Der [Y-Wing](y-wing.md) ist eine XY-Chain aus drei Zellen.
 
 ## Muster
 
