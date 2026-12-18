@@ -3,7 +3,7 @@ titel: Finned Swordfish
 typ: strategie
 tags: [strategie, extrem, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Finned Swordfish
@@ -100,3 +100,4 @@ Ausgangsstand, erwarteter Schritt in [31-finned-swordfish-sashimi.json](../../..
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Finned Swordfish](https://www.sudokuwiki.org/Finned_Swordfish)
+- Sudopedia: [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish)

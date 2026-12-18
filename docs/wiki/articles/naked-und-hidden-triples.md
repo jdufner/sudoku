@@ -3,7 +3,7 @@ titel: Naked Triples und Hidden Triples
 typ: strategie
 tags: [strategie, leicht, tripel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # Naked Triples und Hidden Triples
@@ -91,3 +91,4 @@ Ausgangsstand, erwarteter Schritt in [05-hidden-triple.json](../../../testdaten/
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Naked Candidates](https://www.sudokuwiki.org/Naked_Candidates#NT)
 - SudokuWiki: [Hidden Candidates](https://www.sudokuwiki.org/Hidden_Candidates#HT)
+- Sudopedia: [Naked Triple](https://www.sudopedia.org/wiki/Naked_Triple), [Hidden Triple](https://www.sudopedia.org/wiki/Hidden_Triple), [Locked Triple](https://www.sudopedia.org/wiki/Locked_Triple)

@@ -3,7 +3,7 @@ titel: Swordfish
 typ: strategie
 tags: [strategie, mittel, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Swordfish
@@ -81,3 +81,4 @@ Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwartete
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Swordfish](https://www.sudokuwiki.org/Sword_Fish_Strategy)
+- Sudopedia: [Swordfish](https://www.sudopedia.org/wiki/Swordfish)

@@ -3,7 +3,7 @@ titel: Rectangle Elimination
 typ: strategie
 tags: [strategie, mittel, rechteck]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Rectangle Elimination
@@ -85,3 +85,4 @@ Ausgangsstand, erwarteter Schritt in [12-rectangle-spalte.json](../../../testdat
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Rectangle Elimination](https://www.sudokuwiki.org/Rectangle_Elimination)
+- Sudopedia: [Empty Rectangle](https://www.sudopedia.org/wiki/Empty_Rectangle)

@@ -3,7 +3,7 @@ titel: Aligned Pair Exclusion
 typ: strategie
 tags: [strategie, schwierig]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Aligned Pair Exclusion
@@ -64,3 +64,4 @@ Format und Regeln: [Lösungsstrategien](loesungsstrategien.md#aufbau-der-strateg
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Aligned Pair Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion)
+- Sudopedia: [Aligned Pair Exclusion](https://www.sudopedia.org/wiki/Aligned_Pair_Exclusion), [Subset Exclusion](https://www.sudopedia.org/wiki/Subset_Exclusion)

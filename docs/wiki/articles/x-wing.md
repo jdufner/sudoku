@@ -3,7 +3,7 @@ titel: X-Wing
 typ: strategie
 tags: [strategie, mittel, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # X-Wing
@@ -86,3 +86,4 @@ Ausgangsstand, erwarteter Schritt in [07-x-wing-spalten.json](../../../testdaten
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [X-Wing](https://www.sudokuwiki.org/X_Wing_Strategy)
+- Sudopedia: [X-Wing](https://www.sudopedia.org/wiki/X-Wing)

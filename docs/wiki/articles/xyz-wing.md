@@ -3,7 +3,7 @@ titel: XYZ-Wing
 typ: strategie
 tags: [strategie, mittel, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # XYZ-Wing
@@ -79,3 +79,4 @@ Ausgangsstand, erwarteter Schritt in [16-xyz-wing-2.json](../../../testdaten/str
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [XYZ-Wing](https://www.sudokuwiki.org/XYZ_Wing)
+- Sudopedia: [XYZ-Wing](https://www.sudopedia.org/wiki/XYZ-Wing)

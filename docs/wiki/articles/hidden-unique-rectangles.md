@@ -3,7 +3,7 @@ titel: Hidden Unique Rectangles
 typ: strategie
 tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Hidden Unique Rectangles
@@ -74,3 +74,4 @@ Typ 2b: ..9.5.4328459321673.2..1985.......765271638494......5125.3.6794.....45.3
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Hidden Unique Rectangles](https://www.sudokuwiki.org/Hidden_Unique_Rectangles)
+- Sudopedia: [Uniqueness Test](https://www.sudopedia.org/wiki/Uniqueness_Test)

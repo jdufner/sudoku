@@ -3,7 +3,7 @@ titel: Y-Wing
 typ: strategie
 tags: [strategie, mittel, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Y-Wing
@@ -80,3 +80,4 @@ Ausgangsstand, erwarteter Schritt in [10-y-wing-2.json](../../../testdaten/strat
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Y-Wing](https://www.sudokuwiki.org/Y_Wing_Strategy)
+- Sudopedia: [XY-Wing](https://www.sudopedia.org/wiki/XY-Wing)

@@ -3,7 +3,7 @@ titel: Finned X-Wing
 typ: strategie
 tags: [strategie, extrem, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Finned X-Wing
@@ -99,3 +99,4 @@ Ausgangsstand, erwarteter Schritt in [30-finned-x-wing-sashimi.json](../../../te
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Finned X-Wing](https://www.sudokuwiki.org/Finned_X_Wing)
+- Sudopedia: [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish)

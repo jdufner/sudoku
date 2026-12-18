@@ -3,7 +3,7 @@ titel: Almost Locked Sets
 typ: strategie
 tags: [strategie, extrem]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Almost Locked Sets
@@ -100,3 +100,4 @@ Ausgangsstand, erwarteter Schritt in [33-almost-locked-sets-zwei-ziffern.json](.
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Almost Locked Sets](https://www.sudokuwiki.org/Almost_Locked_Sets)
+- Sudopedia: [ALS-XZ](https://www.sudopedia.org/wiki/ALS-XZ)

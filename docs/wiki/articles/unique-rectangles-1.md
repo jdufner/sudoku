@@ -3,7 +3,7 @@ titel: Unique Rectangles 1
 typ: strategie
 tags: [strategie, mittel, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Unique Rectangles 1
@@ -82,3 +82,4 @@ Ausgangsstand, erwarteter Schritt in [08-unique-rectangle-2.json](../../../testd
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Unique Rectangles](https://www.sudokuwiki.org/Unique_Rectangles)
+- Sudopedia: [Uniqueness Test](https://www.sudopedia.org/wiki/Uniqueness_Test)

@@ -1,7 +1,7 @@
 import { gradDerStrategie } from '../core/grad';
 import { GRADE } from '../core/raetsel';
 import { el } from '../ui/dom';
-import { erklaerungen, erklaerungsseite, type Erklaerung } from '../ui/erklaerung';
+import { ausMarkdown, erklaerungen, erklaerungsseite, zuordnung, type Erklaerung } from '../ui/erklaerung';
 import { GRADNAMEN } from '../ui/spiele';
 
 /** Verweise aus den Artikeln (#strategie-N) führen hier zur Seite der Strategie. */
@@ -11,6 +11,8 @@ function mitSeitenverweisen(inhalt: HTMLElement[], alle: Map<number, Erklaerung>
   }
   return inhalt;
 }
+
+const ZUORDNUNG = 'sudokuwiki-und-sudopedia.html';
 
 const dateiname = ({ datei }: Erklaerung) => datei.replace(/\.md$/, '.html');
 
@@ -48,7 +50,7 @@ function seite(titel: string, beschreibung: string, stil: string, kopf: HTMLElem
 `;
 }
 
-/** Dateiname und HTML der Indexseite und je einer Seite pro Strategie (REQ-0030); stil ist die Adresse von style.css. */
+/** Dateiname und HTML der Indexseite, der Zuordnung zu SudokuWiki und Sudopedia und je einer Seite pro Strategie (REQ-0030); stil ist die Adresse von style.css. */
 export function strategieseiten(stil: string): Map<string, string> {
   const alle = erklaerungen();
   const gruppen = GRADE.flatMap(grad => {
@@ -58,7 +60,13 @@ export function strategieseiten(stil: string): Map<string, string> {
   });
   const einleitung = 'Alle Lösungsstrategien des Spiels, nach Schwierigkeitsgrad geordnet, jede mit Erklärung und Beispielen.';
   const seiten = new Map([['index.html', seite('Lösungsstrategien für Sudoku', einleitung, stil, [verweis('../', '‹ Zum Spiel')],
-    [el('h1', '', 'Lösungsstrategien für Sudoku'), el('p', '', einleitung), ...gruppen])]]);
+    [el('h1', '', 'Lösungsstrategien für Sudoku'), el('p', '', einleitung),
+      el('p', '', verweis(ZUORDNUNG, 'Strategien bei SudokuWiki und Sudopedia'), ': welche Strategie auf der einen Seite welcher auf der anderen entspricht.'),
+      ...gruppen])]]);
+  const { text, verweise } = zuordnung();
+  seiten.set(ZUORDNUNG, seite('Sudoku-Strategien bei SudokuWiki und Sudopedia', 'Zuordnung der Lösungsstrategien von SudokuWiki und Sudopedia in beide Richtungen.', stil,
+    [verweis('./', '‹ Alle Lösungsstrategien'), verweis('../', 'Zum Spiel')],
+    mitSeitenverweisen([el('h1', '', 'Strategien bei SudokuWiki und Sudopedia'), ausMarkdown(text), el('h2', '', 'Mehr dazu'), ausMarkdown(verweise)], alle)));
   for (const e of alle.values()) {
     seiten.set(dateiname(e), seite(`${e.name} – Lösungsstrategie für Sudoku`, kurzbeschreibung(e.text), stil,
       [verweis('./', '‹ Alle Lösungsstrategien'), verweis('../', 'Zum Spiel')], mitSeitenverweisen(erklaerungsseite(e), alle)));

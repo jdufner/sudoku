@@ -3,7 +3,7 @@ titel: Pointing Pairs
 typ: strategie
 tags: [strategie, leicht, schnittmenge]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # Pointing Pairs
@@ -107,3 +107,4 @@ Ausgangsstand, erwarteter Schritt in [03-reduzierte-kandidaten.json](../../../te
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Intersection Removal](https://www.sudokuwiki.org/Intersection_Removal)
+- Sudopedia: [Locked Candidates](https://www.sudopedia.org/wiki/Locked_Candidates)

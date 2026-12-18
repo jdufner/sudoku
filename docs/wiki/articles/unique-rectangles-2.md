@@ -3,7 +3,7 @@ titel: Unique Rectangles 2+
 typ: strategie
 tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Unique Rectangles 2+
@@ -84,3 +84,4 @@ Typ 4b: 973....525..732....2..953..6.28.95....9..6....15..3...397...246254967813
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Unique Rectangles](https://www.sudokuwiki.org/Unique_Rectangles)
+- Sudopedia: [Uniqueness Test](https://www.sudopedia.org/wiki/Uniqueness_Test)

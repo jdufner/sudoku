@@ -3,7 +3,7 @@ titel: Extended Unique Rectangles
 typ: strategie
 tags: [strategie, schwierig, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Extended Unique Rectangles
@@ -83,3 +83,4 @@ Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwartete
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Extended Unique Rectangles](https://www.sudokuwiki.org/Extended_Unique_Rectangles)
+- Sudopedia: [BUG Lite](https://www.sudopedia.org/wiki/BUG_Lite)

@@ -135,6 +135,7 @@ details:not([open]) h2 { margin: 0; }
 .strategieseite .erklaerung-kopf { display: flex; gap: 20px; }
 .strategieseite a { color: #1e3a8a; }
 .strategieseite ul:not([class]) { padding-left: 20px; }
+.strategieseite table { display: block; overflow-x: auto; }
 .strategieseite li p { margin: 0 0 8px; }
 
 .eingabe { display: flex; flex-direction: column; gap: 10px; width: var(--groesse); }

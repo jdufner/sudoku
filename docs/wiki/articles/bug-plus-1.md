@@ -3,7 +3,7 @@ titel: BUG+1
 typ: strategie
 tags: [strategie, mittel, eindeutigkeit]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # BUG+1
@@ -78,3 +78,4 @@ Ausgangsstand, erwarteter Schritt in [06-bug-plus-1-2.json](../../../testdaten/s
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [BUG](https://www.sudokuwiki.org/BUG)
+- Sudopedia: [Bivalue Universal Grave](https://www.sudopedia.org/wiki/Bivalue_Universal_Grave)

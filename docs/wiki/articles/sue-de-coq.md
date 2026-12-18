@@ -3,7 +3,7 @@ titel: Sue-De-Coq
 typ: strategie
 tags: [strategie, extrem]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Sue-De-Coq
@@ -96,3 +96,4 @@ Ausgangsstand, erwarteter Schritt in [35-sue-de-coq-drei-zellen-im-schnitt.json]
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Sue-De-Coq](https://www.sudokuwiki.org/Sue_De_Coq)
+- Sudopedia: [Sue de Coq](https://www.sudopedia.org/wiki/Sue_de_Coq), [Subset Counting](https://www.sudopedia.org/wiki/Subset_Counting)

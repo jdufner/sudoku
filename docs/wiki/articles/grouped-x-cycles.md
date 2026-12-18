@@ -3,7 +3,7 @@ titel: Grouped X-Cycles
 typ: strategie
 tags: [strategie, extrem, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Grouped X-Cycles
@@ -131,3 +131,4 @@ Ausgangsstand, erwarteter Schritt in [27-grouped-x-cycles-kandidat-entfernen.jso
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Grouped X-Cycles](https://www.sudokuwiki.org/Grouped_X_Cycles)
+- Sudopedia: [Empty Rectangle](https://www.sudopedia.org/wiki/Empty_Rectangle)

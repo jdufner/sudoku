@@ -3,7 +3,7 @@ titel: Chute Remote Pairs
 typ: strategie
 tags: [strategie, mittel, paar]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Chute Remote Pairs
@@ -93,3 +93,4 @@ Ausgangsstand, erwarteter Schritt in [09-chute-beide-ziffern.json](../../../test
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Chute Remote Pairs](https://www.sudokuwiki.org/Chute_Remote_Pairs)
+- Sudopedia: [W-Wing](https://www.sudopedia.org/wiki/W-Wing) (verwandt)

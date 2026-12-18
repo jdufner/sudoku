@@ -3,7 +3,7 @@ titel: XY-Chain
 typ: strategie
 tags: [strategie, schwierig, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # XY-Chain
@@ -86,3 +86,4 @@ Ausgangsstand, erwarteter Schritt in [18-xy-chain-fuenf-zellen.json](../../../te
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [XY-Chains](https://www.sudokuwiki.org/XY_Chains)
+- Sudopedia: [XY-Chain](https://www.sudopedia.org/wiki/XY-Chain), [Remote Pairs](https://www.sudopedia.org/wiki/Remote_Pairs)

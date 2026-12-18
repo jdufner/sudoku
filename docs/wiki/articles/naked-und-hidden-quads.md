@@ -3,7 +3,7 @@ titel: Naked Quads und Hidden Quads
 typ: strategie
 tags: [strategie, mittel, quad]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Naked Quads und Hidden Quads
@@ -93,3 +93,4 @@ Ausgangsstand, erwarteter Schritt in [14-hidden-quad.json](../../../testdaten/st
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Naked Candidates](https://www.sudokuwiki.org/Naked_Candidates#NQ)
 - SudokuWiki: [Hidden Candidates](https://www.sudokuwiki.org/Hidden_Candidates#HQ)
+- Sudopedia: [Naked Quad](https://www.sudopedia.org/wiki/Naked_Quad), [Hidden Quad](https://www.sudopedia.org/wiki/Hidden_Quad)

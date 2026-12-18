@@ -6,16 +6,23 @@ import { kurzbeschreibung, strategieseiten } from './strategieseiten';
 describe('Hilfe-Seiten', () => {
   const seiten = strategieseiten('../stil.css');
 
-  it('gibt es je Strategie und als Index', () => {
-    expect(seiten.size).toBe(erklaerungen().size + 1);
+  it('gibt es je Strategie, als Index und für die Zuordnung zu SudokuWiki und Sudopedia', () => {
+    expect(seiten.size).toBe(erklaerungen().size + 2);
     expect([...seiten.keys()]).toEqual(expect.arrayContaining(['index.html', 'x-wing.html', 'bug-plus-1.html']));
   });
   it('verweisen nur auf vorhandene Seiten', () => {
     for (const [name, html] of seiten) {
-      const ziele = [...html.matchAll(/<a[^>]* href="([^"]+)"/g)].map(m => m[1]);
+      const ziele = [...html.matchAll(/<a[^>]* href="([^"]+)"/g)].map(m => m[1]).filter(z => !z.startsWith('https://'));
       expect(ziele.length, name).toBeGreaterThan(1 - Number(name === 'index.html'));
       for (const ziel of ziele) expect(['../', './', ...seiten.keys()], `${name}: ${ziel}`).toContain(ziel);
     }
+  });
+  it('führen je Strategie zu SudokuWiki und Sudopedia, der Index zur Zuordnung', () => {
+    for (const [name, html] of seiten) {
+      if (name === 'index.html') expect(html).toContain('href="sudokuwiki-und-sudopedia.html"');
+      else for (const ziel of ['https://www.sudokuwiki.org/', 'https://www.sudopedia.org/wiki/']) expect(html, name).toContain(`href="${ziel}`);
+    }
+    expect(seiten.get('sudokuwiki-und-sudopedia.html')).toContain('<a href="x-wing.html">X-Wing</a>');
   });
   it('zeigen Beispiele mit Kandidaten', () => {
     const html = seiten.get('x-wing.html')!;

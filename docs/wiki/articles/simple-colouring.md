@@ -3,7 +3,7 @@ titel: Simple Colouring
 typ: strategie
 tags: [strategie, mittel, faerbung, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Simple Colouring
@@ -106,3 +106,4 @@ Ausgangsstand, erwarteter Schritt in [13-colouring-beide-farben.json](../../../t
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Simple Colouring](https://www.sudokuwiki.org/Simple_Colouring)
+- Sudopedia: [Simple Colors](https://www.sudopedia.org/wiki/Simple_Colors), [Color Trap](https://www.sudopedia.org/wiki/Color_Trap), [Color Wrap](https://www.sudopedia.org/wiki/Color_Wrap)

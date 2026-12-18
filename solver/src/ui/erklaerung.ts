@@ -20,6 +20,8 @@ export interface Erklaerung {
   /** Dateiname des Wiki-Artikels. */
   datei: string;
   text: string;
+  /** Verweise auf SudokuWiki und Sudopedia, als Markdown-Liste. */
+  verweise: string;
   beispiele: Testfall[];
 }
 
@@ -52,16 +54,27 @@ export function spielertext(artikel: string, seiten: Map<string, number>): strin
     .trim();
 }
 
+/** Verweise auf SudokuWiki und Sudopedia aus dem Abschnitt „Quellen“, als Markdown-Liste. */
+export const verweiseAus = (artikel: string) => (artikel.match(/^- (?:SudokuWiki|Sudopedia): .*$/gm) ?? []).join('\n');
+
 /** Namen der Testfälle, auf die der Artikel verweist, in seiner Reihenfolge. */
 export const beispielnamen = (artikel: string) => [...new Set([...artikel.matchAll(/testdaten\/strategien\/([\w-]+)\.json/g)].map(m => m[1]))];
 
+const artikel = (datei: string) => ARTIKEL[`../../../docs/wiki/articles/${datei}`];
+
+/** Text und Verweise der Zuordnung von SudokuWiki und Sudopedia. */
+export function zuordnung(): Pick<Erklaerung, 'text' | 'verweise'> {
+  const seiten = new Map(strategienAus(artikel('loesungsstrategien.md')).map(s => [s.datei, s.nummer]));
+  const zuordnungsartikel = artikel('strategien-sudokuwiki-und-sudopedia.md');
+  return { text: spielertext(zuordnungsartikel, seiten), verweise: verweiseAus(zuordnungsartikel) };
+}
+
 /** Alle Erklärungsseiten, nach Nummer. */
 export function erklaerungen(): Map<number, Erklaerung> {
-  const artikel = (datei: string) => ARTIKEL[`../../../docs/wiki/articles/${datei}`];
   const strategien = strategienAus(artikel('loesungsstrategien.md'));
   const seiten = new Map(strategien.map(s => [s.datei, s.nummer]));
   return new Map(strategien.map(({ nummer, name, datei }) => [nummer, {
-    nummer, name, datei, text: spielertext(artikel(datei), seiten),
+    nummer, name, datei, text: spielertext(artikel(datei), seiten), verweise: verweiseAus(artikel(datei)),
     beispiele: beispielnamen(artikel(datei)).map(n => TESTFAELLE[`../../../testdaten/strategien/${n}.json`]),
   }]));
 }
@@ -78,15 +91,26 @@ export function beispielspiel({ ziffern, kandidaten }: Testfall['ausgangsstand']
 /** Text eines Beispiels ohne den Namen der Strategie vorn. */
 const ohneName = (text: string) => text.replace(/^[^:]+: /, '');
 
-/** Baut den Inhalt der Erklärungsseite. */
-export function erklaerungsseite({ nummer, name, text, beispiele }: Erklaerung): HTMLElement[] {
+/** HTML zu Markdown; Verweise auf andere Websites öffnen einen neuen Tab, damit das Spiel offen bleibt. */
+export function ausMarkdown(markdown: string): HTMLElement {
   const inhalt = el('div', 'erklaertext');
+  inhalt.innerHTML = marked.parse(markdown, { async: false });
+  for (const a of inhalt.querySelectorAll('a[href^="https://"]')) {
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  }
+  return inhalt;
+}
+
+/** Baut den Inhalt der Erklärungsseite. */
+export function erklaerungsseite({ nummer, name, text, verweise, beispiele }: Erklaerung): HTMLElement[] {
   // Abschnitte unter dem Titel der Seite.
-  inhalt.innerHTML = marked.parse(text.replace(/^## /gm, '### '), { async: false });
+  const inhalt = ausMarkdown(text.replace(/^## /gm, '### '));
   const titel = el('h2', '', name);
   titel.id = 'erklaerung-titel';
   return [titel, inhalt, el('h3', '', beispiele.length === 1 ? 'Beispiel' : 'Beispiele'),
-    ...beispiele.map((fall, k) => beispiel(fall, `Beispiel ${k + 1} zu Strategie Nr. ${nummer}`))];
+    ...beispiele.map((fall, k) => beispiel(fall, `Beispiel ${k + 1} zu Strategie Nr. ${nummer}`)),
+    el('h3', '', 'Mehr dazu'), ausMarkdown(verweise)];
 }
 
 function beispiel({ ausgangsstand, schritt }: Testfall, titel: string): HTMLElement {

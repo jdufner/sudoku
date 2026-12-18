@@ -3,7 +3,7 @@ titel: W-Wing
 typ: strategie
 tags: [strategie, mittel, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # W-Wing
@@ -82,3 +82,4 @@ Ausgangsstand, erwarteter Schritt in [11-w-wing-2.json](../../../testdaten/strat
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [W-Wing](https://www.sudokuwiki.org/W_Wing_Strategy)
+- Sudopedia: [W-Wing](https://www.sudopedia.org/wiki/W-Wing)

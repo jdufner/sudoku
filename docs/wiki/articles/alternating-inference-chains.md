@@ -3,7 +3,7 @@ titel: Alternating Inference Chains
 typ: strategie
 tags: [strategie, extrem, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Alternating Inference Chains
@@ -125,3 +125,4 @@ Ausgangsstand, erwarteter Schritt in [32-aic-kandidat-entfernen.json](../../../t
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Alternating Inference Chains](https://www.sudokuwiki.org/Alternating_Inference_Chains)
+- Sudopedia: [Alternating Inference Chain](https://www.sudopedia.org/wiki/Alternating_Inference_Chain), [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain)

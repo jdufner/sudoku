@@ -412,3 +412,16 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 ## [2026-12-19] update | Spiegel von Forgejo nach GitHub
 
 - Geklärt: [OPL-0075](../ingest/3_processed/opl/opl-0075-spiegel-von-forgejo-nach-github.md), ändert [OPL-0073](../ingest/3_processed/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md)
+
+## [2026-12-19] query | Strategien bei SudokuWiki und Sudopedia
+
+- Neu: [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md)
+
+## [2026-12-19] update | Links zur Sudopedia
+
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md) mit Spalte „Sudopedia“ und die Artikel aller 31 umgesetzten Strategien
+
+## [2026-12-19] update | Zuordnung und Verweise auf den Hilfe-Seiten
+
+- Geändert: [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)

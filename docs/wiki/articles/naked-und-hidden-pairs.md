@@ -3,7 +3,7 @@ titel: Naked Pairs und Hidden Pairs
 typ: strategie
 tags: [strategie, leicht, paar]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # Naked Pairs und Hidden Pairs
@@ -99,3 +99,4 @@ Ausgangsstand, erwarteter Schritt in [02-naked-pair-zwei-haeuser.json](../../../
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Naked Candidates](https://www.sudokuwiki.org/Naked_Candidates#NP)
 - SudokuWiki: [Hidden Candidates](https://www.sudokuwiki.org/Hidden_Candidates)
+- Sudopedia: [Naked Pair](https://www.sudopedia.org/wiki/Naked_Pair), [Hidden Pair](https://www.sudopedia.org/wiki/Hidden_Pair), [Locked Pair](https://www.sudopedia.org/wiki/Locked_Pair)

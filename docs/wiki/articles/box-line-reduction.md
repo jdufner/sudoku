@@ -3,7 +3,7 @@ titel: Box/Line Reduction
 typ: strategie
 tags: [strategie, leicht, schnittmenge]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # Box/Line Reduction
@@ -102,3 +102,4 @@ Ausgangsstand, erwarteter Schritt in [04-box-line-drei-zellen.json](../../../tes
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Intersection Removal, Box/Line Reduction](https://www.sudokuwiki.org/Intersection_Removal#LBR)
+- Sudopedia: [Locked Candidates](https://www.sudopedia.org/wiki/Locked_Candidates)

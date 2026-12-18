@@ -3,7 +3,7 @@ titel: Jellyfish
 typ: strategie
 tags: [strategie, schwierig, fisch]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # Jellyfish
@@ -86,3 +86,4 @@ Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwartete
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Jellyfish](https://www.sudokuwiki.org/Jelly_Fish_Strategy)
+- Sudopedia: [Jellyfish](https://www.sudopedia.org/wiki/Jellyfish)

@@ -3,7 +3,7 @@ titel: Singles
 typ: strategie
 tags: [strategie, leicht, single]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # Singles
@@ -87,3 +87,4 @@ Ausgangsstand, erwarteter Schritt in [01-hidden-single.json](../../../testdaten/
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [Getting Started](https://www.sudokuwiki.org/Getting_Started)
+- Sudopedia: [Full House](https://www.sudopedia.org/wiki/Full_House), [Last Digit](https://www.sudopedia.org/wiki/Last_Digit), [Hidden Single](https://www.sudopedia.org/wiki/Hidden_Single), [Naked Single](https://www.sudopedia.org/wiki/Naked_Single)

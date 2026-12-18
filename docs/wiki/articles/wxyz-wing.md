@@ -3,7 +3,7 @@ titel: WXYZ-Wing
 typ: strategie
 tags: [strategie, schwierig, fluegel]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # WXYZ-Wing
@@ -84,3 +84,4 @@ Die 8 steht in allen vier Zellen; E2 sieht F7 nicht. Entfernt: 8 in F2. Der Test
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [WXYZ-Wing](https://www.sudokuwiki.org/WXYZ_Wing)
+- Sudopedia: [WXYZ-Wing](https://www.sudopedia.org/wiki/WXYZ-Wing)

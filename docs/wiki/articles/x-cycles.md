@@ -3,7 +3,7 @@ titel: X-Cycles
 typ: strategie
 tags: [strategie, schwierig, kette]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # X-Cycles
@@ -127,3 +127,4 @@ Ausgangsstand, erwarteter Schritt in [17-x-cycles-kandidat-entfernen.json](../..
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [X-Cycles](https://www.sudokuwiki.org/X_Cycles), [X-Cycles Teil 2](https://www.sudokuwiki.org/X_Cycles_Part_2)
+- Sudopedia: [Fishy Cycle](https://www.sudopedia.org/wiki/Fishy_Cycle), [X-Chain](https://www.sudopedia.org/wiki/X-Chain), [Skyscraper](https://www.sudopedia.org/wiki/Skyscraper), [2-String Kite](https://www.sudopedia.org/wiki/2-String_Kite)

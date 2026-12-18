@@ -3,7 +3,7 @@ titel: 3D Medusa
 typ: strategie
 tags: [strategie, schwierig, faerbung]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # 3D Medusa
@@ -72,3 +72,4 @@ Format und Regeln: [Lösungsstrategien](loesungsstrategien.md#aufbau-der-strateg
 
 - [Sudoku-Projektbeschreibung](sudoku-projektbeschreibung.md)
 - SudokuWiki: [3D Medusa](https://www.sudokuwiki.org/3D_Medusa)
+- Sudopedia: [3D Medusa](https://www.sudopedia.org/wiki/3D_Medusa)
