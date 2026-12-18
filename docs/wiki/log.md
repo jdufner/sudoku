@@ -344,3 +344,7 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0068](../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md) auf Anweisung des Menschen
 - Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
+
+## [2026-12-18] opl | Gelbe Hervorhebung, Mindestwerte je Monat, Anzeige der Strategien, Hilfe-Seiten
+
+- Offene Punkte: [OPL-0069](../ingest/2_in-process/opl/opl-0069-hervorhebung-in-gelb.md), [OPL-0070](../ingest/2_in-process/opl/opl-0070-mindestwerte-fuer-die-raetsel-eines-monats.md), [OPL-0071](../ingest/2_in-process/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md), [OPL-0072](../ingest/2_in-process/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md), [OPL-0073](../ingest/2_in-process/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md)
