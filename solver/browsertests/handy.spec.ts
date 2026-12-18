@@ -32,6 +32,13 @@ test('hält den Timer bei Ansicht und Spiele an', async ({ page }) => {
   await expect(page.locator('#zeit')).toHaveText(/^00:1\d$/);
 });
 
+test('zeigt die Version nur unter Ansicht', async ({ page }) => {
+  await expect(page.locator('#version')).toBeHidden();
+  await page.locator('#reiter').getByRole('button', { name: 'Ansicht' }).tap();
+  await expect(page.locator('#version')).toHaveText(/^Version 20\d\d\.\d+\.\d+$/);
+  await expect(page.locator('#version')).toBeVisible();
+});
+
 test('öffnet ein Tagesrätsel aus der Detailansicht und wechselt zur Eingabe', async ({ page }) => {
   await page.locator(reiter('Spiele')).tap();
   await page.locator('#tagesraetsel h2 button:visible').tap();

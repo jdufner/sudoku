@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0020: Monatliches Release mit Tagesrätseln
@@ -15,6 +15,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 ## Akzeptanzkriterien
 
 - Ein Release je Monat
+- `solver` und `generator` tragen dieselbe Version nach Datum, z. B. `2026.12.0` für die erste Veröffentlichung im Dezember 2026 ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md))
 - Je Tag Rätsel in jedem Schwierigkeitsgrad; Grade, deren Strategien noch fehlen, fehlen vorerst auch in der Datei
 - Der `generator` erzeugt die Rätsel des Releases, der `solver` liefert sie aus
 - Die Rätsel eines Monats liegen in einer JSON-Datei (z. B. `raetsel/2026-12.json`) mit je Tag und Grad dem Rätsel in [Kurzschreibweise](../articles/kurzschreibweise.md) (Feld `raetsel`), ohne Lösung; der `solver` berechnet sie selbst

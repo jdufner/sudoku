@@ -15,6 +15,7 @@ use generator::zufall::Zufall;
 
 /// Erzeugt und bewertet Sudokurätsel für den solver
 #[derive(Parser)]
+#[command(version)]
 struct Argumente {
     #[command(subcommand)]
     befehl: Befehl,

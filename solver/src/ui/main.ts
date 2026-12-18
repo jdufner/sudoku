@@ -1,3 +1,4 @@
+import { version } from '../../package.json';
 import { format, ZELLEN } from '../core/spielfeld';
 import {
   eingeben, ermitteln, leeren, neuesSpiel, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen,
@@ -58,6 +59,7 @@ let zellen: HTMLElement[] = [];
 const tasten: HTMLButtonElement[] = [];
 
 function aufbauen() {
+  $('version').textContent = `Version ${version}`;
   document.querySelector('.koord.spalten')!.innerHTML = [...'ABCDEFGHI'].map(c => `<span>${c}</span>`).join('');
   document.querySelector('.koord.zeilen')!.innerHTML = [...'123456789'].map(c => `<span>${c}</span>`).join('');
 

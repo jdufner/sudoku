@@ -9,6 +9,7 @@ cargo run --release -- monat 2027-01     # Rätsel für Januar 2027 erzeugen
 cargo run --release -- raetsel --grad mittel,3,5  # einzelne Rätsel erzeugen
 cargo run --release -- grad <Rätsel>     # Grad eines Rätsels bestimmen
 cargo run --release -- monat --help      # alle Optionen
+cargo run --release -- --version         # Version, dieselbe wie die des solver
 cargo test                               # Tests
 ```
 

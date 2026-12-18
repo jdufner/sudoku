@@ -185,6 +185,8 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
   [data-reiter=eingabe] .leiste, [data-reiter=hilfe] .eingabe, [data-reiter=ansicht] .haupt,
   .bereich.spiele, [data-reiter=ansicht] .bereich.hilfe, [data-reiter=spiele] .haupt, [data-reiter=hilfe] .pause,
   [data-reiter=hilfe] .bereich.ansicht, [data-reiter=spiele] .bereich:not(.spiele) { display: none; }
+  .version { display: none; }
+  [data-reiter=ansicht] .version { display: block; }
   [data-reiter=spiele] .bereich.spiele { display: block; }
   [data-reiter=spiele].mit-detail .bereich.spiele:not(.detail) { display: none; }
   .pause { margin: 8px 0 0; text-align: center; color: #6b7280; font-size: 14px; }

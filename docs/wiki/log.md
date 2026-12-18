@@ -339,3 +339,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0067](../ingest/3_processed/opl/opl-0067-umbenennung-der-schwierigkeitsgrade.md) auf Anweisung des Menschen: Schwierig heißt jetzt Mittel, Teuflisch heißt Schwierig
 - Geändert: [Schwierigkeitsgrade](articles/schwierigkeitsgrade.md), [Lösungsstrategien](articles/loesungsstrategien.md), die Artikel zu Nr. 6–21 und 23–26, [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)
+
+## [2026-12-18] update | Gemeinsame Version nach Datum
+
+- Neu: [OPL-0068](../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md) auf Anweisung des Menschen
+- Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
