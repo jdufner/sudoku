@@ -4,12 +4,14 @@ use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use clap::{Args, Parser, Subcommand};
-use generator::erzeugung::Muster;
-use generator::grad::{Grad, bewerte};
+use generator::erzeugung::{MAX_VERSUCHE, Muster, erzeuge_nach};
+use generator::grad::{Bewertung, Grad, bewerte};
 use generator::loeser::loesungen;
 use generator::monat::{Monat, monatsdatei};
-use generator::spielfeld::parse;
+use generator::spielfeld::{format as kurzschreibweise, parse};
 use generator::strategien::strategiename;
+use generator::vorgabe::Vorgabe;
+use generator::zufall::Zufall;
 
 /// Erzeugt und bewertet Sudokurätsel für den solver
 #[derive(Parser)]
@@ -22,6 +24,8 @@ struct Argumente {
 enum Befehl {
     /// Erzeugt die Tagesrätsel eines Monats
     Monat(MonatArgumente),
+    /// Erzeugt einzelne Rätsel mit einer Mindestzahl an Lösungsstrategien und gibt sie in Kurzschreibweise aus
+    Raetsel(RaetselArgumente),
     /// Bestimmt den Schwierigkeitsgrad eines Rätsels und zählt die angewendeten Lösungsstrategien
     Grad {
         /// Rätsel in Kurzschreibweise: 81 Zeichen, leere Zellen als "." oder "0"
@@ -53,9 +57,30 @@ struct MonatArgumente {
     force: bool,
 }
 
+#[derive(Args)]
+struct RaetselArgumente {
+    /// Grad und wie viele seiner Strategien mindestens nötig sind: verschiedene und Anwendungen insgesamt, z. B. schwierig,3,5.
+    /// Mehrfach angegeben erfüllt jedes Rätsel alle Vorgaben zugleich; der höchste Grad ist der des Rätsels
+    #[arg(long = "grad", value_name = "GRAD[,VERSCHIEDENE[,GESAMT]]", required = true)]
+    vorgaben: Vec<Vorgabe>,
+
+    /// Anzahl der Rätsel
+    #[arg(long, value_name = "ZAHL", default_value_t = 1)]
+    anzahl: usize,
+
+    /// Verteilung der Vorgaben auf dem Spielfeld
+    #[arg(long, value_enum, default_value_t = Muster::Symmetrisch)]
+    muster: Muster,
+
+    /// Zahl, aus der die Rätsel entstehen; dieselbe Zahl liefert dieselben Rätsel [Standard: zufällig]
+    #[arg(long, value_name = "ZAHL")]
+    startwert: Option<u64>,
+}
+
 fn main() -> ExitCode {
     let ergebnis = match Argumente::parse().befehl {
         Befehl::Monat(argumente) => erzeuge_monat(&argumente),
+        Befehl::Raetsel(argumente) => erzeuge_raetsel(&argumente),
         Befehl::Grad { raetsel } => beschreibe_grad(&raetsel),
     };
     match ergebnis {
@@ -81,6 +106,28 @@ fn erzeuge_monat(argumente: &MonatArgumente) -> Result<String, String> {
     let inhalt = monatsdatei(*monat, *muster, startwert);
     fs::write(&datei, format!("{inhalt:#}\n")).map_err(|e| format!("{}: {e}", datei.display()))?;
     Ok(format!("{} geschrieben (Startwert {startwert}).", datei.display()))
+}
+
+/// Gibt jedes Rätsel aus, sobald es gefunden ist.
+fn erzeuge_raetsel(argumente: &RaetselArgumente) -> Result<String, String> {
+    let RaetselArgumente { vorgaben, anzahl, muster, .. } = argumente;
+    let startwert = argumente.startwert.unwrap_or_else(zufaelliger_startwert);
+    let zufall = &mut Zufall::neu(startwert);
+    for _ in 0..*anzahl {
+        let (raetsel, bewertung) = erzeuge_nach(vorgaben, *muster, zufall)
+            .ok_or_else(|| format!("Nach {MAX_VERSUCHE} Versuchen kein passendes Rätsel gefunden. Niedrigere Zahlen bei --grad helfen."))?;
+        println!("{}\n{}\n", kurzschreibweise(&raetsel), beschreibe_strategien(&bewertung));
+    }
+    Ok(format!("Startwert {startwert}"))
+}
+
+/// Eine Zeile je Grad mit seinen Strategien und der Anzahl ihrer Anwendungen.
+fn beschreibe_strategien(bewertung: &Bewertung) -> String {
+    let zeile = |grad: Grad| {
+        let strategien: Vec<String> = bewertung.strategien(grad).map(|(nr, anzahl)| format!("{} {anzahl}", strategiename(nr))).collect();
+        (!strategien.is_empty()).then(|| format!("  {}: {}", grad.name(), strategien.join(", ")))
+    };
+    Grad::ALLE.into_iter().filter_map(zeile).collect::<Vec<_>>().join("\n")
 }
 
 fn zufaelliger_startwert() -> u64 {
@@ -113,6 +160,14 @@ mod tests {
         let ausgabe = beschreibe_grad(RAETSEL).unwrap();
         assert!(ausgabe.starts_with("Grad: leicht\n"));
         assert!(ausgabe.contains("    49    1  Singles"), "{ausgabe}");
+    }
+
+    #[test]
+    fn nennt_die_strategien_je_grad() {
+        let raetsel = parse("79.5....6....6..29......3.....71..8.3.......7.1..98.....3......56..8....4....9.61").unwrap();
+        let erwartet = "  leicht: Singles 57, Naked Pairs + Hidden Pairs 3, Pointing Pairs 3, Box/Line Reduction 3\n  \
+            schwierig: X-Wing 1, Chute Remote Pairs 1, Y-Wing 1, W-Wing 2, Rectangle Elimination 1, XYZ-Wing 1";
+        assert_eq!(beschreibe_strategien(&bewerte(&raetsel)), erwartet);
     }
 
     #[test]

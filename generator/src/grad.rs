@@ -23,6 +23,15 @@ impl Grad {
             Grad::Teuflisch => "teuflisch",
         }
     }
+
+    /// Grad der Strategie mit dieser Nummer in der Übersicht.
+    pub fn der_strategie(nummer: u8) -> Grad {
+        match nummer {
+            0..=5 => Grad::Leicht,
+            6..=16 => Grad::Schwierig,
+            _ => Grad::Teuflisch,
+        }
+    }
 }
 
 /// Ergebnis des Lösens mit den Strategien.
@@ -34,6 +43,13 @@ pub struct Bewertung {
     pub anwendungen: BTreeMap<u8, usize>,
 }
 
+impl Bewertung {
+    /// Nummer und Anzahl der Schritte der angewendeten Strategien dieses Grads.
+    pub fn strategien(&self, grad: Grad) -> impl Iterator<Item = (u8, usize)> {
+        self.anwendungen.iter().map(|(&nr, &anzahl)| (nr, anzahl)).filter(move |&(nr, _)| Grad::der_strategie(nr) == grad)
+    }
+}
+
 /// Löst das Rätsel mit den Strategien, immer mit der einfachsten, die greift.
 pub fn bewerte(vorgaben: &Spielfeld) -> Bewertung {
     let mut stand = Stand::neu(vorgaben);
@@ -43,12 +59,7 @@ pub fn bewerte(vorgaben: &Spielfeld) -> Bewertung {
         stand.anwenden(&schritt);
     }
     let schwierigste = anwendungen.keys().last().copied().unwrap_or(0);
-    let grad = match schwierigste {
-        0..=5 => Grad::Leicht,
-        6..=16 => Grad::Schwierig,
-        _ => Grad::Teuflisch,
-    };
-    Bewertung { grad: stand.geloest().then_some(grad), anwendungen }
+    Bewertung { grad: stand.geloest().then_some(Grad::der_strategie(schwierigste)), anwendungen }
 }
 
 pub fn ermittle_grad(vorgaben: &Spielfeld) -> Option<Grad> {

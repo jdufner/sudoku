@@ -324,3 +324,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0064](../ingest/3_processed/opl/opl-0064-symbole-und-volle-breite-auf-dem-handy.md) auf Anweisung des Menschen
 - Geändert: [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
+
+## [2026-12-18] update | Rätsel mit mehreren schwierigen Strategien
+
+- Neu: [OPL-0065](../ingest/3_processed/opl/opl-0065-raetsel-mit-mehreren-schwierigen-strategien.md) auf Vorschlag des Menschen
+- Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)

@@ -1,6 +1,7 @@
-use crate::grad::{Grad, ermittle_grad};
+use crate::grad::{Bewertung, Grad, bewerte, ermittle_grad};
 use crate::loeser::{eindeutig, zufaellige_loesung};
 use crate::spielfeld::{Spielfeld, ZELLEN};
+use crate::vorgabe::Vorgabe;
 use crate::zufall::Zufall;
 
 /// Wie die Vorgaben auf dem Spielfeld verteilt sind (OPL-0054).
@@ -24,6 +25,19 @@ pub fn erzeuge(grad: Grad, muster: Muster, zufall: &mut Zufall) -> Spielfeld {
             return raetsel;
         }
     }
+}
+
+/// Nach so vielen Versuchen ohne Treffer gelten die Vorgaben als unerfüllbar.
+pub const MAX_VERSUCHE: usize = 30_000;
+
+/// Erzeugt ein Rätsel, das alle Vorgaben zugleich erfüllt; der höchste genannte Grad ist sein Grad. None, wenn keines gefunden wird.
+pub fn erzeuge_nach(vorgaben: &[Vorgabe], muster: Muster, zufall: &mut Zufall) -> Option<(Spielfeld, Bewertung)> {
+    let grad = vorgaben.iter().map(|v| v.grad).max()?;
+    (0..MAX_VERSUCHE).find_map(|_| {
+        let feld = versuche(grad, muster, zufall)?;
+        let bewertung = bewerte(&feld);
+        vorgaben.iter().all(|v| v.erfuellt(&bewertung)).then_some((feld, bewertung))
+    })
 }
 
 /// Leert ein volles Spielfeld in zufälliger Reihenfolge, solange die Lösung eindeutig bleibt; None, wenn der Grad nicht passt.
@@ -98,5 +112,15 @@ mod tests {
         let neu = |startwert| erzeuge(Grad::Leicht, Muster::Symmetrisch, &mut Zufall::neu(startwert));
         assert_eq!(neu(7), neu(7));
         assert_ne!(neu(7), neu(8));
+    }
+
+    #[test]
+    fn erfuellt_alle_vorgaben_zugleich() {
+        let vorgaben = ["teuflisch,2,3", "schwierig,2,3"].map(|v| v.parse::<Vorgabe>().unwrap());
+        let (feld, bewertung) = erzeuge_nach(&vorgaben, Muster::Symmetrisch, &mut Zufall::neu(1)).unwrap();
+        assert!(eindeutig(&feld));
+        assert_eq!(bewertung, bewerte(&feld));
+        assert_eq!(bewertung.grad, Some(Grad::Teuflisch));
+        assert!(vorgaben.iter().all(|v| v.erfuellt(&bewertung)));
     }
 }

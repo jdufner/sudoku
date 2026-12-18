@@ -5,4 +5,5 @@ pub mod loeser;
 pub mod monat;
 pub mod spielfeld;
 pub mod strategien;
+pub mod vorgabe;
 pub mod zufall;

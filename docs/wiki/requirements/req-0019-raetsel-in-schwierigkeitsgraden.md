@@ -5,7 +5,7 @@ epic: EPIC-04
 komponente: generator
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0019: Rätsel in Schwierigkeitsgraden
@@ -19,6 +19,7 @@ Der generator erzeugt Rätsel in allen Schwierigkeitsgraden.
 - Der `generator` bestimmt den Grad eines übergebenen Rätsels in [Kurzschreibweise](../articles/kurzschreibweise.md) und gibt dazu an, wie oft welche Strategie angewendet wurde; die Anzahl beeinflusst den Grad nicht
 - Gezählt werden Schritte, bei Singles also jede gesetzte Ziffer
 - Führen die vorhandenen Strategien nicht bis zur Lösung, ist der Grad „unbekannt“; gezählt werden die Schritte bis dahin
+- Für einzelne Rätsel lässt sich je Grad vorgeben, wie viele verschiedene Strategien und wie viele Anwendungen insgesamt mindestens nötig sind; mehrere Grade sind kombinierbar ([OPL-0065](../../ingest/3_processed/opl/opl-0065-raetsel-mit-mehreren-schwierigen-strategien.md))
 - Ungültige, unlösbare und mehrdeutige Rätsel werden abgewiesen
 
 ## Siehe auch

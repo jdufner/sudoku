@@ -1,11 +1,12 @@
 # generator
 
-Erzeugt die Tagesrätsel eines Monats für den [`solver`](../solver/README.md) und bestimmt den Grad einzelner Rätsel: Kommandozeilenprogramm in Rust ([REQ-0018](../docs/wiki/requirements/req-0018-generierung-in-rust.md)).
+Erzeugt die Tagesrätsel eines Monats für den [`solver`](../solver/README.md) und einzelne Rätsel und bestimmt den Grad einzelner Rätsel: Kommandozeilenprogramm in Rust ([REQ-0018](../docs/wiki/requirements/req-0018-generierung-in-rust.md)).
 
 ## Befehle
 
 ```
 cargo run --release -- monat 2027-01     # Rätsel für Januar 2027 erzeugen
+cargo run --release -- raetsel --grad schwierig,3,5  # einzelne Rätsel erzeugen
 cargo run --release -- grad <Rätsel>     # Grad eines Rätsels bestimmen
 cargo run --release -- monat --help      # alle Optionen
 cargo test                               # Tests
@@ -44,6 +45,24 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 | `--ziel VERZEICHNIS` | Anderes Verzeichnis |
 | `--force` | Vorhandene Datei überschreiben |
 
+### raetsel
+
+Gibt Rätsel in [Kurzschreibweise](../docs/wiki/articles/kurzschreibweise.md) aus, die sich im Spiel importieren lassen, und darunter ihre Strategien je Grad ([OPL-0065](../docs/ingest/3_processed/opl/opl-0065-raetsel-mit-mehreren-schwierigen-strategien.md)):
+
+```
+cargo run --release -- raetsel --grad schwierig,3,5 --grad teuflisch,2,4 --anzahl 10
+```
+
+Jedes der 10 Rätsel braucht mindestens 5 Anwendungen schwieriger Strategien, davon 3 verschiedene, und zugleich mindestens 4 Anwendungen teuflischer Strategien, davon 2 verschiedene.
+
+| Option | Wirkung |
+|---|---|
+| `--grad GRAD[,VERSCHIEDENE[,GESAMT]]` | Mindestwerte für `leicht`, `schwierig` oder `teuflisch`; mehrfach möglich, der höchste Grad ist der des Rätsels. Ohne Zahlen genügt eine Strategie |
+| `--anzahl ZAHL` | Anzahl der Rätsel, sonst 1 |
+| `--muster`, `--startwert` | wie bei `monat` |
+
+Je höher die Zahlen, desto länger dauert es; nach 30.000 Versuchen ohne Treffer (knapp zwei Minuten) bricht das Programm ab.
+
 ### grad
 
 Erwartet ein Rätsel in [Kurzschreibweise](../docs/wiki/articles/kurzschreibweise.md) und nennt den Grad und die Anzahl der Schritte je Lösungsstrategie:
@@ -63,6 +82,7 @@ Führen die vorhandenen Strategien nicht bis zur Lösung, ist der Grad „unbeka
 - `src/main.rs` – Befehle, Ausgabe und Schreiben der Datei
 - `src/monat.rs` – Inhalt der Monatsdatei
 - `src/erzeugung.rs` – füllt ein Spielfeld zufällig und leert es, solange die Lösung eindeutig bleibt; passt der Grad nicht, beginnt es neu
+- `src/vorgabe.rs` – Mindestzahl der Strategien je Grad für den Befehl `raetsel`
 - `src/loeser.rs` – Backtracking-Löser
 - `src/grad.rs` – Schwierigkeitsgrad und Anzahl der Schritte je Strategie; ein neuer Grad kommt hier dazu, sobald seine Strategien da sind
 - `src/strategien` – [Lösungsstrategien](../docs/wiki/articles/loesungsstrategien.md) Nr. 1–21 und 23–26, aufgeteilt wie in `solver/src/core/strategien`
