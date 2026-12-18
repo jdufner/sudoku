@@ -25,6 +25,7 @@ const ORT_19 = 'Färbe Kandidaten in zwei Farben: die beiden einer Zelle mit nur
 const ORT_17 = 'Suche eine geschlossene Kette für eine Ziffer. Sie führt abwechselnd durch ein Haus, in dem die Ziffer nur zwei Plätze hat, und eines, in dem sich zwei ihrer Plätze sehen.';
 const ORT_27 = 'Suche eine geschlossene Kette für eine Ziffer wie beim X-Cycle. Als ein Glied zählen auch zwei oder drei Zellen, die in einer Linie und im selben Block liegen.';
 const ORT_32 = 'Suche eine geschlossene Kette aus Kandidaten, auch mit verschiedenen Ziffern. Sie führt abwechselnd über zwei Kandidaten, von denen einer stimmen muss, und zwei, die nicht beide stimmen können.';
+const ORT_33 = 'Suche zwei Gruppen von Zellen, jede in einem Haus und mit genau einem Kandidaten mehr als Zellen. Eine gemeinsame Ziffer darf nur in einer der beiden Gruppen stehen können.';
 
 describe('Hilfetexte', () => {
   it('decken alle Testfälle ab', () => {
@@ -104,6 +105,9 @@ describe('Hilfetexte', () => {
     ['32-aic-schleife', 'Alternating Inference Chain', ORT_32, 'Die Kette 9 in I1, 9 in I6, 9 in H5, 3 in H5, 3 in H1 und 3 in I1 schließt sich. Von zwei benachbarten Gliedern stimmt also genau eines. Was sich mit beiden nicht verträgt, entfällt: 2 in I1, 9 in G6 und 9 in H6.', 'Ausgeschlossen: 2 in I1 und 9 in G6, H6.'],
     ['32-aic-ziffer-setzen', 'Alternating Inference Chain', ORT_32, 'Fehlte die 9 in C5, stünde die 9 in G5, fehlte die 1 in G5, stünde die 1 in G8, fehlte die 1 in B8, stünde die 9 in B8, fehlte die 9 in B6 und stünde damit doch die 9 in C5. C5 ist also 9.', 'C5 ist jetzt 9.'],
     ['32-aic-kandidat-entfernen', 'Alternating Inference Chain', ORT_32, 'Stünde die 1 in H4, fehlte die 1 in H1, stünde die 7 in H1, fehlte die 7 in G1, stünde die 7 in G4, fehlte die 9 in G4, stünde die 9 in H4 und fehlte damit auch die 1 in H4. Die 1 entfällt in H4.', 'Ausgeschlossen: 1 in H4.'],
+    ['33-almost-locked-sets', 'Almost Locked Sets', ORT_33, 'C4 und C8 enthalten nur 1, 2 und 4; A2, A6, A7, A8 und A9 enthalten nur 1, 2, 4, 5, 8 und 9. Die 1 kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht die 4 in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.', 'Ausgeschlossen: 4 in C9.'],
+    ['33-almost-locked-sets-eine-zelle', 'Almost Locked Sets', ORT_33, 'H1 enthält nur 6 und 7; B2, G2, H2 und I2 enthalten nur 1, 2, 3, 6 und 7. Die 6 kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht die 7 in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.', 'Ausgeschlossen: 7 in I1.'],
+    ['33-almost-locked-sets-zwei-ziffern', 'Almost Locked Sets', ORT_33, 'I3 und I8 enthalten nur 4, 5 und 8; D9, E9, F9, G9 und H9 enthalten nur 2, 3, 4, 5, 7 und 8. Die 8 kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht jede der Ziffern 4 und 5 in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.', 'Ausgeschlossen: 4 in I9 und 5 in I9.'],
     ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
@@ -167,6 +171,11 @@ describe('hilfeansicht', () => {
     const a = ansicht('32-aic-kandidat-entfernen', 'muster')!;
     expect(a.muster).toEqual(new Set([['H4', 1], ['H1', 7], ['G4', 7], ['H4', 9]].map(([z, d]) => schluessel(z as string, d as number))));
     expect(a.zweiteFarbe).toEqual(new Set([['H1', 1], ['G1', 7], ['G4', 9]].map(([z, d]) => schluessel(z as string, d as number))));
+  });
+  it('trennt bei Almost Locked Sets die beiden Gruppen', () => {
+    const a = ansicht('33-almost-locked-sets', 'muster')!;
+    expect(a.muster).toEqual(new Set([['C4', 4], ['C8', 1], ['C8', 4]].map(([z, d]) => schluessel(z as string, d as number))));
+    expect(a.zweiteFarbe).toEqual(new Set([['A7', 4], ['A8', 1], ['A8', 4], ['A9', 4]].map(([z, d]) => schluessel(z as string, d as number))));
   });
   it('trennt beim Simple Colouring die beiden Farben', () => {
     const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;

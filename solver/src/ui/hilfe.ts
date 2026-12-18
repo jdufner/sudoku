@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Almost Locked Sets die zweite Gruppe. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -300,6 +300,17 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `Die Kette ${liste(kette.map(in_))} schließt sich. Von zwei benachbarten Gliedern stimmt also genau eines. Was sich mit beiden nicht verträgt, entfällt: ${liste(entfernt.map(in_))}.`,
       };
     }
+    case 33: {
+      const kandidaten = hilfskandidaten(spiel);
+      const gruppe = (g: string[]) => `${liste(g)} ${g.length === 1 ? 'enthält' : 'enthalten'} nur ${liste(ZIFFERN.filter(d => g.some(zelle => kandidaten[zellindex(zelle)] & (1 << d))))}`;
+      const zs = ZIFFERN.filter(d => entfernt.some(w => w.ziffer === d));
+      const x = ziffern.find(d => !zs.includes(d));
+      return {
+        name: 'Almost Locked Sets', ortszellen: beteiligt, umgebung: [],
+        ort: 'Suche zwei Gruppen von Zellen, jede in einem Haus und mit genau einem Kandidaten mehr als Zellen. Eine gemeinsame Ziffer darf nur in einer der beiden Gruppen stehen können.',
+        muster: `${schritt.gruppen!.map(gruppe).join('; ')}. Die ${x} kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht ${zs.length === 1 ? `die ${zs[0]}` : `jede der Ziffern ${liste(zs)}`} in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -347,6 +358,7 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
     const i = zellindex(zelle);
     return musterziffern(schritt, zelle).filter(d => kandidaten[i] & (1 << d)).map(d => kandidatSchluessel(i, d));
   }));
+  const zellfarben = schritt.farben ?? (schritt.strategie === 33 ? schritt.gruppen : undefined);
   const farben = schritt.kandidatenfarben ?? (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
@@ -354,8 +366,8 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
     // Bei BUG+1 gehören alle Plätze der Ziffer in den Häusern der Zelle zur Begründung.
     muster: farben ? gefaerbt(farben[0])
       : schluessel(schritt.strategie === 6 ? schritt.haeuser.flatMap(hauszellen).map(zellname)
-        : schritt.farben?.[0] ?? schritt.zellen.filter(zelle => !schritt.flossen?.includes(zelle))),
-    zweiteFarbe: farben ? gefaerbt(farben[1]) : schluessel(schritt.farben?.[1] ?? schritt.flossen ?? []),
+        : zellfarben?.[0] ?? schritt.zellen.filter(zelle => !schritt.flossen?.includes(zelle))),
+    zweiteFarbe: farben ? gefaerbt(farben[1]) : schluessel(zellfarben?.[1] ?? schritt.flossen ?? []),
     entfernt: new Set(schritt.entfernt.map(w => kandidatSchluessel(zellindex(w.zelle), w.ziffer))),
     fehler: false,
   };

@@ -24,7 +24,7 @@ export interface Schritt {
   regel?: number;
   /** Nur bei 3D Medusa: die Kandidaten je Farbe. */
   kandidatenfarben?: Wert[][];
-  /** Nur bei Aligned Pair Exclusion: die ausschließenden Gruppen, je zeilenweise. */
+  /** Bei Aligned Pair Exclusion die ausschließenden Gruppen, bei Almost Locked Sets die beiden Gruppen, je zeilenweise. */
   gruppen?: string[][];
   /** Nur bei Finned X-Wing und Finned Swordfish: die Flossen, zeilenweise; sie stehen auch in zellen. */
   flossen?: string[];

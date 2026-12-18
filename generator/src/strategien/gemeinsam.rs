@@ -65,7 +65,7 @@ pub struct Schritt {
     pub farben: Option<[Vec<usize>; 2]>,
     /// Bei 3D Medusa die Nummer der Regel, bei Unique Rectangles 2+ der Typ.
     pub regel: Option<u8>,
-    /// Nur bei Aligned Pair Exclusion: die ausschließenden Gruppen, je zeilenweise.
+    /// Bei Aligned Pair Exclusion die ausschließenden Gruppen, bei Almost Locked Sets die beiden Gruppen, je zeilenweise.
     pub gruppen: Option<Vec<Vec<usize>>>,
     /// Nur bei 3D Medusa: die Kandidaten je Farbe.
     pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,

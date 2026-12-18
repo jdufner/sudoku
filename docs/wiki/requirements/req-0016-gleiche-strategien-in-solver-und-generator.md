@@ -79,6 +79,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 27 | Grouped X-Cycles | wie bei Nr. 17, je Verbindung zweier Glieder | alle Zellen der Kette ab der Startzelle, jede einmal. Zusätzlich `kette` mit den Zellen je Glied |
 | 30, 31 | Finned X-Wing, Finned Swordfish | Linien des Musters, kreuzende Linien, Block der Flossen | Ecken und Flossen, zeilenweise. Zusätzlich `flossen` |
 | 32 | Alternating Inference Chains | wie bei Nr. 17, aber nur für Verbindungen zwischen zwei Zellen | die Zellen der Kette ab der Startzelle, jede einmal. Zusätzlich `kandidatenkette` mit den Kandidaten der Kette |
+| 33 | Almost Locked Sets | je Gruppe mit mehr als einer Zelle ihr Haus | die Zellen der ersten, dann der zweiten Gruppe. Zusätzlich `gruppen` mit beiden Gruppen |
 
 ## Siehe auch
 
