@@ -39,6 +39,7 @@ Zu Frage 2:
 
 1a und 2a:
 
-- Zeile, Spalte und Block der Auswahl sehr hellgelb (`#fdfacd`), gleiche Ziffern zitronengelb (`#f5f06a`), auch in den Kandidaten
+- Zeile, Spalte und Block der Auswahl sehr hellgelb (`#fffcd1`), gleiche Ziffern zitronengelb (`#fff34d`), auch in den Kandidaten
 - Rahmen der gewählten Zelle und gesetzte Ziffern bleiben blau
 - Zellfarbe 1 bleibt `#fde68a`; sie wirkt daneben orange
+- Nach dem ersten Test auf Wunsch des Menschen aufgehellt (vorher `#fdfacd` und `#f5f06a`)
