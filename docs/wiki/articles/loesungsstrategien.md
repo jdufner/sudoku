@@ -10,7 +10,7 @@ aktualisiert: 2026-12-18
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowie Nr. 27 und 30–33 sind umgesetzt und haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien werden zunächst Nr. 27, 30–33 und 35 umgesetzt; Nr. 28, 29, 34 und 36–41 sind zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowie Nr. 27, 30–33 und 35 sind umgesetzt und haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien werden zunächst Nr. 27, 30–33 und 35 umgesetzt; Nr. 28, 29, 34 und 36–41 sind zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowi
 | 32 | [Alternating Inference Chains](alternating-inference-chains.md) | Extrem | [Alternating_Inference_Chains](https://www.sudokuwiki.org/Alternating_Inference_Chains) |
 | 33 | [Almost Locked Sets](almost-locked-sets.md) | Extrem | [Almost_Locked_Sets](https://www.sudokuwiki.org/Almost_Locked_Sets) |
 | 34 | Death Blossom | Extrem | [Death_Blossom](https://www.sudokuwiki.org/Death_Blossom) |
-| 35 | Sue-De-Coq | Extrem | [Sue_De_Coq](https://www.sudokuwiki.org/Sue_De_Coq) |
+| 35 | [Sue-De-Coq](sue-de-coq.md) | Extrem | [Sue_De_Coq](https://www.sudokuwiki.org/Sue_De_Coq) |
 | 36 | Digit Forcing Chains | Extrem | [Digit_Forcing_Chains](https://www.sudokuwiki.org/Digit_Forcing_Chains) |
 | 37 | Nishio Forcing Chains | Extrem | [Nishio_Forcing_Chains](https://www.sudokuwiki.org/Nishio_Forcing_Chains) |
 | 38 | Cell Forcing Chains | Extrem | [Cell_Forcing_Chains](https://www.sudokuwiki.org/Cell_Forcing_Chains) |

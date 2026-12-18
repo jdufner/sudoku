@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Almost Locked Sets die zweite Gruppe. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Almost Locked Sets die zweite Gruppe, bei Sue-De-Coq die Ziffern des Blocks. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -311,6 +311,18 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${schritt.gruppen!.map(gruppe).join('; ')}. Die ${x} kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht ${zs.length === 1 ? `die ${zs[0]}` : `jede der Ziffern ${liste(zs)}`} in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.`,
       };
     }
+    case 35: {
+      const kandidaten = hilfskandidaten(spiel);
+      const [linie, block] = haeuser;
+      const [, inLinie, imBlock] = schritt.gruppen!.map(g => ZIFFERN.filter(d => g.some(zelle => kandidaten[zellindex(zelle)] & (1 << d))));
+      const nurSchnitt = ziffern.filter(d => !inLinie.includes(d) && !imBlock.includes(d));
+      const n = zellen.length;
+      return {
+        name: 'Sue-De-Coq', ortszellen: beteiligt,
+        ort: `Suche in ${linie} und ${block} Zellen, die zusammen genau so viele Ziffern wie Zellen enthalten: zwei oder drei im Schnitt von ${linie} und ${block}, dazu weitere nur in ${linie} und nur in ${block}.`,
+        muster: `${liste(zellen)} sind ${n} Zellen mit genau ${n} Ziffern. Keine Ziffer kann darin doppelt stehen: ${liste(inLinie)} liegen alle in ${linie}; ${liste(imBlock)} liegen alle in ${block}${nurSchnitt.length ? `; ${liste(nurSchnitt)} nur im Schnitt` : ''}. Jede steht also genau einmal darin. Deshalb entfallen ${liste(inLinie)} im Rest von ${linie} sowie ${liste(imBlock)} im Rest von ${block}${nurSchnitt.length ? `, außerdem ${liste(nurSchnitt)} in beiden` : ''}.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -359,7 +371,11 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
     return musterziffern(schritt, zelle).filter(d => kandidaten[i] & (1 << d)).map(d => kandidatSchluessel(i, d));
   }));
   const zellfarben = schritt.farben ?? (schritt.strategie === 33 ? schritt.gruppen : undefined);
-  const farben = schritt.kandidatenfarben ?? (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
+  // Bei Sue-De-Coq bekommen die Ziffern, die an den Block gebunden sind, die zweite Farbe.
+  const anBlock = schritt.strategie === 35 ? schritt.gruppen![2].reduce((m, zelle) => m | kandidaten[zellindex(zelle)], 0) : 0;
+  const sueDeCoq = schritt.strategie === 35 && [false, true].map(zweite => schritt.zellen.flatMap(zelle =>
+    schritt.ziffern.filter(d => !!(anBlock & (1 << d)) === zweite).map(ziffer => ({ zelle, ziffer }))));
+  const farben = sueDeCoq || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,

@@ -80,6 +80,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 30, 31 | Finned X-Wing, Finned Swordfish | Linien des Musters, kreuzende Linien, Block der Flossen | Ecken und Flossen, zeilenweise. Zusätzlich `flossen` |
 | 32 | Alternating Inference Chains | wie bei Nr. 17, aber nur für Verbindungen zwischen zwei Zellen | die Zellen der Kette ab der Startzelle, jede einmal. Zusätzlich `kandidatenkette` mit den Kandidaten der Kette |
 | 33 | Almost Locked Sets | je Gruppe mit mehr als einer Zelle ihr Haus | die Zellen der ersten, dann der zweiten Gruppe. Zusätzlich `gruppen` mit beiden Gruppen |
+| 35 | Sue-De-Coq | die Linie, der Block | die Zellen im Schnitt, dann nur in der Linie, dann nur im Block. Zusätzlich `gruppen` mit den drei Teilen |
 
 ## Siehe auch
 

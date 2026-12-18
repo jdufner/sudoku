@@ -108,6 +108,8 @@ describe('Hilfetexte', () => {
     ['33-almost-locked-sets', 'Almost Locked Sets', ORT_33, 'C4 und C8 enthalten nur 1, 2 und 4; A2, A6, A7, A8 und A9 enthalten nur 1, 2, 4, 5, 8 und 9. Die 1 kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht die 4 in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.', 'Ausgeschlossen: 4 in C9.'],
     ['33-almost-locked-sets-eine-zelle', 'Almost Locked Sets', ORT_33, 'H1 enthält nur 6 und 7; B2, G2, H2 und I2 enthalten nur 1, 2, 3, 6 und 7. Die 6 kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht die 7 in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.', 'Ausgeschlossen: 7 in I1.'],
     ['33-almost-locked-sets-zwei-ziffern', 'Almost Locked Sets', ORT_33, 'I3 und I8 enthalten nur 4, 5 und 8; D9, E9, F9, G9 und H9 enthalten nur 2, 3, 4, 5, 7 und 8. Die 8 kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht jede der Ziffern 4 und 5 in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.', 'Ausgeschlossen: 4 in I9 und 5 in I9.'],
+    ['35-sue-de-coq', 'Sue-De-Coq', 'Suche in Spalte B und Block 7 Zellen, die zusammen genau so viele Ziffern wie Zellen enthalten: zwei oder drei im Schnitt von Spalte B und Block 7, dazu weitere nur in Spalte B und nur in Block 7.', 'B7, B9, B6, A8 und C8 sind 5 Zellen mit genau 5 Ziffern. Keine Ziffer kann darin doppelt stehen: 6 und 7 liegen alle in Spalte B; 2, 4 und 8 liegen alle in Block 7. Jede steht also genau einmal darin. Deshalb entfallen 6 und 7 im Rest von Spalte B sowie 2, 4 und 8 im Rest von Block 7.', 'Ausgeschlossen: 2 in A7.'],
+    ['35-sue-de-coq-drei-zellen-im-schnitt', 'Sue-De-Coq', 'Suche in Zeile 9 und Block 7 Zellen, die zusammen genau so viele Ziffern wie Zellen enthalten: zwei oder drei im Schnitt von Zeile 9 und Block 7, dazu weitere nur in Zeile 9 und nur in Block 7.', 'A9, B9, C9, E9 und C8 sind 5 Zellen mit genau 5 Ziffern. Keine Ziffer kann darin doppelt stehen: 1 und 8 liegen alle in Zeile 9; 6 und 7 liegen alle in Block 7; 5 nur im Schnitt. Jede steht also genau einmal darin. Deshalb entfallen 1 und 8 im Rest von Zeile 9 sowie 6 und 7 im Rest von Block 7, außerdem 5 in beiden.', 'Ausgeschlossen: 5 in C7, G9.'],
     ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
@@ -176,6 +178,11 @@ describe('hilfeansicht', () => {
     const a = ansicht('33-almost-locked-sets', 'muster')!;
     expect(a.muster).toEqual(new Set([['C4', 4], ['C8', 1], ['C8', 4]].map(([z, d]) => schluessel(z as string, d as number))));
     expect(a.zweiteFarbe).toEqual(new Set([['A7', 4], ['A8', 1], ['A8', 4], ['A9', 4]].map(([z, d]) => schluessel(z as string, d as number))));
+  });
+  it('trennt bei Sue-De-Coq die Ziffern der Linie von denen des Blocks', () => {
+    const a = ansicht('35-sue-de-coq', 'muster')!;
+    expect(a.muster).toEqual(new Set([['B7', 6], ['B7', 7], ['B9', 6], ['B9', 7], ['B6', 6], ['B6', 7]].map(([z, d]) => schluessel(z as string, d as number))));
+    expect(a.zweiteFarbe).toEqual(new Set([['B7', 2], ['B7', 4], ['B9', 8], ['A8', 2], ['A8', 8], ['C8', 2], ['C8', 4]].map(([z, d]) => schluessel(z as string, d as number))));
   });
   it('trennt beim Simple Colouring die beiden Farben', () => {
     const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;

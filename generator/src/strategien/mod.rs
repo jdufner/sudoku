@@ -11,6 +11,7 @@ mod medusa;
 mod rechtecke;
 mod schnittmenge;
 mod singles;
+mod sue_de_coq;
 mod zifferngruppen;
 
 pub use gemeinsam::{Schritt, Stand, Variante};
@@ -18,7 +19,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 34] = [
+const STRATEGIEN: [Strategie; 35] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -53,10 +54,11 @@ const STRATEGIEN: [Strategie; 34] = [
     ketten::grouped_x_cycles, // Nr. 27, erst nach 30 und 31 (OPL-0066)
     ketten::alternating_inference_chains,
     als::almost_locked_sets,
+    sue_de_coq::sue_de_coq,
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
-const NAMEN: [&str; 33] = [
+const NAMEN: [&str; 35] = [
     "Singles",
     "Naked Pairs + Hidden Pairs",
     "Pointing Pairs",
@@ -90,6 +92,8 @@ const NAMEN: [&str; 33] = [
     "Finned Swordfish",
     "Alternating Inference Chains",
     "Almost Locked Sets",
+    "", // Nr. 34 zurückgestellt (OPL-0066)
+    "Sue-De-Coq",
 ];
 
 pub fn strategiename(nummer: u8) -> &'static str {
