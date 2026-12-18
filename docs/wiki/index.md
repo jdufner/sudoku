@@ -40,6 +40,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Grouped X-Cycles](articles/grouped-x-cycles.md) — X-Cycles, in denen auch zwei oder drei Zellen einer Linie und eines Blocks ein Glied bilden.
 - [Finned X-Wing](articles/finned-x-wing.md) — X-Wing mit zusätzlichen Plätzen in einem Block; entfernt wird nur dort.
 - [Finned Swordfish](articles/finned-swordfish.md) — Wie der Finned X-Wing, aber mit drei Linien.
+- [Alternating Inference Chains](articles/alternating-inference-chains.md) — Geschlossene Kette aus Kandidaten verschiedener Ziffern.
 - [WXYZ-Wing](articles/wxyz-wing.md) — Vier Zellen mit vier Ziffern; nur eine Ziffer kann mehrfach stehen und muss darin vorkommen.
 - [X-Cycles](articles/x-cycles.md) — Eine Kette über die Plätze einer Ziffer schließt sich und setzt oder entfernt sie.
 - [Jellyfish](articles/jellyfish.md) — Eine Ziffer steht in vier Linien nur in vier kreuzenden Linien.

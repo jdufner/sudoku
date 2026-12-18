@@ -30,6 +30,8 @@ export interface Schritt {
   flossen?: string[];
   /** Nur bei Grouped X-Cycles: die Glieder der Kette ab dem Start, je zeilenweise; mehrere Zellen sind eine Gruppe. */
   kette?: string[][];
+  /** Nur bei Alternating Inference Chains: die Kandidaten der Kette ab dem Start. */
+  kandidatenkette?: Wert[];
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -78,6 +80,7 @@ interface Muster {
   gruppen?: number[][];
   flossen?: number[];
   kette?: number[][];
+  kandidatenkette?: Wert[];
   ziffern: number[];
 }
 

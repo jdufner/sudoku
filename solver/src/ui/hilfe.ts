@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -284,6 +284,22 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `Steht die ${z} nicht in ${flossen.length === 1 ? 'der Flosse' : 'den Flossen'} ${liste(flossen)}, steht sie in ${liste(basis)} nur in ${liste(quer)} und entfällt im Rest von ${liste(quer)}. Sonst steht sie in ${block} in einer Flosse. In beiden Fällen entfällt sie in ${liste(entfernt.map(w => w.zelle))}.`,
       };
     }
+    case 32: {
+      const kette = schritt.kandidatenkette!;
+      const in_ = (w: Wert) => `${w.ziffer} in ${w.zelle}`;
+      const folge = (steht: boolean) => kette.map((w, k) => `${(k % 2 === 0) === steht ? 'stünde' : 'fehlte'} die ${in_(w)}`).slice(1).join(', ');
+      const allgemein = {
+        name: 'Alternating Inference Chain', ortszellen: zellen.map(zellindex), umgebung: [],
+        ort: 'Suche eine geschlossene Kette aus Kandidaten, auch mit verschiedenen Ziffern. Sie führt abwechselnd über zwei Kandidaten, von denen einer stimmen muss, und zwei, die nicht beide stimmen können.',
+      };
+      const c = kette[0];
+      if (schritt.gesetzt.length) return { ...allgemein, muster: `Fehlte die ${in_(c)}, ${folge(false)} und stünde damit doch die ${in_(c)}. ${c.zelle} ist also ${c.ziffer}.` };
+      if (kette.length % 2) return { ...allgemein, muster: `Stünde die ${in_(c)}, ${folge(true)} und fehlte damit auch die ${in_(c)}. Die ${c.ziffer} entfällt in ${c.zelle}.` };
+      return {
+        ...allgemein,
+        muster: `Die Kette ${liste(kette.map(in_))} schließt sich. Von zwei benachbarten Gliedern stimmt also genau eines. Was sich mit beiden nicht verträgt, entfällt: ${liste(entfernt.map(in_))}.`,
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -331,14 +347,15 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
     const i = zellindex(zelle);
     return musterziffern(schritt, zelle).filter(d => kandidaten[i] & (1 << d)).map(d => kandidatSchluessel(i, d));
   }));
+  const farben = schritt.kandidatenfarben ?? (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,
     // Bei BUG+1 gehören alle Plätze der Ziffer in den Häusern der Zelle zur Begründung.
-    muster: schritt.kandidatenfarben ? gefaerbt(schritt.kandidatenfarben[0])
+    muster: farben ? gefaerbt(farben[0])
       : schluessel(schritt.strategie === 6 ? schritt.haeuser.flatMap(hauszellen).map(zellname)
         : schritt.farben?.[0] ?? schritt.zellen.filter(zelle => !schritt.flossen?.includes(zelle))),
-    zweiteFarbe: schritt.kandidatenfarben ? gefaerbt(schritt.kandidatenfarben[1]) : schluessel(schritt.farben?.[1] ?? schritt.flossen ?? []),
+    zweiteFarbe: farben ? gefaerbt(farben[1]) : schluessel(schritt.farben?.[1] ?? schritt.flossen ?? []),
     entfernt: new Set(schritt.entfernt.map(w => kandidatSchluessel(zellindex(w.zelle), w.ziffer))),
     fehler: false,
   };

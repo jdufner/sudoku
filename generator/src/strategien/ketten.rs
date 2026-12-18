@@ -235,3 +235,84 @@ fn xy_kette(stand: &Stand, paare: &[usize], start: usize, x: u8) -> Option<Schri
     }
     None
 }
+
+/// Alternating Inference Chains: Nice Loops wie bei den X-Cycles, aber jedes Glied ist ein Kandidat, also Zelle und Ziffer. Stark
+/// verbunden sind auch die beiden Kandidaten einer Zelle mit nur zweien, schwach alle Kandidaten einer Zelle. Es gilt die kürzeste
+/// Kette über alle Ziffern, bei gleicher Länge die mit dem ersten Startglied (nach Ziffer, dann Zelle), dort Regel 1 vor 2 vor 3.
+pub fn alternating_inference_chains(stand: &Stand) -> Option<Schritt> {
+    let hat = |i: usize, d: u8| stand.kandidaten[i] & (1 << d) != 0;
+    let glieder: Vec<(usize, u8)> = (1..=9).flat_map(|d| (0..ZELLEN).filter(move |&i| hat(i, d)).map(move |i| (i, d))).collect();
+    let nummer = |g: (usize, u8)| glieder.iter().position(|&x| x == g).unwrap();
+    let schliesst_aus = |(i, d): (usize, u8), (j, e): (usize, u8)| if i == j { d != e } else { d == e && sieht(i, j) };
+    let schwach = glieder.iter().map(|&a| (0..glieder.len()).filter(|&n| schliesst_aus(a, glieder[n])).collect()).collect();
+    let mut stark = vec![vec![]; glieder.len()];
+    let mut verbinde = |paar: Vec<(usize, u8)>| {
+        if let [a, b] = paar[..] {
+            let (a, b) = (nummer(a), nummer(b));
+            stark[a].push(b);
+            stark[b].push(a);
+        }
+    };
+    for i in 0..ZELLEN {
+        verbinde((1..=9).filter(|&d| hat(i, d)).map(|d| (i, d)).collect());
+    }
+    for d in 1..=9 {
+        for haus in 0..27 {
+            verbinde(mit_kandidat(haus, stand, 1 << d).into_iter().map(|i| (i, d)).collect());
+        }
+    }
+    for s in &mut stark {
+        s.sort_unstable();
+        s.dedup();
+    }
+    let v = Verbindungen { stark, schwach };
+
+    let mut beste: Option<(usize, Schritt)> = None;
+    let mut nimm = |nummern: Option<Vec<usize>>, erste_stark: bool, schritt: &dyn Fn(&[(usize, u8)], Schritt) -> Option<Schritt>| {
+        let Some(nummern) = nummern else { return };
+        if beste.as_ref().is_some_and(|(laenge, _)| *laenge <= nummern.len()) {
+            return;
+        }
+        let kette: Vec<(usize, u8)> = nummern.iter().map(|&n| glieder[n]).collect();
+        let mut zellen = vec![];
+        let mut haeuser = vec![];
+        for (k, &(i, d)) in kette.iter().enumerate() {
+            if !zellen.contains(&i) {
+                zellen.push(i);
+            }
+            // Verbindungen innerhalb einer Zelle haben kein Haus.
+            let (j, _) = kette[(k + 1) % kette.len()];
+            if i != j {
+                let starke_verbindung = (k % 2 == 0) == erste_stark;
+                let passt = |&h: &usize| {
+                    HAEUSER[h].contains(&i) && HAEUSER[h].contains(&j) && (!starke_verbindung || mit_kandidat(h, stand, 1 << d).len() == 2)
+                };
+                haeuser.push((0..27).find(passt).unwrap());
+            }
+        }
+        let ziffern = kette.iter().fold(0, |m, &(_, d)| m | 1 << d);
+        let muster = Schritt { strategie: 32, haeuser, zellen, kandidatenkette: Some(kette.clone()), ziffern, ..Default::default() };
+        if let Some(gefunden) = schritt(&kette, muster) {
+            beste = Some((kette.len(), gefunden));
+        }
+    };
+    for (c, &(zelle, ziffer)) in glieder.iter().enumerate() {
+        for &erster in &v.stark[c] {
+            nimm(suche(&v, c, false, false, Some(erster)), true, &|kette, muster| {
+                let mut ziele = vec![];
+                for (k, &(i, d)) in kette.iter().enumerate() {
+                    let (j, e) = kette[(k + 1) % kette.len()];
+                    if i == j {
+                        ziele.extend((1..=9).filter(|&x| x != d && x != e).map(|x| (i, x)));
+                    } else {
+                        ziele.extend(gemeinsame_nachbarn(&[i, j]).into_iter().map(|n| (n, d)));
+                    }
+                }
+                muster.entferne_werte(ziele, stand)
+            });
+        }
+        nimm(suche(&v, c, false, true, None), true, &|_, muster| Some(muster.setzen(zelle, ziffer)));
+        nimm(suche(&v, c, true, false, None), false, &|_, muster| muster.entferne_werte(vec![(zelle, ziffer)], stand));
+    }
+    beste.map(|(_, schritt)| schritt)
+}

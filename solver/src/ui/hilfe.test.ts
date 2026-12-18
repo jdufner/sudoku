@@ -24,6 +24,7 @@ const ort21 = (bloecke: string) => `Suche in ${bloecke} nach einem Rechteck mit 
 const ORT_19 = 'Färbe Kandidaten in zwei Farben: die beiden einer Zelle mit nur zwei Kandidaten verschieden, ebenso die beiden einzigen Plätze einer Ziffer in einem Haus.';
 const ORT_17 = 'Suche eine geschlossene Kette für eine Ziffer. Sie führt abwechselnd durch ein Haus, in dem die Ziffer nur zwei Plätze hat, und eines, in dem sich zwei ihrer Plätze sehen.';
 const ORT_27 = 'Suche eine geschlossene Kette für eine Ziffer wie beim X-Cycle. Als ein Glied zählen auch zwei oder drei Zellen, die in einer Linie und im selben Block liegen.';
+const ORT_32 = 'Suche eine geschlossene Kette aus Kandidaten, auch mit verschiedenen Ziffern. Sie führt abwechselnd über zwei Kandidaten, von denen einer stimmen muss, und zwei, die nicht beide stimmen können.';
 
 describe('Hilfetexte', () => {
   it('decken alle Testfälle ab', () => {
@@ -100,6 +101,9 @@ describe('Hilfetexte', () => {
     ['30-finned-x-wing-spalten', 'Finned X-Wing', 'Suche in Spalte B und Spalte D nach einer Ziffer, die dort fast nur in zwei Zeilen stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.', 'Steht die 3 nicht in der Flosse B4, steht sie in Spalte B und Spalte D nur in Zeile 2 und Zeile 6 und entfällt im Rest von Zeile 2 und Zeile 6. Sonst steht sie in Block 4 in einer Flosse. In beiden Fällen entfällt sie in A6.', 'Ausgeschlossen: 3 in A6.'],
     ['31-finned-swordfish', 'Finned Swordfish', 'Suche in Zeile 2, Zeile 6 und Zeile 8 nach einer Ziffer, die dort fast nur in drei Spalten stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.', 'Steht die 7 nicht in der Flosse I6, steht sie in Zeile 2, Zeile 6 und Zeile 8 nur in Spalte E, Spalte F und Spalte G und entfällt im Rest von Spalte E, Spalte F und Spalte G. Sonst steht sie in Block 6 in einer Flosse. In beiden Fällen entfällt sie in G4.', 'Ausgeschlossen: 7 in G4.'],
     ['31-finned-swordfish-spalten', 'Finned Swordfish', 'Suche in Spalte A, Spalte E und Spalte I nach einer Ziffer, die dort fast nur in drei Zeilen stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.', 'Steht die 3 nicht in der Flosse E9, steht sie in Spalte A, Spalte E und Spalte I nur in Zeile 3, Zeile 5 und Zeile 7 und entfällt im Rest von Zeile 3, Zeile 5 und Zeile 7. Sonst steht sie in Block 8 in einer Flosse. In beiden Fällen entfällt sie in D7.', 'Ausgeschlossen: 3 in D7.'],
+    ['32-aic-schleife', 'Alternating Inference Chain', ORT_32, 'Die Kette 9 in I1, 9 in I6, 9 in H5, 3 in H5, 3 in H1 und 3 in I1 schließt sich. Von zwei benachbarten Gliedern stimmt also genau eines. Was sich mit beiden nicht verträgt, entfällt: 2 in I1, 9 in G6 und 9 in H6.', 'Ausgeschlossen: 2 in I1 und 9 in G6, H6.'],
+    ['32-aic-ziffer-setzen', 'Alternating Inference Chain', ORT_32, 'Fehlte die 9 in C5, stünde die 9 in G5, fehlte die 1 in G5, stünde die 1 in G8, fehlte die 1 in B8, stünde die 9 in B8, fehlte die 9 in B6 und stünde damit doch die 9 in C5. C5 ist also 9.', 'C5 ist jetzt 9.'],
+    ['32-aic-kandidat-entfernen', 'Alternating Inference Chain', ORT_32, 'Stünde die 1 in H4, fehlte die 1 in H1, stünde die 7 in H1, fehlte die 7 in G1, stünde die 7 in G4, fehlte die 9 in G4, stünde die 9 in H4 und fehlte damit auch die 1 in H4. Die 1 entfällt in H4.', 'Ausgeschlossen: 1 in H4.'],
     ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
@@ -158,6 +162,11 @@ describe('hilfeansicht', () => {
     expect(a.muster).toEqual(new Set(['E6', 'H6', 'E8', 'H8'].map(z => schluessel(z, 4))));
     expect(a.zweiteFarbe).toEqual(new Set(['G6', 'I6'].map(z => schluessel(z, 4))));
     expect(a.entfernt).toEqual(new Set([schluessel('H4', 4)]));
+  });
+  it('färbt bei der Alternating Inference Chain die Glieder abwechselnd', () => {
+    const a = ansicht('32-aic-kandidat-entfernen', 'muster')!;
+    expect(a.muster).toEqual(new Set([['H4', 1], ['H1', 7], ['G4', 7], ['H4', 9]].map(([z, d]) => schluessel(z as string, d as number))));
+    expect(a.zweiteFarbe).toEqual(new Set([['H1', 1], ['G1', 7], ['G4', 9]].map(([z, d]) => schluessel(z as string, d as number))));
   });
   it('trennt beim Simple Colouring die beiden Farben', () => {
     const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;

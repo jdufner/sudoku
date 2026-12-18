@@ -1,7 +1,7 @@
 import type { Notizen } from '../spiel';
-import { HAEUSER } from '../spielfeld';
+import { HAEUSER, zellname } from '../spielfeld';
 import { auswahlen } from './fische';
-import { ALLE_ZELLEN, anzahl, BLOECKE, entfernen, gemeinsameNachbarn, mitKandidat, setzen, sieht, ZEILEN_UND_SPALTEN, ZIFFERN, type Schritt, type Strategie } from './gemeinsam';
+import { ALLE_ZELLEN, anzahl, BLOECKE, entfernen, entferneWerte, gemeinsameNachbarn, mitKandidat, setzen, sieht, ZEILEN_UND_SPALTEN, ZIFFERN, type Schritt, type Strategie } from './gemeinsam';
 
 /**
  * Glieder einer Kette: die einzelnen Zellen mit der Ziffer, zeilenweise. Mit Gruppen danach auch je zwei oder drei solche Zellen
@@ -35,7 +35,7 @@ function verbindungen(glieder: number[][], plaetze: number[][]) {
  * starke Verbindung zu „steht“, von „steht“ eine schwache zu „steht nicht“. Liefert die Glieder ab dem Start ohne dessen
  * Wiederholung am Ende. Mit erster ist der erste Schritt festgelegt, und die Kette darf nicht über ihn zurückführen.
  */
-function suche({ stark, schwach }: ReturnType<typeof verbindungen>, start: number, steht: boolean, zielSteht: boolean, erster?: number): number[] | null {
+function suche({ stark, schwach }: { stark: number[][]; schwach: number[][] }, start: number, steht: boolean, zielSteht: boolean, erster?: number): number[] | null {
   const schluessel = (i: number, s: boolean) => i * 2 + (s ? 1 : 0);
   const ziel = schluessel(start, zielSteht);
   const vorher = new Map<number, number>();
@@ -165,3 +165,58 @@ function xyKette(kandidaten: Notizen, paare: number[], start: number, x: number)
   }
   return null;
 }
+
+/**
+ * Alternating Inference Chains: Nice Loops wie bei den X-Cycles, aber jedes Glied ist ein Kandidat, also Zelle und Ziffer. Stark
+ * verbunden sind auch die beiden Kandidaten einer Zelle mit nur zweien, schwach alle Kandidaten einer Zelle. Es gilt die kürzeste
+ * Kette über alle Ziffern, bei gleicher Länge die mit dem ersten Startglied (nach Ziffer, dann Zelle), dort Regel 1 vor 2 vor 3.
+ */
+export const alternatingInferenceChains: Strategie = ({ kandidaten }) => {
+  const glieder = ZIFFERN.flatMap(ziffer => mitKandidat(ALLE_ZELLEN, kandidaten, 1 << ziffer).map(zelle => ({ zelle, ziffer })));
+  const nummer = new Map(glieder.map(({ zelle, ziffer }, n) => [zelle * 10 + ziffer, n]));
+  const schwach = glieder.map(a => [...glieder.keys()].filter(n => {
+    const b = glieder[n];
+    return a.zelle === b.zelle ? a.ziffer !== b.ziffer : a.ziffer === b.ziffer && sieht(a.zelle, b.zelle);
+  }));
+  const stark = glieder.map(() => new Set<number>());
+  const verbinde = (paar: number[]) => {
+    if (paar.length !== 2) return;
+    stark[paar[0]].add(paar[1]);
+    stark[paar[1]].add(paar[0]);
+  };
+  for (const i of ALLE_ZELLEN) verbinde(ZIFFERN.filter(d => kandidaten[i] & (1 << d)).map(d => nummer.get(i * 10 + d)!));
+  for (const d of ZIFFERN) for (const haus of HAEUSER) verbinde(mitKandidat(haus, kandidaten, 1 << d).map(i => nummer.get(i * 10 + d)!));
+  const v = { stark: stark.map(s => [...s].sort((a, b) => a - b)), schwach };
+
+  let beste: { laenge: number; schritt: Schritt } | null = null;
+  const nimm = (nummern: number[] | null, ersteStark: boolean, schritt: (kette: typeof glieder, muster: Parameters<typeof setzen>[0]) => Schritt | null) => {
+    if (!nummern || (beste && beste.laenge <= nummern.length)) return;
+    const kette = nummern.map(n => glieder[n]);
+    // Verbindungen innerhalb einer Zelle haben kein Haus.
+    const haeuser = kette.flatMap((a, k) => {
+      const b = kette[(k + 1) % kette.length];
+      const starkeVerbindung = (k % 2 === 0) === ersteStark;
+      return a.zelle === b.zelle ? [] : [HAEUSER.find(haus => haus.includes(a.zelle) && haus.includes(b.zelle)
+        && (!starkeVerbindung || mitKandidat(haus, kandidaten, 1 << a.ziffer).length === 2))!];
+    });
+    const gefunden = schritt(kette, {
+      strategie: 32, haeuser, zellen: [...new Set(kette.map(g => g.zelle))],
+      kandidatenkette: kette.map(g => ({ zelle: zellname(g.zelle), ziffer: g.ziffer })),
+      ziffern: ZIFFERN.filter(d => kette.some(g => g.ziffer === d)),
+    });
+    if (gefunden) beste = { laenge: kette.length, schritt: gefunden };
+  };
+  for (const [c, { zelle, ziffer }] of glieder.entries()) {
+    for (const erster of v.stark[c]) {
+      nimm(suche(v, c, false, false, erster), true, (kette, muster) => entferneWerte(muster, kette.flatMap((a, k): [number, number][] => {
+        const b = kette[(k + 1) % kette.length];
+        return a.zelle === b.zelle
+          ? ZIFFERN.filter(d => d !== a.ziffer && d !== b.ziffer).map(d => [a.zelle, d])
+          : gemeinsameNachbarn(a.zelle, b.zelle).map(i => [i, a.ziffer]);
+      }), kandidaten));
+    }
+    nimm(suche(v, c, false, true), true, (_, muster) => setzen(muster, zelle, ziffer));
+    nimm(suche(v, c, true, false), false, (_, muster) => entferneWerte(muster, [[zelle, ziffer]], kandidaten));
+  }
+  return (beste as { schritt: Schritt } | null)?.schritt ?? null;
+};

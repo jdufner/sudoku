@@ -73,6 +73,8 @@ pub struct Schritt {
     pub flossen: Option<Vec<usize>>,
     /// Nur bei Grouped X-Cycles: die Glieder der Kette ab dem Start, je zeilenweise; mehrere Zellen sind eine Gruppe.
     pub kette: Option<Vec<Vec<usize>>>,
+    /// Nur bei Alternating Inference Chains: die Kandidaten der Kette ab dem Start.
+    pub kandidatenkette: Option<Vec<(usize, u8)>>,
     /// Ziffern des Musters.
     pub ziffern: Maske,
     pub gesetzt: Vec<(usize, u8)>,
@@ -137,6 +139,9 @@ impl Schritt {
         }
         if let Some(kette) = &self.kette {
             json["kette"] = kette.iter().map(|g| namen(g)).collect::<Vec<_>>().into();
+        }
+        if let Some(kette) = &self.kandidatenkette {
+            json["kandidatenkette"] = werte(kette).into();
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();
