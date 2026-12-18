@@ -10,7 +10,7 @@ Kostenlos, werbefrei und ohne Anmeldung; der Spielstand bleibt im Browser gespei
 Dieses Projekt stellt ein Sudokuspiel mit Lösungshilfe (`solver`) und einen Sudokugenerator (`generator`) bereit.
 Das Spiel ist spielbar, der Generator erzeugt Rätsel in den Graden Leicht, Mittel und Schwierig.
 
-Das Sudokuspiel bringt je Tag ein leichtes, ein mittleres und ein schwieriges Rätsel mit, bisher für Dezember 2026 und Januar 2027.
+Das Sudokuspiel bringt je Tag ein leichtes, ein mittleres und ein schwieriges Rätsel mit, bisher für Dezember 2026 bis Februar 2027.
 Rätsel lassen sich auch importieren.
 Das Spiel bietet verschiedene Hilfsmittel wie Kandidaten, Hervorhebungen und Einfärbungen sowie Lösungstipps an.
 Die Anwendung ist in HTML, CSS und TypeScript implementiert.
