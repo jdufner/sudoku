@@ -408,3 +408,7 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: [OPL-0074](../ingest/3_processed/opl/opl-0074-extreme-raetsel-in-der-monatsdatei.md)
 - Geändert: [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)
+
+## [2026-12-19] update | Spiegel von Forgejo nach GitHub
+
+- Geklärt: [OPL-0075](../ingest/3_processed/opl/opl-0075-spiegel-von-forgejo-nach-github.md), ändert [OPL-0073](../ingest/3_processed/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md)

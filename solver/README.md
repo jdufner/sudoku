@@ -39,11 +39,11 @@ npm run build     # Typprüfung und Build nach dist/
 
 ## Veröffentlichung
 
-Jeder Push auf `main` im öffentlichen Spiegel auf GitHub startet `.github/workflows/pages.yml`: Unit- und Browsertests, Build und Veröffentlichung auf GitHub Pages unter `https://jdufner.github.io/sudoku/` ([OPL-0063](../docs/ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)). `main` folgt dem Remote `raspi`; veröffentlicht wird bewusst mit einem Push auf das Remote `github` ([OPL-0073](../docs/ingest/3_processed/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md)). Schlägt ein Schritt fehl, bleibt die bisherige Version online.
+Jeder Push auf `main` im öffentlichen Spiegel auf GitHub startet `.github/workflows/pages.yml`: Unit- und Browsertests, Build und Veröffentlichung auf GitHub Pages unter `https://jdufner.github.io/sudoku/` ([OPL-0063](../docs/ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)). `main` folgt dem Remote `raspi`; Forgejo auf dem Raspi spiegelt ihn nach GitHub, also veröffentlicht jeder Push auf `main` ([OPL-0075](../docs/ingest/3_processed/opl/opl-0075-spiegel-von-forgejo-nach-github.md)). Schlägt ein Schritt fehl, bleibt die bisherige Version online.
 
 `solver` und `generator` tragen dieselbe Version nach Datum, `JJJJ.M.N` mit laufender Nummer im Monat ab 0 ([OPL-0068](../docs/ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md)). Vor jeder Veröffentlichung:
 
 1. `npm version 2027.1.0 --no-git-tag-version` im Verzeichnis `solver`
 2. Dieselbe Version in `../generator/Cargo.toml` eintragen und dort `cargo test` ausführen; das aktualisiert `Cargo.lock`
 3. `npm test` prüft, dass beide übereinstimmen
-4. Committen, mit `git tag v2027.1.0` markieren und veröffentlichen: `git push raspi main v2027.1.0`, dann `git push github main v2027.1.0`
+4. Committen, mit `git tag v2027.1.0` markieren und veröffentlichen: `git push raspi main v2027.1.0`
