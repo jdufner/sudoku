@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-17
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0003: Offline-Fähigkeit
@@ -26,6 +26,7 @@ Das Spiel funktioniert ohne Netzwerkverbindung.
 
 ## Siehe auch
 
+- [OPL-0073](../../ingest/3_processed/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md) Weg der Veröffentlichung auf GitHub
 - [EPIC-01 Spielen](epics/epic-01-spielen.md)
 - [REQ-0001 Spielbar auf Desktop und Handy](req-0001-desktop-und-handy.md)
 - [OPL-0022](../../ingest/3_processed/opl/opl-0022-offline-und-hosting.md) Offline-Fähigkeit und Hosting
