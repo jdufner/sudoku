@@ -149,7 +149,7 @@ fn beschreibe_grad(raetsel: &str) -> Result<String, String> {
         _ => return Err("Das Rätsel hat mehrere Lösungen.".into()),
     }
     let bewertung = bewerte(&vorgaben);
-    let grad = bewertung.grad.map_or("unbekannt (die vorhandenen Strategien führen nicht bis zur Lösung)", Grad::name);
+    let grad = bewertung.grad.map_or("unbekannt (das Rätsel hat genau eine Lösung, aber die vorhandenen Strategien führen nicht dorthin)", Grad::name);
     let mut zeilen = vec![format!("Grad: {grad}"), String::new(), "Anzahl  Nr.  Strategie".into()];
     zeilen.extend(bewertung.anwendungen.iter().map(|(&nr, anzahl)| format!("{anzahl:>6}  {nr:>3}  {}", strategiename(nr))));
     Ok(zeilen.join("\n"))
@@ -180,6 +180,12 @@ mod tests {
     fn ignoriert_leerraum() {
         let zeilenweise = RAETSEL.as_bytes().chunks(9).map(|z| str::from_utf8(z).unwrap()).collect::<Vec<_>>().join("\n");
         assert_eq!(beschreibe_grad(&zeilenweise), beschreibe_grad(RAETSEL));
+    }
+
+    #[test]
+    fn nennt_bei_unbekanntem_grad_die_eindeutigkeit() {
+        let ausgabe = beschreibe_grad(".....14..5.48....12..64...58.....15..2..8...6..61............9..3..7....6..2....8").unwrap();
+        assert!(ausgabe.starts_with("Grad: unbekannt (das Rätsel hat genau eine Lösung"), "{ausgabe}");
     }
 
     #[test]
