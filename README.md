@@ -1,5 +1,10 @@
 # Sudoku Solver & Generator
 
+**[jdufner.github.io/sudoku](https://jdufner.github.io/sudoku/)**
+
+Sudoku im Browser, auf Desktop und Handy: tägliche Rätsel in drei Schwierigkeitsgraden, Kandidaten und Farben zum Markieren und Tipps, die den nächsten Lösungsschritt erklären.
+Kostenlos, werbefrei und ohne Anmeldung; der Spielstand bleibt im Browser gespeichert.
+
 ## Einleitung
 
 Dieses Projekt stellt ein Sudokuspiel mit Lösungshilfe (`solver`) und einen Sudokugenerator (`generator`) bereit.
