@@ -459,6 +459,21 @@ test.describe('Spiele', () => {
     await expect(liste).toContainText('führen die vorhandenen Strategien nicht.');
   });
 
+  test('führt zur Indexseite der Hilfe-Seiten und weiter zu Strategie und Spiel', async ({ page }) => {
+    await page.locator('#strategien summary').click();
+    const [seite] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Alle Lösungsstrategien' }).click()]);
+    await expect(seite).toHaveURL(/\/strategien\/$/);
+    await expect(seite.getByRole('heading', { name: 'Schwierig' })).toBeVisible();
+    await seite.getByRole('link', { name: 'XYZ-Wing', exact: true }).click();
+    await expect(seite).toHaveURL(/\/strategien\/xyz-wing\.html$/);
+    await expect(seite.locator('.beispiel').first().locator('.zelle')).toHaveCount(81);
+    await expect(seite.locator('.beispiel .muster').first()).toHaveCSS('color', 'rgb(255, 255, 255)'); // Das Stylesheet wirkt.
+    await seite.getByRole('link', { name: 'Y-Wing', exact: true }).first().click();
+    await expect(seite).toHaveURL(/\/strategien\/y-wing\.html$/);
+    await seite.getByRole('link', { name: 'Zum Spiel' }).click();
+    await expect(seite.locator('#feld')).toBeVisible();
+  });
+
   test('lässt den Grad offen, wenn die Strategien nicht reichen', async ({ page }) => {
     const feld = page.getByLabel('Rätsel in Kurzschreibweise');
     await feld.fill('8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4..');

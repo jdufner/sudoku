@@ -17,6 +17,8 @@ export interface Testfall {
 export interface Erklaerung {
   nummer: number;
   name: string;
+  /** Dateiname des Wiki-Artikels. */
+  datei: string;
   text: string;
   beispiele: Testfall[];
 }
@@ -59,7 +61,7 @@ export function erklaerungen(): Map<number, Erklaerung> {
   const strategien = strategienAus(artikel('loesungsstrategien.md'));
   const seiten = new Map(strategien.map(s => [s.datei, s.nummer]));
   return new Map(strategien.map(({ nummer, name, datei }) => [nummer, {
-    nummer, name, text: spielertext(artikel(datei), seiten),
+    nummer, name, datei, text: spielertext(artikel(datei), seiten),
     beispiele: beispielnamen(artikel(datei)).map(n => TESTFAELLE[`../../../testdaten/strategien/${n}.json`]),
   }]));
 }

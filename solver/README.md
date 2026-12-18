@@ -27,6 +27,7 @@ npm run build     # Typprüfung und Build nach dist/
   - `spiele.ts` – Listen Tagesrätsel und bisherige Spiele
   - `speicher.ts` – localStorage, Schlüssel `sudoku.…`
   - `dom.ts` – Hilfen zum Erzeugen von Elementen
+- `src/seiten` und `strategieseiten.plugin.ts` – Hilfe-Seiten unter `strategien/` mit Indexseite, beim Build aus den Erklärungsseiten erzeugt ([OPL-0072](../docs/ingest/3_processed/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md))
 - `../testdaten/strategien` – gemeinsame Testfälle mit dem `generator` ([REQ-0016](../docs/wiki/requirements/req-0016-gleiche-strategien-in-solver-und-generator.md)); neue Dateien laufen in `npm test` automatisch mit
 - `browsertests` – Hauptabläufe auf Desktop und Handy; nutzen `/usr/bin/chromium`, sonst einmalig `npx playwright install chromium`
 - `public/raetsel/JJJJ-MM.json` – Rätsel je Tag und Schwierigkeitsgrad; erzeugt vom [`generator`](../generator/README.md), bisher für Dezember 2026 bis Februar 2027 ([OPL-0020](../docs/ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md))

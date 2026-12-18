@@ -5,7 +5,7 @@ epic: EPIC-02
 komponente: solver
 status: entwurf
 quellen: []
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0030: Erklärungsseiten der Lösungsstrategien
@@ -21,6 +21,7 @@ Jede umgesetzte Lösungsstrategie hat in der App eine Erklärungsseite mit Beisp
 - Ein Beispiel zeigt das Spielfeld mit allen Kandidaten und die Hervorhebung wie in Stufe 2b der Lösungshilfe ([REQ-0014](req-0014-schrittweise-hilfe.md)), dazu deren Text und das Ergebnis
 - In der ersten Stufe des Tipps („Strategie: …“) ist der Name der Strategie ein Link auf ihre Erklärungsseite; die späteren Stufen zeigen keinen Link ([OPL-0061](../../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md))
 - Die Erklärungsseite legt sich über das Spiel; zurück führt ein Knopf oder die Zurück-Funktion des Browsers. Das Spiel bleibt unverändert, die Spielzeit läuft währenddessen nicht
+- Dieselben Erklärungen stehen als eigene Seiten unter `https://jdufner.github.io/sudoku/strategien/`, mit einer Indexseite nach Schwierigkeitsgrad; Links darauf stehen im Bereich „Lösungsstrategien“ und in der README ([OPL-0072](../../ingest/3_processed/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md))
 
 ## Siehe auch
 

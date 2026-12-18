@@ -130,6 +130,13 @@ details:not([open]) h2 { margin: 0; }
 .beispiel figcaption { max-width: calc(var(--groesse) + 24px); }
 .beispiel .ergebnis { font-weight: 600; }
 
+/* Hilfe-Seiten mit eigener Adresse (src/seiten); sie scrollen auch auf dem Handy als ganze Seite. */
+.strategieseite { display: block !important; height: auto !important; background: #fff; }
+.strategieseite .erklaerung-kopf { display: flex; gap: 20px; }
+.strategieseite a { color: #1e3a8a; }
+.strategieseite ul:not([class]) { padding-left: 20px; }
+.strategieseite li p { margin: 0 0 8px; }
+
 .eingabe { display: flex; flex-direction: column; gap: 10px; width: var(--groesse); }
 .eingabe h2 { margin: 0; }
 .tastenfeld { display: flex; gap: 12px; }
