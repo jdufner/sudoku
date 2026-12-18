@@ -1,10 +1,11 @@
 ---
 id: OPL-0071
 titel: Anzeige der nötigen Lösungsstrategien
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0026-aufbau-der-spieloberflaeche.md, ../../../wiki/requirements/req-0008-import-export.md, ../../../wiki/requirements/req-0019-raetsel-in-schwierigkeitsgraden.md]
 erstellt: 2026-12-18
+geklaert: 2026-12-18
 ---
 
 # OPL-0071: Anzeige der nötigen Lösungsstrategien
@@ -34,3 +35,12 @@ Zu Frage 2:
 - b) Nichts außer „unbekannt“.
 
 **Empfehlung:** 1a und 2a. Der Bereich passt zum übrigen Aufbau und verrät nichts ungefragt.
+
+## Entscheidung
+
+1a und 2a:
+
+- Bereich „Lösungsstrategien“ unter „Hilfe“, auf dem Handy im Reiter „Hilfe“; nach jedem Laden der App eingeklappt, der Zustand wird nicht gespeichert
+- Je Strategie eine Zeile mit der Anzahl ihrer Schritte, gezählt wie im `generator`; der Name führt zur Erklärungsseite
+- Der `solver` berechnet die Liste für jedes Rätsel selbst, auch für Tagesrätsel; so gilt sie auch für Spiele vergangener Monate
+- Reichen die Strategien nicht, stehen dort die Schritte bis dahin mit einem Hinweis

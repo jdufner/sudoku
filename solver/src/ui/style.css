@@ -38,7 +38,13 @@ button { font: inherit; cursor: pointer; }
 textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-radius: 8px; font: 14px monospace; resize: vertical; }
 /* Listen unter „Spiele“ */
 .bereich h2 small { color: #6b7280; font-weight: 400; text-transform: none; letter-spacing: 0; }
-.eintraege { display: flex; flex-direction: column; }
+.eintraege { display: flex; flex-direction: column; margin: 0; padding: 0; }
+/* Lösungsstrategien: anfangs zu, weil sie etwas über den Lösungsweg verraten (OPL-0071). */
+summary { display: flex; justify-content: space-between; color: #6b7280; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '▸'; font-size: 13px; }
+[open] > summary::after { content: '▾'; }
+details:not([open]) h2 { margin: 0; }
 .zeile { align-items: center; gap: 8px; min-height: 36px; margin: 0; padding: 4px 0; border: 0; border-bottom: 1px solid #e5e7eb; background: none; font-size: 14px; text-align: left; }
 .spiel-eintrag small { display: block; color: #6b7280; }
 .spiel-eintrag button, .grade button { min-height: 40px; padding: 4px 10px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }

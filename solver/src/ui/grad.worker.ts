@@ -1,4 +1,4 @@
-import { ermittleGrad } from '../core/grad';
+import { bewerte } from '../core/grad';
 import type { Spielfeld } from '../core/spielfeld';
 
-onmessage = (e: MessageEvent<Spielfeld>) => postMessage(ermittleGrad(e.data));
+onmessage = (e: MessageEvent<Spielfeld>) => postMessage(bewerte(e.data));

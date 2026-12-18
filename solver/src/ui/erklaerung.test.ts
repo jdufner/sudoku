@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { STRATEGIENAMEN } from '../core/strategien';
 import { beispielnamen, erklaerungen, spielertext, strategienAus } from './erklaerung';
 
 describe('Erklärungsseiten', () => {
@@ -6,6 +7,10 @@ describe('Erklärungsseiten', () => {
 
   it('gibt es für jede umgesetzte Strategie', () => {
     expect([...alle.keys()]).toEqual([...Array(26).keys()].map(k => k + 1).filter(n => n !== 22));
+  });
+
+  it('heißen wie in der Liste der Lösungsstrategien', () => {
+    expect(Object.fromEntries([...alle].map(([nummer, { name }]) => [nummer, name]))).toEqual(STRATEGIENAMEN);
   });
 
   it('haben mindestens zwei Beispiele, jedes mit einem Schritt ihrer Strategie', () => {

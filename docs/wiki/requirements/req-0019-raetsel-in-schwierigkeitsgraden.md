@@ -20,6 +20,7 @@ Der generator erzeugt Rätsel in allen Schwierigkeitsgraden.
 - Gezählt werden Schritte, bei Singles also jede gesetzte Ziffer
 - Führen die vorhandenen Strategien nicht bis zur Lösung, ist der Grad „unbekannt“; gezählt werden die Schritte bis dahin
 - Für einzelne Rätsel lässt sich je Grad vorgeben, wie viele verschiedene Strategien und wie viele Anwendungen insgesamt mindestens nötig sind; mehrere Grade sind kombinierbar ([OPL-0065](../../ingest/3_processed/opl/opl-0065-raetsel-mit-mehreren-schwierigen-strategien.md))
+- Der `solver` zeigt zum geöffneten Rätsel die nötigen Strategien und die Anzahl ihrer Schritte, gezählt wie im `generator` ([OPL-0071](../../ingest/3_processed/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md))
 - Ungültige, unlösbare und mehrdeutige Rätsel werden abgewiesen
 
 ## Siehe auch

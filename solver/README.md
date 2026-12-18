@@ -21,7 +21,7 @@ npm run build     # Typprüfung und Build nach dist/
   - `einstellungen.ts` – Einstellungen des Spielers mit Vorgaben, Lesen und Speichern
   - `hilfe.ts` – Stufen, Texte und Hervorhebungen der Lösungshilfe, ohne DOM; neue Strategien brauchen hier ihre Texte
   - `erklaerung.ts` – Erklärungsseiten der Strategien ([REQ-0030](../docs/wiki/requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)): Text aus den Wiki-Artikeln ohne Abschnitte für Entwickler, Beispiele aus den dort genannten Testfällen; eigener Chunk, geladen beim ersten Öffnen über `#strategie-N`
-  - `grad.ts` und `grad.worker.ts` – Ermitteln des Schwierigkeitsgrads importierter Rätsel in einem eigenen Thread, höchstens 5 Sekunden
+  - `grad.ts` und `grad.worker.ts` – Ermitteln der nötigen Strategien und des Schwierigkeitsgrads in einem eigenen Thread, höchstens 5 Sekunden
   - `feld.ts` – Zeichnen des Spielfelds
   - `timer.ts` – Spielzeit
   - `spiele.ts` – Listen Tagesrätsel und bisherige Spiele

@@ -13,6 +13,17 @@ import { hidden, naked } from './zifferngruppen';
 
 export type { Schritt, Stand, Wert } from './gemeinsam';
 
+/** Namen der umgesetzten Strategien nach ihrer Nummer in der Übersicht. */
+export const STRATEGIENAMEN: Record<number, string> = {
+  1: 'Singles', 2: 'Naked Pairs + Hidden Pairs', 3: 'Pointing Pairs', 4: 'Box/Line Reduction',
+  5: 'Naked Triples + Hidden Triples', 6: 'BUG+1', 7: 'X-Wing', 8: 'Unique Rectangles 1',
+  9: 'Chute Remote Pairs', 10: 'Y-Wing', 11: 'W-Wing', 12: 'Rectangle Elimination',
+  13: 'Simple Colouring', 14: 'Naked Quads + Hidden Quads', 15: 'Swordfish', 16: 'XYZ-Wing',
+  17: 'X-Cycles', 18: 'XY-Chain', 19: '3D Medusa', 20: 'Jellyfish',
+  21: 'Unique Rectangles 2+', 23: 'Extended Unique Rectangles', 24: 'Hidden Unique Rectangles', 25: 'WXYZ-Wing',
+  26: 'Aligned Pair Exclusion',
+};
+
 /** Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046). */
 const STRATEGIEN: Strategie[] = [
   nakedSingle, hiddenSingle, // 1

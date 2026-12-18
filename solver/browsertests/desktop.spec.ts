@@ -442,6 +442,23 @@ test.describe('Spiele', () => {
     await expect.poll(stand).toMatchObject({ grad: 'mittel', datum });
   });
 
+  test('zeigt auf Wunsch die nötigen Strategien mit Anzahl und Verweis', async ({ page }) => {
+    const liste = page.locator('#strategienliste');
+    await expect(liste).toBeHidden();
+    await page.locator('#strategien summary').click();
+    await expect(liste.getByRole('listitem')).toHaveText([/^Singles\d+$/]);
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    await feld.fill(BUG);
+    await feld.press('Enter');
+    await expect(liste.getByRole('listitem')).toHaveText([/^Singles\d+$/, 'BUG+11']);
+    await liste.getByRole('link', { name: 'BUG+1' }).click();
+    await expect(page.locator('#erklaerung-titel')).toHaveText('BUG+1');
+    await page.keyboard.press('Escape');
+    await feld.fill('8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4..');
+    await feld.press('Enter');
+    await expect(liste).toContainText('führen die vorhandenen Strategien nicht.');
+  });
+
   test('lässt den Grad offen, wenn die Strategien nicht reichen', async ({ page }) => {
     const feld = page.getByLabel('Rätsel in Kurzschreibweise');
     await feld.fill('8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4..');

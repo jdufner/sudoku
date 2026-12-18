@@ -5,8 +5,10 @@ import {
   type Eingabe, type Modus, type Partie, type Reset,
 } from '../core/spiel';
 import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
+import type { Bewertung } from '../core/grad';
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
-import { importiere, raetselAus, tage, type Importraetsel, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { importiere, raetselAus, tage, type Monatsdatei, type Raetsel } from '../core/raetsel';
+import { STRATEGIENAMEN } from '../core/strategien';
 import { $, el, knopf } from './dom';
 import type { Erklaerung } from './erklaerung';
 import {
@@ -18,7 +20,7 @@ import {
   type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
 } from './einstellungen';
 import { baueFeld, zeichneFeld } from './feld';
-import { ermittleImHintergrund } from './grad';
+import { bewerteImHintergrund } from './grad';
 import { beginnen, hilfeansicht, hilfetext, knopftext, type Hilfezustand } from './hilfe';
 import { alleSpiele, lesen, lesenSpiel, schreiben, speicherFehler, spielSchluessel, wandleAlteSpieleUm } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
@@ -46,7 +48,7 @@ let zustand: Eingabezustand = neueEingabe();
 let hilfe: Hilfezustand | null = null;
 /** Höchste Stufe der Lösungshilfe in diesem Spiel; „Rückgängig“ ändert sie nicht. */
 let hilfestufe: Stufe | null = null;
-/** Bricht die laufende Ermittlung des Grads ab. */
+/** Bricht die laufende Ermittlung von Grad und Strategien ab. */
 let gradAbbrechen = () => {};
 let einstellungen: Einstellungen = leseEinstellungen();
 /** Solange gezogen wird: ob die berührten Zellen hinzukommen oder entfallen. */
@@ -112,7 +114,7 @@ function aufbauen() {
   });
   document.addEventListener('keydown', taste);
   // Mausklicks geben Knöpfen keinen Fokus, damit Leertaste und Enter danach für das Spielfeld gelten.
-  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button, label')) e.preventDefault(); });
+  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button, label, summary')) e.preventDefault(); });
 }
 
 const bereiche = () => [...document.querySelectorAll<HTMLElement>('.bereich[data-titel]')];
@@ -223,22 +225,43 @@ function setzeSpiel(r: Raetsel) {
   hilfestufe = g?.hilfestufe ?? null;
   zustand = { ...neueEingabe(), modus: zustand.modus, mehrfach: zustand.mehrfach };
   $('raetsel').textContent = bezeichnung(raetsel);
-  gradAbbrechen();
-  if (raetsel.herkunft === 'import' && !raetsel.grad) ermittleGrad(raetsel);
+  ermittleStrategien(raetsel);
 }
 
-/** Ermittelt den Grad im Hintergrund. Reicht es nicht, versucht es das nächste Öffnen erneut, dann womöglich mit mehr Strategien. */
-function ermittleGrad(r: Importraetsel) {
-  $('raetsel').textContent = 'Import · Grad wird ermittelt …';
-  gradAbbrechen = ermittleImHintergrund(r.vorgaben, grad => {
-    if (grad) {
-      raetsel = { ...r, grad };
+/**
+ * Ermittelt im Hintergrund die nötigen Strategien und bei importierten Rätseln den Grad. Reicht es für ihn nicht, versucht es das
+ * nächste Öffnen erneut, dann womöglich mit mehr Strategien.
+ */
+function ermittleStrategien(r: Raetsel) {
+  gradAbbrechen();
+  const ohneGrad = r.herkunft === 'import' && !r.grad ? r : null;
+  if (ohneGrad) $('raetsel').textContent = 'Import · Grad wird ermittelt …';
+  $('strategienliste').replaceChildren(el('p', 'hinweis', 'Wird ermittelt …'));
+  gradAbbrechen = bewerteImHintergrund(r.vorgaben, bewertung => {
+    $('strategienliste').replaceChildren(...strategienliste(bewertung));
+    if (!ohneGrad) return;
+    if (bewertung?.grad) {
+      raetsel = { ...ohneGrad, grad: bewertung.grad };
       const g = gespeichert(r);
       if (g) sichern(raetsel, new Date(g.datum)); // Es wurde nicht gespielt, das Datum bleibt.
       zeichneSpiele();
     }
     $('raetsel').textContent = bezeichnung(raetsel!);
   });
+}
+
+/** Je Strategie eine Zeile mit Verweis auf ihre Erklärungsseite und der Anzahl ihrer Schritte (OPL-0071). */
+function strategienliste(bewertung: Bewertung | null): HTMLElement[] {
+  if (!bewertung) return [el('p', 'hinweis', 'Die Strategien ließen sich nicht ermitteln.')];
+  const zeilen = bewertung.anwendungen.map(([nummer, anzahl]) => {
+    const link = el('a', 'erklaerungslink', STRATEGIENAMEN[nummer]) as HTMLAnchorElement;
+    link.href = `#strategie-${nummer}`;
+    return el('li', 'zeile', link, el('span', '', String(anzahl)));
+  });
+  return [
+    ...(zeilen.length ? [el('ul', 'eintraege', ...zeilen)] : []),
+    ...(bewertung.grad ? [] : [el('p', 'hinweis', `${zeilen.length ? 'Weiter' : 'Hier'} führen die vorhandenen Strategien nicht.`)]),
+  ];
 }
 
 /** Wechselt zu einem anderen Rätsel und setzt es fort, wenn es schon begonnen wurde. */
@@ -470,7 +493,7 @@ function taste(e: KeyboardEvent) {
     else ziffernblock(d);
   } else if (e.key === ' ' || e.key === 'Enter') {
     const eingabe = aktiveEingabe(zustand);
-    if (!eingabe || (e.target as Element).closest('button, input')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
+    if (!eingabe || (e.target as Element).closest('button, input, summary, a')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
     eintragen(eingabe);
   } else if (e.key === 'Delete' || e.key === 'Backspace' || e.key === '0') {
     loeschen();

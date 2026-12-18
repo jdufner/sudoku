@@ -30,7 +30,7 @@ Zu Frage 1:
 
 Zu Frage 2:
 
-- a) Im Spiel im Bereich „Lösungsstrategien“ ([OPL-0071](opl-0071-anzeige-der-noetigen-loesungsstrategien.md)) und in der README.
+- a) Im Spiel im Bereich „Lösungsstrategien“ ([OPL-0071](../../3_processed/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md)) und in der README.
 - b) Wie a), dazu in der Kopfzeile.
 
 Zu Frage 3:

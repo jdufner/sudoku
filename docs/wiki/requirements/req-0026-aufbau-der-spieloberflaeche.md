@@ -23,7 +23,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Unter dem Spielfeld der Bereich „Eingabe“: oben Reihenfolge und Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), darunter der 3x3-Ziffernblock, seitlich daneben die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl
 - Im Modus Farbe zeigt der Ziffernblock die Farben, im Modus Kandidatenfarbe zuerst die Ziffern und nach der Wahl des Kandidaten die Farben ([REQ-0029](req-0029-kandidaten-einfaerben.md))
 - Tasten vollständiger Ziffern sind deaktiviert ([REQ-0028](req-0028-vollstaendige-ziffern-deaktivieren.md)); beides gilt auch auf dem Handy
-- Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Darstellung, Hervorhebung, Zurücksetzen, Tagesrätsel, Bisherige Spiele und Import / Export, darunter die Version der App ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md))
+- Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Lösungsstrategien (anfangs zu, [OPL-0071](../../ingest/3_processed/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md)), Darstellung, Hervorhebung, Zurücksetzen, Tagesrätsel, Bisherige Spiele und Import / Export, darunter die Version der App ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md))
 - „Eingabe“ ist nicht einklappbar; der Zustand der übrigen Bereiche bleibt beim Spielen erhalten
 - Der Titel klappt den Bereich ein und aus; die Detailansicht von Tagesrätsel und Bisherige Spiele öffnet ein Knopf unter der Liste
 - Alle Bereiche haben denselben Überschriftenstil
@@ -34,7 +34,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Hochformat: Kopfzeile mit Titel, Rätsel und Timer; darunter das Spielfeld ohne Koordinaten über die volle Breite (höchstens 480 px), auf niedrigen Bildschirmen so groß, dass die Eingabe ohne Scrollen darunter passt
 - Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
 - Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), Rückgängig und Mehrfachauswahl in einer Zeile, darunter der Ziffernblock ohne Anzahl der verbleibenden Positionen in zwei Zeilen (1–5 und 6–9 mit Löschen), Hinweis zur Bedienung; außer den Ziffern tragen die Knöpfe Symbole statt Worten
-- Hilfe: Kandidaten ermitteln, Tipp anzeigen, Zurücksetzen
+- Hilfe: Kandidaten ermitteln, Tipp anzeigen, Lösungsstrategien (einklappbar, anfangs zu), Zurücksetzen
 - Ansicht: Eingabereihenfolge, Darstellung, Hervorhebung, Version der App
 - Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
 - Bei Ansicht und Spiele ist das Spielfeld ausgeblendet und der Timer pausiert ([REQ-0004](req-0004-timer.md))
