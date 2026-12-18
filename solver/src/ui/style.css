@@ -92,8 +92,8 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .gruppen { display: flex; flex-direction: column; padding: 1px 3px; overflow-wrap: anywhere; }
 .raster .farbig { place-self: stretch; display: grid; place-items: center; }
 .farbig { display: inline-block; background: var(--farbe); color: #111827; border-radius: 2px; }
-.hervor { color: #1d4ed8; font-weight: 700; }
-.hervor:not(.farbig) { background: var(--gleich); border-radius: 2px; }
+.hervor { font-weight: 700; }
+.hervor:not(.farbig) { color: #1d4ed8; background: var(--gleich); border-radius: 2px; }
 .ecke { text-align: right; }
 .mitte { flex: 1; display: grid; place-items: center; text-align: center; color: #b45309; }
 
@@ -140,6 +140,9 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .kontrolle { display: flex; flex-direction: column; gap: 6px; }
 .kontrolle button { min-height: 48px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
 .kontrolle button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
+.eingabe svg { display: block; width: 26px; height: 26px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.eingabe svg text { fill: currentColor; stroke: none; font-weight: 600; }
+.eingabe svg .dunkel { color: #111827; }
 .hinweis { margin: 0; color: #6b7280; font-size: 14px; }
 
 .meldung { align-self: stretch; margin: 0; text-align: center; font-weight: 600; color: #1e3a8a; }
@@ -149,7 +152,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
   .nur-handy { display: none !important; }
   .zu h2 { margin: 0; }
   .zu .inhalt { display: none; }
-  .pause { display: none; }
+  .pause, #modus svg { display: none; }
   .detail .eintraege { max-height: 480px; overflow-y: auto; }
 }
 
@@ -157,17 +160,26 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 @media (max-width: 767px) {
   .nur-desktop { display: none !important; }
   /* So hoch, dass Spielfeld, Eingabe und Reiter ohne Scrollen auf den Bildschirm passen. */
-  :root { --groesse: max(240px, min(100vw - 16px, 480px, 100dvh - 338px)); }
+  :root { --groesse: max(240px, min(100vw, 480px, 100dvh - 274px)); }
   body { display: flex; flex-direction: column; height: 100dvh; background: #fff; }
-  .spiel { flex: 1; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 8px; padding: 8px; overflow-y: auto; }
+  .spiel { flex: 1; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 8px; padding: 0 0 8px; overflow-y: auto; }
   .haupt { align-items: center; gap: 8px; }
   .koord { display: none; }
   .brett { grid-template-columns: var(--groesse); grid-template-rows: var(--groesse); }
   .feld { grid-column: 1; grid-row: 1; }
   .bereich { padding: 0; border-radius: 0; box-shadow: none; }
-  .eingabe { width: 100%; max-width: 480px; gap: 8px; }
-  .ziffernblock button, .kontrolle button { min-height: 44px; }
-  .leiste { width: 100%; max-width: 480px; align-self: center; gap: 16px; }
+  /* Oben Modi, Rückgängig und Mehrfachauswahl, darunter 1–5 und 6–9 mit Löschen; Symbole statt Worten. */
+  .eingabe { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 480px; padding-inline: 8px; }
+  .tastenfeld, .ziffernblock, .kontrolle { display: contents; }
+  #modus { grid-column: span 6; }
+  #modus button { flex-basis: 0; min-height: 42px; padding: 0; }
+  .ziffernblock button, .kontrolle button { grid-column: span 2; min-height: 44px; padding: 0; }
+  #rueckgaengig, #mehrfach { order: 1; }
+  .ziffernblock button { order: 2; }
+  #loeschen { order: 3; }
+  .eingabe .hinweis { grid-column: 1 / -1; order: 4; font-size: 13px; line-height: 17px; }
+  .wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* nur für Screenreader */
+  .leiste { width: 100%; max-width: 480px; padding-inline: 8px; align-self: center; gap: 16px; }
   .haken label { min-height: 40px; }
 
   [data-reiter=eingabe] .leiste, [data-reiter=hilfe] .eingabe, [data-reiter=ansicht] .haupt,
@@ -175,7 +187,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
   [data-reiter=hilfe] .bereich.ansicht, [data-reiter=spiele] .bereich:not(.spiele) { display: none; }
   [data-reiter=spiele] .bereich.spiele { display: block; }
   [data-reiter=spiele].mit-detail .bereich.spiele:not(.detail) { display: none; }
-  .pause { margin: 0; text-align: center; color: #6b7280; font-size: 14px; }
+  .pause { margin: 8px 0 0; text-align: center; color: #6b7280; font-size: 14px; }
 
   .reiter { display: flex; flex: none; border-top: 1px solid var(--linie); }
   .reiter button { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0 6px; border: 0; background: #fff; color: #6b7280; font-size: 12px; }

@@ -319,3 +319,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0063](../ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md) auf Anweisung des Menschen; ändert die Adresse aus OPL-0062
 - Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md)
+
+## [2026-12-18] update | Symbole und volle Breite auf dem Handy
+
+- Neu: [OPL-0064](../ingest/3_processed/opl/opl-0064-symbole-und-volle-breite-auf-dem-handy.md) auf Anweisung des Menschen
+- Geändert: [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)

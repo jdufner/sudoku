@@ -51,3 +51,12 @@ test('zeigt die Lösungshilfe unter dem Spielfeld und schließt sie beim Setzen'
   await page.getByRole('button', { name: 'Rückgängig' }).tap();
   await expect(page.locator('.zelle.hilfe')).toHaveCount(0);
 });
+
+test('zeigt das Spielfeld über die volle Breite und die Eingabe mit Symbolen ohne Scrollen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 }); // Höhe mit Adressleiste des Browsers
+  expect((await page.getByRole('grid').boundingBox())!.width).toBe(390);
+  expect(await page.locator('.spiel').evaluate(s => s.scrollHeight - s.clientHeight)).toBe(0);
+  for (const name of ['Ziffer', 'Kandidat', 'Farbe', 'Rückgängig', 'Löschen', 'Mehrfachauswahl']) {
+    await expect(page.locator('.eingabe').getByRole('button', { name, exact: true }).locator('svg')).toBeVisible();
+  }
+});

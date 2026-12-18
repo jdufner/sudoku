@@ -21,6 +21,7 @@ import { ermittleImHintergrund } from './grad';
 import { beginnen, hilfeansicht, hilfetext, knopftext, type Hilfezustand } from './hilfe';
 import { alleSpiele, lesen, lesenSpiel, schreiben, speicherFehler, spielSchluessel } from './speicher';
 import { bezeichnung, isoTag, zeichneListen, type Liste } from './spiele';
+import { modussymbole } from './symbole';
 import { Timer } from './timer';
 
 const RESETS: Record<Reset, string> = {
@@ -488,13 +489,17 @@ function taste(e: KeyboardEvent) {
   e.preventDefault();
 }
 
-/** Umschalter mit einem Knopf je Möglichkeit; der gewählte ist hervorgehoben. */
-function umschalter<T extends string>(id: string, moeglich: Partial<Record<T, string>>, gewaehlt: T, waehlen: (w: T) => void) {
+/** Umschalter mit einem Knopf je Möglichkeit; der gewählte ist hervorgehoben. Auf dem Handy ersetzen Symbole die Worte. */
+function umschalter<T extends string>(id: string, moeglich: Partial<Record<T, string>>, gewaehlt: T, waehlen: (w: T) => void, symbole?: Record<T, string>) {
   const element = $(id);
   const namen = Object.keys(moeglich) as T[];
   if (element.dataset.namen !== namen.join()) {
     element.dataset.namen = namen.join();
-    element.replaceChildren(...namen.map(n => knopf('', () => waehlen(n), moeglich[n]!)));
+    element.replaceChildren(...namen.map(n => {
+      const b = knopf('', () => waehlen(n), el('span', symbole ? 'wort' : '', moeglich[n]!));
+      if (symbole) b.insertAdjacentHTML('afterbegin', symbole[n]);
+      return b;
+    }));
   }
   namen.forEach((n, k) => element.children[k].setAttribute('aria-pressed', String(n === gewaehlt)));
 }
@@ -541,7 +546,7 @@ function zeichnen() {
   for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) ($(`hervorhebung-${h}`) as HTMLInputElement).checked = hervorhebung[h];
   ($('hervorhebung-kandidaten') as HTMLInputElement).disabled = !hervorhebung.gleiche;
   for (const id of ['reihenfolge', 'reihenfolge-handy']) umschalter(id, REIHENFOLGEN, reihenfolge, setzeReihenfolge);
-  umschalter('modus', modiFuer(darstellung), zustand.modus, setzeModus);
+  umschalter('modus', modiFuer(darstellung), zustand.modus, setzeModus, modussymbole(darstellung));
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);
   $('meldung').textContent = [!raetsel && 'Es wurden keine Rätsel gefunden. Unter „Import / Export“ kannst du eines importieren.', geloest(spiel.werte) && (mitHilfe(hilfestufe) ? 'Mit Hilfe gelöst!' : 'Gelöst!'),
     speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']

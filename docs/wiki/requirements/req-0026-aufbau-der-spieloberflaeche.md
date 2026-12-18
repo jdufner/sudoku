@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [gui-prototyp, handy-prototyp]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0026: Aufbau der Spieloberfläche
@@ -31,9 +31,9 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 
 ## Akzeptanzkriterien Handy
 
-- Hochformat: Kopfzeile mit Titel, Rätsel und Timer; darunter das Spielfeld ohne Koordinaten
+- Hochformat: Kopfzeile mit Titel, Rätsel und Timer; darunter das Spielfeld ohne Koordinaten über die volle Breite (höchstens 480 px), auf niedrigen Bildschirmen so groß, dass die Eingabe ohne Scrollen darunter passt
 - Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
-- Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), 3x3-Ziffernblock ohne Anzahl der verbleibenden Positionen, seitlich die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl, Hinweis zur Bedienung
+- Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), Rückgängig und Mehrfachauswahl in einer Zeile, darunter der Ziffernblock ohne Anzahl der verbleibenden Positionen in zwei Zeilen (1–5 und 6–9 mit Löschen), Hinweis zur Bedienung; außer den Ziffern tragen die Knöpfe Symbole statt Worten
 - Hilfe: Kandidaten ermitteln, Tipp anzeigen, Zurücksetzen
 - Ansicht: Eingabereihenfolge, Darstellung, Hervorhebung
 - Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
@@ -55,6 +55,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0038](../../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md) Tagesrätsel auf dem Desktop, Export und gelöste Spiele
 - [OPL-0042](../../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md) Detailansicht auf dem Desktop
 - [OPL-0043](../../ingest/3_processed/opl/opl-0043-esc-start-und-zwischenablage.md) Esc, Rätsel beim Start und Zwischenablage
+- [OPL-0064](../../ingest/3_processed/opl/opl-0064-symbole-und-volle-breite-auf-dem-handy.md) Symbole und volle Breite auf dem Handy
 
 ## Quellen
 
