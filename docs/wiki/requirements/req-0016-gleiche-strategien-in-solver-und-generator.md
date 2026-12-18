@@ -5,7 +5,7 @@ epic: EPIC-03
 komponente: beide
 status: entwurf
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # REQ-0016: Gleiche Strategien in solver und generator
@@ -16,7 +16,7 @@ solver (TypeScript) und generator (Rust) implementieren dieselben Lösungsstrate
 
 - Für dasselbe Rätsel liefern beide Implementierungen dieselben Lösungsschritte
 - Ein Lösungsschritt ist als JSON beschrieben: Strategie (Nr. der Übersicht), gesetzte Werte (Zelle, Ziffer), entfernte Kandidaten (Zelle, Ziffer), beteiligte Häuser und Zellen
-- Feste Suchreihenfolge: Strategien in der Reihenfolge der Übersicht; innerhalb einer Strategie Ziffern 1–9, Häuser in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9; der erste Fund ist der Schritt und umfasst alle Eliminierungen dieses Musters
+- Feste Suchreihenfolge: Strategien in der Reihenfolge der Übersicht, nur Nr. 30 und 31 vor Nr. 27 ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)); innerhalb einer Strategie Ziffern 1–9, Häuser in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9; der erste Fund ist der Schritt und umfasst alle Eliminierungen dieses Musters
 - Hat eine Strategie die Varianten Naked und Hidden, kommt Naked zuerst; Zifferngruppen werden aufsteigend durchsucht (1/2, 1/3, …), Naked Singles nach Ziffer und dann zeilenweise nach Zelle
 - Gemeinsame Testfälle (Ausgangsstand und erwarteter Schritt) liegen in `testdaten/strategien/`, je Testfall eine JSON-Datei, und werden von beiden Test-Suites gelesen
 - Testfälle und Lösungsschritte verwenden die unten beschriebenen JSON-Felder
@@ -32,7 +32,7 @@ solver (TypeScript) und generator (Rust) implementieren dieselben Lösungsstrate
 
 ## Ablauf
 
-1. Die Strategien in der Reihenfolge der Übersicht aufrufen, bis eine einen Schritt liefert.
+1. Die Strategien in der festen Suchreihenfolge aufrufen, bis eine einen Schritt liefert.
 2. Den Schritt anwenden.
 3. Wieder bei der ersten Strategie beginnen, bis das Rätsel gelöst ist oder keine Strategie einen Schritt liefert.
 
@@ -86,6 +86,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 - [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md) JSON-Felder eines Lösungsschritts
 - [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
 - [OPL-0057](../../ingest/3_processed/opl/opl-0057-suche-nach-ketten.md) Suche nach Ketten
+- [OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md) Umfang der extremen Strategien und Suchreihenfolge
 
 ## Quellen
 

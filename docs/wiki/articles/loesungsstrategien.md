@@ -3,14 +3,14 @@ titel: Lösungsstrategien
 typ: strategie
 tags: [strategie, uebersicht]
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-16
+aktualisiert: 2026-12-18
 ---
 
 # Lösungsstrategien
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten, schwierigen und teuflischen Strategien (Nr. 1–21 und 23–26) haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten, schwierigen und teuflischen Strategien (Nr. 1–21 und 23–26) haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien werden zunächst Nr. 27, 30–33 und 35 umgesetzt; Nr. 28, 29, 34 und 36–41 sind zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 | Nr. | Strategie | Grad | Referenz |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Die Links zu Nr. 2, 14 und 41 weichen von der Quelle ab. Dort verwiesen sie auf 
 Jeder Artikel beschreibt Muster, Begründung, Eliminierung (bei Singles und BUG+1: Wirkung), Suchreihenfolge, Lösungshilfe und Testfälle. Für alle gilt:
 
 - **Schritt:** Ein Muster ist nur dann ein Schritt, wenn es eine Ziffer setzt oder mindestens einen Kandidaten entfernt. Ein Schritt umfasst alle Eliminierungen des gefundenen Musters.
-- **Suchreihenfolge:** Es gilt die erste Strategie der Übersicht, die einen Schritt findet. Häuser werden in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9 durchsucht; die Blöcke sind zeilenweise nummeriert (Block 1 = A1:C3, Block 2 = D1:F3, …, Block 9 = G7:I9). Hat eine Strategie die Varianten Naked und Hidden, werden zuerst alle Naked-Muster gesucht ([OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md)). Grundlage ist [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md).
+- **Suchreihenfolge:** Es gilt die erste Strategie der Übersicht, die einen Schritt findet; Ausnahme: Nr. 30 und 31 werden vor Nr. 27 gesucht. Häuser werden in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9 durchsucht; die Blöcke sind zeilenweise nummeriert (Block 1 = A1:C3, Block 2 = D1:F3, …, Block 9 = G7:I9). Hat eine Strategie die Varianten Naked und Hidden, werden zuerst alle Naked-Muster gesucht ([OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md)). Grundlage ist [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md).
 - **Lösungshilfe:** Stufen gemäß [REQ-0014](../requirements/req-0014-schrittweise-hilfe.md); die zweite ist geteilt: 2a nennt den Ort, 2b das vollständige Muster.
 - **Testfälle:** Ausgangsstand (Ziffern in [Kurzschreibweise](kurzschreibweise.md)) und erwarteter Schritt; Schnittstelle, Ablauf und JSON-Felder stehen in [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), festgelegt in [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md). Der Schritt ist der erste, der nach der Suchreihenfolge gefunden wird. Alle Rätsel sind eindeutig lösbar. Zum Ansehen den Ausgangsstand im `solver` importieren und „Tipp anzeigen“ wählen. Die App zeigt jeden Artikel als Erklärungsseite; die Testfälle sind dort in der Reihenfolge des Artikels die Beispiele, je Variante mindestens eines ([REQ-0030](../requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)).
 
@@ -77,6 +77,10 @@ Für die teuflischen Strategien gelten zusätzlich:
 
 - [OPL-0055](../../ingest/3_processed/opl/opl-0055-umfang-der-teuflischen-strategien.md) Umfang der teuflischen Strategien
 - [OPL-0057](../../ingest/3_processed/opl/opl-0057-suche-nach-ketten.md) Suche nach Ketten
+
+Für die extremen Strategien gilt zusätzlich:
+
+- [OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md) Umfang der extremen Strategien und Suchreihenfolge
 
 ## Siehe auch
 

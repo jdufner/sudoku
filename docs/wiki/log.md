@@ -329,3 +329,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [OPL-0065](../ingest/3_processed/opl/opl-0065-raetsel-mit-mehreren-schwierigen-strategien.md) auf Vorschlag des Menschen
 - Geändert: [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-18] opl | Umfang der extremen Strategien
+
+- Geklärt: [OPL-0066](../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md) (zunächst Nr. 27, 30–33 und 35 im Grundmuster; Nr. 30 und 31 vor Nr. 27)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [REQ-0015](requirements/req-0015-loesungsstrategien-implementieren.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
