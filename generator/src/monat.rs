@@ -4,10 +4,11 @@ use std::{fmt, str::FromStr};
 use clap::ValueEnum;
 use serde_json::{Map, Value, json};
 
-use crate::erzeugung::{Muster, erzeuge};
+use crate::erzeugung::{MAX_VERSUCHE, Muster, erzeuge, erzeuge_nach};
 use crate::grad::{Grad, bewerte};
 use crate::spielfeld::{Spielfeld, format};
 use crate::strategien::strategiename;
+use crate::vorgabe::Vorgabe;
 use crate::zufall::Zufall;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -46,21 +47,36 @@ impl FromStr for Monat {
     }
 }
 
-/// Erzeugt den Inhalt der Monatsdatei. Vorne stehen Startwert und Muster, damit sich die Datei genau so neu erzeugen lässt; den
-/// Startwert als Text, weil JavaScript so große Zahlen nicht genau darstellt.
-pub fn monatsdatei(monat: Monat, muster: Muster, startwert: u64) -> Value {
+/// Erzeugt den Inhalt der Monatsdatei. Jede Vorgabe gilt für die Rätsel ihres Grads (OPL-0070). Vorne stehen Startwert, Muster und
+/// Vorgaben, damit sich die Datei genau so neu erzeugen lässt; den Startwert als Text, weil JavaScript so große Zahlen nicht genau
+/// darstellt.
+pub fn monatsdatei(monat: Monat, muster: Muster, vorgaben: &[Vorgabe], startwert: u64) -> Result<Value, String> {
+    let vorgabe = |grad| vorgaben.iter().find(|v| v.grad == grad);
+    if let Some(v) = vorgaben.iter().find(|v| vorgaben.iter().filter(|w| w.grad == v.grad).count() > 1) {
+        return Err(format!("Der Grad „{}“ ist mehrfach angegeben.", v.grad.name()));
+    }
     let zufall = &mut Zufall::neu(startwert);
     let mut tage = Map::new();
     let muster_name = muster.to_possible_value().expect("jedes Muster hat einen Namen").get_name().to_string();
-    tage.insert("erzeugung".into(), json!({ "startwert": startwert.to_string(), "muster": muster_name }));
+    let mut erzeugung = json!({ "startwert": startwert.to_string(), "muster": muster_name });
+    if !vorgaben.is_empty() {
+        erzeugung["grad"] = vorgaben.iter().map(Vorgabe::to_string).collect();
+    }
+    tage.insert("erzeugung".into(), erzeugung);
     for tag in 1..=monat.tage() {
-        let raetsel: Map<String, Value> = Grad::ALLE
-            .iter()
-            .map(|&grad| (grad.name().into(), eintrag(&erzeuge(grad, muster, zufall))))
-            .collect();
+        let mut raetsel = Map::new();
+        for grad in Grad::ALLE {
+            let feld = match vorgabe(grad) {
+                None => erzeuge(grad, muster, zufall),
+                Some(v) => erzeuge_nach(&[*v], muster, zufall).map(|(feld, _)| feld).ok_or_else(|| {
+                    format!("Für den {tag}. Tag in {MAX_VERSUCHE} Versuchen kein Rätsel zu „{v}“ gefunden. Niedrigere Zahlen bei --grad helfen.")
+                })?,
+            };
+            raetsel.insert(grad.name().into(), eintrag(&feld));
+        }
         tage.insert(format!("{monat}-{tag:02}"), raetsel.into());
     }
-    tage.into()
+    Ok(tage.into())
 }
 
 /// Das Rätsel und die Anzahl der Schritte je Strategie, die zu seiner Lösung nötig sind.
@@ -104,7 +120,7 @@ mod tests {
 
     #[test]
     fn enthaelt_je_tag_und_grad_ein_raetsel() {
-        let datei = monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, 1);
+        let datei = monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, &[], 1).unwrap();
         let mut eintraege = datei.as_object().unwrap().iter();
         assert_eq!(eintraege.next().unwrap(), (&"erzeugung".to_string(), &json!({ "startwert": "1", "muster": "symmetrisch" })));
         let tage: Vec<_> = eintraege.collect();
@@ -114,5 +130,30 @@ mod tests {
             assert_eq!(tag.as_object().unwrap().keys().collect::<Vec<_>>(), ["leicht", "mittel", "schwierig"]);
             assert_eq!(tag["leicht"]["raetsel"].as_str().unwrap().len(), 81);
         }
+    }
+
+    #[test]
+    fn vorgaben_gelten_fuer_die_raetsel_ihres_grads() {
+        let vorgaben = ["schwierig,2,3", "mittel,2,3"].map(|v| v.parse::<Vorgabe>().unwrap());
+        let datei = monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, &vorgaben, 1).unwrap();
+        assert_eq!(datei["erzeugung"]["grad"], json!(["schwierig,2,3", "mittel,2,3"]));
+        for tag in 1..=28 {
+            for v in &vorgaben {
+                let raetsel = datei[format!("2027-02-{tag:02}")][v.grad.name()]["raetsel"].as_str().unwrap();
+                let bewertung = bewerte(&parse(raetsel).unwrap());
+                assert_eq!(bewertung.grad, Some(v.grad));
+                assert!(v.erfuellt(&bewertung), "{raetsel}");
+            }
+        }
+    }
+
+    #[test]
+    fn weist_mehrere_vorgaben_fuer_einen_grad_ab() {
+        let datei = |vorgaben: &[&str]| {
+            let vorgaben: Vec<Vorgabe> = vorgaben.iter().map(|v| v.parse().unwrap()).collect();
+            monatsdatei("2027-02".parse().unwrap(), Muster::Symmetrisch, &vorgaben, 1)
+        };
+        assert!(datei(&["mittel,2", "mittel,3"]).unwrap_err().contains("mehrfach"));
+        assert!(datei(&["mittel,2", "mittel,2"]).is_err(), "auch gleiche Angaben");
     }
 }

@@ -21,6 +21,7 @@ Rätsel werden in Rust generiert, weil TypeScript für die aufwändige Generieru
   - `minimal`: Keine Vorgabe ist überflüssig; ohne eine davon hätte das Rätsel mehrere Lösungen
   - `frei`: Weder symmetrisch noch minimal; es werden nur so viele Ziffern entfernt, bis der Grad stimmt und höchstens 32 Vorgaben übrig sind
 - Derselbe Startwert (`--startwert`) liefert dieselben Rätsel; ohne Angabe ist er zufällig und wird ausgegeben
+- `--grad` gibt bei `monat` Mindestwerte für die Strategien der Rätsel eines Grads vor, in derselben Schreibweise wie bei `raetsel`; findet sich kein passendes Rätsel, entsteht keine Datei ([OPL-0070](../../ingest/3_processed/opl/opl-0070-mindestwerte-fuer-die-raetsel-eines-monats.md))
 - `generator --version` nennt die Version, dieselbe wie die des `solver` ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md))
 
 ## Siehe auch

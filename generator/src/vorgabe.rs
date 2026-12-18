@@ -1,4 +1,4 @@
-use std::str::FromStr;
+use std::{fmt, str::FromStr};
 
 use crate::grad::{Bewertung, Grad};
 
@@ -16,6 +16,13 @@ impl Vorgabe {
     pub fn erfuellt(&self, bewertung: &Bewertung) -> bool {
         bewertung.strategien(self.grad).count() >= self.verschiedene
             && bewertung.strategien(self.grad).map(|(_, anzahl)| anzahl).sum::<usize>() >= self.gesamt
+    }
+}
+
+/// Schreibweise der Kommandozeile, mit beiden Zahlen.
+impl fmt::Display for Vorgabe {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{},{},{}", self.grad.name(), self.verschiedene, self.gesamt)
     }
 }
 
@@ -54,6 +61,7 @@ mod tests {
         assert_eq!("mittel,3,5".parse(), vorgabe(Grad::Mittel, 3, 5));
         assert_eq!("schwierig,2".parse(), vorgabe(Grad::Schwierig, 2, 2));
         assert_eq!("leicht".parse(), vorgabe(Grad::Leicht, 1, 1));
+        assert_eq!("schwierig,2".parse::<Vorgabe>().unwrap().to_string(), "schwierig,2,2");
     }
 
     #[test]

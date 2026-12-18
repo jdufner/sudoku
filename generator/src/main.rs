@@ -49,6 +49,11 @@ struct MonatArgumente {
     #[arg(long, value_name = "ZAHL")]
     startwert: Option<u64>,
 
+    /// Wie viele Strategien die Rätsel dieses Grads mindestens brauchen: verschiedene und Anwendungen insgesamt, z. B. mittel,4,6.
+    /// Je Grad höchstens einmal; Grade ohne Angabe haben keine Mindestwerte
+    #[arg(long = "grad", value_name = "GRAD[,VERSCHIEDENE[,GESAMT]]")]
+    vorgaben: Vec<Vorgabe>,
+
     /// Verzeichnis für die Datei JJJJ-MM.json
     #[arg(long, value_name = "VERZEICHNIS", default_value = concat!(env!("CARGO_MANIFEST_DIR"), "/../solver/public/raetsel"))]
     ziel: PathBuf,
@@ -97,14 +102,14 @@ fn main() -> ExitCode {
 }
 
 fn erzeuge_monat(argumente: &MonatArgumente) -> Result<String, String> {
-    let MonatArgumente { monat, muster, ziel, force, .. } = argumente;
+    let MonatArgumente { monat, muster, vorgaben, ziel, force, .. } = argumente;
     let ziel = ziel.canonicalize().map_err(|e| format!("Verzeichnis {}: {e}", ziel.display()))?;
     let datei = ziel.join(format!("{monat}.json"));
     if datei.exists() && !force {
         return Err(format!("{} ist schon vorhanden. Mit --force wird sie überschrieben.", datei.display()));
     }
     let startwert = argumente.startwert.unwrap_or_else(zufaelliger_startwert);
-    let inhalt = monatsdatei(*monat, *muster, startwert);
+    let inhalt = monatsdatei(*monat, *muster, vorgaben, startwert)?;
     fs::write(&datei, format!("{inhalt:#}\n")).map_err(|e| format!("{}: {e}", datei.display()))?;
     Ok(format!("{} geschrieben (Startwert {startwert}).", datei.display()))
 }

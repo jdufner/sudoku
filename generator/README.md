@@ -6,6 +6,7 @@ Erzeugt die Tagesrätsel eines Monats für den [`solver`](../solver/README.md) u
 
 ```
 cargo run --release -- monat 2027-01     # Rätsel für Januar 2027 erzeugen
+cargo run --release -- monat 2027-02 --grad mittel,4,6 --grad schwierig,2,4  # mit Mindestwerten
 cargo run --release -- raetsel --grad mittel,3,5  # einzelne Rätsel erzeugen
 cargo run --release -- grad <Rätsel>     # Grad eines Rätsels bestimmen
 cargo run --release -- monat --help      # alle Optionen
@@ -35,16 +36,19 @@ Die Datei landet in `solver/public/raetsel/JJJJ-MM.json` und enthält je Tag ein
 }
 ```
 
-(Beispiel gekürzt.) `erzeugung` nennt Startwert und Muster; mit `--startwert` und `--muster` entsteht dieselbe Datei noch einmal ([OPL-0058](../docs/ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md)).
+(Beispiel gekürzt.) `erzeugung` nennt Startwert, Muster und die Angaben zu `--grad`; mit denselben Werten entsteht dieselbe Datei noch einmal ([OPL-0058](../docs/ingest/3_processed/opl/opl-0058-startwert-in-der-monatsdatei.md)).
 
 | Option | Wirkung |
 |---|---|
 | `--muster symmetrisch` | Standard: Um 180° gedreht sind dieselben Zellen belegt |
 | `--muster minimal` | Keine Vorgabe ist überflüssig, im Schnitt die wenigsten Vorgaben |
 | `--muster frei` | Weder symmetrisch noch minimal, höchstens 32 Vorgaben |
+| `--grad GRAD[,VERSCHIEDENE[,GESAMT]]` | Mindestwerte für die Rätsel dieses Grads, Schreibweise wie bei [`raetsel`](#raetsel); je Grad höchstens einmal ([OPL-0070](../docs/ingest/3_processed/opl/opl-0070-mindestwerte-fuer-die-raetsel-eines-monats.md)) |
 | `--startwert ZAHL` | Dieselbe Zahl liefert dieselben Rätsel; ohne Angabe zufällig, das Programm nennt sie am Ende |
 | `--ziel VERZEICHNIS` | Anderes Verzeichnis |
 | `--force` | Vorhandene Datei überschreiben |
+
+Ein Monat mit `--grad mittel,4,6 --grad schwierig,2,4` dauert knapp eine Minute, mit höheren Zahlen deutlich länger. Findet sich für einen Tag in 30.000 Versuchen kein Rätsel, bricht das Programm ab und schreibt keine Datei.
 
 ### raetsel
 
