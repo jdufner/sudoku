@@ -75,6 +75,7 @@ Der Testfall gibt die Kandidaten des Ausgangsstands an. Ausgangsstand, erwartete
 - [Lösungsstrategien](loesungsstrategien.md)
 - [X-Wing](x-wing.md)
 - [Jellyfish](jellyfish.md) erweitert den Swordfish auf vier Linien.
+- [Finned Swordfish](finned-swordfish.md) erlaubt zusätzliche Plätze in einem Block.
 
 ## Quellen
 

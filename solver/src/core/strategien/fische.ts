@@ -33,7 +33,7 @@ export const fisch = (strategie: number, n: number): Strategie => ({ kandidaten 
 };
 
 /**
- * Finned X-Wing: wie der Fisch mit n Linien, aber einige Plätze der Ziffer, die Flossen, liegen außerhalb der n kreuzenden Linien,
+ * Finned X-Wing und Finned Swordfish: wie der Fisch mit n Linien, aber einige Plätze der Ziffer, die Flossen, liegen außerhalb der n kreuzenden Linien,
  * alle in einem Block. Steht die Ziffer in keiner Flosse, gilt der Fisch; sonst steht sie in diesem Block. In beiden Fällen entfällt
  * sie dort, wo sich der Block und die kreuzenden Linien schneiden. Ecken dürfen fehlen (Sashimi).
  */

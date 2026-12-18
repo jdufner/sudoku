@@ -38,6 +38,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [XYZ-Wing](articles/xyz-wing.md) — Wie der Y-Wing, aber die mittlere Zelle hat alle drei Kandidaten.
 - [Aligned Pair Exclusion](articles/aligned-pair-exclusion.md) — Ein Kandidat einer Zelle, der zu keinem Kandidaten einer zweiten Zelle im Haus passt, entfällt.
 - [Finned X-Wing](articles/finned-x-wing.md) — X-Wing mit zusätzlichen Plätzen in einem Block; entfernt wird nur dort.
+- [Finned Swordfish](articles/finned-swordfish.md) — Wie der Finned X-Wing, aber mit drei Linien.
 - [WXYZ-Wing](articles/wxyz-wing.md) — Vier Zellen mit vier Ziffern; nur eine Ziffer kann mehrfach stehen und muss darin vorkommen.
 - [X-Cycles](articles/x-cycles.md) — Eine Kette über die Plätze einer Ziffer schließt sich und setzt oder entfernt sie.
 - [Jellyfish](articles/jellyfish.md) — Eine Ziffer steht in vier Linien nur in vier kreuzenden Linien.

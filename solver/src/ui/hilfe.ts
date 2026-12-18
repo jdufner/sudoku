@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing die Flossen. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -259,15 +259,15 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${p} und ${q} sehen sich, haben also verschiedene Ziffern. Zusammen dürfen sie außerdem keiner Gruppe aus n Zellen mit n+1 Kandidaten, die sie sehen, zwei Ziffern nehmen: ${liste(schritt.gruppen!.map(gruppe))}. Damit ${mehrere ? 'passen' : 'passt'} ${weg} zu keinem Kandidaten der anderen Zelle und ${mehrere ? 'entfallen' : 'entfällt'}.`,
       };
     }
-    case 30: {
+    case 30: case 31: {
       const n = (haeuser.length - 1) / 2;
       const basis = haeuser.slice(0, n);
       const quer = haeuser.slice(n, 2 * n);
       const flossen = schritt.flossen!;
       const block = haeuser.at(-1)!;
       return {
-        name: 'Finned X-Wing', ortszellen: basis.flatMap(hauszellen), umgebung: [...basis, block].flatMap(hauszellen),
-        ort: `Suche in ${liste(basis)} nach einer Ziffer, die dort fast nur in zwei ${quer[0].startsWith('Spalte') ? 'Spalten' : 'Zeilen'} stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.`,
+        name: strategie === 30 ? 'Finned X-Wing' : 'Finned Swordfish', ortszellen: basis.flatMap(hauszellen), umgebung: [...basis, block].flatMap(hauszellen),
+        ort: `Suche in ${liste(basis)} nach einer Ziffer, die dort fast nur in ${n === 2 ? 'zwei' : 'drei'} ${quer[0].startsWith('Spalte') ? 'Spalten' : 'Zeilen'} stehen kann. Alle übrigen Plätze, die Flossen, liegen in einem Block.`,
         muster: `Steht die ${z} nicht in ${flossen.length === 1 ? 'der Flosse' : 'den Flossen'} ${liste(flossen)}, steht sie in ${liste(basis)} nur in ${liste(quer)} und entfällt im Rest von ${liste(quer)}. Sonst steht sie in ${block} in einer Flosse. In beiden Fällen entfällt sie in ${liste(entfernt.map(w => w.zelle))}.`,
       };
     }

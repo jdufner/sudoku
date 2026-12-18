@@ -93,6 +93,7 @@ Ausgangsstand, erwarteter Schritt in [30-finned-x-wing-sashimi.json](../../../te
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [X-Wing](x-wing.md)
+- [Finned Swordfish](finned-swordfish.md) erweitert das Muster auf drei Linien.
 
 ## Quellen
 

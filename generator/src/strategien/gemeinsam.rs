@@ -69,7 +69,7 @@ pub struct Schritt {
     pub gruppen: Option<Vec<Vec<usize>>>,
     /// Nur bei 3D Medusa: die Kandidaten je Farbe.
     pub kandidatenfarben: Option<[Vec<(usize, u8)>; 2]>,
-    /// Nur bei Finned X-Wing: die Flossen, zeilenweise; sie stehen auch in zellen.
+    /// Nur bei Finned X-Wing und Finned Swordfish: die Flossen, zeilenweise; sie stehen auch in zellen.
     pub flossen: Option<Vec<usize>>,
     /// Ziffern des Musters.
     pub ziffern: Maske,

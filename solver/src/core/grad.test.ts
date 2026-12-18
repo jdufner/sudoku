@@ -24,6 +24,6 @@ describe('bewerte', () => {
     }
   });
   it('nennt bei unbekanntem Grad die Schritte bis dahin', () => {
-    expect(bewerte(parse('1....7.9..3..2...8..96..5....53..9...1..8...26....4...3......1..4......7..7...3..'))).toEqual({ grad: null, anwendungen: [[1, 1]] });
+    expect(bewerte(parse('1....7.9..3..2...8..96..5....53..9...1..8...26....4...3......1..4......7..7...3..'))).toEqual({ grad: null, anwendungen: [[1, 1], [31, 1]] });
   });
 });

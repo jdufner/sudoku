@@ -26,7 +26,7 @@ export interface Schritt {
   kandidatenfarben?: Wert[][];
   /** Nur bei Aligned Pair Exclusion: die ausschließenden Gruppen, je zeilenweise. */
   gruppen?: string[][];
-  /** Nur bei Finned X-Wing: die Flossen, zeilenweise; sie stehen auch in zellen. */
+  /** Nur bei Finned X-Wing und Finned Swordfish: die Flossen, zeilenweise; sie stehen auch in zellen. */
   flossen?: string[];
   ziffern: number[];
   gesetzt: Wert[];

@@ -378,3 +378,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [Finned X-Wing](articles/finned-x-wing.md), die erste extreme Strategie
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [X-Wing](articles/x-wing.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
+
+## [2026-12-18] update | Finned Swordfish (Nr. 31)
+
+- Neu: [Finned Swordfish](articles/finned-swordfish.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [Finned X-Wing](articles/finned-x-wing.md), [Swordfish](articles/swordfish.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md)
