@@ -4,8 +4,8 @@
   --grau: #f4f5f7;      /* Hintergrund der Blöcke D1:F3, A4:C6, G4:I6, D7:F9 */
   --x: rgb(71 85 105 / .25);        /* X für gesperrte Zellen; durchscheinend, damit es auf jeder Farbe erkennbar ist */
   --zellrand: rgb(71 85 105 / .35); /* ebenso die Ränder der Zellen */
-  --haus: #e3eaf6;      /* Zeile, Spalte und Block der ausgewählten Zelle */
-  --gleich: #c7d2fe;    /* gleiche Ziffern */
+  --haus: #fdfacd;      /* Zeile, Spalte und Block der ausgewählten Zelle */
+  --gleich: #f5f06a;    /* gleiche Ziffern; zitronengelb, damit es sich von Farbe 1 unterscheidet (OPL-0069) */
   --auswahl: #2563eb;
   --konflikt: #dc2626;
   --hilfe: #7e22ce;     /* Lösungshilfe */

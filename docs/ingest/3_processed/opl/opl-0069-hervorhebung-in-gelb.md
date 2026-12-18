@@ -1,10 +1,11 @@
 ---
 id: OPL-0069
 titel: Hervorhebung in Gelb
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0009-gleiche-ziffern-hervorheben.md, ../../../wiki/requirements/req-0021-auswahl-hervorheben.md, ../../../wiki/requirements/req-0012-zellen-einfaerben.md]
 erstellt: 2026-12-18
+geklaert: 2026-12-18
 ---
 
 # OPL-0069: Hervorhebung in Gelb
@@ -33,3 +34,11 @@ Zu Frage 2:
 - b) Zellfarbe 1 wird durch eine andere Farbe ersetzt.
 
 **Empfehlung:** 1a und 2a. Der blaue Rahmen hebt sich von Gelb gut ab, und bereits eingefärbte Spiele behalten ihre Farben.
+
+## Entscheidung
+
+1a und 2a:
+
+- Zeile, Spalte und Block der Auswahl sehr hellgelb (`#fdfacd`), gleiche Ziffern zitronengelb (`#f5f06a`), auch in den Kandidaten
+- Rahmen der gewählten Zelle und gesetzte Ziffern bleiben blau
+- Zellfarbe 1 bleibt `#fde68a`; sie wirkt daneben orange

@@ -347,4 +347,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 ## [2026-12-18] opl | Gelbe Hervorhebung, Mindestwerte je Monat, Anzeige der Strategien, Hilfe-Seiten
 
-- Offene Punkte: [OPL-0069](../ingest/2_in-process/opl/opl-0069-hervorhebung-in-gelb.md), [OPL-0070](../ingest/2_in-process/opl/opl-0070-mindestwerte-fuer-die-raetsel-eines-monats.md), [OPL-0071](../ingest/2_in-process/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md), [OPL-0072](../ingest/2_in-process/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md), [OPL-0073](../ingest/2_in-process/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md)
+- Offene Punkte: [OPL-0069](../ingest/3_processed/opl/opl-0069-hervorhebung-in-gelb.md), [OPL-0070](../ingest/2_in-process/opl/opl-0070-mindestwerte-fuer-die-raetsel-eines-monats.md), [OPL-0071](../ingest/2_in-process/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md), [OPL-0072](../ingest/2_in-process/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md), [OPL-0073](../ingest/2_in-process/opl/opl-0073-weg-der-veroeffentlichung-auf-github.md)
+
+## [2026-12-18] opl | Hervorhebung in Gelb
+
+- Geklärt: [OPL-0069](../ingest/3_processed/opl/opl-0069-hervorhebung-in-gelb.md)
+- Geändert: [REQ-0009](requirements/req-0009-gleiche-ziffern-hervorheben.md), [REQ-0021](requirements/req-0021-auswahl-hervorheben.md)
