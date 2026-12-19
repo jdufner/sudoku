@@ -94,6 +94,7 @@ Ausgangsstand, erwarteter Schritt in [33-almost-locked-sets-zwei-ziffern.json](.
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [WXYZ-Wing](wxyz-wing.md)
+- [Death Blossom](death-blossom.md) verbindet zwei oder drei solche Gruppen über eine Zelle.
 - [Aligned Pair Exclusion](aligned-pair-exclusion.md) nutzt ebenfalls Gruppen aus n Zellen mit n+1 Kandidaten.
 
 ## Quellen

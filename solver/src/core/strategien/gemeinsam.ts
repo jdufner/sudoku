@@ -24,7 +24,7 @@ export interface Schritt {
   regel?: number;
   /** Nur bei 3D Medusa: die Kandidaten je Farbe. */
   kandidatenfarben?: Wert[][];
-  /** Bei Aligned Pair Exclusion die ausschließenden Gruppen, bei Almost Locked Sets die beiden Gruppen, bei Sue-De-Coq Schnitt, Linie und Block. */
+  /** Bei Aligned Pair Exclusion die ausschließenden Gruppen, bei Almost Locked Sets die beiden Gruppen, bei Death Blossom je Kandidat der Stammzelle das Blatt, bei Sue-De-Coq Schnitt, Linie und Block. */
   gruppen?: string[][];
   /** Nur bei Finned X-Wing und Finned Swordfish: die Flossen, zeilenweise; sie stehen auch in zellen. */
   flossen?: string[];

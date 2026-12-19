@@ -84,3 +84,41 @@ export const almostLockedSets: Strategie = ({ kandidaten }) => {
   }
   return beste?.schritt ?? null;
 };
+
+/**
+ * Death Blossom: Zu jedem Kandidaten der Stammzelle gehört eine Gruppe, das Blütenblatt, in der die Stammzelle alle Plätze dieses
+ * Kandidaten sieht. Die Blätter überschneiden sich nicht und enthalten alle eine Ziffer Z, die der Stammzelle fehlt. Stünde Z in
+ * einer Zelle, die alle ihre Plätze in den Blättern sieht, stünden dort alle übrigen Ziffern, und der Stammzelle bliebe keine. Es
+ * gilt das Muster mit den wenigsten Zellen, dann die erste Stammzelle, dann die ersten Blätter (OPL-0077).
+ */
+export const deathBlossom: Strategie = ({ kandidaten }) => {
+  const alle = gruppen(kandidaten);
+  const plaetze = [0, ...ZIFFERN].map(d => menge(ALLE_ZELLEN.filter(i => kandidaten[i] & (1 << d))));
+  let beste: { zellen: number; stamm: number; blaetter: Gruppe[]; werte: [number, number][] } | null = null;
+  for (const stamm of ALLE_ZELLEN.filter(i => [2, 3].includes(anzahl(kandidaten[i])))) {
+    const ziffern = ZIFFERN.filter(d => kandidaten[stamm] & (1 << d));
+    const hier = menge([stamm]);
+    const auswahl = ziffern.map(d => alle.filter(g => g.m & (1 << d) && g.m & ~kandidaten[stamm] && enthaelt(g.sicht[d], hier)));
+    const ergaenze = (blaetter: Gruppe[], belegt: Zellmenge, zellen: number, ziele: [number, Zellmenge][]) => {
+      const k = blaetter.length;
+      if (k === ziffern.length) {
+        beste = { zellen, stamm, blaetter, werte: ziele.flatMap(([z, ziel]) => zellenIn(ziel).map((i): [number, number] => [i, z])) };
+        return;
+      }
+      for (const g of auswahl[k]) {
+        // Jedes weitere Blatt hat mindestens eine Zelle.
+        if (beste && zellen + g.zellen.length + ziffern.length - k - 1 >= beste.zellen) break;
+        if (!leer(schnitt(belegt, g.menge))) continue;
+        const weiter = ziele.filter(([z]) => g.m & (1 << z)).map(([z, ziel]): [number, Zellmenge] => [z, schnitt(ziel, g.sicht[z])]).filter(([, ziel]) => !leer(ziel));
+        if (weiter.length) ergaenze([...blaetter, g], [belegt[0] | g.menge[0], belegt[1] | g.menge[1], belegt[2] | g.menge[2]], zellen + g.zellen.length, weiter);
+      }
+    };
+    ergaenze([], hier, 1, ZIFFERN.filter(z => !ziffern.includes(z)).map(z => [z, plaetze[z]]));
+  }
+  if (!beste) return null;
+  const { stamm, blaetter, werte } = beste as { stamm: number; blaetter: Gruppe[]; werte: [number, number][] };
+  return entferneWerte({
+    strategie: 34, haeuser: blaetter.filter(g => g.zellen.length > 1).map(g => g.haus), zellen: [stamm, ...blaetter.flatMap(g => g.zellen)],
+    gruppen: blaetter.map(g => g.zellen), ziffern: ZIFFERN.filter(d => kandidaten[stamm] & (1 << d) || werte.some(([, z]) => z === d)),
+  }, werte, kandidaten);
+};

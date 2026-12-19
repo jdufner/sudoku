@@ -85,3 +85,74 @@ pub fn almost_locked_sets(stand: &Stand) -> Option<Schritt> {
     }
     beste
 }
+
+/// Fund von death_blossom: Zahl der Zellen, Stammzelle, Blätter und zu entfernende Kandidaten.
+type Bluete<'a> = (usize, usize, Vec<&'a Gruppe>, Vec<(usize, u8)>);
+
+/// Death Blossom: Zu jedem Kandidaten der Stammzelle gehört eine Gruppe, das Blütenblatt, in der die Stammzelle alle Plätze dieses
+/// Kandidaten sieht. Die Blätter überschneiden sich nicht und enthalten alle eine Ziffer Z, die der Stammzelle fehlt. Stünde Z in
+/// einer Zelle, die alle ihre Plätze in den Blättern sieht, stünden dort alle übrigen Ziffern, und der Stammzelle bliebe keine. Es
+/// gilt das Muster mit den wenigsten Zellen, dann die erste Stammzelle, dann die ersten Blätter (OPL-0077).
+pub fn death_blossom(stand: &Stand) -> Option<Schritt> {
+    let alle = gruppen(stand);
+    let mut beste: Option<Bluete> = None;
+    for stamm in (0..ZELLEN).filter(|&i| matches!(stand.kandidaten[i].count_ones(), 2 | 3)) {
+        let m = stand.kandidaten[stamm];
+        let auswahl: Vec<Vec<&Gruppe>> = ziffern(m)
+            .map(|d| alle.iter().filter(|g| g.m & (1 << d) != 0 && g.m & !m != 0 && g.sicht[d as usize] & (1 << stamm) != 0).collect())
+            .collect();
+        let ziele: Vec<(u8, Zellmenge)> = (1..=9)
+            .filter(|z| m & (1 << z) == 0)
+            .map(|z| (z, (0..ZELLEN).filter(|&i| stand.kandidaten[i] & (1 << z) != 0).fold(0, |m, i| m | 1 << i)))
+            .collect();
+        ergaenze(stamm, &auswahl, &mut vec![], 1 << stamm, 1, &ziele, &mut beste);
+    }
+    let (_, stamm, blaetter, werte) = beste?;
+    let muster = Schritt {
+        strategie: 34,
+        haeuser: blaetter.iter().filter(|g| g.zellen.len() > 1).map(|g| g.haus).collect(),
+        zellen: std::iter::once(stamm).chain(blaetter.iter().flat_map(|g| g.zellen.iter().copied())).collect(),
+        gruppen: Some(blaetter.iter().map(|g| g.zellen.clone()).collect()),
+        ziffern: werte.iter().fold(stand.kandidaten[stamm], |m, &(_, z)| m | 1 << z),
+        ..Default::default()
+    };
+    muster.entferne_werte(werte, stand)
+}
+
+/// Wählt das nächste Blatt; ziele sind je Ziffer Z die Zellen, die alle ihre Plätze in den bisherigen Blättern sehen.
+fn ergaenze<'a>(
+    stamm: usize,
+    auswahl: &[Vec<&'a Gruppe>],
+    blaetter: &mut Vec<&'a Gruppe>,
+    belegt: Zellmenge,
+    zellen: usize,
+    ziele: &[(u8, Zellmenge)],
+    beste: &mut Option<Bluete<'a>>,
+) {
+    let k = blaetter.len();
+    if k == auswahl.len() {
+        let werte = ziele.iter().flat_map(|&(z, ziel)| (0..ZELLEN).filter(move |i| ziel & (1 << i) != 0).map(move |i| (i, z))).collect();
+        *beste = Some((zellen, stamm, blaetter.clone(), werte));
+        return;
+    }
+    for &g in &auswahl[k] {
+        // Jedes weitere Blatt hat mindestens eine Zelle.
+        if beste.as_ref().is_some_and(|b| zellen + g.zellen.len() + auswahl.len() - k - 1 >= b.0) {
+            break;
+        }
+        if belegt & g.menge != 0 {
+            continue;
+        }
+        let weiter: Vec<_> = ziele
+            .iter()
+            .filter(|(z, _)| g.m & (1 << z) != 0)
+            .map(|&(z, ziel)| (z, ziel & g.sicht[z as usize]))
+            .filter(|&(_, ziel)| ziel != 0)
+            .collect();
+        if !weiter.is_empty() {
+            blaetter.push(g);
+            ergaenze(stamm, auswahl, blaetter, belegt | g.menge, zellen + g.zellen.len(), &weiter, beste);
+            blaetter.pop();
+        }
+    }
+}

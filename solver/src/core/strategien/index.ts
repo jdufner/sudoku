@@ -2,7 +2,7 @@ import { bugPlus1 } from './bug';
 import { simpleColouring } from './faerbung';
 import { fisch, flossenfisch } from './fische';
 import { alternatingInferenceChains, cellForcingChains, groupedXCycles, quadForcingChains, unitForcingChains, xCycles, xyChain } from './ketten';
-import { almostLockedSets } from './als';
+import { almostLockedSets, deathBlossom } from './als';
 import { alignedPairExclusion } from './ape';
 import { medusa } from './medusa';
 import { chuteRemotePairs, wWing, wxyzWing, xyzWing, yWing } from './fluegel';
@@ -23,7 +23,7 @@ export const STRATEGIENAMEN: Record<number, string> = {
   13: 'Simple Colouring', 14: 'Naked Quads + Hidden Quads', 15: 'Swordfish', 16: 'XYZ-Wing',
   17: 'X-Cycles', 18: 'XY-Chain', 19: '3D Medusa', 20: 'Jellyfish',
   21: 'Unique Rectangles 2+', 23: 'Extended Unique Rectangles', 24: 'Hidden Unique Rectangles', 25: 'WXYZ-Wing',
-  26: 'Aligned Pair Exclusion', 27: 'Grouped X-Cycles', 30: 'Finned X-Wing', 31: 'Finned Swordfish', 32: 'Alternating Inference Chains', 33: 'Almost Locked Sets', 35: 'Sue-De-Coq',
+  26: 'Aligned Pair Exclusion', 27: 'Grouped X-Cycles', 30: 'Finned X-Wing', 31: 'Finned Swordfish', 32: 'Alternating Inference Chains', 33: 'Almost Locked Sets', 34: 'Death Blossom', 35: 'Sue-De-Coq',
   38: 'Cell Forcing Chains', 39: 'Unit Forcing Chains', 41: 'Quad Forcing Chains',
 };
 
@@ -60,6 +60,7 @@ const STRATEGIEN: Strategie[] = [
   alternatingInferenceChains, // 32
   almostLockedSets, // 33
   sueDeCoq, // 35
+  deathBlossom, // 34, erst nach 35 (OPL-0077)
   cellForcingChains, // 38
   unitForcingChains, // 39
   quadForcingChains, // 41

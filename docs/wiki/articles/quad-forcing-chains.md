@@ -32,7 +32,7 @@ Einer der vier Anfänge stimmt, man weiß nur nicht, welcher. Weil alle vier zur
 
 Wie bei Nr. 38 und 39 gilt die Folge mit den wenigsten Gliedern in allen Ketten zusammen. Bei gleicher Zahl gelten Zellen (zeilenweise) vor Häusern (nach Ziffer, dann Haus), dort das erste Ziel (nach Ziffer, dann zeilenweise nach Zelle), „steht“ vor „fehlt“.
 
-Unter 96.000 zufälligen minimalen Rätseln kamen Quad Forcing Chains in 140 vor; 60 davon ließen sich lösen. Ungelöst blieben insgesamt 294 Rätsel (0,31 %). Meist begannen die Ketten in einem Haus. Sie hatten zusammen im Median 24 Glieder, höchstens 44.
+Unter 96.000 zufälligen minimalen Rätseln kamen Quad Forcing Chains in 137 vor; 58 davon ließen sich lösen. Ungelöst blieben mit allen umgesetzten Strategien 284 Rätsel (0,30 %). Meist begannen die Ketten in einem Haus. Sie hatten zusammen im Median 24 Glieder, höchstens 44.
 
 ## Lösungshilfe
 

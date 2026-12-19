@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell, Unit und Quad Forcing Chains, was in einer Kette fehlte, bei Almost Locked Sets die zweite Gruppe, bei Sue-De-Coq die Ziffern des Blocks. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell, Unit und Quad Forcing Chains, was in einer Kette fehlte, bei Almost Locked Sets die zweite Gruppe, bei Death Blossom die gemeinsame Ziffer der Blätter, bei Sue-De-Coq die Ziffern des Blocks. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -311,6 +311,19 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${schritt.gruppen!.map(gruppe).join('; ')}. Die ${x} kann nur in einer der beiden Gruppen stehen, weil sich ihre Plätze sehen. In der anderen stehen dann alle übrigen Ziffern. Also steht ${zs.length === 1 ? `die ${zs[0]}` : `jede der Ziffern ${liste(zs)}`} in mindestens einer der Gruppen und entfällt in allen Zellen, die alle ihre Plätze in beiden Gruppen sehen.`,
       };
     }
+    case 34: {
+      const kandidaten = hilfskandidaten(spiel);
+      const ziffernIn = (g: string[]) => ZIFFERN.filter(d => g.some(zelle => kandidaten[zellindex(zelle)] & (1 << d)));
+      const c = zellen[0];
+      const stamm = ziffernIn([c]);
+      const blaetter = schritt.gruppen!.map((g, k) => `zur ${stamm[k]} ${liste(g)} mit nur ${liste(ziffernIn(g))}`);
+      return {
+        name: 'Death Blossom', ortszellen: [zellindex(c)], umgebung: [],
+        ort: `Suche zu jedem Kandidaten von ${c} eine Gruppe von Zellen in einem Haus, die genau einen Kandidaten mehr als Zellen hat. ${c} muss darin alle Plätze dieses Kandidaten sehen.`,
+        muster: `${c} ist ${stamm.slice(0, -1).join(', ')} oder ${stamm.at(-1)}. Zu jedem Kandidaten gehört eine Gruppe: ${blaetter.join('; ')}. Alle Gruppen enthalten ${weg.length === 1 ? `die ${weg[0]}` : liste(weg)}. `
+          + `Stünde ${weg.length === 1 ? `die ${weg[0]}` : 'eine dieser Ziffern'} in einer Zelle, die alle ihre Plätze in den Gruppen sieht, stünden dort alle übrigen Ziffern, und für ${c} bliebe keine. Deshalb ${entfernt.length === 1 ? 'entfällt' : 'entfallen'} ${liste(entfernt.map(w => `${w.ziffer} in ${w.zelle}`))}.`,
+      };
+    }
     case 35: {
       const kandidaten = hilfskandidaten(spiel);
       const [linie, block] = haeuser;
@@ -399,11 +412,17 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
   const anBlock = schritt.strategie === 35 ? schritt.gruppen![2].reduce((m, zelle) => m | kandidaten[zellindex(zelle)], 0) : 0;
   const sueDeCoq = schritt.strategie === 35 && [false, true].map(zweite => schritt.zellen.flatMap(zelle =>
     schritt.ziffern.filter(d => !!(anBlock & (1 << d)) === zweite).map(ziffer => ({ zelle, ziffer }))));
+  // Bei Death Blossom die Kandidaten der Stammzelle samt ihren Plätzen im jeweiligen Blatt, in der zweiten Farbe die gemeinsame Ziffer.
+  const stammziffern = notiert(kandidaten, zellindex(schritt.zellen[0]));
+  const bluete = schritt.strategie === 34 && [
+    [...stammziffern.map(ziffer => ({ zelle: schritt.zellen[0], ziffer })), ...schritt.gruppen!.flatMap((g, k) => g.map(zelle => ({ zelle, ziffer: stammziffern[k] })))],
+    schritt.gruppen!.flat().flatMap(zelle => schritt.ziffern.filter(d => !stammziffern.includes(d)).map(ziffer => ({ zelle, ziffer }))),
+  ];
   // Bei Cell, Unit und Quad Forcing Chains, was in einer Kette stünde, und was nur fehlte; ein Kandidat, der entfällt, gehört zu keinem.
   const inKetten = (rest: number) => (schritt.ketten ?? []).flatMap(kette => kette.filter((w, k) => k % 2 === rest
     && !schritt.entfernt.some(e => e.zelle === w.zelle && e.ziffer === w.ziffer)));
   const forcingChains = schritt.ketten && [inKetten(0), inKetten(1).filter(w => !inKetten(0).some(s => s.zelle === w.zelle && s.ziffer === w.ziffer))];
-  const farben = sueDeCoq || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
+  const farben = sueDeCoq || bluete || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,

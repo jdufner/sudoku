@@ -42,6 +42,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Finned Swordfish](articles/finned-swordfish.md) — Wie der Finned X-Wing, aber mit drei Linien.
 - [Alternating Inference Chains](articles/alternating-inference-chains.md) — Geschlossene Kette aus Kandidaten verschiedener Ziffern.
 - [Almost Locked Sets](articles/almost-locked-sets.md) — Zwei Gruppen mit je einem Kandidaten zu viel, verbunden über eine gemeinsame Ziffer.
+- [Death Blossom](articles/death-blossom.md) — Jeder Kandidat einer Zelle hängt an einer Gruppe, der ein Kandidat zur festen Gruppe fehlt.
 - [Sue-De-Coq](articles/sue-de-coq.md) — Zellen aus einer Linie und einem Block mit genau so vielen Ziffern wie Zellen.
 - [Cell Forcing Chains](articles/cell-forcing-chains.md) — Drei Kandidaten einer Zelle führen über Ketten zur selben Folge.
 - [Unit Forcing Chains](articles/unit-forcing-chains.md) — Drei Plätze einer Ziffer in einem Haus führen über Ketten zur selben Folge.

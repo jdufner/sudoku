@@ -34,7 +34,7 @@ Einer der drei Anfänge stimmt, man weiß nur nicht, welcher. Weil alle drei zur
 
 Es gilt die Folge mit den wenigsten Gliedern in allen drei Ketten zusammen. Bei gleicher Zahl die erste Startziffer, dort das erste Haus, dort das erste Ziel (nach Ziffer, dann zeilenweise nach Zelle), „steht“ vor „fehlt“. Je Kette gilt der kürzeste Weg; die Breitensuche prüft die Nachbarn nach Ziffer, dann Zelle.
 
-Unter 32.000 zufälligen minimalen Rätseln kamen Nr. 38 und 39 in 674 vor; 581 davon ließen sich lösen. Ungelöst blieben insgesamt 116 Rätsel (0,36 %). Die drei Ketten hatten zusammen meist 14 bis 20 Glieder, höchstens 30.
+Unter 96.000 zufälligen minimalen Rätseln kamen Unit Forcing Chains in 666 vor; 478 davon ließen sich lösen. Die drei Ketten hatten zusammen meist 12 bis 20 Glieder, höchstens 32.
 
 ## Lösungshilfe
 

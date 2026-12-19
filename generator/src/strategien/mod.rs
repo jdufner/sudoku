@@ -19,7 +19,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 38] = [
+const STRATEGIEN: [Strategie; 39] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -55,6 +55,7 @@ const STRATEGIEN: [Strategie; 38] = [
     ketten::alternating_inference_chains,
     als::almost_locked_sets,
     sue_de_coq::sue_de_coq,
+    als::death_blossom, // Nr. 34, erst nach 35 (OPL-0077)
     ketten::cell_forcing_chains, // Nr. 38
     ketten::unit_forcing_chains, // Nr. 39
     ketten::quad_forcing_chains, // Nr. 41
@@ -95,7 +96,7 @@ const NAMEN: [&str; 41] = [
     "Finned Swordfish",
     "Alternating Inference Chains",
     "Almost Locked Sets",
-    "", // Nr. 34 zurückgestellt (OPL-0066)
+    "Death Blossom",
     "Sue-De-Coq",
     "", // Nr. 36 und 37 zurückgestellt (OPL-0066)
     "",

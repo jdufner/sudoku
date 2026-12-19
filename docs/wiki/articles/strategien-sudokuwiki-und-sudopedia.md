@@ -100,7 +100,7 @@ Ein `*` heißt: Die Zuordnung steht auf keiner der gelesenen Seiten ausdrücklic
 | 33 | [Almost Locked Sets](almost-locked-sets.md) | [ALS-XZ](https://www.sudopedia.org/wiki/ALS-XZ) | umfasst * |  |
 | 33 | [Almost Locked Sets](almost-locked-sets.md) | [ALS-XY-Wing](https://www.sudopedia.org/wiki/ALS-XY-Wing) | verwandt * | drei statt zwei Gruppen |
 | 33 | [Almost Locked Sets](almost-locked-sets.md) | [ALS-XY-Chain](https://www.sudopedia.org/wiki/ALS-XY-Chain) | verwandt * | Kette aus mehreren Gruppen |
-| 34 | Death Blossom | [Death Blossom](https://www.sudopedia.org/wiki/Death_Blossom) | gleich * |  |
+| 34 | [Death Blossom](death-blossom.md) | [Death Blossom](https://www.sudopedia.org/wiki/Death_Blossom) | gleich * |  |
 | 35 | [Sue-De-Coq](sue-de-coq.md) | [Sue de Coq](https://www.sudopedia.org/wiki/Sue_de_Coq) | gleich * |  |
 | 35 | [Sue-De-Coq](sue-de-coq.md) | [Subset Counting](https://www.sudopedia.org/wiki/Subset_Counting) | Teil von | Sonderfall davon |
 | 36 | Digit Forcing Chains | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | Teil von * |  |
@@ -244,7 +244,7 @@ Gegliedert wie die Seite der Sudopedia. Die Oberbegriffe Naked Subset und Hidden
 | [ALS-XZ](https://www.sudopedia.org/wiki/ALS-XZ) | 25 | [WXYZ-Wing](wxyz-wing.md) | verwandt | der WXYZ-Wing lässt sich als ALS-XZ darstellen |
 | [ALS-XY-Wing](https://www.sudopedia.org/wiki/ALS-XY-Wing) | 33 | [Almost Locked Sets](almost-locked-sets.md) | verwandt * | drei statt zwei Gruppen |
 | [ALS-XY-Chain](https://www.sudopedia.org/wiki/ALS-XY-Chain) | 33 | [Almost Locked Sets](almost-locked-sets.md) | verwandt * | Kette aus mehreren Gruppen |
-| [Death Blossom](https://www.sudopedia.org/wiki/Death_Blossom) | 34 | Death Blossom | gleich * |  |
+| [Death Blossom](https://www.sudopedia.org/wiki/Death_Blossom) | 34 | [Death Blossom](death-blossom.md) | gleich * |  |
 
 ### Enumeration on Selected Cells
 
