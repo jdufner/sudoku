@@ -23,9 +23,10 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Unter dem Spielfeld der Bereich „Eingabe“: oben Reihenfolge und Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), darunter der 3x3-Ziffernblock, seitlich daneben die Kontrollknöpfe Rückgängig, Löschen und Mehrfachauswahl
 - Im Modus Farbe zeigt der Ziffernblock die Farben, im Modus Kandidatenfarbe zuerst die Ziffern und nach der Wahl des Kandidaten die Farben ([REQ-0029](req-0029-kandidaten-einfaerben.md))
 - Tasten vollständiger Ziffern sind deaktiviert ([REQ-0028](req-0028-vollstaendige-ziffern-deaktivieren.md)); beides gilt auch auf dem Handy
-- Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Lösungsstrategien, Darstellung, Hervorhebung, Zurücksetzen, Tagesrätsel, Bisherige Spiele und Import / Export, darunter die Version der App ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md)) und der Knopf „Zum Handy-Aufbau“
+- Rechts eine Seitenleiste mit den einklappbaren Bereichen Hilfe, Lösungsstrategien, Kandidaten (Darstellung), Hervorhebung, Zurücksetzen, Tagesrätsel, Bisherige Spiele und Import / Export, darunter ein Kasten mit der Größe, dem Knopf „Zum Handy-Aufbau“ und der Version der App ([OPL-0068](../../ingest/3_processed/opl/opl-0068-gemeinsame-version-nach-datum.md))
+- „−“ und „+“ ändern die Größe von Spielfeld und Eingabe gemeinsam zwischen 70 % und 200 %, höchstens bis das Fenster ausgefüllt ist; die Wahl wird gespeichert ([OPL-0085](../../ingest/3_processed/opl/opl-0085-groesse-von-spielfeld-und-eingabe.md))
 - „Eingabe“ ist nicht einklappbar; die übrigen Bereiche sind anfangs zu, und ihr Zustand bleibt gespeichert ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
-- Passt „Eingabe“ nicht ganz unter das Spielfeld (Fenster unter 930 px Höhe), steht der Bereich daneben; die Seitenleiste folgt rechts davon oder, unter 1230 px Breite, darunter ([OPL-0084](../../ingest/3_processed/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md))
+- Passt „Eingabe“ nicht ganz unter das Spielfeld (bei normaler Größe unter 930 px Fensterhöhe), steht der Bereich daneben; die Seitenleiste folgt rechts davon oder, unter 1230 px Breite, darunter ([OPL-0084](../../ingest/3_processed/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md))
 - Auf einem schmalen Bildschirm stehen alle Bereiche untereinander, das Spielfeld passt sich der Breite an
 - Der Titel klappt den Bereich ein und aus; die Detailansicht von Tagesrätsel und Bisherige Spiele öffnet ein Knopf unter der Liste
 - Alle Bereiche haben denselben Überschriftenstil
@@ -37,7 +38,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
 - Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), Rückgängig und Mehrfachauswahl in einer Zeile, darunter der Ziffernblock ohne Anzahl der verbleibenden Positionen in zwei Zeilen (1–5 und 6–9 mit Löschen), Hinweis zur Bedienung; außer den Ziffern tragen die Knöpfe Symbole statt Worten
 - Hilfe: Kandidaten ermitteln, Tipp anzeigen, Lösungsstrategien, Zurücksetzen
-- Ansicht: Eingabereihenfolge, Darstellung, Hervorhebung, Version der App, Knopf „Zum Desktop-Aufbau“
+- Ansicht: Eingabereihenfolge, Kandidaten (Darstellung), Hervorhebung, Kasten mit dem Knopf „Zum Desktop-Aufbau“ und der Version der App
 - Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
 - Die Bereiche in Hilfe, Ansicht und Spiele sind wie auf dem Desktop einklappbar und anfangs zu; die Detailansicht der Listen öffnet ein Knopf unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
 - Bei Ansicht und Spiele ist das Spielfeld ausgeblendet und der Timer pausiert ([REQ-0004](req-0004-timer.md))
@@ -61,6 +62,7 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - [OPL-0064](../../ingest/3_processed/opl/opl-0064-symbole-und-volle-breite-auf-dem-handy.md) Symbole und volle Breite auf dem Handy
 - [OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md) Bereiche anfangs eingeklappt
 - [OPL-0084](../../ingest/3_processed/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md) Umschalten zwischen Desktop- und Handy-Aufbau
+- [OPL-0085](../../ingest/3_processed/opl/opl-0085-groesse-von-spielfeld-und-eingabe.md) Größe von Spielfeld und Eingabe
 
 ## Quellen
 

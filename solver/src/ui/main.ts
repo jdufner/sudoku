@@ -9,6 +9,7 @@ import type { Bewertung } from '../core/grad';
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
 import { importiere, raetselAus, tage, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { STRATEGIENAMEN } from '../core/strategien';
+import { aufteilung } from './aufteilung';
 import { $, el, knopf } from './dom';
 import type { Erklaerung } from './erklaerung';
 import {
@@ -16,7 +17,7 @@ import {
   mitModus, modiFuer, modusZurTaste, nachZug, neueEingabe, verworfen, zifferGesperrt, type Eingabezustand,
 } from './eingabe';
 import {
-  DARSTELLUNGEN, HERVORHEBUNGEN, leseEinstellungen, REIHENFOLGEN, speichereEinstellungen,
+  DARSTELLUNGEN, GROESSE, HERVORHEBUNGEN, leseEinstellungen, REIHENFOLGEN, speichereEinstellungen,
   type Aufbau, type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
 } from './einstellungen';
 import { baueFeld, zeichneFeld } from './feld';
@@ -52,6 +53,8 @@ let hilfestufe: Stufe | null = null;
 /** Bricht die laufende Ermittlung von Grad und Strategien ab. */
 let gradAbbrechen = () => {};
 let einstellungen: Einstellungen = leseEinstellungen();
+/** Angezeigte Größe von Spielfeld und Eingabe. */
+let groesse = 1;
 /** Solange gezogen wird: ob die berührten Zellen hinzukommen oder entfallen. */
 let ziehtHinzu: boolean | null = null;
 /** Bei „Ziffer → Zelle“ das laufende Überstreichen; die erste mögliche Zelle entscheidet über Setzen oder Entfernen. */
@@ -110,7 +113,9 @@ function aufbauen() {
   });
   $('exportieren').addEventListener('click', exportieren);
   $('aufbau').addEventListener('click', wechsleAufbau);
-  SCHMAL.addEventListener('change', zeichneAufbau);
+  $('kleiner').addEventListener('click', () => aendereGroesse(-GROESSE.schritt));
+  $('groesser').addEventListener('click', () => aendereGroesse(GROESSE.schritt));
+  window.addEventListener('resize', zeichneAufbau);
   setInterval(ticken, 1000);
   document.addEventListener('visibilitychange', () => {
     ticken();
@@ -136,9 +141,24 @@ const passenderAufbau = (): Aufbau => (SCHMAL.matches ? 'handy' : 'desktop');
 const aufHandy = () => (einstellungen.aufbau ?? passenderAufbau()) === 'handy';
 
 function zeichneAufbau() {
-  document.documentElement.dataset.aufbau = aufHandy() ? 'handy' : 'desktop'; // für style.css
+  const seite = document.documentElement;
+  const { eingabe, hoechstens } = aufteilung(seite.clientWidth, seite.clientHeight, einstellungen.groesse);
+  seite.dataset.aufbau = aufHandy() ? 'handy' : 'desktop'; // für style.css, ebenso die Aufteilung und Größe
+  seite.dataset.eingabe = eingabe;
+  groesse = Math.min(einstellungen.groesse, hoechstens);
+  seite.style.setProperty('--zoom', String(groesse));
+  $('groesse').textContent = `${Math.round(groesse * 100)} %`;
+  ($('kleiner') as HTMLButtonElement).disabled = groesse <= GROESSE.min;
+  ($('groesser') as HTMLButtonElement).disabled = einstellungen.groesse >= Math.min(GROESSE.max, hoechstens);
   $('aufbau').textContent = aufHandy() ? 'Zum Desktop-Aufbau' : 'Zum Handy-Aufbau';
   zeichneZeit();
+}
+
+/** Ändert die Größe ausgehend von der angezeigten, die das Fenster begrenzen kann. */
+function aendereGroesse(um: number) {
+  const neu = Math.round((groesse + um) * 10) / 10;
+  aendereEinstellungen({ groesse: Math.min(GROESSE.max, Math.max(GROESSE.min, neu)) });
+  zeichneAufbau();
 }
 
 /** Passt der neue Aufbau zur Breite, gilt wieder die automatische Wahl. */

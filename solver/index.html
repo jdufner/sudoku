@@ -61,7 +61,7 @@
           <a class="mehr" href="./strategien/" target="_blank">Alle Lösungsstrategien ›</a>
         </div>
       </section>
-      <section id="kandidaten" class="bereich ansicht" data-titel="Darstellung">
+      <section id="kandidaten" class="bereich ansicht" data-titel="Kandidaten">
         <div class="inhalt">
           <div id="darstellung" class="umschalter" role="group" aria-label="Darstellung der Kandidaten"></div>
         </div>
@@ -87,10 +87,16 @@
           <p id="importmeldung" class="hinweis" role="status"></p>
         </div>
       </section>
-      <div class="version">
+      <section class="bereich ansicht knoepfe app" aria-label="App">
+        <div class="groesse nur-desktop" role="group" aria-label="Größe von Spielfeld und Eingabe">
+          <span>Größe</span>
+          <button id="kleiner" type="button" aria-label="Kleiner">−</button>
+          <output id="groesse"></output>
+          <button id="groesser" type="button" aria-label="Größer">+</button>
+        </div>
+        <button id="aufbau" type="button"></button>
         <p id="version" class="hinweis"></p>
-        <button id="aufbau" class="mehr" type="button"></button>
-      </div>
+      </section>
     </aside>
   </main>
   <nav id="reiter" class="reiter nur-handy" aria-label="Bereiche"></nav>

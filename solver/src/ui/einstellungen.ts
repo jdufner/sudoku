@@ -17,6 +17,8 @@ export const HERVORHEBUNGEN = {
 };
 export type Hervorhebung = keyof typeof HERVORHEBUNGEN;
 
+export const GROESSE = { min: 0.7, max: 2, schritt: 0.1 };
+
 export type Aufbau = 'desktop' | 'handy';
 
 /** Vom Spieler gewählt und im Browser gespeichert (REQ-0006). */
@@ -28,6 +30,8 @@ export interface Einstellungen {
   aufgeklappt: string[];
   /** Vom Spieler gewählter Aufbau; null: nach der Breite des Fensters (OPL-0084). */
   aufbau: Aufbau | null;
+  /** Vergrößerung von Spielfeld und Eingabe im Desktop-Aufbau, 1 ist normal (OPL-0085). */
+  groesse: number;
 }
 
 const SCHLUESSEL = 'sudoku.einstellungen';
@@ -38,6 +42,7 @@ const vorgaben = (): Einstellungen => ({
   hervorhebung: { haus: true, gleiche: true, kandidaten: true, gesperrt: true },
   aufgeklappt: [],
   aufbau: null,
+  groesse: 1,
 });
 
 export const speichereEinstellungen = (e: Einstellungen) => schreiben(SCHLUESSEL, JSON.stringify(e));
@@ -56,6 +61,7 @@ export function einstellungenAus(json: string | null): Einstellungen {
     }
     if (Array.isArray(e.aufgeklappt)) ergebnis.aufgeklappt = e.aufgeklappt;
     if (e.aufbau === 'desktop' || e.aufbau === 'handy') ergebnis.aufbau = e.aufbau;
+    if (e.groesse >= GROESSE.min && e.groesse <= GROESSE.max) ergebnis.groesse = Number(e.groesse);
   } catch {
     // Unlesbare Einstellungen: Es bleibt bei den Vorgaben.
   }

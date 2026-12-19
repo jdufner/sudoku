@@ -641,14 +641,36 @@ test.describe('Aufbau', () => {
 
   test('rückt die Eingabe neben das Spielfeld, wenn sie darunter nicht ganz passt', async ({ page }) => {
     await starte(page);
-    for (const [width, height, daneben] of [[1280, 1000, false], [1280, 930, false], [1280, 929, true], [1366, 650, true], [1024, 700, true], [844, 390, true]] as const) {
+    for (const [width, height, ort] of [[1280, 1000, 'unten'], [1280, 930, 'unten'], [1280, 929, 'spalte'], [1366, 650, 'spalte'], [1024, 700, 'neben'], [844, 390, 'neben']] as const) {
       await page.setViewportSize({ width, height });
+      await expect(page.locator('html')).toHaveAttribute('data-eingabe', ort);
       const feld = (await page.getByRole('grid').boundingBox())!;
       const eingabe = (await page.locator('.eingabe').boundingBox())!;
-      expect(eingabe.x > feld.x + feld.width, `${width}x${height}`).toBe(daneben);
+      expect(eingabe.x > feld.x + feld.width, `${width}x${height}`).toBe(ort !== 'unten');
       expect(feld.y + feld.height).toBeLessThanOrEqual(height);
       if (height > 390) expect(eingabe.y + eingabe.height, `${width}x${height}`).toBeLessThanOrEqual(height);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
+  });
+
+  test('vergrößert und verkleinert Spielfeld und Eingabe und merkt sich die Größe', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 950 });
+    await starte(page);
+    const breite = async (ort: string) => (await page.locator(ort).boundingBox())!.width;
+    const groesser = page.getByRole('button', { name: 'Größer' }), kleiner = page.getByRole('button', { name: 'Kleiner' });
+    const taste1 = await breite('#ziffernblock button:first-child');
+    for (let n = 0; n < 3; n++) await groesser.click();
+    await page.reload();
+    await expect(page.locator('#groesse')).toHaveText('130 %');
+    expect(await breite('#feld')).toBeCloseTo(624, 0);
+    expect((await breite('.eingabe'))).toBeCloseTo(416, 0);
+    while (await groesser.isEnabled()) await groesser.click();
+    const feld = (await page.locator('#feld').boundingBox())!;
+    expect(feld.y + feld.height).toBeLessThanOrEqual(950);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    while (await kleiner.isEnabled()) await kleiner.click();
+    await expect(page.locator('#groesse')).toHaveText('70 %');
+    expect(await breite('#feld')).toBeCloseTo(336, 0);
+    expect(await breite('#ziffernblock button:first-child')).toBeLessThan(taste1);
   });
 });
