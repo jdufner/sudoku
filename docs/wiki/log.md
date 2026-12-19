@@ -459,3 +459,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: [OPL-0080](../ingest/3_processed/opl/opl-0080-digit-und-nishio-forcing-chains.md)
 - Geändert: [Alternating Inference Chains](articles/alternating-inference-chains.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md)
+
+## [2026-12-19] query | Zusammenspiel von generator und solver
+
+- Neu: [Zusammenspiel von generator und solver](articles/zusammenspiel-von-generator-und-solver.md)
+- Geändert: [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) (Ausnahmen der Suchreihenfolge nachgetragen), [REQ-0020](requirements/req-0020-monatliches-release.md)

@@ -28,6 +28,7 @@ Einmal pro Monat erscheint ein Release mit Rätseln für jeden Tag des Monats in
 
 - [EPIC-04 Rätselgenerierung](epics/epic-04-raetselgenerierung.md)
 - [Schwierigkeitsgrade](../articles/schwierigkeitsgrade.md)
+- [Zusammenspiel von generator und solver](../articles/zusammenspiel-von-generator-und-solver.md)
 - [REQ-0027 Tagesrätsel auswählen](req-0027-tagesraetsel-auswaehlen.md)
 - [OPL-0004](../../ingest/3_processed/opl/opl-0004-komponenten-zuordnung.md) Zuordnung der Komponenten (geklärt)
 - [OPL-0020](../../ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md) Format und Auslieferung der Rätsel-Daten

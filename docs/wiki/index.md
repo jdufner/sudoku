@@ -58,6 +58,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 ## Analysen
 
 - [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md) — Zuordnung der Lösungsstrategien beider Seiten in beide Richtungen.
+- [Zusammenspiel von generator und solver](articles/zusammenspiel-von-generator-und-solver.md) — Wie Rätsel vom `generator` ins Spiel kommen und was beide Programme gleich halten.
 - [Prüfung der Codestruktur des solver](articles/pruefung-der-codestruktur.md) — Struktur, Blastradius, Konfigurierbarkeit und Wartbarkeit des `solver` mit Stand der Empfehlungen.
 
 ## Quellen

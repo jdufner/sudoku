@@ -16,7 +16,7 @@ solver (TypeScript) und generator (Rust) implementieren dieselben Lösungsstrate
 
 - Für dasselbe Rätsel liefern beide Implementierungen dieselben Lösungsschritte
 - Ein Lösungsschritt ist als JSON beschrieben: Strategie (Nr. der Übersicht), gesetzte Werte (Zelle, Ziffer), entfernte Kandidaten (Zelle, Ziffer), beteiligte Häuser und Zellen
-- Feste Suchreihenfolge: Strategien in der Reihenfolge der Übersicht, nur Nr. 30 und 31 vor Nr. 27 ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md)); innerhalb einer Strategie Ziffern 1–9, Häuser in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9; der erste Fund ist der Schritt und umfasst alle Eliminierungen dieses Musters
+- Feste Suchreihenfolge: Strategien in der Reihenfolge der Übersicht, nur Nr. 30 und 31 vor Nr. 27, Nr. 35 vor Nr. 34 und Nr. 28 nach Nr. 41 ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md), [OPL-0077](../../ingest/3_processed/opl/opl-0077-umfang-von-death-blossom.md), [OPL-0078](../../ingest/3_processed/opl/opl-0078-umfang-von-forcing-nets.md)); innerhalb einer Strategie Ziffern 1–9, Häuser in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9; der erste Fund ist der Schritt und umfasst alle Eliminierungen dieses Musters
 - Hat eine Strategie die Varianten Naked und Hidden, kommt Naked zuerst; Zifferngruppen werden aufsteigend durchsucht (1/2, 1/3, …), Naked Singles nach Ziffer und dann zeilenweise nach Zelle
 - Gemeinsame Testfälle (Ausgangsstand und erwarteter Schritt) liegen in `testdaten/strategien/`, je Testfall eine JSON-Datei, und werden von beiden Test-Suites gelesen
 - Testfälle und Lösungsschritte verwenden die unten beschriebenen JSON-Felder
@@ -92,6 +92,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 
 - [EPIC-03 Lösungsstrategien](epics/epic-03-loesungsstrategien.md)
 - [Lösungsstrategien](../articles/loesungsstrategien.md)
+- [Zusammenspiel von generator und solver](../articles/zusammenspiel-von-generator-und-solver.md)
 - [OPL-0017](../../ingest/3_processed/opl/opl-0017-format-eines-loesungsschritts.md) Format und Reihenfolge eines Lösungsschritts
 - [OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md) Suchreihenfolge innerhalb einer Strategie
 - [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md) JSON-Felder eines Lösungsschritts
