@@ -89,6 +89,7 @@ Ausgangsstand, erwarteter Schritt in [38-cell-forcing-chain-ziffer-setzen.json](
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Unit Forcing Chains](unit-forcing-chains.md) beginnen bei den drei Plätzen einer Ziffer in einem Haus.
+- [Quad Forcing Chains](quad-forcing-chains.md) beginnen bei vier Möglichkeiten.
 - [Alternating Inference Chains](alternating-inference-chains.md) decken den Fall mit zwei Möglichkeiten ab.
 
 ## Quellen

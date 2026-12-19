@@ -323,10 +323,10 @@ pub fn alternating_inference_chains(stand: &Stand) -> Option<Schritt> {
     beste.map(|(_, schritt)| schritt)
 }
 
-/// Forcing Chains: Von drei Kandidaten stimmt einer. Führt jeder über eine abwechselnde Kette zur selben Folge, gilt sie auf jeden
-/// Fall. Es gilt die Folge mit den wenigsten Gliedern in allen drei Ketten, bei gleicher Zahl die ersten Startkandidaten, dort das
+/// Forcing Chains: Von den Startkandidaten stimmt genau einer. Führt jeder über eine abwechselnde Kette zur selben Folge, gilt sie auf jeden
+/// Fall. Es gilt die Folge mit den wenigsten Gliedern in allen Ketten zusammen, bei gleicher Zahl die ersten Startkandidaten, dort das
 /// erste Ziel (nach Ziffer, dann Zelle), „steht“ vor „fehlt“ (OPL-0076).
-fn forcing_chains(stand: &Stand, strategie: u8, starts: &[(Vec<usize>, Vec<(usize, u8)>)]) -> Option<Schritt> {
+fn forcing_chains(stand: &Stand, strategie: u8, starts: &[Start]) -> Option<Schritt> {
     let (glieder, v) = kandidatennetz(stand);
     let mut folgen: Vec<Option<Folgen>> = (0..glieder.len()).map(|_| None).collect();
     let mut beste: Option<(usize, &Vec<usize>, Vec<usize>, usize)> = None;
@@ -371,6 +371,9 @@ fn forcing_chains(stand: &Stand, strategie: u8, starts: &[(Vec<usize>, Vec<(usiz
     if ziel % 2 == 1 { Some(muster.setzen(zelle, ziffer)) } else { muster.entferne_werte(vec![(zelle, ziffer)], stand) }
 }
 
+/// Kandidaten, von denen genau einer stimmt, nach dem Haus, wenn es die Plätze einer Ziffer darin sind.
+type Start = (Vec<usize>, Vec<(usize, u8)>);
+
 /// Je Zustand (Glied * 2, plus 1 für „steht“) die Zahl der Glieder der kürzesten Kette dorthin und der Zustand davor.
 type Folgen = Vec<Option<(usize, usize)>>;
 
@@ -395,25 +398,37 @@ fn folgen_ab(v: &Verbindungen, start: usize) -> Folgen {
     folgen
 }
 
-/// Cell Forcing Chains: Die Ketten beginnen bei den drei Kandidaten einer Zelle, zeilenweise gesucht.
-pub fn cell_forcing_chains(stand: &Stand) -> Option<Schritt> {
-    let starts: Vec<_> = (0..ZELLEN)
-        .filter(|&i| stand.kandidaten[i].count_ones() == 3)
+/// Zellen mit n Kandidaten, zeilenweise; jeder Kandidat beginnt eine Kette.
+fn zellstarts(stand: &Stand, n: u32) -> Vec<Start> {
+    (0..ZELLEN)
+        .filter(|&i| stand.kandidaten[i].count_ones() == n)
         .map(|i| (vec![], ziffern(stand.kandidaten[i]).map(|d| (i, d)).collect()))
-        .collect();
-    forcing_chains(stand, 38, &starts)
+        .collect()
 }
 
-/// Unit Forcing Chains: Die Ketten beginnen bei den drei Plätzen einer Ziffer in einem Haus, gesucht nach Ziffer, dann Haus.
-pub fn unit_forcing_chains(stand: &Stand) -> Option<Schritt> {
+/// Ziffern mit n Plätzen in einem Haus, nach Ziffer, dann Haus; jeder Platz beginnt eine Kette.
+fn hausstarts(stand: &Stand, n: usize) -> Vec<Start> {
     let mut starts = vec![];
     for d in 1..=9 {
         for haus in 0..27 {
             let plaetze = mit_kandidat(haus, stand, 1 << d);
-            if plaetze.len() == 3 {
+            if plaetze.len() == n {
                 starts.push((vec![haus], plaetze.into_iter().map(|i| (i, d)).collect()));
             }
         }
     }
-    forcing_chains(stand, 39, &starts)
+    starts
+}
+
+pub fn cell_forcing_chains(stand: &Stand) -> Option<Schritt> {
+    forcing_chains(stand, 38, &zellstarts(stand, 3))
+}
+
+pub fn unit_forcing_chains(stand: &Stand) -> Option<Schritt> {
+    forcing_chains(stand, 39, &hausstarts(stand, 3))
+}
+
+/// Wie Nr. 38 und 39 mit vier statt drei Möglichkeiten; bei gleicher Länge gelten Zellen vor Häusern.
+pub fn quad_forcing_chains(stand: &Stand) -> Option<Schritt> {
+    forcing_chains(stand, 41, &[zellstarts(stand, 4), hausstarts(stand, 4)].concat())
 }

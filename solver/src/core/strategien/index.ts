@@ -1,7 +1,7 @@
 import { bugPlus1 } from './bug';
 import { simpleColouring } from './faerbung';
 import { fisch, flossenfisch } from './fische';
-import { alternatingInferenceChains, cellForcingChains, groupedXCycles, unitForcingChains, xCycles, xyChain } from './ketten';
+import { alternatingInferenceChains, cellForcingChains, groupedXCycles, quadForcingChains, unitForcingChains, xCycles, xyChain } from './ketten';
 import { almostLockedSets } from './als';
 import { alignedPairExclusion } from './ape';
 import { medusa } from './medusa';
@@ -24,7 +24,7 @@ export const STRATEGIENAMEN: Record<number, string> = {
   17: 'X-Cycles', 18: 'XY-Chain', 19: '3D Medusa', 20: 'Jellyfish',
   21: 'Unique Rectangles 2+', 23: 'Extended Unique Rectangles', 24: 'Hidden Unique Rectangles', 25: 'WXYZ-Wing',
   26: 'Aligned Pair Exclusion', 27: 'Grouped X-Cycles', 30: 'Finned X-Wing', 31: 'Finned Swordfish', 32: 'Alternating Inference Chains', 33: 'Almost Locked Sets', 35: 'Sue-De-Coq',
-  38: 'Cell Forcing Chains', 39: 'Unit Forcing Chains',
+  38: 'Cell Forcing Chains', 39: 'Unit Forcing Chains', 41: 'Quad Forcing Chains',
 };
 
 /** Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046). */
@@ -62,6 +62,7 @@ const STRATEGIEN: Strategie[] = [
   sueDeCoq, // 35
   cellForcingChains, // 38
   unitForcingChains, // 39
+  quadForcingChains, // 41
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

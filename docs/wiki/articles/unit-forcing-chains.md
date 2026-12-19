@@ -89,6 +89,7 @@ Ausgangsstand, erwarteter Schritt in [39-unit-forcing-chain-ziffer-setzen.json](
 
 - [Lösungsstrategien](loesungsstrategien.md)
 - [Cell Forcing Chains](cell-forcing-chains.md) beginnen bei den drei Kandidaten einer Zelle.
+- [Quad Forcing Chains](quad-forcing-chains.md) beginnen bei vier Möglichkeiten.
 - [Alternating Inference Chains](alternating-inference-chains.md) decken den Fall mit zwei Möglichkeiten ab.
 
 ## Quellen

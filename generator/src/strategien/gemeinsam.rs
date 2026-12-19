@@ -75,7 +75,7 @@ pub struct Schritt {
     pub kette: Option<Vec<Vec<usize>>>,
     /// Nur bei Alternating Inference Chains: die Kandidaten der Kette ab dem Start.
     pub kandidatenkette: Option<Vec<(usize, u8)>>,
-    /// Nur bei Cell und Unit Forcing Chains: je Startkandidat die Kandidaten der Kette bis zur gemeinsamen Folge.
+    /// Nur bei Cell, Unit und Quad Forcing Chains: je Startkandidat die Kandidaten der Kette bis zur gemeinsamen Folge.
     pub ketten: Option<Vec<Vec<(usize, u8)>>>,
     /// Ziffern des Musters.
     pub ziffern: Maske,

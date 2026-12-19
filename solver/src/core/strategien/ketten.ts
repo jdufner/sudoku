@@ -230,11 +230,11 @@ export const alternatingInferenceChains: Strategie = ({ kandidaten }) => {
 };
 
 /**
- * Forcing Chains: Von drei Kandidaten stimmt einer. Führt jeder über eine abwechselnde Kette zur selben Folge, gilt sie auf jeden
- * Fall. Es gilt die Folge mit den wenigsten Gliedern in allen drei Ketten, bei gleicher Zahl die ersten Startkandidaten, dort das
+ * Forcing Chains: Von den Startkandidaten stimmt genau einer. Führt jeder über eine abwechselnde Kette zur selben Folge, gilt sie auf jeden
+ * Fall. Es gilt die Folge mit den wenigsten Gliedern in allen Ketten zusammen, bei gleicher Zahl die ersten Startkandidaten, dort das
  * erste Ziel (nach Ziffer, dann Zelle), „steht“ vor „fehlt“ (OPL-0076).
  */
-function forcingChains(strategie: number, kandidaten: Notizen, starts: { haeuser: number[][]; werte: [zelle: number, ziffer: number][] }[]): Schritt | null {
+function forcingChains(strategie: number, kandidaten: Notizen, starts: Start[]): Schritt | null {
   const { glieder, v } = kandidatennetz(kandidaten);
   const nummer = (zelle: number, ziffer: number) => glieder.findIndex(g => g.zelle === zelle && g.ziffer === ziffer);
   const folgen = new Map<number, Folgen>();
@@ -264,6 +264,9 @@ function forcingChains(strategie: number, kandidaten: Notizen, starts: { haeuser
   return ziel & 1 ? setzen(muster, zelle, ziffer) : entferneWerte(muster, [[zelle, ziffer]], kandidaten);
 }
 
+/** Kandidaten, von denen genau einer stimmt; bei einem Haus die Plätze einer Ziffer darin. */
+interface Start { haeuser: number[][]; werte: [zelle: number, ziffer: number][] }
+
 /** Je Zustand (Glied * 2, plus 1 für „steht“) die Zahl der Glieder der kürzesten Kette dorthin und der Zustand davor. */
 interface Folgen { laenge: number[]; vorher: number[] }
 
@@ -285,13 +288,19 @@ function folgenAb({ stark, schwach }: { stark: number[][]; schwach: number[][] }
   return { laenge, vorher };
 }
 
-/** Cell Forcing Chains: Die Ketten beginnen bei den drei Kandidaten einer Zelle, zeilenweise gesucht. */
-export const cellForcingChains: Strategie = ({ kandidaten }) =>
-  forcingChains(38, kandidaten, ALLE_ZELLEN.filter(i => anzahl(kandidaten[i]) === 3)
-    .map(i => ({ haeuser: [], werte: ZIFFERN.filter(d => kandidaten[i] & (1 << d)).map(d => [i, d]) })));
+/** Zellen mit n Kandidaten, zeilenweise; jeder Kandidat beginnt eine Kette. */
+const zellstarts = (kandidaten: Notizen, n: number): Start[] =>
+  ALLE_ZELLEN.filter(i => anzahl(kandidaten[i]) === n)
+    .map(i => ({ haeuser: [], werte: ZIFFERN.filter(d => kandidaten[i] & (1 << d)).map(d => [i, d]) }));
 
-/** Unit Forcing Chains: Die Ketten beginnen bei den drei Plätzen einer Ziffer in einem Haus, gesucht nach Ziffer, dann Haus. */
-export const unitForcingChains: Strategie = ({ kandidaten }) =>
-  forcingChains(39, kandidaten, ZIFFERN.flatMap(d => HAEUSER.map(haus => ({ haus, plaetze: mitKandidat(haus, kandidaten, 1 << d) }))
-    .filter(({ plaetze }) => plaetze.length === 3)
-    .map(({ haus, plaetze }) => ({ haeuser: [haus], werte: plaetze.map((i): [number, number] => [i, d]) }))));
+/** Ziffern mit n Plätzen in einem Haus, nach Ziffer, dann Haus; jeder Platz beginnt eine Kette. */
+const hausstarts = (kandidaten: Notizen, n: number): Start[] =>
+  ZIFFERN.flatMap(d => HAEUSER.map(haus => ({ haus, plaetze: mitKandidat(haus, kandidaten, 1 << d) }))
+    .filter(({ plaetze }) => plaetze.length === n)
+    .map(({ haus, plaetze }) => ({ haeuser: [haus], werte: plaetze.map((i): [number, number] => [i, d]) })));
+
+export const cellForcingChains: Strategie = ({ kandidaten }) => forcingChains(38, kandidaten, zellstarts(kandidaten, 3));
+export const unitForcingChains: Strategie = ({ kandidaten }) => forcingChains(39, kandidaten, hausstarts(kandidaten, 3));
+/** Wie Nr. 38 und 39 mit vier statt drei Möglichkeiten; bei gleicher Länge gelten Zellen vor Häusern. */
+export const quadForcingChains: Strategie = ({ kandidaten }) =>
+  forcingChains(41, kandidaten, [...zellstarts(kandidaten, 4), ...hausstarts(kandidaten, 4)]);

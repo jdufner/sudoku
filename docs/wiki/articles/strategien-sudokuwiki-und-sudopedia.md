@@ -112,7 +112,7 @@ Ein `*` heißt: Die Zuordnung steht auf keiner der gelesenen Seiten ausdrücklic
 | 39 | [Unit Forcing Chains](unit-forcing-chains.md) | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | 39 | [Unit Forcing Chains](unit-forcing-chains.md) | [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | verwandt * | zweite Lesart: zwei Ketten aus einem Haus mit zwei Plätzen |
 | 40 | Pattern Overlay | [Templating](https://www.sudopedia.org/wiki/Templating) | gleich * | Sudopedia nennt beide Namen |
-| 41 | Quad Forcing Chains | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
+| 41 | [Quad Forcing Chains](quad-forcing-chains.md) | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | 42 | Bowman's Bingo | [Bowman Bingo](https://www.sudopedia.org/wiki/Bowman_Bingo) | gleich * | SudokuWiki verwendet seit Mai 2026 ein neues Verfahren |
 | 42 | Bowman's Bingo | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | verwandt | laut SudokuWiki der fünfte Fall der Forcing Nets |
 | 42 | Bowman's Bingo | [Trial & Error](https://www.sudopedia.org/wiki/Trial_%26_Error) | verwandt | Sudopedia verweist aufeinander |
@@ -212,7 +212,7 @@ Gegliedert wie die Seite der Sudopedia. Die Oberbegriffe Naked Subset und Hidden
 | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 37 | Nishio Forcing Chains | umfasst * |  |
 | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 38 | [Cell Forcing Chains](cell-forcing-chains.md) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 39 | [Unit Forcing Chains](unit-forcing-chains.md) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
-| [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 41 | Quad Forcing Chains | verwandt * | mehrere Ketten mit gemeinsamer Folge |
+| [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 41 | [Quad Forcing Chains](quad-forcing-chains.md) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | [X-Chain](https://www.sudopedia.org/wiki/X-Chain) | 17 | [X-Cycles](x-cycles.md) | Teil von * | entspricht der Schleife mit zwei schwachen Verbindungen an einer Zelle |
 | [XY-Chain](https://www.sudopedia.org/wiki/XY-Chain) | 18 | [XY-Chain](xy-chain.md) | gleich * |  |
 | [Remote Pairs](https://www.sudopedia.org/wiki/Remote_Pairs) | 18 | [XY-Chain](xy-chain.md) | Teil von | XY-Chain mit nur zwei Ziffern |

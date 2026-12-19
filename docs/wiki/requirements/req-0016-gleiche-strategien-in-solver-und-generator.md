@@ -83,6 +83,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 35 | Sue-De-Coq | die Linie, der Block | die Zellen im Schnitt, dann nur in der Linie, dann nur im Block. Zusätzlich `gruppen` mit den drei Teilen |
 | 38 | Cell Forcing Chains | keine | die Zellen aller Ketten in ihrer Reihenfolge, jede einmal, zuerst die Startzelle. Zusätzlich `ketten` mit den Kandidaten je Kette, vom Startkandidaten bis zur gemeinsamen Folge |
 | 39 | Unit Forcing Chains | das Haus der drei Plätze | wie bei Nr. 38, zuerst der erste Platz. Zusätzlich `ketten` |
+| 41 | Quad Forcing Chains | wie bei Nr. 38, wenn die Ketten in einer Zelle beginnen, sonst wie bei Nr. 39 | wie bei Nr. 38 oder 39. Zusätzlich `ketten` |
 
 ## Siehe auch
 

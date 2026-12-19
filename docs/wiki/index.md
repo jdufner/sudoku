@@ -45,6 +45,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [Sue-De-Coq](articles/sue-de-coq.md) — Zellen aus einer Linie und einem Block mit genau so vielen Ziffern wie Zellen.
 - [Cell Forcing Chains](articles/cell-forcing-chains.md) — Drei Kandidaten einer Zelle führen über Ketten zur selben Folge.
 - [Unit Forcing Chains](articles/unit-forcing-chains.md) — Drei Plätze einer Ziffer in einem Haus führen über Ketten zur selben Folge.
+- [Quad Forcing Chains](articles/quad-forcing-chains.md) — Wie Cell und Unit Forcing Chains, aber mit vier Möglichkeiten.
 - [WXYZ-Wing](articles/wxyz-wing.md) — Vier Zellen mit vier Ziffern; nur eine Ziffer kann mehrfach stehen und muss darin vorkommen.
 - [X-Cycles](articles/x-cycles.md) — Eine Kette über die Plätze einer Ziffer schließt sich und setzt oder entfernt sie.
 - [Jellyfish](articles/jellyfish.md) — Eine Ziffer steht in vier Linien nur in vier kreuzenden Linien.
