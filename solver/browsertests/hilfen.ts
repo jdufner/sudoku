@@ -6,7 +6,7 @@ export const LOESUNG = '35896742174135268962918437517354689249287351658621974326
 const eintrag = { raetsel: RAETSEL };
 const MONAT = { erzeugung: { startwert: '1', muster: 'symmetrisch' }, '2026-12-01': { leicht: eintrag, schwierig: eintrag }, '2026-12-13': { leicht: eintrag }, '2026-12-31': { leicht: eintrag } };
 
-const BEREICHE = ['eingabereihenfolge', 'hilfe', 'kandidaten', 'hervorhebung', 'tagesraetsel', 'bisherige', 'import-export'];
+const BEREICHE = ['eingabereihenfolge', 'hilfe', 'kandidaten', 'hervorhebung', 'tagesraetsel', 'bisherige', 'import-export', 'aussehen'];
 
 /** Öffnet die App am 14.12.2026 mit festen Rätseln; die meisten Bereiche sind aufgeklappt, außer mit offen = null wie beim ersten Besuch. */
 export async function starte(page: Page, monat: object | null = MONAT, offen: string[] | null = BEREICHE) {

@@ -491,3 +491,7 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 ## [2026-12-19] update | Größe auch im Handy-Aufbau einstellbar
 
 - Ergänzt: [OPL-0085](../ingest/3_processed/opl/opl-0085-groesse-von-spielfeld-und-eingabe.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
+
+## [2026-12-19] update | Bereich „Darstellung“ mit Größe, Aufbau und Version
+
+- Ergänzt: [OPL-0085](../ingest/3_processed/opl/opl-0085-groesse-von-spielfeld-und-eingabe.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)

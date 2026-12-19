@@ -37,7 +37,7 @@ button { font: inherit; cursor: pointer; }
 .zu .inhalt, .zurueck { display: none; }
 .knoepfe { display: flex; flex-direction: column; gap: 6px; }
 .knoepfe button { min-height: 40px; padding: 4px 12px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font-size: 14px; }
-/* Kasten mit Größe, Aufbau und Version */
+/* Bereich „Darstellung“: Größe, Aufbau und Version */
 .groesse { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .groesse span { margin-right: auto; }
 .groesse button { width: 40px; padding: 0; font-size: 20px; }
@@ -228,7 +228,6 @@ html:not([data-aufbau]) .spiel { visibility: hidden; }
   [data-reiter=eingabe] .leiste, [data-reiter=hilfe] .eingabe, [data-reiter=ansicht] .haupt,
   .bereich.spiele, [data-reiter=ansicht] .bereich.hilfe, [data-reiter=spiele] .haupt, [data-reiter=hilfe] .pause,
   [data-reiter=hilfe] .bereich.ansicht, [data-reiter=spiele] .bereich:not(.spiele) { display: none; }
-  .app { padding: 12px; border: 1px solid var(--linie); border-radius: 8px; }
   [data-reiter=spiele] .bereich.spiele { display: block; }
   [data-reiter=spiele].mit-detail .bereich.spiele:not(.detail) { display: none; }
   .pause { margin: 8px 0 0; text-align: center; color: #6b7280; font-size: 14px; }
