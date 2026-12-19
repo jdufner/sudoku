@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [sudoku-projektbeschreibung, handy-prototyp]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0007: Bisherige Spiele
@@ -16,8 +16,9 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 
 - Gespielte Rätsel sind mit Status (gelöst, gelöst mit Hilfe, begonnen) einsehbar
 - Die Liste zeigt höchstens 5 Einträge; die Detailansicht zeigt alle Spiele; sie öffnet sich auf dem Handy per Tipp auf den Titel, auf dem Desktop über „Alle … anzeigen ›“ unter der Liste
-- Die Detailansicht zeigt Datum, Schwierigkeitsgrad, Zeit, Status, bei begonnenen Spielen den Füllgrad und bietet „Ansehen“ bzw. „Fortsetzen“
-- Ein gelöstes Spiel bleibt änderbar; ist es nach einer Änderung nicht mehr gelöst, gilt es wieder als begonnen
+- Die Detailansicht zeigt Datum, Schwierigkeitsgrad, Status mit Dauer wie in [REQ-0027](req-0027-tagesraetsel-auswaehlen.md), bei begonnenen Spielen den Füllgrad und bietet „Ansehen“ bzw. „Fortsetzen“
+- Ein gelöstes Spiel ist gesperrt; „Nochmal spielen“ beginnt es nach einer Rückfrage mit leerem Spielfeld und Zeit 0 ([OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
+- Das erste Ergebnis (Dauer, Tag der Lösung, mit oder ohne Hilfe) bleibt dabei erhalten; das Rätsel gilt weiter als gelöst und steht zusätzlich als „nochmal begonnen“ in der Detailansicht
 - Gibt es unlesbare Spielstände, nennt ein Hinweis unter der Liste ihre Anzahl
 
 ## Siehe auch
@@ -29,6 +30,8 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 - [OPL-0042](../../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md) Detailansicht auf dem Desktop
 - [OPL-0045](../../ingest/3_processed/opl/opl-0045-version-des-spielstands.md) Version des Spielstands und unlesbare Stände
 - [OPL-0051](../../ingest/3_processed/opl/opl-0051-mit-hilfe-geloest.md) Mit Hilfe gelöste Rätsel
+- [OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md) Dauer bei gelösten Tagesrätseln
+- [OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md) Gelöste Tagesrätsel erneut spielen
 
 ## Quellen
 

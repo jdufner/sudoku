@@ -161,6 +161,7 @@ details:not([open]) h2 { margin: 0; }
 
 .meldung { align-self: stretch; margin: 0; text-align: center; font-weight: 600; color: #1e3a8a; }
 .meldung:empty { display: none; }
+.nochmal { align-self: center; min-height: 40px; padding: 4px 16px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; }
 
 @media (min-width: 768px) {
   .nur-handy { display: none !important; }

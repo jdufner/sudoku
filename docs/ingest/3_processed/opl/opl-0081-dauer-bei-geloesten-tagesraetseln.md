@@ -1,10 +1,11 @@
 ---
 id: OPL-0081
 titel: Dauer bei gelösten Tagesrätseln
-status: offen
+status: geklaert
 quelle: "-"
 betrifft: [../../../wiki/requirements/req-0027-tagesraetsel-auswaehlen.md, ../../../wiki/requirements/req-0007-bisherige-spiele.md, ../../../wiki/requirements/req-0004-timer.md]
 erstellt: 2026-12-19
+geklaert: 2026-12-19
 ---
 
 # OPL-0081: Dauer bei gelösten Tagesrätseln
@@ -41,3 +42,7 @@ Zu Frage 3:
 - b) Nur bei den Tagesrätseln.
 
 **Empfehlung:** 1a, 2a und 3a. Mit „in … min“ ist die Dauer nicht mehr mit einer Uhrzeit zu verwechseln. Das Datum ist nützlich, weil ältere Tagesrätsel oft später gelöst werden; auf dem Handy braucht der Eintrag dafür eventuell eine zweite Zeile.
+
+## Entscheidung
+
+1a, 2a und 3a. Die Detailansicht zeigt zum Beispiel „✓ gelöst am 19.12. in 12:34 min“ und „… begonnen, bisher 05:10 min“; die Detailansicht der bisherigen Spiele schreibt es genauso. Die Meldung lautet „Gelöst in 12:34 min!“ oder „Mit Hilfe gelöst in 12:34 min!“.

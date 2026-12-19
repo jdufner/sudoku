@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [sudoku-projektbeschreibung, handy-prototyp]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0004: Timer
@@ -16,6 +16,7 @@ Das Spiel misst die Zeit, die der Spieler für ein Rätsel benötigt.
 
 - Die Spielzeit wird angezeigt
 - Die Spielzeit wird mit dem Spielstand gespeichert
+- Nach der Lösung nennt die Meldung unter dem Spielfeld die Dauer, z. B. „Gelöst in 12:34 min!“ ([OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md))
 - Auf dem Handy pausiert der Timer, solange die Reiter „Ansicht“ oder „Spiele“ offen sind; die Pause wird angezeigt
 - Auf Desktop und Handy steht der Timer auch, solange das Spiel nicht zu sehen ist (z. B. anderer Browser-Tab, gesperrtes Handy)
 - Ein Ruhezustand des Geräts zählt nicht zur Spielzeit

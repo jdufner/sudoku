@@ -353,7 +353,7 @@ test.describe('Mit Hilfe gelöst', () => {
     }
   });
 
-  for (const [stufen, text, eintrag] of [[2, 'Gelöst!', 'gelöst'], [3, 'Mit Hilfe gelöst!', 'gelöst mit Hilfe']] as const) {
+  for (const [stufen, text, eintrag] of [[2, /^Gelöst in \d\d:\d\d\smin!$/, 'gelöst'], [3, /^Mit Hilfe gelöst in \d\d:\d\d\smin!$/, 'gelöst mit Hilfe']] as const) {
     test(`vermerkt nach ${stufen} Stufen: ${text}`, async ({ page }) => {
       await starte(page);
       for (let n = 0; n < stufen; n++) await page.keyboard.press('h');
@@ -372,7 +372,7 @@ test.describe('Spiele', () => {
 
   test('erkennt das gelöste Spiel, sperrt vollständige Ziffern und hält die Zeit an', async ({ page }) => {
     await loese(page);
-    await expect(page.locator(meldung)).toHaveText('Gelöst!');
+    await expect(page.locator(meldung)).toHaveText(/^Gelöst in \d\d:\d\d\smin!$/);
     for (let d = 1; d <= 9; d++) await expect(taste(page, d)).toBeDisabled();
     const stand = (await page.locator(zeit).textContent())!;
     await page.clock.runFor(10_000);
@@ -381,6 +381,30 @@ test.describe('Spiele', () => {
     await expect(page.locator('#tagesraetsel')).toContainText('1 von 1 gelöst');
     await page.reload();
     await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 1.12.2026 · Leicht');
+  });
+
+  test('sperrt ein gelöstes Rätsel und behält das Ergebnis beim erneuten Spielen', async ({ page }) => {
+    await loese(page);
+    await expect(page.locator('#rueckgaengig')).toBeDisabled();
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('Delete');
+    await page.keyboard.press('Control+z');
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    const nochmal = page.getByRole('button', { name: 'Nochmal spielen' });
+    page.once('dialog', d => d.dismiss());
+    await nochmal.click();
+    await expect(zelle(page, 'B1')).toHaveText('5');
+    page.once('dialog', d => d.accept());
+    await nochmal.click();
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await expect(nochmal).toBeHidden();
+    await expect(page.locator(zeit)).toHaveText('00:00');
+    await page.reload();
+    await expect(page.locator(raetsel)).toHaveText('Tagesrätsel 13.12.2026 · Leicht');
+    await expect(zelle(page, 'B1')).toBeEmpty();
+    await expect(page.locator('#tagesraetsel')).toContainText('1 von 1 gelöst');
+    await page.locator('#tagesraetsel .mehr').click();
+    await expect(page.locator('.grade .geloest')).toContainText(/✓ gelöst am 14\.12\. in \d\d:\d\d\smin · nochmal begonnen, bisher 00:0\d\smin/);
   });
 
   test('wechselt zwischen Spielen und behält beide Stände', async ({ page }) => {

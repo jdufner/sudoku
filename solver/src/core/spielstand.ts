@@ -36,6 +36,17 @@ interface Spielstand {
   status: Status;
   /** Zeitpunkt der letzten Änderung, ISO 8601. */
   datum: string;
+  /** Fehlt, solange das Rätsel nie gelöst war, und in gelösten Ständen von vor der Einführung. */
+  ergebnis?: Ergebnis;
+}
+
+/** Wie das Rätsel zum ersten Mal gelöst wurde; bleibt erhalten, wenn es noch einmal gespielt wird (OPL-0082). */
+export interface Ergebnis {
+  /** Spielzeit in ganzen Sekunden. */
+  zeit: number;
+  hilfestufe?: Stufe;
+  /** Zeitpunkt der Lösung, ISO 8601. */
+  datum: string;
 }
 
 export type Status = 'begonnen' | 'geloest';
@@ -47,6 +58,8 @@ export interface Gespeichert {
   hilfestufe: Stufe | null;
   status: Status;
   datum: string;
+  /** null, solange das Rätsel nie gelöst war. */
+  ergebnis: Ergebnis | null;
 }
 
 /** Alle Zellen gesetzt und ohne Regelkonflikt. */
@@ -55,7 +68,8 @@ export const geloest = (werte: Spielfeld) => werte.every(d => d !== 0) && konfli
 /** Kennung, unter der das Spiel gespeichert wird; je Rätsel eine. */
 export const kennung = (r: Raetsel) => (r.herkunft === 'tagesraetsel' ? `${r.tag}.${r.grad}` : `import.${format(r.vorgaben)}`);
 
-export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestufe: Stufe | null, datum: Date): string {
+/** ergebnis ist das schon gespeicherte; fehlt es und ist das Spiel gelöst, gilt dieser Stand. */
+export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestufe: Stufe | null, datum: Date, ergebnis: Ergebnis | null = null): string {
   const { vorgaben, ...herkunft } = raetsel;
   const stand: Spielstand = {
     version: VERSION,
@@ -72,8 +86,12 @@ export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestu
     status: geloest(spiel.werte) ? 'geloest' : 'begonnen',
     datum: datum.toISOString(),
   };
+  stand.ergebnis = ergebnis ?? ergebnisAus(stand);
   return JSON.stringify(stand);
 }
+
+const ergebnisAus = ({ status, zeit, hilfestufe, datum }: Pick<Spielstand, 'status' | 'zeit' | 'hilfestufe' | 'datum'>): Ergebnis | undefined =>
+  (status === 'geloest' ? { zeit, hilfestufe, datum } : undefined);
 
 /** Liest ein gespeichertes Spiel; null, wenn es unlesbar ist oder von einer neueren Version der App stammt. */
 export function laden(json: string): Gespeichert | null {
@@ -94,14 +112,18 @@ export function laden(json: string): Gespeichert | null {
     if (!istNotizen(ausgeschlossen)) return null;
     if (!istFarben(farben) || !Object.values(kandidatenfarben).every(istFarbe)) return null;
     if (!Number.isFinite(zeit) || zeit < 0 || Number.isNaN(Date.parse(stand.datum))) return null;
+    const status = geloest(werte) ? 'geloest' : 'begonnen';
+    const ergebnis = stand.ergebnis ?? ergebnisAus({ status, zeit, hilfestufe: hilfestufe ?? undefined, datum: stand.datum }) ?? null;
+    if (ergebnis && !istErgebnis(ergebnis)) return null;
     const raetsel = raetselVon(stand, vorgaben);
     return raetsel && {
       raetsel,
       spiel: { vorgaben, werte, kandidaten: stand.kandidaten, mittig: stand.mittig, ausgeschlossen, farben, kandidatenfarben },
       zeit,
       hilfestufe,
-      status: geloest(werte) ? 'geloest' : 'begonnen',
+      status,
       datum: stand.datum,
+      ergebnis,
     };
   } catch {
     return null;
@@ -128,6 +150,12 @@ export function formatZeit(sekunden: number): string {
   const rest = `${zwei(Math.floor(s / 60) % 60)}:${zwei(s % 60)}`;
   return s < 3600 ? rest : `${Math.floor(s / 3600)}:${rest}`;
 }
+
+/** Spielzeit mit Einheit, damit sie nicht wie eine Uhrzeit aussieht (OPL-0081). */
+export const formatDauer = (sekunden: number) => `${formatZeit(sekunden)}\u00a0${sekunden < 3600 ? 'min' : 'h'}`;
+
+const istErgebnis = ({ zeit, hilfestufe, datum }: Ergebnis) =>
+  Number.isFinite(zeit) && zeit >= 0 && !Number.isNaN(Date.parse(datum)) && (hilfestufe === undefined || STUFEN.includes(hilfestufe));
 
 const istNotizen = (n: unknown): n is Notizen =>
   Array.isArray(n) && n.length === ZELLEN && n.every(m => Number.isInteger(m) && m >= 0 && m < 1 << 10);

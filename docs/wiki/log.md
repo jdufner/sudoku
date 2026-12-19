@@ -467,4 +467,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 ## [2026-12-19] opl | Dauer und erneutes Spielen bei Tagesrätseln
 
-- Offene Punkte: [OPL-0081](../ingest/2_in-process/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md), [OPL-0082](../ingest/2_in-process/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md)
+- Offene Punkte: [OPL-0081](../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md), [OPL-0082](../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md)
+
+## [2026-12-19] opl | Dauer und erneutes Spielen bei Tagesrätseln geklärt und umgesetzt
+
+- Geklärt: [OPL-0081](../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md), [OPL-0082](../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md) (ändert [OPL-0038](../ingest/3_processed/opl/opl-0038-tagesraetsel-export-und-geloeste-spiele.md))
+- Geändert: [REQ-0004](requirements/req-0004-timer.md), [REQ-0005](requirements/req-0005-rueckgaengig.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)

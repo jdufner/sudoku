@@ -4,7 +4,7 @@ import {
   eingeben, ermitteln, leeren, neuesSpiel, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen,
   type Eingabe, type Modus, type Partie, type Reset,
 } from '../core/spiel';
-import { formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
+import { formatDauer, formatZeit, geloest, kennung, speichern, type Gespeichert } from '../core/spielstand';
 import type { Bewertung } from '../core/grad';
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
 import { importiere, raetselAus, tage, type Monatsdatei, type Raetsel } from '../core/raetsel';
@@ -79,6 +79,7 @@ function aufbauen() {
   $('ermitteln').addEventListener('click', kandidatenErmitteln);
   $('naechster-schritt').addEventListener('click', hilfeWeiter);
   $('hilfe-schliessen').addEventListener('click', hilfeSchliessen);
+  $('nochmal').addEventListener('click', nochmalSpielen);
   $('erklaerung-zurueck').addEventListener('click', erklaerungSchliessen);
   // Verweise zwischen Erklärungsseiten ersetzen die Seite, damit „Zurück“ direkt ins Spiel führt.
   $('erklaerung-inhalt').addEventListener('click', e => {
@@ -204,7 +205,7 @@ function gespeichert(r: Raetsel): Gespeichert | null {
 }
 
 const sichern = (r: Raetsel, datum = new Date()) =>
-  schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, hilfestufe, datum));
+  schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, hilfestufe, datum, gespeichert(r)?.ergebnis));
 
 /** Speichert ohne Zug des Spielers. Einen unlesbaren Stand oder den eines ersetzten Tagesrätsels ersetzt erst der erste Zug (REQ-0006). */
 function sichereOhneZug(r: Raetsel) {
@@ -432,14 +433,28 @@ function hilfePerTaste() {
 }
 
 function uebernehmen(neu: Partie) {
-  if (!raetsel || neu === partie) return;
+  if (!raetsel || neu === partie || geloest(partie.spiel.werte)) return; // Ein gelöstes Spiel ist gesperrt (OPL-0082).
   const vorher = gespeichert(raetsel) ? geloest(partie.spiel.werte) : null;
   ticken();
   partie = neu;
   hilfe = null;
   zustand = nachZug(zustand, neu.spiel.werte);
   sichern(raetsel);
-  if (vorher !== geloest(neu.spiel.werte)) zeichneSpiele(); // neu begonnen, gelöst oder wieder offen
+  if (vorher !== geloest(neu.spiel.werte)) zeichneSpiele(); // neu begonnen oder gelöst
+  zeichnen();
+}
+
+/** Beginnt das gelöste Rätsel von vorn; das erste Ergebnis bleibt gespeichert (OPL-0082). */
+function nochmalSpielen() {
+  if (!raetsel || !confirm('Das Rätsel von vorn beginnen? Das bisherige Ergebnis bleibt in der Liste stehen.')) return;
+  ticken(); // Die Zeit seit der Lösung zählt nicht.
+  partie = { spiel: neuesSpiel(raetsel.vorgaben), verlauf: [] };
+  timer.sekunden = 0;
+  hilfe = null;
+  hilfestufe = null;
+  sichern(raetsel);
+  zeichneSpiele();
+  ticken();
   zeichnen();
 }
 
@@ -560,9 +575,10 @@ function zeichnen() {
   ($('naechster-schritt') as HTMLButtonElement).disabled = !raetsel || geloest(spiel.werte);
   $('hilfe-schliessen').hidden = !hilfe;
   zeichneZiffernblock();
-  ($('rueckgaengig') as HTMLButtonElement).disabled = partie.verlauf.length === 0;
+  ($('rueckgaengig') as HTMLButtonElement).disabled = partie.verlauf.length === 0 || geloest(spiel.werte);
+  for (const b of document.querySelectorAll<HTMLButtonElement>('#loeschen, #ermitteln, #resets button')) b.disabled = geloest(spiel.werte);
   $('mehrfach').setAttribute('aria-pressed', String(zustand.mehrfach));
-  $('hinweis').textContent = hinweis(zustand, spiel, reihenfolge, darstellung);
+  $('hinweis').textContent = geloest(spiel.werte) ? '' : hinweis(zustand, spiel, reihenfolge, darstellung);
   for (const b of bereiche()) {
     const offen = !zugeklappt.includes(b.id);
     b.classList.toggle('zu', !offen);
@@ -573,9 +589,10 @@ function zeichnen() {
   for (const id of ['reihenfolge', 'reihenfolge-handy']) umschalter(id, REIHENFOLGEN, reihenfolge, setzeReihenfolge);
   umschalter('modus', modiFuer(darstellung), zustand.modus, setzeModus, modussymbole(darstellung));
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);
-  $('meldung').textContent = [!raetsel && 'Es wurden keine Rätsel gefunden. Unter „Import / Export“ kannst du eines importieren.', geloest(spiel.werte) && (mitHilfe(hilfestufe) ? 'Mit Hilfe gelöst!' : 'Gelöst!'),
+  $('meldung').textContent = [!raetsel && 'Es wurden keine Rätsel gefunden. Unter „Import / Export“ kannst du eines importieren.', geloest(spiel.werte) && `${mitHilfe(hilfestufe) ? 'Mit Hilfe gelöst' : 'Gelöst'} in ${formatDauer(timer.sekunden)}!`,
     speicherFehler && 'Der Spielstand kann in diesem Browser nicht gespeichert werden.']
     .filter(Boolean).join(' ');
+  $('nochmal').hidden = !geloest(spiel.werte);
 }
 
 /** Monatsdatei des aktuellen Monats, sonst die letzte vorhandene des vergangenen Jahres. */
@@ -602,7 +619,7 @@ function erstesRaetsel(): Raetsel | undefined {
   const leichte = tage(monat).filter(tag => tag <= isoTag(new Date())).reverse()
     .map(tag => raetselAus(monat, tag, 'leicht')).filter(r => r !== null);
   return spiele.find(g => g.status === 'begonnen')?.raetsel
-    ?? leichte.find(r => gespeichert(r)?.status !== 'geloest')
+    ?? leichte.find(r => !gespeichert(r)?.ergebnis)
     ?? leichte[0]
     ?? spiele[0]?.raetsel;
 }

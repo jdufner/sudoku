@@ -33,7 +33,7 @@ Das Spiel hilft schrittweise beim nächsten Lösungsschritt: dem Eliminieren von
 - Ein Rätsel gilt als mit Hilfe gelöst, sobald die Hilfe einen Kandidaten oder Wert genannt hat (Stufe 2b der Strategie-Artikel). Die Strategie (Stufe 1) und der Ort (Stufe 2a) zählen nicht, ebenso wenig der Hinweis auf eine falsche Ziffer und „Kandidaten ermitteln“.
 - Gespeichert wird die höchste gesehene Stufe ([REQ-0006](req-0006-spielstand-speichern.md)), nicht das Ergebnis, und zwar sofort und nicht erst mit dem nächsten Zug. Ein noch nicht begonnenes Rätsel gilt damit ab dem ersten Tipp als begonnen; Ausnahme sind unlesbare und ersetzte Stände ([REQ-0006](req-0006-spielstand-speichern.md)). Eine andere Grenze gilt deshalb auch für schon gespeicherte Spiele.
 - „Rückgängig“ und „Zurücksetzen“ ändern den Vermerk nicht
-- Der Vermerk erscheint in der Meldung „Mit Hilfe gelöst!“ und in den Listen ([REQ-0007](req-0007-bisherige-spiele.md), [REQ-0027](req-0027-tagesraetsel-auswaehlen.md))
+- Der Vermerk erscheint in der Meldung, z. B. „Mit Hilfe gelöst in 12:34 min!“, und in den Listen ([REQ-0007](req-0007-bisherige-spiele.md), [REQ-0027](req-0027-tagesraetsel-auswaehlen.md))
 
 ## Kandidaten der Hilfe
 

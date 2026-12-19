@@ -46,7 +46,7 @@ export function wandleAlteSpieleUm() {
     if (!g) continue;
     const neu = spielSchluessel(kennung(g.raetsel));
     if (neu === alt) continue;
-    schreiben(neu, speichern(g.raetsel, g.spiel, g.zeit, g.hilfestufe, new Date(g.datum)));
+    schreiben(neu, speichern(g.raetsel, g.spiel, g.zeit, g.hilfestufe, new Date(g.datum), g.ergebnis));
     if (speicherFehler) return;
     localStorage.removeItem(alt);
   }

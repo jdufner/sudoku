@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [sudoku-projektbeschreibung, gui-prototyp]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0005: Rückgängig
@@ -16,6 +16,7 @@ Der Spieler kann Spielzüge rückgängig machen.
 
 - Eingaben von Ziffern, Kandidaten und Einfärbungen (Zellen und Kandidaten) sind rückgängig machbar
 - Mehrere Schritte nacheinander sind rückgängig machbar
+- Nach der Lösung ist „Rückgängig“ gesperrt ([OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
 - Eine Eingabe auf mehrere markierte Zellen ist ein Schritt ([REQ-0023](req-0023-mehrere-zellen-markieren.md))
 - Leeren und Zurücksetzen sind rückgängig machbar ([REQ-0024](req-0024-zuruecksetzen.md), [REQ-0025](req-0025-zellen-leeren.md))
 
