@@ -3,9 +3,9 @@ id: REQ-0018
 titel: Rätselgenerierung in Rust
 epic: EPIC-04
 komponente: generator
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0018: Rätselgenerierung in Rust

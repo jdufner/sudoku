@@ -3,7 +3,7 @@ id: REQ-0030
 titel: Erklärungsseiten der Lösungsstrategien
 epic: EPIC-02
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: []
 aktualisiert: 2026-12-19
 ---

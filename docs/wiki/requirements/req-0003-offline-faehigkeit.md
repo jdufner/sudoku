@@ -3,9 +3,9 @@ id: REQ-0003
 titel: Offline-Fähigkeit
 epic: EPIC-01
 komponente: solver
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0003: Offline-Fähigkeit

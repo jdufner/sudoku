@@ -3,7 +3,7 @@ id: REQ-0016
 titel: Gleiche Strategien in solver und generator
 epic: EPIC-03
 komponente: beide
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
 aktualisiert: 2026-12-19
 ---

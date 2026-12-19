@@ -500,3 +500,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neuer Artikel: [Phistomefel-Ring](articles/phistomefel-ring.md) mit Messung an 96.000 Rätseln; als Strategie nicht empfohlen
 - Ergänzt: [Lösungsstrategien](articles/loesungsstrategien.md), [Index](index.md)
+
+## [2026-12-19] update | Fünf Anforderungen umgesetzt
+
+- Auf Anweisung des Menschen auf `umgesetzt` gesetzt: [REQ-0003](requirements/req-0003-offline-faehigkeit.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0018](requirements/req-0018-generierung-in-rust.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)
+- Weiter im Entwurf: [REQ-0015](requirements/req-0015-loesungsstrategien-implementieren.md), [REQ-0020](requirements/req-0020-monatliches-release.md)

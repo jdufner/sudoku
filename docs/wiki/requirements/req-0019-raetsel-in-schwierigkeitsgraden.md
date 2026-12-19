@@ -3,7 +3,7 @@ id: REQ-0019
 titel: Rätsel in Schwierigkeitsgraden
 epic: EPIC-04
 komponente: generator
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
 aktualisiert: 2026-12-19
 ---
