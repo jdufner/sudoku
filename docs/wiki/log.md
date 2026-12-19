@@ -454,3 +454,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: [OPL-0079](../ingest/3_processed/opl/opl-0079-umfang-von-exocet.md)
 - Neu: [Exocet](articles/exocet.md)
 - Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-19] update | Digit und Nishio Forcing Chains (Nr. 36, 37) durch Nr. 32 abgedeckt
+
+- Geklärt: [OPL-0080](../ingest/3_processed/opl/opl-0080-digit-und-nishio-forcing-chains.md)
+- Geändert: [Alternating Inference Chains](articles/alternating-inference-chains.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md)

@@ -115,6 +115,15 @@ Ausgangsstand, erwarteter Schritt in [32-aic-kandidat-entfernen.json](../../../t
 58.3.4...61.7.....47......9.2...3...9.6.27..8.319..2..1..639827298475163367281...
 ```
 
+## Digit und Nishio Forcing Chains
+
+Nr. 36 und 37 werden nicht eigens gesucht, weil Regel 2 und 3 alles finden, was sie finden ([OPL-0080](../../ingest/3_processed/opl/opl-0080-digit-und-nishio-forcing-chains.md)). Grund: Jede Kette gilt auch rückwärts. Folgt aus A, dass B gilt, dann folgt aus „B gilt nicht“, dass A nicht gilt.
+
+- **Digit Forcing Chains (Nr. 36):** Ob A stimmt oder nicht, beide Male folgt B. Rückwärts gelesen: Gilt B nicht, stimmt A nicht, und daraus folgt B. Das ist eine Kette von „B gilt nicht“ zu „B gilt“, also Regel 2, wenn B eine Ziffer setzt, und Regel 3, wenn B einen Kandidaten ausschließt.
+- **Nishio Forcing Chains (Nr. 37):** Aus A folgt B und über eine andere Kette „B gilt nicht“. Rückwärts gelesen: Gilt B, stimmt A nicht. Das ist eine Kette von „A stimmt“ zu „A stimmt nicht“, also Regel 3.
+
+Das gilt für unverzweigte Ketten aus einzelnen Zellen. Ketten mit Gruppen oder Almost Locked Sets, wie SudokuWiki sie zulässt, sind nicht abgedeckt. Verzweigte Widersprüche finden [Forcing Nets](forcing-nets.md).
+
 ## Siehe auch
 
 - [Lösungsstrategien](loesungsstrategien.md)

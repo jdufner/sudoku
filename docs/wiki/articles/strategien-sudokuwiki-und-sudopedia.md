@@ -27,7 +27,7 @@ Ein `*` heißt: Die Zuordnung steht auf keiner der gelesenen Seiten ausdrücklic
 ## Gleiche Namen, verschiedene Bedeutung
 
 - **Multi-Colors:** In der Sudopedia mehrere Färbungen einer Ziffer. SudokuWiki verwendet „Multi-Colouring“ für 3D Medusa (Nr. 19), also für mehrere Ziffern.
-- **Nishio:** In der Sudopedia auf eine Ziffer beschränkt. Nishio Forcing Chains (Nr. 37) laufen über alle Ziffern.
+- **Nishio:** In der Sudopedia auf eine Ziffer beschränkt. Nishio Forcing Chains (Nr. 37) laufen über alle Ziffern. Im Spiel sind sie durch Nr. 32 [abgedeckt](alternating-inference-chains.md#digit-und-nishio-forcing-chains).
 - **Remote Pairs:** In der Sudopedia eine XY-Chain mit zwei Ziffern. Chute Remote Pairs (Nr. 9) sind ein anderes Muster aus nur zwei Zellen.
 - **Typen der Unique Rectangles:** Typ 1–4 stimmen im Wesentlichen überein. Typ 2C bei SudokuWiki entspricht UT5 der Sudopedia, Typ 5 bei SudokuWiki entspricht UT6 *.
 

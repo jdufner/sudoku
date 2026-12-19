@@ -102,7 +102,7 @@ const NAMEN: [&str; 41] = [
     "Almost Locked Sets",
     "Death Blossom",
     "Sue-De-Coq",
-    "", // Nr. 36 und 37 zurückgestellt (OPL-0066)
+    "", // Nr. 36 und 37 durch Nr. 32 abgedeckt (OPL-0080)
     "",
     "Cell Forcing Chains",
     "Unit Forcing Chains",
