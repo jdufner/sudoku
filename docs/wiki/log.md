@@ -464,3 +464,7 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Neu: [Zusammenspiel von generator und solver](articles/zusammenspiel-von-generator-und-solver.md)
 - Geändert: [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) (Ausnahmen der Suchreihenfolge nachgetragen), [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-19] opl | Dauer und erneutes Spielen bei Tagesrätseln
+
+- Offene Punkte: [OPL-0081](../ingest/2_in-process/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md), [OPL-0082](../ingest/2_in-process/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md)
