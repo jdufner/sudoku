@@ -1,4 +1,4 @@
-use super::gemeinsam::{Maske, Schritt, Stand, auswahlen, gemeinsame_nachbarn, mit_kandidat};
+use super::gemeinsam::{Maske, Schritt, Stand, auswahlen, gemeinsame_nachbarn, mit_kandidat, ziffern};
 use crate::spielfeld::{HAEUSER, ZELLEN, sieht};
 
 /// Glieder einer Kette: die einzelnen Zellen mit der Ziffer, zeilenweise. Mit Gruppen danach auch je zwei oder drei solche Zellen
@@ -236,10 +236,9 @@ fn xy_kette(stand: &Stand, paare: &[usize], start: usize, x: u8) -> Option<Schri
     None
 }
 
-/// Alternating Inference Chains: Nice Loops wie bei den X-Cycles, aber jedes Glied ist ein Kandidat, also Zelle und Ziffer. Stark
-/// verbunden sind auch die beiden Kandidaten einer Zelle mit nur zweien, schwach alle Kandidaten einer Zelle. Es gilt die kürzeste
-/// Kette über alle Ziffern, bei gleicher Länge die mit dem ersten Startglied (nach Ziffer, dann Zelle), dort Regel 1 vor 2 vor 3.
-pub fn alternating_inference_chains(stand: &Stand) -> Option<Schritt> {
+/// Alle Kandidaten als Glieder (nach Ziffer, dann Zelle) und ihre Verbindungen: stark zwischen den beiden einzigen Plätzen einer
+/// Ziffer in einem Haus und den beiden Kandidaten einer Zelle mit nur zweien, schwach zwischen Kandidaten, die sich ausschließen.
+fn kandidatennetz(stand: &Stand) -> (Vec<(usize, u8)>, Verbindungen) {
     let hat = |i: usize, d: u8| stand.kandidaten[i] & (1 << d) != 0;
     let glieder: Vec<(usize, u8)> = (1..=9).flat_map(|d| (0..ZELLEN).filter(move |&i| hat(i, d)).map(move |i| (i, d))).collect();
     let nummer = |g: (usize, u8)| glieder.iter().position(|&x| x == g).unwrap();
@@ -265,7 +264,14 @@ pub fn alternating_inference_chains(stand: &Stand) -> Option<Schritt> {
         s.sort_unstable();
         s.dedup();
     }
-    let v = Verbindungen { stark, schwach };
+    (glieder, Verbindungen { stark, schwach })
+}
+
+/// Alternating Inference Chains: Nice Loops wie bei den X-Cycles, aber jedes Glied ist ein Kandidat, also Zelle und Ziffer. Stark
+/// verbunden sind auch die beiden Kandidaten einer Zelle mit nur zweien, schwach alle Kandidaten einer Zelle. Es gilt die kürzeste
+/// Kette über alle Ziffern, bei gleicher Länge die mit dem ersten Startglied (nach Ziffer, dann Zelle), dort Regel 1 vor 2 vor 3.
+pub fn alternating_inference_chains(stand: &Stand) -> Option<Schritt> {
+    let (glieder, v) = kandidatennetz(stand);
 
     let mut beste: Option<(usize, Schritt)> = None;
     let mut nimm = |nummern: Option<Vec<usize>>, erste_stark: bool, schritt: &dyn Fn(&[(usize, u8)], Schritt) -> Option<Schritt>| {
@@ -315,4 +321,99 @@ pub fn alternating_inference_chains(stand: &Stand) -> Option<Schritt> {
         nimm(suche(&v, c, true, false, None), false, &|_, muster| muster.entferne_werte(vec![(zelle, ziffer)], stand));
     }
     beste.map(|(_, schritt)| schritt)
+}
+
+/// Forcing Chains: Von drei Kandidaten stimmt einer. Führt jeder über eine abwechselnde Kette zur selben Folge, gilt sie auf jeden
+/// Fall. Es gilt die Folge mit den wenigsten Gliedern in allen drei Ketten, bei gleicher Zahl die ersten Startkandidaten, dort das
+/// erste Ziel (nach Ziffer, dann Zelle), „steht“ vor „fehlt“ (OPL-0076).
+fn forcing_chains(stand: &Stand, strategie: u8, starts: &[(Vec<usize>, Vec<(usize, u8)>)]) -> Option<Schritt> {
+    let (glieder, v) = kandidatennetz(stand);
+    let mut folgen: Vec<Option<Folgen>> = (0..glieder.len()).map(|_| None).collect();
+    let mut beste: Option<(usize, &Vec<usize>, Vec<usize>, usize)> = None;
+    for (haeuser, werte) in starts {
+        let nummern: Vec<usize> = werte.iter().map(|w| glieder.iter().position(|g| g == w).unwrap()).collect();
+        for &n in &nummern {
+            folgen[n].get_or_insert_with(|| folgen_ab(&v, n));
+        }
+        for k in 0..glieder.len() * 2 {
+            let ziel = k ^ 1; // „steht“ ist der ungerade Zustand und kommt zuerst.
+            let Some(laenge) = nummern.iter().map(|&n| folgen[n].as_ref().unwrap()[ziel].map(|(laenge, _)| laenge)).sum::<Option<usize>>() else {
+                continue;
+            };
+            if beste.as_ref().is_none_or(|b| laenge < b.0) {
+                beste = Some((laenge, haeuser, nummern.clone(), ziel));
+            }
+        }
+    }
+    let (_, haeuser, nummern, ziel) = beste?;
+    let ketten: Vec<Vec<(usize, u8)>> = nummern
+        .iter()
+        .map(|&n| {
+            let mut kette = vec![glieder[ziel / 2]];
+            let mut k = ziel;
+            while k != n * 2 + 1 {
+                k = folgen[n].as_ref().unwrap()[k].unwrap().1;
+                kette.push(glieder[k / 2]);
+            }
+            kette.reverse();
+            kette
+        })
+        .collect();
+    let mut zellen = vec![];
+    for &(i, _) in ketten.iter().flatten() {
+        if !zellen.contains(&i) {
+            zellen.push(i);
+        }
+    }
+    let ziffern = ketten.iter().flatten().fold(0, |m, &(_, d)| m | 1 << d);
+    let muster = Schritt { strategie, haeuser: haeuser.clone(), zellen, ketten: Some(ketten), ziffern, ..Default::default() };
+    let (zelle, ziffer) = glieder[ziel / 2];
+    if ziel % 2 == 1 { Some(muster.setzen(zelle, ziffer)) } else { muster.entferne_werte(vec![(zelle, ziffer)], stand) }
+}
+
+/// Je Zustand (Glied * 2, plus 1 für „steht“) die Zahl der Glieder der kürzesten Kette dorthin und der Zustand davor.
+type Folgen = Vec<Option<(usize, usize)>>;
+
+/// Breitensuche über alles, was folgt, wenn der Kandidat stimmt; Übergänge wie bei suche.
+fn folgen_ab(v: &Verbindungen, start: usize) -> Folgen {
+    let mut folgen = vec![None; v.stark.len() * 2];
+    let mut schlange = vec![start * 2 + 1];
+    folgen[schlange[0]] = Some((1, schlange[0]));
+    let mut n = 0;
+    while n < schlange.len() {
+        let k = schlange[n];
+        n += 1;
+        let (laenge, _) = folgen[k].unwrap();
+        for &j in if k % 2 == 1 { &v.schwach[k / 2] } else { &v.stark[k / 2] } {
+            let t = j * 2 + (k + 1) % 2;
+            if folgen[t].is_none() {
+                folgen[t] = Some((laenge + 1, k));
+                schlange.push(t);
+            }
+        }
+    }
+    folgen
+}
+
+/// Cell Forcing Chains: Die Ketten beginnen bei den drei Kandidaten einer Zelle, zeilenweise gesucht.
+pub fn cell_forcing_chains(stand: &Stand) -> Option<Schritt> {
+    let starts: Vec<_> = (0..ZELLEN)
+        .filter(|&i| stand.kandidaten[i].count_ones() == 3)
+        .map(|i| (vec![], ziffern(stand.kandidaten[i]).map(|d| (i, d)).collect()))
+        .collect();
+    forcing_chains(stand, 38, &starts)
+}
+
+/// Unit Forcing Chains: Die Ketten beginnen bei den drei Plätzen einer Ziffer in einem Haus, gesucht nach Ziffer, dann Haus.
+pub fn unit_forcing_chains(stand: &Stand) -> Option<Schritt> {
+    let mut starts = vec![];
+    for d in 1..=9 {
+        for haus in 0..27 {
+            let plaetze = mit_kandidat(haus, stand, 1 << d);
+            if plaetze.len() == 3 {
+                starts.push((vec![haus], plaetze.into_iter().map(|i| (i, d)).collect()));
+            }
+        }
+    }
+    forcing_chains(stand, 39, &starts)
 }

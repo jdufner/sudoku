@@ -32,6 +32,8 @@ export interface Schritt {
   kette?: string[][];
   /** Nur bei Alternating Inference Chains: die Kandidaten der Kette ab dem Start. */
   kandidatenkette?: Wert[];
+  /** Nur bei Cell und Unit Forcing Chains: je Startkandidat die Kandidaten der Kette bis zur gemeinsamen Folge. */
+  ketten?: Wert[][];
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -81,6 +83,7 @@ interface Muster {
   flossen?: number[];
   kette?: number[][];
   kandidatenkette?: Wert[];
+  ketten?: Wert[][];
   ziffern: number[];
 }
 

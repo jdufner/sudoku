@@ -425,3 +425,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 ## [2026-12-19] update | Zuordnung und Verweise auf den Hilfe-Seiten
 
 - Geändert: [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)
+
+## [2026-12-19] update | Cell und Unit Forcing Chains (Nr. 38, 39)
+
+- Geklärt: [OPL-0076](../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md)
+- Neu: [Cell Forcing Chains](articles/cell-forcing-chains.md), [Unit Forcing Chains](articles/unit-forcing-chains.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)

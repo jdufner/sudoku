@@ -75,6 +75,8 @@ pub struct Schritt {
     pub kette: Option<Vec<Vec<usize>>>,
     /// Nur bei Alternating Inference Chains: die Kandidaten der Kette ab dem Start.
     pub kandidatenkette: Option<Vec<(usize, u8)>>,
+    /// Nur bei Cell und Unit Forcing Chains: je Startkandidat die Kandidaten der Kette bis zur gemeinsamen Folge.
+    pub ketten: Option<Vec<Vec<(usize, u8)>>>,
     /// Ziffern des Musters.
     pub ziffern: Maske,
     pub gesetzt: Vec<(usize, u8)>,
@@ -142,6 +144,9 @@ impl Schritt {
         }
         if let Some(kette) = &self.kandidatenkette {
             json["kandidatenkette"] = werte(kette).into();
+        }
+        if let Some(ketten) = &self.ketten {
+            json["ketten"] = ketten.iter().map(|k| werte(k)).collect::<Vec<_>>().into();
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();

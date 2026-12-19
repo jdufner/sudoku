@@ -1,0 +1,18 @@
+{
+  "ausgangsstand": {
+    "ziffern": "178392465.2..6...7.9.7..23....2.9.5424...3.79.59.47...46592.7.3...43....9...76.4."
+  },
+  "schritt": {
+    "strategie": 38,
+    "haeuser": [],
+    "zellen": ["B4", "C4", "B9", "C9", "C8", "E4"],
+    "ketten": [
+      [{"zelle": "B4", "ziffer": 1}, {"zelle": "C4", "ziffer": 1}],
+      [{"zelle": "B4", "ziffer": 3}, {"zelle": "B9", "ziffer": 3}, {"zelle": "C9", "ziffer": 3}, {"zelle": "C9", "ziffer": 2}, {"zelle": "C8", "ziffer": 2}, {"zelle": "C8", "ziffer": 7}, {"zelle": "C4", "ziffer": 7}, {"zelle": "C4", "ziffer": 1}],
+      [{"zelle": "B4", "ziffer": 8}, {"zelle": "E4", "ziffer": 8}, {"zelle": "E4", "ziffer": 1}, {"zelle": "C4", "ziffer": 1}]
+    ],
+    "ziffern": [1, 2, 3, 7, 8],
+    "gesetzt": [],
+    "entfernt": [{"zelle": "C4", "ziffer": 1}]
+  }
+}

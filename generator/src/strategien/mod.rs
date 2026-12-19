@@ -19,7 +19,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 35] = [
+const STRATEGIEN: [Strategie; 37] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -55,10 +55,12 @@ const STRATEGIEN: [Strategie; 35] = [
     ketten::alternating_inference_chains,
     als::almost_locked_sets,
     sue_de_coq::sue_de_coq,
+    ketten::cell_forcing_chains, // Nr. 38
+    ketten::unit_forcing_chains, // Nr. 39
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
-const NAMEN: [&str; 35] = [
+const NAMEN: [&str; 39] = [
     "Singles",
     "Naked Pairs + Hidden Pairs",
     "Pointing Pairs",
@@ -94,6 +96,10 @@ const NAMEN: [&str; 35] = [
     "Almost Locked Sets",
     "", // Nr. 34 zurückgestellt (OPL-0066)
     "Sue-De-Coq",
+    "", // Nr. 36 und 37 zurückgestellt (OPL-0066)
+    "",
+    "Cell Forcing Chains",
+    "Unit Forcing Chains",
 ];
 
 pub fn strategiename(nummer: u8) -> &'static str {

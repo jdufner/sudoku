@@ -167,11 +167,10 @@ function xyKette(kandidaten: Notizen, paare: number[], start: number, x: number)
 }
 
 /**
- * Alternating Inference Chains: Nice Loops wie bei den X-Cycles, aber jedes Glied ist ein Kandidat, also Zelle und Ziffer. Stark
- * verbunden sind auch die beiden Kandidaten einer Zelle mit nur zweien, schwach alle Kandidaten einer Zelle. Es gilt die kürzeste
- * Kette über alle Ziffern, bei gleicher Länge die mit dem ersten Startglied (nach Ziffer, dann Zelle), dort Regel 1 vor 2 vor 3.
+ * Alle Kandidaten als Glieder (nach Ziffer, dann Zelle) und ihre Verbindungen: stark zwischen den beiden einzigen Plätzen einer
+ * Ziffer in einem Haus und den beiden Kandidaten einer Zelle mit nur zweien, schwach zwischen Kandidaten, die sich ausschließen.
  */
-export const alternatingInferenceChains: Strategie = ({ kandidaten }) => {
+function kandidatennetz(kandidaten: Notizen) {
   const glieder = ZIFFERN.flatMap(ziffer => mitKandidat(ALLE_ZELLEN, kandidaten, 1 << ziffer).map(zelle => ({ zelle, ziffer })));
   const nummer = new Map(glieder.map(({ zelle, ziffer }, n) => [zelle * 10 + ziffer, n]));
   const schwach = glieder.map(a => [...glieder.keys()].filter(n => {
@@ -186,7 +185,16 @@ export const alternatingInferenceChains: Strategie = ({ kandidaten }) => {
   };
   for (const i of ALLE_ZELLEN) verbinde(ZIFFERN.filter(d => kandidaten[i] & (1 << d)).map(d => nummer.get(i * 10 + d)!));
   for (const d of ZIFFERN) for (const haus of HAEUSER) verbinde(mitKandidat(haus, kandidaten, 1 << d).map(i => nummer.get(i * 10 + d)!));
-  const v = { stark: stark.map(s => [...s].sort((a, b) => a - b)), schwach };
+  return { glieder, v: { stark: stark.map(s => [...s].sort((a, b) => a - b)), schwach } };
+}
+
+/**
+ * Alternating Inference Chains: Nice Loops wie bei den X-Cycles, aber jedes Glied ist ein Kandidat, also Zelle und Ziffer. Stark
+ * verbunden sind auch die beiden Kandidaten einer Zelle mit nur zweien, schwach alle Kandidaten einer Zelle. Es gilt die kürzeste
+ * Kette über alle Ziffern, bei gleicher Länge die mit dem ersten Startglied (nach Ziffer, dann Zelle), dort Regel 1 vor 2 vor 3.
+ */
+export const alternatingInferenceChains: Strategie = ({ kandidaten }) => {
+  const { glieder, v } = kandidatennetz(kandidaten);
 
   let beste: { laenge: number; schritt: Schritt } | null = null;
   const nimm = (nummern: number[] | null, ersteStark: boolean, schritt: (kette: typeof glieder, muster: Parameters<typeof setzen>[0]) => Schritt | null) => {
@@ -220,3 +228,70 @@ export const alternatingInferenceChains: Strategie = ({ kandidaten }) => {
   }
   return (beste as { schritt: Schritt } | null)?.schritt ?? null;
 };
+
+/**
+ * Forcing Chains: Von drei Kandidaten stimmt einer. Führt jeder über eine abwechselnde Kette zur selben Folge, gilt sie auf jeden
+ * Fall. Es gilt die Folge mit den wenigsten Gliedern in allen drei Ketten, bei gleicher Zahl die ersten Startkandidaten, dort das
+ * erste Ziel (nach Ziffer, dann Zelle), „steht“ vor „fehlt“ (OPL-0076).
+ */
+function forcingChains(strategie: number, kandidaten: Notizen, starts: { haeuser: number[][]; werte: [zelle: number, ziffer: number][] }[]): Schritt | null {
+  const { glieder, v } = kandidatennetz(kandidaten);
+  const nummer = (zelle: number, ziffer: number) => glieder.findIndex(g => g.zelle === zelle && g.ziffer === ziffer);
+  const folgen = new Map<number, Folgen>();
+  const ab = (n: number) => folgen.get(n) ?? folgen.set(n, folgenAb(v, n)).get(n)!;
+  let beste: { laenge: number; haeuser: number[][]; wege: Folgen[]; ziel: number } | null = null;
+  for (const { haeuser, werte } of starts) {
+    const wege = werte.map(([zelle, ziffer]) => ab(nummer(zelle, ziffer)));
+    for (let k = 0; k < glieder.length * 2; k++) {
+      const ziel = k ^ 1; // „steht“ ist der ungerade Zustand und kommt zuerst.
+      const laenge = wege.reduce((summe, w) => summe + w.laenge[ziel], 0);
+      if (laenge < (beste?.laenge ?? Infinity)) beste = { laenge, haeuser, wege, ziel };
+    }
+  }
+  if (!beste) return null;
+  const { haeuser, wege, ziel } = beste;
+  const ketten = wege.map(({ vorher }) => {
+    const kette = [];
+    for (let k = ziel; k >= 0; k = vorher[k]) kette.unshift(glieder[k >> 1]);
+    return kette;
+  });
+  const muster = {
+    strategie, haeuser, zellen: [...new Set(ketten.flat().map(g => g.zelle))],
+    ketten: ketten.map(kette => kette.map(g => ({ zelle: zellname(g.zelle), ziffer: g.ziffer }))),
+    ziffern: ZIFFERN.filter(d => ketten.flat().some(g => g.ziffer === d)),
+  };
+  const { zelle, ziffer } = glieder[ziel >> 1];
+  return ziel & 1 ? setzen(muster, zelle, ziffer) : entferneWerte(muster, [[zelle, ziffer]], kandidaten);
+}
+
+/** Je Zustand (Glied * 2, plus 1 für „steht“) die Zahl der Glieder der kürzesten Kette dorthin und der Zustand davor. */
+interface Folgen { laenge: number[]; vorher: number[] }
+
+/** Breitensuche über alles, was folgt, wenn der Kandidat stimmt; Übergänge wie bei suche. */
+function folgenAb({ stark, schwach }: { stark: number[][]; schwach: number[][] }, start: number): Folgen {
+  const laenge = Array<number>(stark.length * 2).fill(Infinity);
+  const vorher = Array<number>(stark.length * 2).fill(-1);
+  const schlange = [start * 2 + 1];
+  laenge[schlange[0]] = 1;
+  for (const k of schlange) {
+    for (const j of (k & 1 ? schwach : stark)[k >> 1]) {
+      const t = j * 2 + (k & 1 ? 0 : 1);
+      if (laenge[t] < Infinity) continue;
+      laenge[t] = laenge[k] + 1;
+      vorher[t] = k;
+      schlange.push(t);
+    }
+  }
+  return { laenge, vorher };
+}
+
+/** Cell Forcing Chains: Die Ketten beginnen bei den drei Kandidaten einer Zelle, zeilenweise gesucht. */
+export const cellForcingChains: Strategie = ({ kandidaten }) =>
+  forcingChains(38, kandidaten, ALLE_ZELLEN.filter(i => anzahl(kandidaten[i]) === 3)
+    .map(i => ({ haeuser: [], werte: ZIFFERN.filter(d => kandidaten[i] & (1 << d)).map(d => [i, d]) })));
+
+/** Unit Forcing Chains: Die Ketten beginnen bei den drei Plätzen einer Ziffer in einem Haus, gesucht nach Ziffer, dann Haus. */
+export const unitForcingChains: Strategie = ({ kandidaten }) =>
+  forcingChains(39, kandidaten, ZIFFERN.flatMap(d => HAEUSER.map(haus => ({ haus, plaetze: mitKandidat(haus, kandidaten, 1 << d) }))
+    .filter(({ plaetze }) => plaetze.length === 3)
+    .map(({ haus, plaetze }) => ({ haeuser: [haus], werte: plaetze.map((i): [number, number] => [i, d]) }))));

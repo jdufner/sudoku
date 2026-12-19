@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Almost Locked Sets die zweite Gruppe, bei Sue-De-Coq die Ziffern des Blocks. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell und Unit Forcing Chains, was in einer Kette fehlte, bei Almost Locked Sets die zweite Gruppe, bei Sue-De-Coq die Ziffern des Blocks. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -323,6 +323,28 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${liste(zellen)} sind ${n} Zellen mit genau ${n} Ziffern. Keine Ziffer kann darin doppelt stehen: ${liste(inLinie)} liegen alle in ${linie}; ${liste(imBlock)} liegen alle in ${block}${nurSchnitt.length ? `; ${liste(nurSchnitt)} nur im Schnitt` : ''}. Jede steht also genau einmal darin. Deshalb entfallen ${liste(inLinie)} im Rest von ${linie} sowie ${liste(imBlock)} im Rest von ${block}${nurSchnitt.length ? `, außerdem ${liste(nurSchnitt)} in beiden` : ''}.`,
       };
     }
+    case 38: case 39: {
+      const ketten = schritt.ketten!;
+      const in_ = (w: Wert) => `${w.ziffer} in ${w.zelle}`;
+      const c = zellen[0];
+      const [start] = ketten[0];
+      const starts = ketten.map(k => k[0]);
+      const oder = (teile: (string | number)[]) => `${teile.slice(0, -1).join(', ')} oder ${teile.at(-1)}`;
+      const ziel = ketten[0].at(-1)!;
+      const gesetzt = schritt.gesetzt.length > 0;
+      const folge = (kette: Wert[]) => {
+        const glieder = kette.map((w, k) => `${k % 2 ? 'fehlte' : 'stünde'} die ${in_(w)}`);
+        return `Stünde die ${in_(kette[0])}, ${glieder.slice(1, -1).join(', ')}${kette.length > 2 ? ' und ' : ''}${gesetzt ? 'stünde' : 'fehlte'} damit die ${in_(ziel)}.`;
+      };
+      return {
+        ...(strategie === 38
+          ? { name: 'Cell Forcing Chain', ortszellen: [zellindex(c)], ort: `${c} hat drei Kandidaten. Verfolge für jeden, was folgt, wenn er stimmt.` }
+          : { name: 'Unit Forcing Chain', ortszellen: hauszellen(haus), ort: `Die ${start.ziffer} hat in ${haus} drei Plätze. Verfolge für jeden, was folgt, wenn sie dort steht.` }),
+        umgebung: beteiligt,
+        muster: `${strategie === 38 ? `${c} ist ${oder(starts.map(w => w.ziffer))}` : `Die ${start.ziffer} steht in ${haus} in ${oder(starts.map(w => w.zelle))}`}. ${ketten.map(folge).join(' ')} `
+          + (gesetzt ? `In jedem Fall ist ${ziel.zelle} also ${ziel.ziffer}.` : `Die ${ziel.ziffer} entfällt in ${ziel.zelle} also in jedem Fall.`),
+      };
+    }
     default: throw new Error(`Für Strategie ${strategie} fehlen die Hilfetexte.`);
   }
 }
@@ -375,7 +397,11 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
   const anBlock = schritt.strategie === 35 ? schritt.gruppen![2].reduce((m, zelle) => m | kandidaten[zellindex(zelle)], 0) : 0;
   const sueDeCoq = schritt.strategie === 35 && [false, true].map(zweite => schritt.zellen.flatMap(zelle =>
     schritt.ziffern.filter(d => !!(anBlock & (1 << d)) === zweite).map(ziffer => ({ zelle, ziffer }))));
-  const farben = sueDeCoq || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
+  // Bei Cell und Unit Forcing Chains, was in einer Kette stünde, und was nur fehlte; ein Kandidat, der entfällt, gehört zu keinem.
+  const inKetten = (rest: number) => (schritt.ketten ?? []).flatMap(kette => kette.filter((w, k) => k % 2 === rest
+    && !schritt.entfernt.some(e => e.zelle === w.zelle && e.ziffer === w.ziffer)));
+  const forcingChains = schritt.ketten && [inKetten(0), inKetten(1).filter(w => !inKetten(0).some(s => s.zelle === w.zelle && s.ziffer === w.ziffer))];
+  const farben = sueDeCoq || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,

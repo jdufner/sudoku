@@ -107,10 +107,10 @@ Ein `*` heißt: Die Zuordnung steht auf keiner der gelesenen Seiten ausdrücklic
 | 37 | Nishio Forcing Chains | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | Teil von * |  |
 | 37 | Nishio Forcing Chains | [Nice Loop](https://www.sudopedia.org/wiki/Nice_Loop) | verwandt | nach einem Leserkommentar, dem der Autor zustimmt, eine unterbrochene Schleife |
 | 37 | Nishio Forcing Chains | [Nishio](https://www.sudopedia.org/wiki/Nishio) | verwandt * | dort nur eine Ziffer, hier Ketten über alle Ziffern |
-| 38 | Cell Forcing Chains | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
-| 38 | Cell Forcing Chains | [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | verwandt * | zweite Lesart: zwei Ketten aus einer Zelle mit zwei Kandidaten |
-| 39 | Unit Forcing Chains | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
-| 39 | Unit Forcing Chains | [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | verwandt * | zweite Lesart: zwei Ketten aus einem Haus mit zwei Plätzen |
+| 38 | [Cell Forcing Chains](cell-forcing-chains.md) | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
+| 38 | [Cell Forcing Chains](cell-forcing-chains.md) | [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | verwandt * | zweite Lesart: zwei Ketten aus einer Zelle mit zwei Kandidaten |
+| 39 | [Unit Forcing Chains](unit-forcing-chains.md) | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
+| 39 | [Unit Forcing Chains](unit-forcing-chains.md) | [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | verwandt * | zweite Lesart: zwei Ketten aus einem Haus mit zwei Plätzen |
 | 40 | Pattern Overlay | [Templating](https://www.sudopedia.org/wiki/Templating) | gleich * | Sudopedia nennt beide Namen |
 | 41 | Quad Forcing Chains | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | 42 | Bowman's Bingo | [Bowman Bingo](https://www.sudopedia.org/wiki/Bowman_Bingo) | gleich * | SudokuWiki verwendet seit Mai 2026 ein neues Verfahren |
@@ -210,8 +210,8 @@ Gegliedert wie die Seite der Sudopedia. Die Oberbegriffe Naked Subset und Hidden
 |---|---|---|---|---|
 | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 36 | Digit Forcing Chains | umfasst * |  |
 | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 37 | Nishio Forcing Chains | umfasst * |  |
-| [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 38 | Cell Forcing Chains | verwandt * | mehrere Ketten mit gemeinsamer Folge |
-| [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 39 | Unit Forcing Chains | verwandt * | mehrere Ketten mit gemeinsamer Folge |
+| [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 38 | [Cell Forcing Chains](cell-forcing-chains.md) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
+| [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 39 | [Unit Forcing Chains](unit-forcing-chains.md) | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | [Forcing Chain](https://www.sudopedia.org/wiki/Forcing_Chain) | 41 | Quad Forcing Chains | verwandt * | mehrere Ketten mit gemeinsamer Folge |
 | [X-Chain](https://www.sudopedia.org/wiki/X-Chain) | 17 | [X-Cycles](x-cycles.md) | Teil von * | entspricht der Schleife mit zwei schwachen Verbindungen an einer Zelle |
 | [XY-Chain](https://www.sudopedia.org/wiki/XY-Chain) | 18 | [XY-Chain](xy-chain.md) | gleich * |  |
@@ -221,8 +221,8 @@ Gegliedert wie die Seite der Sudopedia. Die Oberbegriffe Naked Subset und Hidden
 | [Nice Loop](https://www.sudopedia.org/wiki/Nice_Loop) | 32 | [Alternating Inference Chains](alternating-inference-chains.md) | verwandt * | Knoten sind dort Zellen statt Kandidaten |
 | [Nice Loop](https://www.sudopedia.org/wiki/Nice_Loop) | 37 | Nishio Forcing Chains | verwandt | nach einem Leserkommentar, dem der Autor zustimmt, eine unterbrochene Schleife |
 | [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | 32 | [Alternating Inference Chains](alternating-inference-chains.md) | umfasst | mit Kandidaten als Knoten |
-| [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | 38 | Cell Forcing Chains | verwandt * | zweite Lesart: zwei Ketten aus einer Zelle mit zwei Kandidaten |
-| [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | 39 | Unit Forcing Chains | verwandt * | zweite Lesart: zwei Ketten aus einem Haus mit zwei Plätzen |
+| [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | 38 | [Cell Forcing Chains](cell-forcing-chains.md) | verwandt * | zweite Lesart: zwei Ketten aus einer Zelle mit zwei Kandidaten |
+| [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) | 39 | [Unit Forcing Chains](unit-forcing-chains.md) | verwandt * | zweite Lesart: zwei Ketten aus einem Haus mit zwei Plätzen |
 | [Alternating Inference Chain](https://www.sudopedia.org/wiki/Alternating_Inference_Chain) | 32 | [Alternating Inference Chains](alternating-inference-chains.md) | gleich * |  |
 | [Oriented Chains](https://www.sudopedia.org/wiki/Oriented_Chains) | – | – | keine Entsprechung | Verallgemeinerte XY-Chains (xyt, nrczt usw.) |
 
