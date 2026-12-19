@@ -15,10 +15,10 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 ## Akzeptanzkriterien
 
 - Die Liste der Tagesrätsel zeigt höchstens 5 Tage mit der Anzahl gelöster Rätsel je Tag
-- Die Detailansicht zeigt alle Tage des Monats bis heute, künftige Tage weder dort noch in der Liste ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md)); sie öffnet sich auf dem Handy per Tipp auf den Titel, auf dem Desktop über „Alle … anzeigen ›“ unter der Liste
+- Die Detailansicht zeigt alle Tage des Monats bis heute, künftige Tage weder dort noch in der Liste ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md)); sie öffnet sich über „Alle … anzeigen ›“ unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
 - Die Detailansicht zeigt je Tag und Schwierigkeitsgrad den Status: gelöst mit Tag der Lösung und Dauer, z. B. „gelöst am 19.12. in 12:34 min“, begonnen mit bisheriger Dauer oder offen ([OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md))
 - Ein Tipp auf einen Schwierigkeitsgrad startet bzw. öffnet das Rätsel
-- „‹ Titel“ (Handy) bzw. „‹ Kurze Liste“ (Desktop) führt zurück zur Liste
+- „‹ Kurze Liste“ unter der Liste, auf dem Handy auch „‹ Titel“, führt zurück zur Liste
 - Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste leichte Tagesrätsel bis heute, sonst das neueste leichte bis heute, sonst das zuletzt gespielte Spiel; mittlere, schwierige und extreme Rätsel öffnet nur der Spieler ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md))
 - Fehlen die Rätsel des aktuellen Monats, gelten die letzten vorhandenen der 11 Monate davor
 - Werden keine Rätsel gefunden und ist kein Spiel geöffnet, verweist eine Meldung unter dem Spielfeld auf den Import ([REQ-0008](req-0008-import-export.md))

@@ -41,7 +41,7 @@ test('zeigt die Version nur unter Ansicht', async ({ page }) => {
 
 test('öffnet ein Tagesrätsel aus der Detailansicht und wechselt zur Eingabe', async ({ page }) => {
   await page.locator(reiter('Spiele')).tap();
-  await page.locator('#tagesraetsel h2 button:visible').tap();
+  await page.locator('#tagesraetsel .mehr').tap();
   await expect(page.locator('#bisherige')).toBeHidden();
   await page.locator('.tag').last().getByRole('button', { name: 'Schwierig' }).tap();
   await expect(page.locator('#raetsel')).toHaveText('Tagesrätsel 1.12.2026 · Schwierig');
@@ -66,4 +66,22 @@ test('zeigt das Spielfeld über die volle Breite und die Eingabe mit Symbolen oh
   for (const name of ['Ziffer', 'Kandidat', 'Farbe', 'Rückgängig', 'Löschen', 'Mehrfachauswahl']) {
     await expect(page.locator('.eingabe').getByRole('button', { name, exact: true }).locator('svg')).toBeVisible();
   }
+});
+
+test('klappt Bereiche auf und zu und führt aus der Detailansicht zurück', async ({ page }) => {
+  await page.locator(reiter('Spiele')).tap();
+  await page.locator('#tagesraetsel .mehr').tap();
+  await page.getByRole('button', { name: '‹ Tagesrätsel Dezember 2026' }).tap();
+  await expect(page.locator('#bisherige')).toBeVisible();
+  await page.locator('#tagesraetsel .klappe').tap();
+  await expect(page.locator('#tagesraetsel .inhalt')).toBeHidden();
+});
+
+test('zeigt den Desktop-Aufbau untereinander in voller Breite', async ({ page }) => {
+  await page.locator(reiter('Ansicht')).tap();
+  await page.getByRole('button', { name: 'Zum Desktop-Aufbau' }).tap();
+  await expect(page.locator('#reiter')).toBeHidden();
+  await expect(page.locator('.eingabe')).toBeVisible();
+  await expect(page.locator('#hilfe')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

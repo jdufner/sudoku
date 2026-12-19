@@ -476,4 +476,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 ## [2026-12-19] opl | Eingeklappte Bereiche und Umschalten des Aufbaus
 
-- Offene Punkte: [OPL-0083](../ingest/2_in-process/opl/opl-0083-bereiche-anfangs-eingeklappt.md), [OPL-0084](../ingest/2_in-process/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md)
+- Offene Punkte: [OPL-0083](../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md), [OPL-0084](../ingest/3_processed/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md)
+
+## [2026-12-19] opl | Eingeklappte Bereiche und Umschalten des Aufbaus geklärt und umgesetzt
+
+- Geklärt: [OPL-0083](../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md) (ändert [OPL-0071](../ingest/3_processed/opl/opl-0071-anzeige-der-noetigen-loesungsstrategien.md) und [OPL-0042](../ingest/3_processed/opl/opl-0042-detailansicht-auf-dem-desktop.md)), [OPL-0084](../ingest/3_processed/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md) (ergänzt [OPL-0027](../ingest/3_processed/opl/opl-0027-zielgeraete-und-browser.md))
+- Geändert: [REQ-0001](requirements/req-0001-desktop-und-handy.md), [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)

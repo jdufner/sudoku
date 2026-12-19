@@ -17,13 +17,17 @@ export const HERVORHEBUNGEN = {
 };
 export type Hervorhebung = keyof typeof HERVORHEBUNGEN;
 
+export type Aufbau = 'desktop' | 'handy';
+
 /** Vom Spieler gewählt und im Browser gespeichert (REQ-0006). */
 export interface Einstellungen {
   darstellung: Darstellung;
   reihenfolge: Reihenfolge;
   hervorhebung: Record<Hervorhebung, boolean>;
-  /** Zugeklappte Bereiche der Seitenleiste, je id. */
-  zugeklappt: string[];
+  /** Aufgeklappte Bereiche, je id; alle anderen sind zu (OPL-0083). */
+  aufgeklappt: string[];
+  /** Vom Spieler gewählter Aufbau; null: nach der Breite des Fensters (OPL-0084). */
+  aufbau: Aufbau | null;
 }
 
 const SCHLUESSEL = 'sudoku.einstellungen';
@@ -32,7 +36,8 @@ const vorgaben = (): Einstellungen => ({
   darstellung: 'raster',
   reihenfolge: 'zelle',
   hervorhebung: { haus: true, gleiche: true, kandidaten: true, gesperrt: true },
-  zugeklappt: ['zuruecksetzen'],
+  aufgeklappt: [],
+  aufbau: null,
 });
 
 export const speichereEinstellungen = (e: Einstellungen) => schreiben(SCHLUESSEL, JSON.stringify(e));
@@ -49,7 +54,8 @@ export function einstellungenAus(json: string | null): Einstellungen {
     for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) {
       if (typeof e.hervorhebung?.[h] === 'boolean') ergebnis.hervorhebung[h] = e.hervorhebung[h];
     }
-    if (Array.isArray(e.zugeklappt)) ergebnis.zugeklappt = e.zugeklappt;
+    if (Array.isArray(e.aufgeklappt)) ergebnis.aufgeklappt = e.aufgeklappt;
+    if (e.aufbau === 'desktop' || e.aufbau === 'handy') ergebnis.aufbau = e.aufbau;
   } catch {
     // Unlesbare Einstellungen: Es bleibt bei den Vorgaben.
   }

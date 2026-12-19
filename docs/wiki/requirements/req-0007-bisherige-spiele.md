@@ -15,7 +15,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 ## Akzeptanzkriterien
 
 - Gespielte Rätsel sind mit Status (gelöst, gelöst mit Hilfe, begonnen) einsehbar
-- Die Liste zeigt höchstens 5 Einträge; die Detailansicht zeigt alle Spiele; sie öffnet sich auf dem Handy per Tipp auf den Titel, auf dem Desktop über „Alle … anzeigen ›“ unter der Liste
+- Die Liste zeigt höchstens 5 Einträge; die Detailansicht zeigt alle Spiele; sie öffnet sich über „Alle … anzeigen ›“ unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
 - Die Detailansicht zeigt Datum, Schwierigkeitsgrad, Status mit Dauer wie in [REQ-0027](req-0027-tagesraetsel-auswaehlen.md), bei begonnenen Spielen den Füllgrad und bietet „Ansehen“ bzw. „Fortsetzen“
 - Ein gelöstes Spiel ist gesperrt; „Nochmal spielen“ beginnt es nach einer Rückfrage mit leerem Spielfeld und Zeit 0 ([OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
 - Das erste Ergebnis (Dauer, Tag der Lösung, mit oder ohne Hilfe) bleibt dabei erhalten; das Rätsel gilt weiter als gelöst und steht zusätzlich als „nochmal begonnen“ in der Detailansicht

@@ -17,7 +17,7 @@ import {
 } from './eingabe';
 import {
   DARSTELLUNGEN, HERVORHEBUNGEN, leseEinstellungen, REIHENFOLGEN, speichereEinstellungen,
-  type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
+  type Aufbau, type Darstellung, type Einstellungen, type Hervorhebung, type Reihenfolge,
 } from './einstellungen';
 import { baueFeld, zeichneFeld } from './feld';
 import { bewerteImHintergrund } from './grad';
@@ -34,7 +34,8 @@ const RESETS: Record<Reset, string> = {
 };
 /** Reiter des Handy-Aufbaus; auf dem Desktop ohne Wirkung. */
 const REITER = { eingabe: ['✎', 'Eingabe'], hilfe: ['💡', 'Hilfe'], ansicht: ['◐', 'Ansicht'], spiele: ['☰', 'Spiele'] };
-const HANDY = matchMedia('(max-width: 767px)'); // wie in style.css
+/** Darunter gilt der Handy-Aufbau, solange der Spieler keinen gewählt hat (OPL-0084). */
+const SCHMAL = matchMedia('(max-width: 767px)');
 
 /** null, solange es kein Rätsel gibt: Das Spielfeld ist dann leer und nimmt keine Eingaben an. */
 let raetsel: Raetsel | null = null;
@@ -99,6 +100,7 @@ function aufbauen() {
     r.firstElementChild!.setAttribute('aria-hidden', 'true');
     $('reiter').append(r);
   }
+  zeichneAufbau();
   oeffneReiter('eingabe');
   $('importieren').addEventListener('click', importieren);
   kurzschrift().addEventListener('keydown', e => {
@@ -107,7 +109,8 @@ function aufbauen() {
     importieren();
   });
   $('exportieren').addEventListener('click', exportieren);
-  HANDY.addEventListener('change', zeichneZeit);
+  $('aufbau').addEventListener('click', wechsleAufbau);
+  SCHMAL.addEventListener('change', zeichneAufbau);
   setInterval(ticken, 1000);
   document.addEventListener('visibilitychange', () => {
     ticken();
@@ -115,18 +118,36 @@ function aufbauen() {
   });
   document.addEventListener('keydown', taste);
   // Mausklicks geben Knöpfen keinen Fokus, damit Leertaste und Enter danach für das Spielfeld gelten.
-  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button, label, summary')) e.preventDefault(); });
+  document.addEventListener('mousedown', e => { if ((e.target as Element).closest('button, label')) e.preventDefault(); });
 }
 
 const bereiche = () => [...document.querySelectorAll<HTMLElement>('.bereich[data-titel]')];
 
-/** Auf dem Desktop klappt der Titel den Bereich auf und zu, auf dem Handy ist er nur Überschrift. */
+/** Der Titel klappt den Bereich auf und zu; in der Detailansicht auf dem Handy steht dort der Weg zurück. */
 function bereichstitel(b: HTMLElement): HTMLElement {
-  const klappe = knopf('klappe nur-desktop', () => {
-    const { zugeklappt } = einstellungen;
-    aendereEinstellungen({ zugeklappt: zugeklappt.includes(b.id) ? zugeklappt.filter(id => id !== b.id) : [...zugeklappt, b.id] });
+  const klappe = knopf('klappe', () => {
+    const { aufgeklappt } = einstellungen;
+    aendereEinstellungen({ aufgeklappt: aufgeklappt.includes(b.id) ? aufgeklappt.filter(id => id !== b.id) : [...aufgeklappt, b.id] });
   }, b.dataset.titel!);
-  return el('h2', '', el('span', 'nur-handy', b.dataset.titel!), klappe);
+  return el('h2', '', el('span', 'zurueck'), klappe);
+}
+
+const passenderAufbau = (): Aufbau => (SCHMAL.matches ? 'handy' : 'desktop');
+const aufHandy = () => (einstellungen.aufbau ?? passenderAufbau()) === 'handy';
+
+function zeichneAufbau() {
+  document.documentElement.dataset.aufbau = aufHandy() ? 'handy' : 'desktop'; // für style.css
+  $('aufbau').textContent = aufHandy() ? 'Zum Desktop-Aufbau' : 'Zum Handy-Aufbau';
+  zeichneZeit();
+}
+
+/** Passt der neue Aufbau zur Breite, gilt wieder die automatische Wahl. */
+function wechsleAufbau() {
+  const neu = aufHandy() ? 'desktop' : 'handy';
+  aendereEinstellungen({ aufbau: neu === passenderAufbau() ? null : neu });
+  zeichneAufbau();
+  oeffneReiter('eingabe');
+  scrollTo(0, 0);
 }
 
 function schalter(h: Hervorhebung): HTMLElement {
@@ -151,7 +172,7 @@ function oeffneReiter(name: string) {
  * Auf dem Handy ist bei „Ansicht“ und „Spiele“ das Spielfeld ausgeblendet und der Timer steht (OPL-0014); ebenso, solange eine
  * Erklärungsseite offen ist (REQ-0030).
  */
-const pausiert = () => !$('erklaerung').hidden || (HANDY.matches && ['ansicht', 'spiele'].includes(document.body.dataset.reiter!));
+const pausiert = () => !$('erklaerung').hidden || (aufHandy() && ['ansicht', 'spiele'].includes(document.body.dataset.reiter!));
 
 /** Nummer der Strategie, deren Erklärungsseite die Adresse nennt (#strategie-N), sonst 0. */
 const erklaerungsnummer = () => Number(/^#strategie-(\d+)$/.exec(location.hash)?.[1] ?? 0);
@@ -427,8 +448,9 @@ function hilfeSchliessen() {
 
 /** Taste H: wie der Knopf, vorher wird der Bereich „Hilfe“ sichtbar. */
 function hilfePerTaste() {
-  if (document.body.dataset.reiter !== 'hilfe' && HANDY.matches) oeffneReiter('hilfe');
-  if (einstellungen.zugeklappt.includes('hilfe')) aendereEinstellungen({ zugeklappt: einstellungen.zugeklappt.filter(id => id !== 'hilfe') });
+  if (document.body.dataset.reiter !== 'hilfe' && aufHandy()) oeffneReiter('hilfe');
+  const { aufgeklappt } = einstellungen;
+  if (!aufgeklappt.includes('hilfe')) aendereEinstellungen({ aufgeklappt: [...aufgeklappt, 'hilfe'] });
   hilfeWeiter();
 }
 
@@ -508,7 +530,7 @@ function taste(e: KeyboardEvent) {
     else ziffernblock(d);
   } else if (e.key === ' ' || e.key === 'Enter') {
     const eingabe = aktiveEingabe(zustand);
-    if (!eingabe || (e.target as Element).closest('button, input, summary, a')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
+    if (!eingabe || (e.target as Element).closest('button, input, a')) return; // Ein per Tab gewählter Knopf wird normal ausgelöst.
     eintragen(eingabe);
   } else if (e.key === 'Delete' || e.key === 'Backspace' || e.key === '0') {
     loeschen();
@@ -560,7 +582,7 @@ function zeichneZiffernblock() {
 
 function zeichnen() {
   const { spiel } = partie;
-  const { darstellung, reihenfolge, hervorhebung, zugeklappt } = einstellungen;
+  const { darstellung, reihenfolge, hervorhebung, aufgeklappt } = einstellungen;
   zeichneFeld(zellen, { spiel, markiert: zustand.markiert, ziffer: hervorgehobeneZiffer(zustand, spiel.werte), darstellung, hervorhebung,
     hilfe: hilfe && hilfeansicht(hilfe) });
   $('hilfetext').textContent = hilfe ? hilfetext(hilfe) : '';
@@ -580,7 +602,7 @@ function zeichnen() {
   $('mehrfach').setAttribute('aria-pressed', String(zustand.mehrfach));
   $('hinweis').textContent = geloest(spiel.werte) ? '' : hinweis(zustand, spiel, reihenfolge, darstellung);
   for (const b of bereiche()) {
-    const offen = !zugeklappt.includes(b.id);
+    const offen = aufgeklappt.includes(b.id);
     b.classList.toggle('zu', !offen);
     b.querySelector('.klappe')!.setAttribute('aria-expanded', String(offen));
   }

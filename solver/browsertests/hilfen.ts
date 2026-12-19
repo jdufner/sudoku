@@ -6,8 +6,14 @@ export const LOESUNG = '35896742174135268962918437517354689249287351658621974326
 const eintrag = { raetsel: RAETSEL };
 const MONAT = { erzeugung: { startwert: '1', muster: 'symmetrisch' }, '2026-12-01': { leicht: eintrag, schwierig: eintrag }, '2026-12-13': { leicht: eintrag }, '2026-12-31': { leicht: eintrag } };
 
-/** Öffnet die App am 14.12.2026 mit festen Rätseln. */
-export async function starte(page: Page, monat: object | null = MONAT) {
+const BEREICHE = ['eingabereihenfolge', 'hilfe', 'kandidaten', 'hervorhebung', 'tagesraetsel', 'bisherige', 'import-export'];
+
+/** Öffnet die App am 14.12.2026 mit festen Rätseln; die meisten Bereiche sind aufgeklappt, außer mit offen = null wie beim ersten Besuch. */
+export async function starte(page: Page, monat: object | null = MONAT, offen: string[] | null = BEREICHE) {
+  if (offen) {
+    await page.addInitScript(json => { if (!localStorage.getItem('sudoku.einstellungen')) localStorage.setItem('sudoku.einstellungen', json); },
+      JSON.stringify({ aufgeklappt: offen }));
+  }
   await page.clock.install({ time: new Date('2026-12-14T12:00:00+01:00') });
   await page.route('**/raetsel/*.json', r => (monat && r.request().url().endsWith('2026-12.json')
     ? r.fulfill({ json: monat }) : r.fulfill({ status: 404 })));

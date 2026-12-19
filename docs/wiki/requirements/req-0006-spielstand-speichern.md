@@ -15,7 +15,7 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 ## Akzeptanzkriterien
 
 - Nach Schließen und erneutem Öffnen kann das Rätsel fortgesetzt werden
-- Speicherung in localStorage als JSON: Einstellungen und je Spiel Version des Formats, Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, von der Lösungshilfe ausgeschlossene Kandidaten ([REQ-0014](req-0014-schrittweise-hilfe.md)), Farben (Zellen und Kandidaten), Zeit, höchste gesehene Stufe der Lösungshilfe, Status, Datum und das erste Ergebnis (Zeit, Stufe der Hilfe, Zeitpunkt der Lösung; [OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
+- Speicherung in localStorage als JSON: Einstellungen (auch aufgeklappte Bereiche und gewählter Aufbau) und je Spiel Version des Formats, Rätsel, Herkunft (Tagesrätsel oder Import), Ziffern, Kandidaten, von der Lösungshilfe ausgeschlossene Kandidaten ([REQ-0014](req-0014-schrittweise-hilfe.md)), Farben (Zellen und Kandidaten), Zeit, höchste gesehene Stufe der Lösungshilfe, Status, Datum und das erste Ergebnis (Zeit, Stufe der Hilfe, Zeitpunkt der Lösung; [OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
 - Der Verlauf für „Rückgängig“ wird nicht gespeichert
 - Stände ohne Version gelten als Version 1; nach einer Änderung des Formats bleiben ältere Stände lesbar
 - Stände der Version 1 mit den alten Namen der Grade wandelt die App beim Start in Version 2 um ([OPL-0067](../../ingest/3_processed/opl/opl-0067-umbenennung-der-schwierigkeitsgrade.md))
@@ -32,6 +32,8 @@ Der Spielstand wird gespeichert, sodass ein Rätsel später fortgesetzt werden k
 - [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
 - [OPL-0051](../../ingest/3_processed/opl/opl-0051-mit-hilfe-geloest.md) Mit Hilfe gelöste Rätsel
 - [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
+- [OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md) Bereiche anfangs eingeklappt
+- [OPL-0084](../../ingest/3_processed/opl/opl-0084-umschalten-zwischen-desktop-und-handy.md) Umschalten zwischen Desktop- und Handy-Aufbau
 
 ## Quellen
 

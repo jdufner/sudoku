@@ -42,9 +42,10 @@
     </div>
     <aside class="leiste">
       <p class="pause">Spiel pausiert – zurück mit „Eingabe“ oder „Hilfe“.</p>
-      <section class="bereich ansicht nur-handy">
-        <h2>Eingabe</h2>
-        <div id="reihenfolge-handy" class="umschalter" role="group" aria-label="Eingabereihenfolge"></div>
+      <section id="eingabereihenfolge" class="bereich ansicht nur-handy" data-titel="Eingabe">
+        <div class="inhalt">
+          <div id="reihenfolge-handy" class="umschalter" role="group" aria-label="Eingabereihenfolge"></div>
+        </div>
       </section>
       <section id="hilfe" class="bereich hilfe" data-titel="Hilfe">
         <div class="inhalt knoepfe">
@@ -54,12 +55,11 @@
           <button id="hilfe-schliessen" type="button">Hilfe schließen</button>
         </div>
       </section>
-      <section id="strategien" class="bereich hilfe">
-        <details>
-          <summary><h2>Lösungsstrategien</h2></summary>
+      <section id="strategien" class="bereich hilfe" data-titel="Lösungsstrategien">
+        <div class="inhalt">
           <div id="strategienliste"></div>
           <a class="mehr" href="./strategien/" target="_blank">Alle Lösungsstrategien ›</a>
-        </details>
+        </div>
       </section>
       <section id="kandidaten" class="bereich ansicht" data-titel="Darstellung">
         <div class="inhalt">
@@ -87,7 +87,10 @@
           <p id="importmeldung" class="hinweis" role="status"></p>
         </div>
       </section>
-      <p id="version" class="hinweis version"></p>
+      <div class="version">
+        <p id="version" class="hinweis"></p>
+        <button id="aufbau" class="mehr" type="button"></button>
+      </div>
     </aside>
   </main>
   <nav id="reiter" class="reiter nur-handy" aria-label="Bereiche"></nav>

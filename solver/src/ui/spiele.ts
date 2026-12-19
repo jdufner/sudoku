@@ -92,7 +92,7 @@ function zeichneBisherige({ spiele, unlesbar, detail, zeigeDetail, oeffne }: Spi
         ? '1 gespeichertes Spiel ist nicht lesbar.' : `${unlesbar} gespeicherte Spiele sind nicht lesbar.`)] : [])]);
 }
 
-/** Inhalt und Titel einer Liste; auf dem Handy wechselt der Titel zur Detailansicht und zurück, auf dem Desktop ein Knopf darunter. */
+/** Inhalt und Titel einer Liste; ein Knopf darunter wechselt zur Detailansicht und zurück, auf dem Handy dort auch der Titel. */
 function rahmen(id: Liste, titel: string, anzahl: number, detail: Liste | null, zeigeDetail: (l: Liste | null) => void, eintraege: HTMLElement[]) {
   const offen = detail === id;
   const bereich = $(id);
@@ -101,8 +101,6 @@ function rahmen(id: Liste, titel: string, anzahl: number, detail: Liste | null, 
   bereich.classList.toggle('detail', offen);
   bereich.querySelector('.inhalt')!.replaceChildren(
     el('div', 'eintraege', ...eintraege),
-    ...(anzahl ? [knopf('mehr nur-desktop', wechsel, mehr)] : []));
-  bereich.querySelector('h2 .nur-handy')!.replaceChildren(anzahl
-    ? knopf('', wechsel, offen ? `‹ ${titel}` : bereich.dataset.titel!, ...(offen ? [] : [el('small', '', `alle ${anzahl} ›`)]))
-    : bereich.dataset.titel!);
+    ...(anzahl ? [knopf('mehr', wechsel, mehr)] : []));
+  bereich.querySelector('h2 .zurueck')!.replaceChildren(knopf('', wechsel, `‹ ${titel}`));
 }

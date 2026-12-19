@@ -469,7 +469,7 @@ test.describe('Spiele', () => {
   test('zeigt auf Wunsch die nötigen Strategien mit Anzahl und Verweis', async ({ page }) => {
     const liste = page.locator('#strategienliste');
     await expect(liste).toBeHidden();
-    await page.locator('#strategien summary').click();
+    await page.locator('#strategien .klappe').click();
     await expect(liste.getByRole('listitem')).toHaveText([/^Singles\d+$/]);
     const feld = page.getByLabel('Rätsel in Kurzschreibweise');
     await feld.fill(BUG);
@@ -484,7 +484,7 @@ test.describe('Spiele', () => {
   });
 
   test('führt zur Indexseite der Hilfe-Seiten und weiter zu Strategie und Spiel', async ({ page }) => {
-    await page.locator('#strategien summary').click();
+    await page.locator('#strategien .klappe').click();
     const [seite] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Alle Lösungsstrategien' }).click()]);
     await expect(seite).toHaveURL(/\/strategien\/$/);
     await expect(seite.getByRole('heading', { name: 'Schwierig' })).toBeVisible();
@@ -611,5 +611,44 @@ test.describe('Spiele', () => {
       .fill('.....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........');
     await page.getByRole('button', { name: 'Importieren' }).click();
     await expect(page.locator('#importmeldung')).toContainText('zu aufwendig');
+  });
+});
+
+test.describe('Aufbau', () => {
+  test('beginnt mit eingeklappten Bereichen und merkt sich aufgeklappte', async ({ page }) => {
+    await starte(page, undefined, null);
+    await expect(page.locator('.inhalt:visible')).toHaveCount(0);
+    for (const id of ['hilfe', 'strategien']) await page.locator(`#${id} .klappe`).click();
+    await page.reload();
+    await expect(page.locator('#ermitteln')).toBeVisible();
+    await expect(page.locator('#strategienliste')).toBeVisible();
+    await expect(page.locator('.inhalt:visible')).toHaveCount(2);
+  });
+
+  test('schaltet zum Handy-Aufbau und zurück zur automatischen Wahl', async ({ page }) => {
+    await starte(page);
+    const aufbau = () => page.evaluate(() => JSON.parse(localStorage.getItem('sudoku.einstellungen')!).aufbau);
+    await page.getByRole('button', { name: 'Zum Handy-Aufbau' }).click();
+    await expect(page.locator('#reiter')).toBeVisible();
+    await page.reload();
+    await expect(page.locator('#reiter')).toBeVisible();
+    expect(await aufbau()).toBe('handy');
+    await page.locator('#reiter').getByRole('button', { name: 'Ansicht' }).click();
+    await page.getByRole('button', { name: 'Zum Desktop-Aufbau' }).click();
+    await expect(page.locator('#reiter')).toBeHidden();
+    expect(await aufbau()).toBeNull();
+  });
+
+  test('rückt die Eingabe neben das Spielfeld, wenn sie darunter nicht ganz passt', async ({ page }) => {
+    await starte(page);
+    for (const [width, height, daneben] of [[1280, 1000, false], [1280, 930, false], [1280, 929, true], [1366, 650, true], [1024, 700, true], [844, 390, true]] as const) {
+      await page.setViewportSize({ width, height });
+      const feld = (await page.getByRole('grid').boundingBox())!;
+      const eingabe = (await page.locator('.eingabe').boundingBox())!;
+      expect(eingabe.x > feld.x + feld.width, `${width}x${height}`).toBe(daneben);
+      expect(feld.y + feld.height).toBeLessThanOrEqual(height);
+      if (height > 390) expect(eingabe.y + eingabe.height, `${width}x${height}`).toBeLessThanOrEqual(height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
   });
 });
