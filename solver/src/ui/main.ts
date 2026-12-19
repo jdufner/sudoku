@@ -9,7 +9,7 @@ import type { Bewertung } from '../core/grad';
 import { anwenden, hoehereStufe, mitHilfe, type Stufe } from '../core/hilfe';
 import { importiere, raetselAus, tage, type Monatsdatei, type Raetsel } from '../core/raetsel';
 import { STRATEGIENAMEN } from '../core/strategien';
-import { aufteilung } from './aufteilung';
+import { aufteilung, hoechstensAufHandy } from './aufteilung';
 import { $, el, knopf } from './dom';
 import type { Erklaerung } from './erklaerung';
 import {
@@ -142,7 +142,9 @@ const aufHandy = () => (einstellungen.aufbau ?? passenderAufbau()) === 'handy';
 
 function zeichneAufbau() {
   const seite = document.documentElement;
-  const { eingabe, hoechstens } = aufteilung(seite.clientWidth, seite.clientHeight, einstellungen.groesse);
+  const [breite, hoehe] = [seite.clientWidth, seite.clientHeight];
+  const { eingabe, hoechstens: aufDesktop } = aufteilung(breite, hoehe, einstellungen.groesse);
+  const hoechstens = aufHandy() ? hoechstensAufHandy(breite, hoehe) : aufDesktop;
   seite.dataset.aufbau = aufHandy() ? 'handy' : 'desktop'; // für style.css, ebenso die Aufteilung und Größe
   seite.dataset.eingabe = eingabe;
   groesse = Math.min(einstellungen.groesse, hoechstens);

@@ -85,3 +85,24 @@ test('zeigt den Desktop-Aufbau untereinander in voller Breite', async ({ page })
   await expect(page.locator('#hilfe')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+test('vergrößert und verkleinert, ohne dass gescrollt werden muss', async ({ page }) => {
+  const breite = async () => (await page.getByRole('grid').boundingBox())!.width;
+  const hoehe = async () => (await taste(page, 1).boundingBox())!.height;
+  const groesse = async (name: string) => {
+    await page.locator(reiter('Ansicht')).tap();
+    const knopf = page.getByRole('button', { name, exact: true });
+    while (await knopf.isEnabled()) await knopf.tap();
+    await page.locator(reiter('Eingabe')).tap();
+    expect(await page.locator('.spiel').evaluate(s => [s.scrollHeight - s.clientHeight, s.scrollWidth - s.clientWidth])).toEqual([0, 0]);
+  };
+  await page.keyboard.press('d'); // fünf statt vier Modi
+  const normal = await hoehe();
+  await groesse('Größer');
+  expect(await breite()).toBe(390);
+  expect(await hoehe()).toBeGreaterThan(normal * 1.5);
+  expect(await page.locator('#modus').evaluate(m => m.scrollWidth - m.clientWidth)).toBe(0);
+  await groesse('Kleiner');
+  expect(await breite()).toBeCloseTo(273, 0);
+  expect(await hoehe()).toBeLessThan(normal);
+});

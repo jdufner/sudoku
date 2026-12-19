@@ -38,7 +38,8 @@ Die Spieloberfläche folgt auf dem Desktop Variante A des GUI-Prototyps (Desktop
 - Unter dem Spielfeld ein Bereich, der per Reiterleiste am unteren Rand wechselt: Eingabe, Hilfe, Ansicht, Spiele
 - Eingabe: Modus (Ziffer, Kandidat bzw. Mittig / Rechts oben, Farbe, Kandidatenfarbe), Rückgängig und Mehrfachauswahl in einer Zeile, darunter der Ziffernblock ohne Anzahl der verbleibenden Positionen in zwei Zeilen (1–5 und 6–9 mit Löschen), Hinweis zur Bedienung; außer den Ziffern tragen die Knöpfe Symbole statt Worten
 - Hilfe: Kandidaten ermitteln, Tipp anzeigen, Lösungsstrategien, Zurücksetzen
-- Ansicht: Eingabereihenfolge, Kandidaten (Darstellung), Hervorhebung, Kasten mit dem Knopf „Zum Desktop-Aufbau“ und der Version der App
+- Ansicht: Eingabereihenfolge, Kandidaten (Darstellung), Hervorhebung, Kasten mit der Größe, dem Knopf „Zum Desktop-Aufbau“ und der Version der App
+- „−“ und „+“ ändern die Größe wie auf dem Desktop, höchstens so weit, dass alles ohne Scrollen passt; füllt das Spielfeld die Breite aus, wächst nur die Eingabe ([OPL-0085](../../ingest/3_processed/opl/opl-0085-groesse-von-spielfeld-und-eingabe.md))
 - Spiele: Tagesrätsel, Bisherige Spiele, Import / Export
 - Die Bereiche in Hilfe, Ansicht und Spiele sind wie auf dem Desktop einklappbar und anfangs zu; die Detailansicht der Listen öffnet ein Knopf unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
 - Bei Ansicht und Spiele ist das Spielfeld ausgeblendet und der Timer pausiert ([REQ-0004](req-0004-timer.md))

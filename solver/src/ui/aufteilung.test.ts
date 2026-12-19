@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { aufteilung } from './aufteilung';
+import { aufteilung, hoechstensAufHandy } from './aufteilung';
 
 it('stellt die Eingabe neben das Spielfeld, wenn sie darunter nicht ganz passt', () => {
   const eingabe = (...a: Parameters<typeof aufteilung>) => aufteilung(...a).eingabe;
@@ -16,4 +16,10 @@ it('begrenzt die Vergrößerung auf das Fenster, ohne die Aufteilung zu verschle
   expect(aufteilung(800, 1000, 1.5)).toMatchObject({ eingabe: 'unten' });
   expect(aufteilung(800, 1000, 1.5).hoechstens).toBeCloseTo(1.08);
   expect(aufteilung(390, 800, 2).hoechstens).toBe(1);
+});
+
+it('vergrößert auf dem Handy, solange alles ohne Scrollen passt', () => {
+  expect(hoechstensAufHandy(390, 664)).toBe(1);
+  expect(hoechstensAufHandy(412, 785)).toBeCloseTo(1.54);
+  expect(hoechstensAufHandy(1280, 1000)).toBeCloseTo(1.37);
 });

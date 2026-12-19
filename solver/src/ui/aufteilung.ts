@@ -25,3 +25,15 @@ export function aufteilung(breite: number, hoehe: number, groesse: number): Auft
     hoechstens: Math.max(1, Math.min((breite - RAND_NEBEN) / (FELD + EINGABE), (hoehe - KOPF) / FELD)),
   };
 }
+
+/** Höhe der Eingabe im Handy-Aufbau bei Größe 1. */
+const EINGABE_HANDY = 184;
+
+/**
+ * Größte Vergrößerung im Handy-Aufbau, bei der alles ohne Scrollen passt; mindestens 1. Füllt das Spielfeld die Breite aus, wächst
+ * nur noch die Eingabe.
+ */
+export function hoechstensAufHandy(breite: number, hoehe: number): number {
+  const frei = hoehe - KOPF;
+  return Math.max(1, (frei - breite) / EINGABE_HANDY, frei / (Math.min(FELD, breite) + EINGABE_HANDY));
+}

@@ -30,7 +30,7 @@ export interface Einstellungen {
   aufgeklappt: string[];
   /** Vom Spieler gewählter Aufbau; null: nach der Breite des Fensters (OPL-0084). */
   aufbau: Aufbau | null;
-  /** Vergrößerung von Spielfeld und Eingabe im Desktop-Aufbau, 1 ist normal (OPL-0085). */
+  /** Vergrößerung von Spielfeld und Eingabe, 1 ist normal (OPL-0085). */
   groesse: number;
 }
 

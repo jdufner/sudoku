@@ -197,7 +197,7 @@ html:not([data-aufbau]) .spiel { visibility: hidden; }
 
 /* Handy-Aufbau: ohne Koordinaten, Bereiche per Reiter (REQ-0001, REQ-0026). */
 /* So hoch, dass Spielfeld, Eingabe und Reiter ohne Scrollen auf den Bildschirm passen. */
-:root[data-aufbau=handy] { --groesse: max(240px, min(100vw, 480px, 100dvh - 274px)); }
+:root[data-aufbau=handy] { --groesse: max(240px * min(1, var(--zoom)), min(100vw, min(480px, 100vw) * var(--zoom), 100dvh - 90px - 184px * var(--zoom))); }
 :where([data-aufbau=handy]) {
   .nur-desktop { display: none !important; }
   .detail .zurueck { display: block; }
@@ -211,15 +211,16 @@ html:not([data-aufbau]) .spiel { visibility: hidden; }
   .feld { grid-column: 1; grid-row: 1; }
   .bereich { padding: 0; border-radius: 0; box-shadow: none; }
   /* Oben Modi, Rückgängig und Mehrfachauswahl, darunter 1–5 und 6–9 mit Löschen; Symbole statt Worten. */
-  .eingabe { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 480px; padding-inline: 8px; }
+  .eingabe { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; zoom: var(--zoom); width: 100%; max-width: min(480px, 100vw); padding-inline: 8px; }
   .tastenfeld, .ziffernblock, .kontrolle { display: contents; }
   #modus { grid-column: span 6; }
-  #modus button { flex-basis: 0; min-height: 42px; padding: 0; }
+  #modus button { flex-basis: 0; min-width: 0; min-height: 42px; padding: 0; }
+  #modus svg { max-width: calc(100% - 2px); }
   .ziffernblock button, .kontrolle button { grid-column: span 2; min-height: 44px; padding: 0; }
   #rueckgaengig, #mehrfach { order: 1; }
   .ziffernblock button { order: 2; }
   #loeschen { order: 3; }
-  .eingabe .hinweis { grid-column: 1 / -1; order: 4; font-size: 13px; line-height: 17px; }
+  .eingabe .hinweis { grid-column: 1 / -1; order: 4; zoom: calc(1 / var(--zoom)); font-size: 13px; line-height: 17px; }
   .wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* nur für Screenreader */
   .leiste { width: 100%; max-width: 480px; padding-inline: 8px; align-self: center; gap: 16px; }
   .haken label { min-height: 40px; }
