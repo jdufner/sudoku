@@ -94,6 +94,7 @@ Für die extremen Strategien gelten zusätzlich:
 ## Siehe auch
 
 - [Strategien bei SudokuWiki und Sudopedia](strategien-sudokuwiki-und-sudopedia.md)
+- [Phistomefel-Ring](phistomefel-ring.md), als Strategie geprüft und nicht empfohlen
 - [Schwierigkeitsgrade](schwierigkeitsgrade.md)
 - [Kandidat](kandidat.md)
 - [EPIC-03 Lösungsstrategien](../requirements/epics/epic-03-loesungsstrategien.md)

@@ -495,3 +495,8 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 ## [2026-12-19] update | Bereich „Darstellung“ mit Größe, Aufbau und Version
 
 - Ergänzt: [OPL-0085](../ingest/3_processed/opl/opl-0085-groesse-von-spielfeld-und-eingabe.md), [REQ-0026](requirements/req-0026-aufbau-der-spieloberflaeche.md)
+
+## [2026-12-19] query | Phistomefel-Ring und sein Nutzen als Lösungsstrategie
+
+- Neuer Artikel: [Phistomefel-Ring](articles/phistomefel-ring.md) mit Messung an 96.000 Rätseln; als Strategie nicht empfohlen
+- Ergänzt: [Lösungsstrategien](articles/loesungsstrategien.md), [Index](index.md)
