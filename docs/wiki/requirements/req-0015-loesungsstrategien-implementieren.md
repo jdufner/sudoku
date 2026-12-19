@@ -3,18 +3,22 @@ id: REQ-0015
 titel: Lösungsstrategien implementieren
 epic: EPIC-03
 komponente: beide
-status: entwurf
+status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-18
+aktualisiert: 2026-12-19
 ---
 
 # REQ-0015: Lösungsstrategien implementieren
 
-Die 42 Lösungsstrategien werden implementiert.
+Die 42 Lösungsstrategien werden implementiert, bis auf Nr. 22, 40 und 42, die bewusst entfallen.
 
 ## Akzeptanzkriterien
 
-- Alle Strategien aus der Übersicht sind implementiert
+- Alle Strategien aus der Übersicht sind implementiert, mit diesen Ausnahmen:
+  - Nr. 22 (Various static patterns) entfällt: fünf sehr seltene, schwer erklärbare Muster ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md))
+  - Nr. 36 und 37 sind durch Nr. 32 abgedeckt ([OPL-0080](../../ingest/3_processed/opl/opl-0080-digit-und-nishio-forcing-chains.md))
+  - Nr. 40 (Pattern Overlay) entfällt: von Hand kaum durchführbar und als Lösungshilfe schwer darzustellen ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md))
+  - Nr. 42 (Bowman's Bingo) entfällt: Widersprüche aus Annahmen findet schon Nr. 28, und eine Annahme, die das ganze Spielfeld füllt, verrät nur die Lösung. Damit entfällt auch der Grad „Letzter Ausweg“
 - Jede Strategie ist ihrem Schwierigkeitsgrad zugeordnet
 - Vor der Umsetzung erhält jede Strategie einen Wiki-Artikel mit Muster, Eliminierung, mindestens einem Testfall und den Stufen der Lösungshilfe ([REQ-0014](req-0014-schrittweise-hilfe.md))
 - Umsetzung in Ausbaustufen nach Schwierigkeitsgrad, zuerst Leicht (Nr. 1–5)

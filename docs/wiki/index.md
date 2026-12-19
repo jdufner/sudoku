@@ -6,7 +6,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 
 - [Haus](articles/haus.md) — Ein Haus ist der Oberbegriff für eine Zeile, eine Spalte oder einen Block.
 - [Kandidat](articles/kandidat.md) — Ein Kandidat ist eine Ziffer, die in einer leeren Zelle noch stehen kann.
-- [Schwierigkeitsgrade](articles/schwierigkeitsgrade.md) — Rätsel werden in fünf Schwierigkeitsgraden angeboten.
+- [Schwierigkeitsgrade](articles/schwierigkeitsgrade.md) — Rätsel werden in vier Schwierigkeitsgraden angeboten.
 - [Spielfeld](articles/spielfeld.md) — Das Spielfeld ist ein Raster aus 81 Zellen in 9 Zeilen und 9 Spalten.
 
 ## Regeln
@@ -92,7 +92,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [REQ-0012 Zellen einfärben](requirements/req-0012-zellen-einfaerben.md) — EPIC-02, solver, umgesetzt
 - [REQ-0013 Kandidaten automatisch ermitteln](requirements/req-0013-kandidaten-automatisch-ermitteln.md) — EPIC-02, solver, umgesetzt
 - [REQ-0014 Schrittweise Lösungshilfe](requirements/req-0014-schrittweise-hilfe.md) — EPIC-02, solver, umgesetzt
-- [REQ-0015 Lösungsstrategien implementieren](requirements/req-0015-loesungsstrategien-implementieren.md) — EPIC-03, beide, entwurf
+- [REQ-0015 Lösungsstrategien implementieren](requirements/req-0015-loesungsstrategien-implementieren.md) — EPIC-03, beide, umgesetzt
 - [REQ-0016 Gleiche Strategien in solver und generator](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md) — EPIC-03, beide, umgesetzt
 - [REQ-0017 Strategien außerhalb des Browsers testbar](requirements/req-0017-strategien-ausserhalb-browser-testbar.md) — EPIC-03, solver, umgesetzt
 - [REQ-0018 Rätselgenerierung in Rust](requirements/req-0018-generierung-in-rust.md) — EPIC-04, generator, umgesetzt

@@ -30,7 +30,7 @@ npm run build     # Typprüfung und Build nach dist/
 - `src/seiten` und `strategieseiten.plugin.ts` – Hilfe-Seiten unter `strategien/` mit Indexseite und Zuordnung zu SudokuWiki und Sudopedia, beim Build aus den Erklärungsseiten und dem Wiki erzeugt ([OPL-0072](../docs/ingest/3_processed/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md))
 - `../testdaten/strategien` – gemeinsame Testfälle mit dem `generator` ([REQ-0016](../docs/wiki/requirements/req-0016-gleiche-strategien-in-solver-und-generator.md)); neue Dateien laufen in `npm test` automatisch mit
 - `browsertests` – Hauptabläufe auf Desktop und Handy; nutzen `/usr/bin/chromium`, sonst einmalig `npx playwright install chromium`
-- `public/raetsel/JJJJ-MM.json` – Rätsel je Tag und Schwierigkeitsgrad; erzeugt vom [`generator`](../generator/README.md), bisher für Dezember 2026 bis Februar 2027 ([OPL-0020](../docs/ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md))
+- `public/raetsel/JJJJ-MM.json` – Rätsel je Tag und Schwierigkeitsgrad; erzeugt vom [`generator`](../generator/README.md), bisher für Dezember 2026 bis Mai 2027 ([OPL-0020](../docs/ingest/3_processed/opl/opl-0020-format-der-raetsel-daten.md))
 - `public/manifest.webmanifest` und `public/symbole` – Installation als eigene App ([REQ-0003](../docs/wiki/requirements/req-0003-offline-faehigkeit.md)); die PNG-Symbole entstehen aus `symbol.svg`: `rsvg-convert -w 512 -h 512 symbol.svg -o symbol-512.png` (ebenso 192 und 180)
 
 ## Offline-Betrieb
