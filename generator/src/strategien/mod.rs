@@ -8,6 +8,7 @@ mod fluegel;
 mod gemeinsam;
 mod ketten;
 mod medusa;
+mod netze;
 mod rechtecke;
 mod schnittmenge;
 mod singles;
@@ -19,7 +20,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 39] = [
+const STRATEGIEN: [Strategie; 40] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -59,6 +60,7 @@ const STRATEGIEN: [Strategie; 39] = [
     ketten::cell_forcing_chains, // Nr. 38
     ketten::unit_forcing_chains, // Nr. 39
     ketten::quad_forcing_chains, // Nr. 41
+    netze::forcing_nets, // Nr. 28, erst nach allen anderen extremen (OPL-0078)
 ];
 
 /// Namen nach der Nummer in der Übersicht der Lösungsstrategien, beginnend mit Nr. 1.
@@ -90,8 +92,8 @@ const NAMEN: [&str; 41] = [
     "WXYZ-Wing",
     "Aligned Pair Exclusion",
     "Grouped X-Cycles",
-    "", // Nr. 28 und 29 zurückgestellt (OPL-0066)
-    "",
+    "Forcing Nets",
+    "", // Nr. 29 zurückgestellt (OPL-0066)
     "Finned X-Wing",
     "Finned Swordfish",
     "Alternating Inference Chains",

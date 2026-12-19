@@ -1,5 +1,6 @@
 use serde_json::{Value, json};
 
+use super::netze::Ort;
 use crate::spielfeld::{HAEUSER, Spielfeld, ZELLEN, hausname, sieht, zellname};
 
 /// Menge von Ziffern, Bit d für Ziffer d.
@@ -77,6 +78,8 @@ pub struct Schritt {
     pub kandidatenkette: Option<Vec<(usize, u8)>>,
     /// Nur bei Cell, Unit und Quad Forcing Chains: je Startkandidat die Kandidaten der Kette bis zur gemeinsamen Folge.
     pub ketten: Option<Vec<Vec<(usize, u8)>>>,
+    /// Nur bei Forcing Nets: was aus der Annahme folgt, je mit dem Ort, an dem nur dieser Kandidat übrig ist, und der Ort, an dem nichts mehr übrig ist.
+    pub netz: Option<(Vec<(usize, u8, Ort)>, Ort)>,
     /// Ziffern des Musters.
     pub ziffern: Maske,
     pub gesetzt: Vec<(usize, u8)>,
@@ -147,6 +150,20 @@ impl Schritt {
         }
         if let Some(ketten) = &self.ketten {
             json["ketten"] = ketten.iter().map(|k| werte(k)).collect::<Vec<_>>().into();
+        }
+        if let Some((folgen, widerspruch)) = &self.netz {
+            json["folgen"] = folgen
+                .iter()
+                .map(|&(i, d, ort)| match ort {
+                    Ort::Zelle(_) => json!({ "zelle": zellname(i), "ziffer": d }),
+                    Ort::Haus(h, _) => json!({ "zelle": zellname(i), "ziffer": d, "haus": hausname(h) }),
+                })
+                .collect::<Vec<_>>()
+                .into();
+            json["widerspruch"] = match *widerspruch {
+                Ort::Zelle(i) => json!({ "zelle": zellname(i) }),
+                Ort::Haus(h, d) => json!({ "haus": hausname(h), "ziffer": d }),
+            };
         }
         if let Some(farben) = &self.farben {
             json["farben"] = farben.iter().map(|f| namen(f)).collect::<Vec<_>>().into();

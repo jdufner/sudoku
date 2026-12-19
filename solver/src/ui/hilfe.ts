@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell, Unit und Quad Forcing Chains, was in einer Kette fehlte, bei Almost Locked Sets die zweite Gruppe, bei Death Blossom die gemeinsame Ziffer der Blätter, bei Sue-De-Coq die Ziffern des Blocks. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell, Unit und Quad Forcing Chains, was in einer Kette fehlte, bei Forcing Nets die Kandidaten, von denen keiner übrig bliebe, bei Almost Locked Sets die zweite Gruppe, bei Death Blossom die gemeinsame Ziffer der Blätter, bei Sue-De-Coq die Ziffern des Blocks. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -336,6 +336,18 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
         muster: `${liste(zellen)} sind ${n} Zellen mit genau ${n} Ziffern. Keine Ziffer kann darin doppelt stehen: ${liste(inLinie)} liegen alle in ${linie}; ${liste(imBlock)} liegen alle in ${block}${nurSchnitt.length ? `; ${liste(nurSchnitt)} nur im Schnitt` : ''}. Jede steht also genau einmal darin. Deshalb entfallen ${liste(inLinie)} im Rest von ${linie} sowie ${liste(imBlock)} im Rest von ${block}${nurSchnitt.length ? `, außerdem ${liste(nurSchnitt)} in beiden` : ''}.`,
       };
     }
+    case 28: {
+      const { zelle, ziffer } = entfernt[0];
+      const w = schritt.widerspruch!;
+      const folgen = schritt.folgen!.map(f => `${f.ziffer} in ${f.zelle} (${f.haus ? `einziger Platz in ${f.haus}` : 'einziger Kandidat'})`);
+      return {
+        name: 'Forcing Net', ortszellen: [zellindex(zelle)],
+        ort: `Ein Kandidat in ${zelle} führt zu einem Widerspruch. Nimm an, er stimmt, und verfolge alles, was daraus folgt.`,
+        muster: `Stünde die ${ziffer} in ${zelle}, folgte der Reihe nach: ${folgen.join(', ')}. `
+          + ('haus' in w ? `Dann hätte die ${w.ziffer} in ${w.haus} keinen Platz mehr.` : `Dann bliebe für ${w.zelle} kein Kandidat.`)
+          + ` Deshalb entfällt die ${ziffer} in ${zelle}.`,
+      };
+    }
     case 38: case 39: case 41: {
       const ketten = schritt.ketten!;
       const in_ = (w: Wert) => `${w.ziffer} in ${w.zelle}`;
@@ -422,7 +434,11 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
   const inKetten = (rest: number) => (schritt.ketten ?? []).flatMap(kette => kette.filter((w, k) => k % 2 === rest
     && !schritt.entfernt.some(e => e.zelle === w.zelle && e.ziffer === w.ziffer)));
   const forcingChains = schritt.ketten && [inKetten(0), inKetten(1).filter(w => !inKetten(0).some(s => s.zelle === w.zelle && s.ziffer === w.ziffer))];
-  const farben = sueDeCoq || bluete || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
+  // Bei Forcing Nets, was der Reihe nach stünde, in der zweiten Farbe die Kandidaten, von denen am Ende keiner übrig ist.
+  const w = schritt.widerspruch;
+  const leerer = !w ? [] : 'haus' in w ? hauszellen(w.haus).map(i => ({ zelle: zellname(i), ziffer: w.ziffer })) : ZIFFERN.map(ziffer => ({ zelle: w.zelle, ziffer }));
+  const netz = schritt.folgen && [schritt.folgen.filter(f => !leerer.some(l => l.zelle === f.zelle && l.ziffer === f.ziffer)), leerer];
+  const farben = sueDeCoq || bluete || netz || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,

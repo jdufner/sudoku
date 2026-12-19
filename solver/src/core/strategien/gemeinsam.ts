@@ -10,6 +10,14 @@ export interface Wert {
   ziffer: number;
 }
 
+/** Bei Forcing Nets ein Kandidat, der als einziger übrig bliebe: in seiner Zelle oder als Platz der Ziffer im Haus. */
+export interface Folge extends Wert {
+  haus?: string;
+}
+
+/** Bei Forcing Nets die Zelle ohne Kandidaten oder das Haus, in dem die Ziffer keinen Platz mehr hätte. */
+export type Widerspruch = { zelle: string } | { haus: string; ziffer: number };
+
 /** Ein Lösungsschritt; Felder und Regeln in REQ-0016. */
 export interface Schritt {
   /** Nummer in der Übersicht der Lösungsstrategien. */
@@ -34,6 +42,9 @@ export interface Schritt {
   kandidatenkette?: Wert[];
   /** Nur bei Cell, Unit und Quad Forcing Chains: je Startkandidat die Kandidaten der Kette bis zur gemeinsamen Folge. */
   ketten?: Wert[][];
+  /** Nur bei Forcing Nets: was der Reihe nach folgt, wenn der entfernte Kandidat stimmte, und wozu es führt. */
+  folgen?: Folge[];
+  widerspruch?: Widerspruch;
   ziffern: number[];
   gesetzt: Wert[];
   entfernt: Wert[];
@@ -84,6 +95,8 @@ interface Muster {
   kette?: number[][];
   kandidatenkette?: Wert[];
   ketten?: Wert[][];
+  folgen?: Folge[];
+  widerspruch?: Widerspruch;
   ziffern: number[];
 }
 

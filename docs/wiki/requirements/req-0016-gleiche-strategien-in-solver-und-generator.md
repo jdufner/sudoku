@@ -77,6 +77,7 @@ Reihenfolge der Häuser und Zellen ab Nr. 6 (festgelegt in [OPL-0050](../../inge
 | 25 | WXYZ-Wing | die beiden sich schneidenden Häuser | die vier Zellen, zeilenweise |
 | 26 | Aligned Pair Exclusion | das Haus des Paars | die beiden Zellen. Zusätzlich `gruppen` mit den ausschließenden Gruppen |
 | 27 | Grouped X-Cycles | wie bei Nr. 17, je Verbindung zweier Glieder | alle Zellen der Kette ab der Startzelle, jede einmal. Zusätzlich `kette` mit den Zellen je Glied |
+| 28 | Forcing Nets | das Haus ohne Platz für eine Ziffer; leer, wenn eine Zelle ohne Kandidaten bliebe | die Zelle der Annahme, dann die der Folgen, dann die Zelle ohne Kandidaten; jede einmal. Zusätzlich `folgen` mit den Kandidaten, die der Reihe nach stünden (mit `haus`, wenn es dort der einzige Platz ist, sonst ist es der einzige Kandidat der Zelle), und `widerspruch` mit `zelle` oder mit `haus` und `ziffer` |
 | 30, 31 | Finned X-Wing, Finned Swordfish | Linien des Musters, kreuzende Linien, Block der Flossen | Ecken und Flossen, zeilenweise. Zusätzlich `flossen` |
 | 32 | Alternating Inference Chains | wie bei Nr. 17, aber nur für Verbindungen zwischen zwei Zellen | die Zellen der Kette ab der Startzelle, jede einmal. Zusätzlich `kandidatenkette` mit den Kandidaten der Kette |
 | 33 | Almost Locked Sets | je Gruppe mit mehr als einer Zelle ihr Haus | die Zellen der ersten, dann der zweiten Gruppe. Zusätzlich `gruppen` mit beiden Gruppen |

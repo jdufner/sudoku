@@ -5,6 +5,7 @@ import { alternatingInferenceChains, cellForcingChains, groupedXCycles, quadForc
 import { almostLockedSets, deathBlossom } from './als';
 import { alignedPairExclusion } from './ape';
 import { medusa } from './medusa';
+import { forcingNets } from './netze';
 import { chuteRemotePairs, wWing, wxyzWing, xyzWing, yWing } from './fluegel';
 import type { Schritt, Stand, Strategie } from './gemeinsam';
 import { extendedUniqueRectangle, hiddenUniqueRectangle, rectangleElimination, uniqueRectangle1, uniqueRectangles2 } from './rechtecke';
@@ -13,7 +14,7 @@ import { hiddenSingle, nakedSingle } from './singles';
 import { sueDeCoq } from './suedecoq';
 import { hidden, naked } from './zifferngruppen';
 
-export type { Schritt, Stand, Wert } from './gemeinsam';
+export type { Folge, Schritt, Stand, Wert } from './gemeinsam';
 
 /** Namen der umgesetzten Strategien nach ihrer Nummer in der Übersicht. */
 export const STRATEGIENAMEN: Record<number, string> = {
@@ -23,7 +24,7 @@ export const STRATEGIENAMEN: Record<number, string> = {
   13: 'Simple Colouring', 14: 'Naked Quads + Hidden Quads', 15: 'Swordfish', 16: 'XYZ-Wing',
   17: 'X-Cycles', 18: 'XY-Chain', 19: '3D Medusa', 20: 'Jellyfish',
   21: 'Unique Rectangles 2+', 23: 'Extended Unique Rectangles', 24: 'Hidden Unique Rectangles', 25: 'WXYZ-Wing',
-  26: 'Aligned Pair Exclusion', 27: 'Grouped X-Cycles', 30: 'Finned X-Wing', 31: 'Finned Swordfish', 32: 'Alternating Inference Chains', 33: 'Almost Locked Sets', 34: 'Death Blossom', 35: 'Sue-De-Coq',
+  26: 'Aligned Pair Exclusion', 27: 'Grouped X-Cycles', 28: 'Forcing Nets', 30: 'Finned X-Wing', 31: 'Finned Swordfish', 32: 'Alternating Inference Chains', 33: 'Almost Locked Sets', 34: 'Death Blossom', 35: 'Sue-De-Coq',
   38: 'Cell Forcing Chains', 39: 'Unit Forcing Chains', 41: 'Quad Forcing Chains',
 };
 
@@ -64,6 +65,7 @@ const STRATEGIEN: Strategie[] = [
   cellForcingChains, // 38
   unitForcingChains, // 39
   quadForcingChains, // 41
+  forcingNets, // 28, erst nach allen anderen extremen (OPL-0078)
 ];
 
 /** Der Schritt der einfachsten Strategie, die etwas findet; null, wenn keine greift. */

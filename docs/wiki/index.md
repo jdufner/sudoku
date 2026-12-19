@@ -38,6 +38,7 @@ Katalog aller Seiten des LLM-Wikis. Regeln: [SCHEMA.md](../SCHEMA.md)
 - [XYZ-Wing](articles/xyz-wing.md) — Wie der Y-Wing, aber die mittlere Zelle hat alle drei Kandidaten.
 - [Aligned Pair Exclusion](articles/aligned-pair-exclusion.md) — Ein Kandidat einer Zelle, der zu keinem Kandidaten einer zweiten Zelle im Haus passt, entfällt.
 - [Grouped X-Cycles](articles/grouped-x-cycles.md) — X-Cycles, in denen auch zwei oder drei Zellen einer Linie und eines Blocks ein Glied bilden.
+- [Forcing Nets](articles/forcing-nets.md) — Eine Annahme führt über verzweigte Folgen zu einem Widerspruch.
 - [Finned X-Wing](articles/finned-x-wing.md) — X-Wing mit zusätzlichen Plätzen in einem Block; entfernt wird nur dort.
 - [Finned Swordfish](articles/finned-swordfish.md) — Wie der Finned X-Wing, aber mit drei Linien.
 - [Alternating Inference Chains](articles/alternating-inference-chains.md) — Geschlossene Kette aus Kandidaten verschiedener Ziffern.

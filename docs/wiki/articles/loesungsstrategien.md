@@ -10,7 +10,7 @@ aktualisiert: 2026-12-19
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowie Nr. 27, 30–35, 38, 39 und 41 sind umgesetzt und haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien sind Nr. 28, 29, 36, 37 und 40 zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md), [OPL-0076](../../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowie Nr. 27, 28, 30–35, 38, 39 und 41 sind umgesetzt und haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien sind Nr. 29, 36, 37 und 40 zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md), [OPL-0076](../../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 Wie sich die Strategien beider Seiten zueinander verhalten, auch in umgekehrter Richtung, steht in [Strategien bei SudokuWiki und Sudopedia](strategien-sudokuwiki-und-sudopedia.md).
 
@@ -43,7 +43,7 @@ Wie sich die Strategien beider Seiten zueinander verhalten, auch in umgekehrter 
 | 25 | [WXYZ-Wing](wxyz-wing.md) | Schwierig | [WXYZ_Wing](https://www.sudokuwiki.org/WXYZ_Wing) | [WXYZ-Wing](https://www.sudopedia.org/wiki/WXYZ-Wing) |
 | 26 | [Aligned Pair Exclusion](aligned-pair-exclusion.md) | Schwierig | [Aligned_Pair_Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion) | [Aligned Pair Exclusion](https://www.sudopedia.org/wiki/Aligned_Pair_Exclusion) / [Subset Exclusion](https://www.sudopedia.org/wiki/Subset_Exclusion) |
 | 27 | [Grouped X-Cycles](grouped-x-cycles.md) | Extrem | [Grouped_X_Cycles](https://www.sudokuwiki.org/Grouped_X_Cycles) | [Empty Rectangle](https://www.sudopedia.org/wiki/Empty_Rectangle) |
-| 28 | Forcing Nets | Extrem | [Forcing_Nets](https://www.sudokuwiki.org/Forcing_Nets) | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) |
+| 28 | [Forcing Nets](forcing-nets.md) | Extrem | [Forcing_Nets](https://www.sudokuwiki.org/Forcing_Nets) | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) |
 | 29 | Exocet | Extrem | [Exocet](https://www.sudokuwiki.org/Exocet) | – |
 | 30 | [Finned X-Wing](finned-x-wing.md) | Extrem | [Finned_X_Wing](https://www.sudokuwiki.org/Finned_X_Wing) | [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish) |
 | 31 | [Finned Swordfish](finned-swordfish.md) | Extrem | [Finned_Swordfish](https://www.sudokuwiki.org/Finned_Swordfish) | [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish) |
@@ -66,7 +66,7 @@ Die Links zu Nr. 2, 14 und 41 weichen von der Quelle ab. Dort verwiesen sie auf 
 Jeder Artikel beschreibt Muster, Begründung, Eliminierung (bei Singles und BUG+1: Wirkung), Suchreihenfolge, Lösungshilfe und Testfälle. Für alle gilt:
 
 - **Schritt:** Ein Muster ist nur dann ein Schritt, wenn es eine Ziffer setzt oder mindestens einen Kandidaten entfernt. Ein Schritt umfasst alle Eliminierungen des gefundenen Musters.
-- **Suchreihenfolge:** Es gilt die erste Strategie der Übersicht, die einen Schritt findet; Ausnahmen: Nr. 30 und 31 werden vor Nr. 27 gesucht, Nr. 35 vor Nr. 34. Häuser werden in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9 durchsucht; die Blöcke sind zeilenweise nummeriert (Block 1 = A1:C3, Block 2 = D1:F3, …, Block 9 = G7:I9). Hat eine Strategie die Varianten Naked und Hidden, werden zuerst alle Naked-Muster gesucht ([OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md)). Grundlage ist [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md).
+- **Suchreihenfolge:** Es gilt die erste Strategie der Übersicht, die einen Schritt findet; Ausnahmen: Nr. 30 und 31 werden vor Nr. 27 gesucht, Nr. 35 vor Nr. 34 und Nr. 28 nach Nr. 41. Häuser werden in der Reihenfolge Zeilen 1–9, Spalten A–I, Blöcke 1–9 durchsucht; die Blöcke sind zeilenweise nummeriert (Block 1 = A1:C3, Block 2 = D1:F3, …, Block 9 = G7:I9). Hat eine Strategie die Varianten Naked und Hidden, werden zuerst alle Naked-Muster gesucht ([OPL-0046](../../ingest/3_processed/opl/opl-0046-suchreihenfolge-innerhalb-einer-strategie.md)). Grundlage ist [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md).
 - **Lösungshilfe:** Stufen gemäß [REQ-0014](../requirements/req-0014-schrittweise-hilfe.md); die zweite ist geteilt: 2a nennt den Ort, 2b das vollständige Muster.
 - **Testfälle:** Ausgangsstand (Ziffern in [Kurzschreibweise](kurzschreibweise.md)) und erwarteter Schritt; Schnittstelle, Ablauf und JSON-Felder stehen in [REQ-0016](../requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), festgelegt in [OPL-0047](../../ingest/3_processed/opl/opl-0047-json-felder-eines-loesungsschritts.md). Der Schritt ist der erste, der nach der Suchreihenfolge gefunden wird. Alle Rätsel sind eindeutig lösbar. Zum Ansehen den Ausgangsstand im `solver` importieren und „Tipp anzeigen“ wählen. Die App zeigt jeden Artikel als Erklärungsseite; die Testfälle sind dort in der Reihenfolge des Artikels die Beispiele, je Variante mindestens eines ([REQ-0030](../requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)).
 
@@ -87,6 +87,7 @@ Für die extremen Strategien gelten zusätzlich:
 - [OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md) Umfang der extremen Strategien und Suchreihenfolge
 - [OPL-0076](../../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md) Umfang von Cell und Unit Forcing Chains
 - [OPL-0077](../../ingest/3_processed/opl/opl-0077-umfang-von-death-blossom.md) Umfang und Reihenfolge von Death Blossom
+- [OPL-0078](../../ingest/3_processed/opl/opl-0078-umfang-von-forcing-nets.md) Umfang von Forcing Nets
 
 ## Siehe auch
 

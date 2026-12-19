@@ -442,3 +442,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: [OPL-0077](../ingest/3_processed/opl/opl-0077-umfang-von-death-blossom.md)
 - Neu: [Death Blossom](articles/death-blossom.md)
 - Geändert: [Almost Locked Sets](articles/almost-locked-sets.md), [Cell Forcing Chains](articles/cell-forcing-chains.md), [Unit Forcing Chains](articles/unit-forcing-chains.md), [Quad Forcing Chains](articles/quad-forcing-chains.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-19] update | Forcing Nets (Nr. 28)
+
+- Geklärt: [OPL-0078](../ingest/3_processed/opl/opl-0078-umfang-von-forcing-nets.md)
+- Neu: [Forcing Nets](articles/forcing-nets.md)
+- Geändert: [Quad Forcing Chains](articles/quad-forcing-chains.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)

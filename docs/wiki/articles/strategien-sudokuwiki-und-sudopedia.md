@@ -86,8 +86,8 @@ Ein `*` heißt: Die Zuordnung steht auf keiner der gelesenen Seiten ausdrücklic
 | 26 | [Aligned Pair Exclusion](aligned-pair-exclusion.md) | [Aligned Triple Exclusion](https://www.sudopedia.org/wiki/Aligned_Triple_Exclusion) | verwandt | Erweiterung auf drei Zellen |
 | 27 | [Grouped X-Cycles](grouped-x-cycles.md) | [Empty Rectangle](https://www.sudopedia.org/wiki/Empty_Rectangle) | umfasst | Sonderfall des Grouped Turbot Fish |
 | 27 | [Grouped X-Cycles](grouped-x-cycles.md) | [Weak Colors](https://www.sudopedia.org/wiki/Weak_Colors) | verwandt * | Färbung mit Verbindungen über Zellgruppen |
-| 28 | Forcing Nets | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | Teil von | SudokuWiki sucht nur Widersprüche, Sudopedia auch gemeinsame Folgen |
-| 28 | Forcing Nets | [Tabling](https://www.sudopedia.org/wiki/Tabling) | verwandt | Sudopedia nennt beide ähnlich |
+| 28 | [Forcing Nets](forcing-nets.md) | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | Teil von | SudokuWiki sucht nur Widersprüche, Sudopedia auch gemeinsame Folgen |
+| 28 | [Forcing Nets](forcing-nets.md) | [Tabling](https://www.sudopedia.org/wiki/Tabling) | verwandt | Sudopedia nennt beide ähnlich |
 | 29 | Exocet | – | keine Entsprechung | Sudopedia hat keine Seite dazu |
 | 30 | [Finned X-Wing](finned-x-wing.md) | [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish) | Teil von | Größe 2 |
 | 30 | [Finned X-Wing](finned-x-wing.md) | [Sashimi Fish](https://www.sudopedia.org/wiki/Sashimi_Fish) | verwandt * | als Variante Sashimi in Nr. 30 enthalten, Größe 2 |
@@ -269,9 +269,9 @@ Gegliedert wie die Seite der Sudopedia. Die Oberbegriffe Naked Subset und Hidden
 
 | Sudopedia | Nr. | SudokuWiki | Beziehung | Anmerkung |
 |---|---|---|---|---|
-| [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | 28 | Forcing Nets | umfasst | SudokuWiki sucht nur Widersprüche, Sudopedia auch gemeinsame Folgen |
+| [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | 28 | [Forcing Nets](forcing-nets.md) | umfasst | SudokuWiki sucht nur Widersprüche, Sudopedia auch gemeinsame Folgen |
 | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | 42 | Bowman's Bingo | verwandt | laut SudokuWiki der fünfte Fall der Forcing Nets |
-| [Tabling](https://www.sudopedia.org/wiki/Tabling) | 28 | Forcing Nets | verwandt | Sudopedia nennt beide ähnlich |
+| [Tabling](https://www.sudopedia.org/wiki/Tabling) | 28 | [Forcing Nets](forcing-nets.md) | verwandt | Sudopedia nennt beide ähnlich |
 | [Tabling](https://www.sudopedia.org/wiki/Tabling) | 42 | Bowman's Bingo | verwandt | Sudopedia verweist aufeinander |
 | [Graded Equivalence Marks](https://www.sudopedia.org/wiki/Graded_Equivalence_Marks) | – | – | keine Entsprechung | Markierungen von zwei gegensätzlichen Annahmen aus |
 | [Bowman Bingo](https://www.sudopedia.org/wiki/Bowman_Bingo) | 42 | Bowman's Bingo | gleich * | SudokuWiki verwendet seit Mai 2026 ein neues Verfahren |
