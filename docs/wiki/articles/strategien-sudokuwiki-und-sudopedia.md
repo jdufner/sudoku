@@ -88,7 +88,7 @@ Ein `*` heißt: Die Zuordnung steht auf keiner der gelesenen Seiten ausdrücklic
 | 27 | [Grouped X-Cycles](grouped-x-cycles.md) | [Weak Colors](https://www.sudopedia.org/wiki/Weak_Colors) | verwandt * | Färbung mit Verbindungen über Zellgruppen |
 | 28 | [Forcing Nets](forcing-nets.md) | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) | Teil von | SudokuWiki sucht nur Widersprüche, Sudopedia auch gemeinsame Folgen |
 | 28 | [Forcing Nets](forcing-nets.md) | [Tabling](https://www.sudopedia.org/wiki/Tabling) | verwandt | Sudopedia nennt beide ähnlich |
-| 29 | Exocet | – | keine Entsprechung | Sudopedia hat keine Seite dazu |
+| 29 | [Exocet](exocet.md) | – | keine Entsprechung | Sudopedia hat keine Seite dazu |
 | 30 | [Finned X-Wing](finned-x-wing.md) | [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish) | Teil von | Größe 2 |
 | 30 | [Finned X-Wing](finned-x-wing.md) | [Sashimi Fish](https://www.sudopedia.org/wiki/Sashimi_Fish) | verwandt * | als Variante Sashimi in Nr. 30 enthalten, Größe 2 |
 | 30 | [Finned X-Wing](finned-x-wing.md) | [Skyscraper](https://www.sudopedia.org/wiki/Skyscraper) | verwandt | ein Skyscraper ist auch ein Sashimi X-Wing |

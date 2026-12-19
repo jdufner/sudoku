@@ -2,6 +2,7 @@
 mod als;
 mod ape;
 mod bug;
+pub mod exocet;
 mod faerbung;
 mod fische;
 mod fluegel;
@@ -20,7 +21,7 @@ pub use gemeinsam::{Schritt, Stand, Variante};
 use gemeinsam::Strategie;
 
 /// Reihenfolge der Übersicht, je Strategie Naked vor Hidden (OPL-0046).
-const STRATEGIEN: [Strategie; 40] = [
+const STRATEGIEN: [Strategie; 41] = [
     singles::naked_single,
     singles::hidden_single,
     |s| zifferngruppen::naked(s, 2, 2), // Pairs
@@ -53,6 +54,7 @@ const STRATEGIEN: [Strategie; 40] = [
     |s| fische::flossenfisch(s, 30, 2), // Finned X-Wing
     |s| fische::flossenfisch(s, 31, 3), // Finned Swordfish
     ketten::grouped_x_cycles, // Nr. 27, erst nach 30 und 31 (OPL-0066)
+    exocet::exocet, // Nr. 29
     ketten::alternating_inference_chains,
     als::almost_locked_sets,
     sue_de_coq::sue_de_coq,
@@ -93,7 +95,7 @@ const NAMEN: [&str; 41] = [
     "Aligned Pair Exclusion",
     "Grouped X-Cycles",
     "Forcing Nets",
-    "", // Nr. 29 zurückgestellt (OPL-0066)
+    "Exocet",
     "Finned X-Wing",
     "Finned Swordfish",
     "Alternating Inference Chains",

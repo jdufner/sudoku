@@ -10,7 +10,7 @@ aktualisiert: 2026-12-19
 
 Übersicht der 42 Lösungsstrategien, die `solver` und `generator` implementieren sollen, sortiert nach Schwierigkeit. Die Strategien eliminieren [Kandidaten](kandidat.md) oder setzen Ziffern. Die Zuordnung zu den [Schwierigkeitsgraden](schwierigkeitsgrade.md) folgt der Nummerierung.
 
-Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowie Nr. 27, 28, 30–35, 38, 39 und 41 sind umgesetzt und haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien sind Nr. 29, 36, 37 und 40 zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md), [OPL-0076](../../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
+Die leichten, mittleren und schwierigen Strategien (Nr. 1–21 und 23–26) sowie Nr. 27–35, 38, 39 und 41 sind umgesetzt und haben eine eigene Seite, die übrigen noch nicht. Nr. 22 wird vorerst nicht umgesetzt ([OPL-0056](../../ingest/3_processed/opl/opl-0056-umfang-von-nr-22.md)). Von den extremen Strategien sind Nr. 36, 37 und 40 zurückgestellt ([OPL-0066](../../ingest/3_processed/opl/opl-0066-umfang-der-extremen-strategien.md), [OPL-0076](../../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md)). Vor ihrer Umsetzung erhält jede Strategie einen Artikel mit Muster, Eliminierung, Testfall und den Stufen der Lösungshilfe ([REQ-0015](../requirements/req-0015-loesungsstrategien-implementieren.md)).
 
 Wie sich die Strategien beider Seiten zueinander verhalten, auch in umgekehrter Richtung, steht in [Strategien bei SudokuWiki und Sudopedia](strategien-sudokuwiki-und-sudopedia.md).
 
@@ -44,7 +44,7 @@ Wie sich die Strategien beider Seiten zueinander verhalten, auch in umgekehrter 
 | 26 | [Aligned Pair Exclusion](aligned-pair-exclusion.md) | Schwierig | [Aligned_Pair_Exclusion](https://www.sudokuwiki.org/Aligned_Pair_Exclusion) | [Aligned Pair Exclusion](https://www.sudopedia.org/wiki/Aligned_Pair_Exclusion) / [Subset Exclusion](https://www.sudopedia.org/wiki/Subset_Exclusion) |
 | 27 | [Grouped X-Cycles](grouped-x-cycles.md) | Extrem | [Grouped_X_Cycles](https://www.sudokuwiki.org/Grouped_X_Cycles) | [Empty Rectangle](https://www.sudopedia.org/wiki/Empty_Rectangle) |
 | 28 | [Forcing Nets](forcing-nets.md) | Extrem | [Forcing_Nets](https://www.sudokuwiki.org/Forcing_Nets) | [Forcing Net](https://www.sudopedia.org/wiki/Forcing_Net) |
-| 29 | Exocet | Extrem | [Exocet](https://www.sudokuwiki.org/Exocet) | – |
+| 29 | [Exocet](exocet.md) | Extrem | [Exocet](https://www.sudokuwiki.org/Exocet) | – |
 | 30 | [Finned X-Wing](finned-x-wing.md) | Extrem | [Finned_X_Wing](https://www.sudokuwiki.org/Finned_X_Wing) | [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish) |
 | 31 | [Finned Swordfish](finned-swordfish.md) | Extrem | [Finned_Swordfish](https://www.sudokuwiki.org/Finned_Swordfish) | [Finned Fish](https://www.sudopedia.org/wiki/Finned_Fish) |
 | 32 | [Alternating Inference Chains](alternating-inference-chains.md) | Extrem | [Alternating_Inference_Chains](https://www.sudokuwiki.org/Alternating_Inference_Chains) | [Alternating Inference Chain](https://www.sudopedia.org/wiki/Alternating_Inference_Chain) / [Double Implication Chain](https://www.sudopedia.org/wiki/Double_Implication_Chain) |
@@ -88,6 +88,7 @@ Für die extremen Strategien gelten zusätzlich:
 - [OPL-0076](../../ingest/3_processed/opl/opl-0076-umfang-von-cell-und-unit-forcing-chains.md) Umfang von Cell und Unit Forcing Chains
 - [OPL-0077](../../ingest/3_processed/opl/opl-0077-umfang-von-death-blossom.md) Umfang und Reihenfolge von Death Blossom
 - [OPL-0078](../../ingest/3_processed/opl/opl-0078-umfang-von-forcing-nets.md) Umfang von Forcing Nets
+- [OPL-0079](../../ingest/3_processed/opl/opl-0079-umfang-von-exocet.md) Umfang von Exocet
 
 ## Siehe auch
 

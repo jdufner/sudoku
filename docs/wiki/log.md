@@ -448,3 +448,9 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 - Geklärt: [OPL-0078](../ingest/3_processed/opl/opl-0078-umfang-von-forcing-nets.md)
 - Neu: [Forcing Nets](articles/forcing-nets.md)
 - Geändert: [Quad Forcing Chains](articles/quad-forcing-chains.md), [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)
+
+## [2026-12-19] update | Exocet (Nr. 29)
+
+- Geklärt: [OPL-0079](../ingest/3_processed/opl/opl-0079-umfang-von-exocet.md)
+- Neu: [Exocet](articles/exocet.md)
+- Geändert: [Lösungsstrategien](articles/loesungsstrategien.md), [Strategien bei SudokuWiki und Sudopedia](articles/strategien-sudokuwiki-und-sudopedia.md), [REQ-0016](requirements/req-0016-gleiche-strategien-in-solver-und-generator.md), [REQ-0019](requirements/req-0019-raetsel-in-schwierigkeitsgraden.md), [REQ-0020](requirements/req-0020-monatliches-release.md)

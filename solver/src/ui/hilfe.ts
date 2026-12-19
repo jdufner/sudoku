@@ -18,7 +18,7 @@ export interface Hilfeansicht {
   kandidaten: Notizen | null;
   /** Kandidaten des Musters und die zu entfernenden, Schlüssel siehe kandidatSchluessel. */
   muster: Set<number>;
-  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell, Unit und Quad Forcing Chains, was in einer Kette fehlte, bei Forcing Nets die Kandidaten, von denen keiner übrig bliebe, bei Almost Locked Sets die zweite Gruppe, bei Death Blossom die gemeinsame Ziffer der Blätter, bei Sue-De-Coq die Ziffern des Blocks. */
+  /** Bei Simple Colouring und 3D Medusa die Kandidaten der zweiten Farbe, bei Finned X-Wing und Finned Swordfish die Flossen, bei Alternating Inference Chains jedes zweite Glied, bei Cell, Unit und Quad Forcing Chains, was in einer Kette fehlte, bei Exocet die Plätze der Basisziffern in den Querlinien, bei Forcing Nets die Kandidaten, von denen keiner übrig bliebe, bei Almost Locked Sets die zweite Gruppe, bei Death Blossom die gemeinsame Ziffer der Blätter, bei Sue-De-Coq die Ziffern des Blocks. */
   zweiteFarbe: Set<number>;
   entfernt: Set<number>;
   /** Ob die hinterlegten Zellen falsche Ziffern enthalten. */
@@ -348,6 +348,17 @@ function texte(schritt: Schritt, spiel: Spiel): Texte {
           + ` Deshalb entfällt die ${ziffer} in ${zelle}.`,
       };
     }
+    case 29: {
+      const [b1, b2, z1, z2] = zellen;
+      const ziffern = `${schritt.ziffern.slice(0, -1).join(', ')} und ${schritt.ziffern.at(-1)}`;
+      return {
+        name: 'Exocet', ortszellen: [b1, b2].map(zellindex),
+        ort: `${b1} und ${b2} enthalten zusammen nur ${ziffern}. Suche in den beiden anderen Blöcken daneben je eine Zelle, in der eine ihrer Ziffern stehen muss.`,
+        muster: `In ${b1} und ${b2} stehen zwei der Ziffern ${ziffern}. Jede der beiden steht auch in ${liste(schritt.haeuser)} je einmal. `
+          + `In den drei Blöcken von ${liste(zellen)} ist dort nur in ${z1} oder ${z2} Platz dafür, außerhalb kann jede höchstens zweimal stehen. `
+          + `Deshalb stehen die beiden Ziffern in ${z1} und ${z2}, und dort ${entfernt.length === 1 ? 'entfällt' : 'entfallen'} ${liste(entfernt.map(w => `${w.ziffer} in ${w.zelle}`))}.`,
+      };
+    }
     case 38: case 39: case 41: {
       const ketten = schritt.ketten!;
       const in_ = (w: Wert) => `${w.ziffer} in ${w.zelle}`;
@@ -438,7 +449,11 @@ export function hilfeansicht({ hilfe: h, stufe }: Hilfezustand): Hilfeansicht | 
   const w = schritt.widerspruch;
   const leerer = !w ? [] : 'haus' in w ? hauszellen(w.haus).map(i => ({ zelle: zellname(i), ziffer: w.ziffer })) : ZIFFERN.map(ziffer => ({ zelle: w.zelle, ziffer }));
   const netz = schritt.folgen && [schritt.folgen.filter(f => !leerer.some(l => l.zelle === f.zelle && l.ziffer === f.ziffer)), leerer];
-  const farben = sueDeCoq || bluete || netz || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
+  // Bei Exocet die Basisziffern in Basis und Zielzellen, in der zweiten Farbe ihre Plätze in den Querlinien außerhalb der drei Blöcke.
+  const bloecke = schritt.zellen.map(zelle => block(zellindex(zelle)));
+  const exocet = schritt.strategie === 29 && [schritt.zellen, schritt.haeuser.flatMap(hauszellen).filter(i => !bloecke.includes(block(i))).map(zellname)]
+    .map(zellen => zellen.flatMap(zelle => schritt.ziffern.map(ziffer => ({ zelle, ziffer }))));
+  const farben = sueDeCoq || bluete || netz || exocet || forcingChains || schritt.kandidatenfarben || (schritt.kandidatenkette && [0, 1].map(f => schritt.kandidatenkette!.filter((_, k) => k % 2 === f)));
   return {
     zellen: new Set([...umgebung, ...schritt.zellen.map(zellindex), ...geaendert]),
     kandidaten,

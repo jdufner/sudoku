@@ -20,7 +20,11 @@ describe('Hilfe-Seiten', () => {
   it('führen je Strategie zu SudokuWiki und Sudopedia, der Index zur Zuordnung', () => {
     for (const [name, html] of seiten) {
       if (name === 'index.html') expect(html).toContain('href="sudokuwiki-und-sudopedia.html"');
-      else for (const ziel of ['https://www.sudokuwiki.org/', 'https://www.sudopedia.org/wiki/']) expect(html, name).toContain(`href="${ziel}`);
+      else {
+        expect(html, name).toContain('href="https://www.sudokuwiki.org/');
+        // Sudopedia hat keine Seite zu Exocet.
+        if (name !== 'exocet.html') expect(html, name).toContain('href="https://www.sudopedia.org/wiki/');
+      }
     }
     expect(seiten.get('sudokuwiki-und-sudopedia.html')).toContain('<a href="x-wing.html">X-Wing</a>');
   });

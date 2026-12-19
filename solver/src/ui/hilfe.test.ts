@@ -123,6 +123,9 @@ describe('Hilfetexte', () => {
     ['28-forcing-net-fuenf-folgen', 'Forcing Net', 'Ein Kandidat in H6 führt zu einem Widerspruch. Nimm an, er stimmt, und verfolge alles, was daraus folgt.', 'Stünde die 1 in H6, folgte der Reihe nach: 2 in H7 (einziger Platz in Spalte H), 5 in H3 (einziger Kandidat), 4 in G4 (einziger Kandidat), 2 in B8 (einziger Platz in Spalte B), 5 in I5 (einziger Kandidat). Dann hätte die 5 in Spalte B keinen Platz mehr. Deshalb entfällt die 1 in H6.', 'Ausgeschlossen: 1 in H6.'],
     ['28-forcing-net-haus', 'Forcing Net', 'Ein Kandidat in G5 führt zu einem Widerspruch. Nimm an, er stimmt, und verfolge alles, was daraus folgt.', 'Stünde die 7 in G5, folgte der Reihe nach: 7 in I2 (einziger Platz in Spalte I), 7 in H9 (einziger Platz in Block 9). Dann hätte die 7 in Spalte A keinen Platz mehr. Deshalb entfällt die 7 in G5.', 'Ausgeschlossen: 7 in G5.'],
     ['28-forcing-net-zelle', 'Forcing Net', 'Ein Kandidat in C4 führt zu einem Widerspruch. Nimm an, er stimmt, und verfolge alles, was daraus folgt.', 'Stünde die 2 in C4, folgte der Reihe nach: 6 in D4 (einziger Platz in Zeile 4), 2 in D5 (einziger Platz in Zeile 5), 8 in E4 (einziger Platz in Zeile 4). Dann bliebe für D6 kein Kandidat. Deshalb entfällt die 2 in C4.', 'Ausgeschlossen: 2 in C4.'],
+    ['29-exocet-drei-ziffern', 'Exocet', 'D5 und F5 enthalten zusammen nur 1, 3 und 6. Suche in den beiden anderen Blöcken daneben je eine Zelle, in der eine ihrer Ziffern stehen muss.', 'In D5 und F5 stehen zwei der Ziffern 1, 3 und 6. Jede der beiden steht auch in Spalte E, Spalte B und Spalte H je einmal. In den drei Blöcken von D5, F5, B4 und H6 ist dort nur in B4 oder H6 Platz dafür, außerhalb kann jede höchstens zweimal stehen. Deshalb stehen die beiden Ziffern in B4 und H6, und dort entfallen 2 in B4 und 4 in B4.', 'Ausgeschlossen: 2 in B4 und 4 in B4.'],
+    ['29-exocet-vier-ziffern', 'Exocet', 'G4 und I4 enthalten zusammen nur 1, 3, 5 und 9. Suche in den beiden anderen Blöcken daneben je eine Zelle, in der eine ihrer Ziffern stehen muss.', 'In G4 und I4 stehen zwei der Ziffern 1, 3, 5 und 9. Jede der beiden steht auch in Spalte H, Spalte B und Spalte E je einmal. In den drei Blöcken von G4, I4, B5 und E6 ist dort nur in B5 oder E6 Platz dafür, außerhalb kann jede höchstens zweimal stehen. Deshalb stehen die beiden Ziffern in B5 und E6, und dort entfallen 2 in B5, 8 in B5 und 6 in E6.', 'Ausgeschlossen: 2 in B5, 6 in E6 und 8 in B5.'],
+    ['29-exocet-spalte', 'Exocet', 'D2 und D3 enthalten zusammen nur 3, 4, 7 und 9. Suche in den beiden anderen Blöcken daneben je eine Zelle, in der eine ihrer Ziffern stehen muss.', 'In D2 und D3 stehen zwei der Ziffern 3, 4, 7 und 9. Jede der beiden steht auch in Zeile 1, Zeile 4 und Zeile 9 je einmal. In den drei Blöcken von D2, D3, E4 und F9 ist dort nur in E4 oder F9 Platz dafür, außerhalb kann jede höchstens zweimal stehen. Deshalb stehen die beiden Ziffern in E4 und F9, und dort entfallen 5 in E4 und 2 in F9.', 'Ausgeschlossen: 2 in F9 und 5 in E4.'],
     ['18-xy-chain', 'XY-Chain', 'Suche eine Kette aus Zellen mit je zwei Kandidaten. Benachbarte Zellen sehen sich und teilen eine Ziffer.', 'Fehlt die 5 in G6, ist G6 3, D6 8, D7 9 und E9 5. Also ist G6 oder E9 eine 5. Die 5 entfällt in allen Zellen, die G6 und E9 sehen.', 'Ausgeschlossen: 5 in G9.'],
     ['16-xyz-wing', 'XYZ-Wing', 'Suche in Spalte A und Block 7 eine Zelle mit drei Kandidaten und zwei Zellen mit je zwei davon.', 'Welche Ziffer auch in A9 steht: A9, A3 oder B8 ist eine 7. Die 7 entfällt in allen Zellen, die alle drei sehen.', 'Ausgeschlossen: 7 in A7.'],
   ])('%s', (datei, name, ...rest) => {
@@ -213,6 +216,13 @@ describe('hilfeansicht', () => {
     expect(a.muster).toEqual(new Set([['D4', 6], ['D5', 2], ['E4', 8]].map(([z, d]) => schluessel(z as string, d as number))));
     expect(a.zweiteFarbe).toEqual(new Set([['D6', 2], ['D6', 6], ['D6', 8]].map(([z, d]) => schluessel(z as string, d as number))));
     expect(a.entfernt).toEqual(new Set([schluessel('C4', 2)]));
+  });
+  it('zeigt bei Exocet die Basisziffern in Basis und Zielzellen und in der zweiten Farbe nur außerhalb des Bands', () => {
+    const a = ansicht('29-exocet-drei-ziffern', 'muster')!;
+    expect([...new Set([...a.muster].map(k => Math.floor(k / 10)))].sort((x, y) => x - y)).toEqual(["D5", "F5", "B4", "H6"].map(zellindex).sort((x, y) => x - y));
+    const band = ['Block 4', 'Block 5', 'Block 6'].flatMap(hauszellen);
+    expect(a.zweiteFarbe.size).toBeGreaterThan(0);
+    expect([...a.zweiteFarbe].some(k => band.includes(Math.floor(k / 10)))).toBe(false);
   });
   it('trennt beim Simple Colouring die beiden Farben', () => {
     const a = ansicht('13-colouring-farbe-doppelt', 'muster')!;
