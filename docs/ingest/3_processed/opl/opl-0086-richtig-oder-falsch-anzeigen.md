@@ -52,6 +52,7 @@ Zu Frage 4:
 
 Der Mensch folgt der Empfehlung (2026-12-22): 1a, 2a, 3a und 4b.
 
-- Mit dem Schalter „Falsche Ziffern sofort zeigen“ im Bereich „Hilfe“ (auf dem Handy im Reiter „Hilfe“) erscheinen selbst gesetzte Ziffern rot, die von der Lösung abweichen, solange sie dastehen. Richtige Ziffern und Kandidaten bleiben unmarkiert.
+- Mit dem Schalter „Falsche Ziffern sofort zeigen (zählt als Hilfe)“ erscheinen selbst gesetzte Ziffern rot, die von der Lösung abweichen, solange sie dastehen. Richtige Ziffern und Kandidaten bleiben unmarkiert.
 - Der Schalter ist anfangs aus und wird je Gerät gespeichert.
+- Beim Test wünschte der Mensch (2026-12-22), ihn abweichend von 4b als letzten Schalter in den Bereich „Hervorhebung“ (auf dem Handy unter „Ansicht“) zu setzen und den Zusatz „(zählt als Hilfe)“ anzuhängen.
 - Sobald eine falsche Ziffer markiert wird, gilt das Rätsel als mit Hilfe gelöst; gespeichert wird das wie Stufe 2b der Hilfe, auch für eine schon vorhandene falsche Ziffer beim Einschalten.

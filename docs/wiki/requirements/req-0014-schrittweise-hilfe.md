@@ -18,7 +18,7 @@ Das Spiel hilft schrittweise beim nächsten Lösungsschritt: dem Eliminieren von
 - Stufen und Darstellung werden je Strategie im Strategie-Artikel festgelegt ([REQ-0015](req-0015-loesungsstrategien-implementieren.md))
 - Weicht eine gesetzte Ziffer von der Lösung ab, meldet die Hilfe zuerst diesen Fehler; fehlende Notizen sind kein Fehler
 - Die Hilfe rechnet mit einer eigenen Liste und nicht mit den Notizen des Spielers (siehe unten)
-- Der Schalter „Falsche Ziffern sofort zeigen“ im Bereich Hilfe färbt selbst gesetzte Ziffern rot, die von der Lösung abweichen, solange sie dastehen; richtige Ziffern und Kandidaten bleiben unmarkiert. Er ist anfangs aus und wird je Gerät gespeichert ([OPL-0086](../../ingest/3_processed/opl/opl-0086-richtig-oder-falsch-anzeigen.md))
+- Der Schalter „Falsche Ziffern sofort zeigen (zählt als Hilfe)“ im Bereich Hervorhebung färbt selbst gesetzte Ziffern rot, die von der Lösung abweichen, solange sie dastehen; richtige Ziffern und Kandidaten bleiben unmarkiert. Er ist anfangs aus und wird je Gerät gespeichert ([OPL-0086](../../ingest/3_processed/opl/opl-0086-richtig-oder-falsch-anzeigen.md))
 
 ## Bedienung
 

@@ -89,7 +89,6 @@ function aufbauen() {
   $('naechster-schritt').addEventListener('click', hilfeWeiter);
   $('hilfe-schliessen').addEventListener('click', hilfeSchliessen);
   $('nochmal').addEventListener('click', nochmalSpielen);
-  $('pruefen').addEventListener('change', e => aendereEinstellungen({ pruefen: (e.target as HTMLInputElement).checked }));
   $('erklaerung-zurueck').addEventListener('click', erklaerungSchliessen);
   // Verweise zwischen Erklärungsseiten ersetzen die Seite, damit „Zurück“ direkt ins Spiel führt.
   $('erklaerung-inhalt').addEventListener('click', e => {
@@ -102,6 +101,11 @@ function aufbauen() {
   $('resets').append(...(Object.keys(RESETS) as Reset[]).map(was =>
     knopf('', () => uebernehmen(ziehen(partie, zuruecksetzen(partie.spiel, was))), RESETS[was])));
   for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) $('hervorhebungen').append(schalter(h));
+  const pruefen = document.createElement('input');
+  pruefen.type = 'checkbox';
+  pruefen.id = 'pruefen';
+  pruefen.addEventListener('change', () => aendereEinstellungen({ pruefen: pruefen.checked }));
+  $('hervorhebungen').append(el('label', '', pruefen, 'Falsche Ziffern sofort zeigen (zählt als Hilfe)'));
   for (const b of bereiche()) b.prepend(bereichstitel(b));
   for (const [name, [symbol, text]] of Object.entries(REITER)) {
     const r = knopf('', () => oeffneReiter(name), el('b', '', symbol), text);
