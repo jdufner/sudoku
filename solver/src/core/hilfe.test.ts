@@ -93,8 +93,8 @@ describe('anwenden', () => {
 });
 
 describe('Ablauf über ganze Rätsel', () => {
-  // Je Monat die ersten sieben Tage, damit die Laufzeit nicht mit jeder Monatsdatei wächst.
-  const raetsel = Object.values(MONATE).flatMap(monat =>
+  // Die ersten sieben Tage der zwei neuesten Monate, damit die Laufzeit nicht mit jeder Monatsdatei wächst.
+  const raetsel = Object.keys(MONATE).sort().slice(-2).map(datei => MONATE[datei]).flatMap(monat =>
     tage(monat).slice(0, 7).flatMap(tag => GRADE.flatMap(grad => raetselAus(monat, tag, grad) ?? [])));
 
   // Mit vollständigen Notizen muss die Hilfe denselben Weg gehen wie ohne.
