@@ -54,7 +54,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .grade .begonnen { background: #fef9c3; }
 .mehr { margin-top: 8px; padding: 4px 0; border: 0; background: none; color: #1e3a8a; font-size: 14px; }
 .haken label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 14px; cursor: pointer; }
-.haken label:has(#hervorhebung-kandidaten) { padding-left: 22px; }
+.haken label:has(#hervorhebung-kandidaten, #hervorhebung-festhalten) { padding-left: 22px; }
 .haken label:has(:disabled) { opacity: .45; cursor: default; }
 
 .brett { display: grid; grid-template-columns: auto var(--groesse); grid-template-rows: auto var(--groesse); gap: 4px; }
@@ -81,7 +81,7 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .zelle.haus, .zelle.gleich { --farbgroesse: 74% 74%; }
 .zelle.vorgabe { font-weight: 600; }
 .zelle.spieler { color: #1d4ed8; }
-.zelle.konflikt { color: var(--konflikt); }
+.zelle.konflikt, .zelle.irrtum { color: var(--konflikt); }
 .zelle.auswahl { box-shadow: inset 0 0 0 3px var(--auswahl); }
 /* Dünnes X als Hintergrundbild: liegt auf jeder Hintergrundfarbe und unter dem Zellinhalt. */
 .zelle.gesperrt {
@@ -151,7 +151,8 @@ textarea { width: 100%; padding: 8px; border: 1px solid var(--linie); border-rad
 .umschalter button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
 .ziffernblock { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ziffernblock button { min-height: 48px; font-size: 22px; border: 1px solid var(--linie); border-radius: 8px; background: var(--taste, #f8fafc);
-  transition: background-color .25s, color .25s; }
+  transition: background-color .25s, color .25s; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.ziffernblock .anzahl { margin-top: 3px; font-size: 11px; opacity: .6; } /* OPL-0088 */
 .ziffernblock button[aria-pressed=true] { background: #1e3a8a; color: #fff; }
 .ziffernblock button.palette[aria-pressed=true] { background: var(--taste); color: inherit; box-shadow: 0 0 0 3px var(--auswahl); }
 .ziffernblock button.blinkt { background: #1e3a8a; color: #fff; border-color: #1e3a8a; transition: none; }

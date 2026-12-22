@@ -1,5 +1,6 @@
 import { version } from '../../package.json';
-import { format, ZELLEN } from '../core/spielfeld';
+import { loese } from '../core/backtracking';
+import { format, ZELLEN, type Spielfeld } from '../core/spielfeld';
 import {
   eingeben, ermitteln, leeren, neuesSpiel, rueckgaengig, wirdEntfernt, ziehen, zuruecksetzen,
   type Eingabe, type Modus, type Partie, type Reset,
@@ -50,6 +51,10 @@ let zustand: Eingabezustand = neueEingabe();
 let hilfe: Hilfezustand | null = null;
 /** Höchste Stufe der Lösungshilfe in diesem Spiel; „Rückgängig“ ändert sie nicht. */
 let hilfestufe: Stufe | null = null;
+/** Zelle, deren Zeile, Spalte und Block hervorgehoben bleiben, wenn nur Zellen mit Ziffer sie verschieben (OPL-0089). */
+let anker: number | null = null;
+/** Lösung des Rätsels, erst berechnet, wenn sie gebraucht wird (OPL-0086). */
+let loesung: { von: Raetsel; werte: Spielfeld | null } | null = null;
 /** Bricht die laufende Ermittlung von Grad und Strategien ab. */
 let gradAbbrechen = () => {};
 let einstellungen: Einstellungen = leseEinstellungen();
@@ -84,6 +89,7 @@ function aufbauen() {
   $('naechster-schritt').addEventListener('click', hilfeWeiter);
   $('hilfe-schliessen').addEventListener('click', hilfeSchliessen);
   $('nochmal').addEventListener('click', nochmalSpielen);
+  $('pruefen').addEventListener('change', e => aendereEinstellungen({ pruefen: (e.target as HTMLInputElement).checked }));
   $('erklaerung-zurueck').addEventListener('click', erklaerungSchliessen);
   // Verweise zwischen Erklärungsseiten ersetzen die Seite, damit „Zurück“ direkt ins Spiel führt.
   $('erklaerung-inhalt').addEventListener('click', e => {
@@ -267,6 +273,7 @@ function setzeSpiel(r: Raetsel) {
   partie = { spiel: g?.spiel ?? neuesSpiel(r.vorgaben), verlauf: [] };
   timer.sekunden = g?.zeit ?? 0;
   hilfestufe = g?.hilfestufe ?? null;
+  anker = null;
   zustand = { ...neueEingabe(), modus: zustand.modus, mehrfach: zustand.mehrfach };
   $('raetsel').textContent = bezeichnung(raetsel);
   ermittleStrategien(raetsel);
@@ -383,7 +390,7 @@ function markierenBeginnen(e: PointerEvent) {
   }
   const einzeln = !zustand.mehrfach && !e.ctrlKey && !e.metaKey;
   ziehtHinzu = einzeln || !zustand.markiert.includes(i);
-  setzeZustand(einzeln ? { ...zustand, markiert: [i] } : markieren(zustand, i, ziehtHinzu));
+  waehle(einzeln ? { ...zustand, markiert: [i] } : markieren(zustand, i, ziehtHinzu));
 }
 
 function markierenZiehen(e: PointerEvent) {
@@ -397,7 +404,7 @@ function zieheUeber(i: number) {
     return;
   }
   if (ziehtHinzu === null || zustand.markiert.includes(i) === ziehtHinzu) return;
-  setzeZustand(markieren(zustand, i, ziehtHinzu));
+  waehle(markieren(zustand, i, ziehtHinzu));
 }
 
 /** Setzt die aktive Wahl in die Zelle; das ganze Überstreichen ist ein Schritt für „Rückgängig“. */
@@ -507,6 +514,20 @@ function setzeZustand(neu: Eingabezustand) {
   zeichnen();
 }
 
+/** Der Spieler wählt Zellen aus; eine mit Ziffer wird zum Anker der Hervorhebung (OPL-0089). */
+function waehle(neu: Eingabezustand) {
+  if (partie.spiel.werte[ausgewaehlt(neu)]) anker = ausgewaehlt(neu);
+  setzeZustand(neu);
+}
+
+/** Selbst gesetzte Ziffern, die von der Lösung abweichen; leer, solange die Prüfung aus ist (OPL-0086). */
+function irrtuemer(): Set<number> {
+  if (!raetsel || !einstellungen.pruefen) return new Set();
+  if (loesung?.von !== raetsel) loesung = { von: raetsel, werte: loese(raetsel.vorgaben) };
+  const { vorgaben, werte } = partie.spiel;
+  return new Set(werte.flatMap((d, i) => (d && !vorgaben[i] && d !== loesung!.werte?.[i] ? [i] : [])));
+}
+
 function aendereEinstellungen(neu: Partial<Einstellungen>) {
   einstellungen = { ...einstellungen, ...neu };
   speichereEinstellungen(einstellungen);
@@ -546,7 +567,7 @@ function taste(e: KeyboardEvent) {
   // Umschalt ändert e.key, deshalb die Zifferntasten über e.code; der Nummernblock über e.key.
   const d = Number(/^Digit([1-9])$/.exec(e.code)?.[1] ?? /^[1-9]$/.exec(e.key)?.[0] ?? 0);
   if (e.key in schritte) {
-    setzeZustand(bewegen(zustand, ...schritte[e.key], e.shiftKey));
+    waehle(bewegen(zustand, ...schritte[e.key], e.shiftKey));
   } else if (d) {
     if (e.shiftKey) kandidatDirekt(d);
     else ziffernblock(d);
@@ -591,7 +612,12 @@ function umschalter<T extends string>(id: string, moeglich: Partial<Record<T, st
 function zeichneZiffernblock() {
   const { modus, farbKandidat, wahl } = zustand;
   const palette = modus === 'farbe' ? 'hell' : farbKandidat !== null ? 'kraeftig' : null;
+  const zaehlen = modus !== 'farbe' && modus !== 'kandidatenfarbe';
   tasten.forEach((t, n) => {
+    // Wie oft die Ziffer schon dasteht, auch falsch oder im Konflikt (OPL-0088).
+    const anzahl = el('small', 'anzahl', `${partie.spiel.werte.filter(d => d === n + 1).length}/9`);
+    anzahl.setAttribute('aria-hidden', 'true');
+    t.replaceChildren(String(n + 1), ...(zaehlen ? [anzahl] : []));
     t.disabled = zifferGesperrt(partie.spiel.werte, n + 1, modus);
     t.style.setProperty('--taste', palette && `var(--${palette}-${n + 1})`);
     t.classList.toggle('palette', palette !== null);
@@ -605,15 +631,19 @@ function zeichneZiffernblock() {
 function zeichnen() {
   const { spiel } = partie;
   const { darstellung, reihenfolge, hervorhebung, aufgeklappt } = einstellungen;
-  zeichneFeld(zellen, { spiel, markiert: zustand.markiert, ziffer: hervorgehobeneZiffer(zustand, spiel.werte), darstellung, hervorhebung,
-    hilfe: hilfe && hilfeansicht(hilfe) });
+  const hauszelle = hervorhebung.haus && hervorhebung.festhalten ? anker : ausgewaehlt(zustand);
+  const irrtum = irrtuemer();
+  if (irrtum.size) merkeHilfe('muster'); // Eine angezeigte falsche Ziffer zählt als Hilfe (OPL-0086).
+  zeichneFeld(zellen, { spiel, markiert: zustand.markiert, hauszelle, irrtum, ziffer: hervorgehobeneZiffer(zustand, spiel.werte, hauszelle),
+    darstellung, hervorhebung, hilfe: hilfe && hilfeansicht(hilfe) });
   $('hilfetext').textContent = hilfe ? hilfetext(hilfe) : '';
-  // In der ersten Stufe ist der Name der Strategie ein Verweis auf ihre Erklärungsseite (REQ-0030).
-  if (hilfe?.stufe === 'name' && hilfe.hilfe.art === 'schritt') {
-    const [vorn, name] = hilfetext(hilfe).split(': ');
-    const link = el('a', 'erklaerungslink', name) as HTMLAnchorElement;
+  // Der Name der Strategie ist in jeder Stufe ein Verweis auf ihre Erklärungsseite (REQ-0030, OPL-0087).
+  if (hilfe?.hilfe.art === 'schritt') {
+    const text = hilfetext(hilfe);
+    const [vorn, hinten] = [text.slice(0, text.indexOf(': ')), text.slice(text.indexOf(': ') + 2)];
+    const link = el('a', 'erklaerungslink', hilfe.stufe === 'name' ? hinten : vorn) as HTMLAnchorElement;
     link.href = `#strategie-${hilfe.hilfe.schritt.strategie}`;
-    $('hilfetext').replaceChildren(`${vorn}: `, link);
+    $('hilfetext').replaceChildren(...(hilfe.stufe === 'name' ? [`${vorn}: `, link] : [link, `: ${hinten}`]));
   }
   $('naechster-schritt').textContent = knopftext(hilfe);
   ($('naechster-schritt') as HTMLButtonElement).disabled = !raetsel || geloest(spiel.werte);
@@ -630,6 +660,8 @@ function zeichnen() {
   }
   for (const h of Object.keys(HERVORHEBUNGEN) as Hervorhebung[]) ($(`hervorhebung-${h}`) as HTMLInputElement).checked = hervorhebung[h];
   ($('hervorhebung-kandidaten') as HTMLInputElement).disabled = !hervorhebung.gleiche;
+  ($('hervorhebung-festhalten') as HTMLInputElement).disabled = !hervorhebung.haus;
+  ($('pruefen') as HTMLInputElement).checked = einstellungen.pruefen;
   for (const id of ['reihenfolge', 'reihenfolge-handy']) umschalter(id, REIHENFOLGEN, reihenfolge, setzeReihenfolge);
   umschalter('modus', modiFuer(darstellung), zustand.modus, setzeModus, modussymbole(darstellung));
   umschalter('darstellung', DARSTELLUNGEN, darstellung, setzeDarstellung);

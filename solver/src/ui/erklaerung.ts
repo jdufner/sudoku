@@ -122,8 +122,8 @@ function beispiel({ ausgangsstand, schritt }: Testfall, titel: string): HTMLElem
   const zellen = Array.from({ length: 81 }, () => el('div', 'zelle'));
   feld.append(...zellen);
   zeichneFeld(zellen, {
-    spiel, markiert: [], ziffer: 0, darstellung: 'raster',
-    hervorhebung: { haus: false, gleiche: false, kandidaten: false, gesperrt: false },
+    spiel, markiert: [], hauszelle: null, irrtum: new Set(), ziffer: 0, darstellung: 'raster',
+    hervorhebung: { haus: false, festhalten: false, gleiche: false, kandidaten: false, gesperrt: false },
     hilfe: hilfeansicht({ hilfe, stufe: 'muster' }),
   });
   const koord = (art: string, namen: string[]) => el('div', `koord ${art}`, ...namen.map(n => el('span', '', n)));

@@ -233,6 +233,48 @@ test.describe('Hilfe, Hervorhebung und Zurücksetzen', () => {
     await page.getByLabel('Gesperrte Bereiche der Ziffer').uncheck();
     await expect(page.locator('.zelle.haus, .zelle.gleich, .zelle.gesperrt')).toHaveCount(0);
   });
+
+  test('hält die Hervorhebung auf Wunsch bei der zuletzt gewählten Ziffer fest', async ({ page }) => {
+    await page.getByLabel('… nur bei gesetzten Ziffern').check();
+    await zelle(page, 'B1').click();
+    await expect(page.locator('.zelle.haus, .zelle.gleich')).toHaveCount(0);
+    await zelle(page, 'A1').click();
+    await expect(page.locator('.zelle.haus')).toHaveCount(20);
+    await zelle(page, 'E4').click();
+    await expect(page.locator('.zelle.haus')).toHaveCount(20);
+    await expect(zelle(page, 'A9')).toHaveClass(/haus/);
+    await expect(page.locator('.zelle.gleich')).toHaveCount(RAETSEL.split('3').length - 1);
+    await page.getByLabel('Zeile, Spalte und Block der Auswahl').uncheck();
+    await expect(page.getByLabel('… nur bei gesetzten Ziffern')).toBeDisabled();
+    await expect(zelle(page, 'A9')).not.toHaveClass(/haus/);
+  });
+
+  test('zeigt auf den Tasten, wie oft eine Ziffer dasteht', async ({ page }) => {
+    const anzahl = (d: number) => taste(page, d).locator('.anzahl');
+    await expect(anzahl(5)).toHaveText(`${RAETSEL.split('5').length - 1}/9`);
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('5');
+    await expect(anzahl(5)).toHaveText(`${RAETSEL.split('5').length}/9`);
+    await expect(taste(page, 5)).toHaveAccessibleName('5');
+    await modus(page, 'Farbe').click();
+    await expect(page.locator('#ziffernblock .anzahl')).toHaveCount(0);
+  });
+
+  test('zeigt falsche Ziffern auf Wunsch sofort und zählt das als Hilfe', async ({ page }) => {
+    const stufe = () => page.evaluate(() => JSON.parse(localStorage.getItem('sudoku.spiel.2026-12-13.leicht') ?? '{}').hilfestufe);
+    await zelle(page, 'C1').click();
+    await page.keyboard.press('8'); // richtig
+    await zelle(page, 'B1').click();
+    await page.keyboard.press('1'); // falsch, richtig wäre 5
+    await expect(page.locator('.zelle.irrtum')).toHaveCount(0);
+    expect(await stufe()).toBeUndefined();
+    await page.getByLabel('Falsche Ziffern sofort zeigen').check();
+    await expect(page.locator('.zelle.irrtum')).toHaveCount(1);
+    await expect(zelle(page, 'B1')).toHaveClass(/irrtum/);
+    expect(await stufe()).toBe('muster');
+    await page.keyboard.press('5');
+    await expect(page.locator('.zelle.irrtum')).toHaveCount(0);
+  });
 });
 
 test.describe('Erklärungsseiten', () => {
@@ -289,13 +331,14 @@ test.describe('Lösungshilfe', () => {
     await expect(page.locator('.zelle.hilfe')).toHaveCount(0);
     await page.locator(weiter).click();
     await expect(page.locator(text)).toContainText('Suche in Block 4');
-    await expect(page.locator(text).getByRole('link')).toHaveCount(0);
+    await expect(page.locator(text).getByRole('link')).toHaveText('Pointing Pair');
     await expect(page.locator('.zelle.hilfe')).toHaveCount(9);
     await page.locator(weiter).click();
     await expect(page.locator('.hilfskandidaten .muster')).toHaveText(['4', '4']);
     await expect(zelle(page, 'E5').locator('.entfernt')).toHaveText('4');
     await page.getByRole('button', { name: 'Kandidaten entfernen' }).click();
     await expect(page.locator(text)).toHaveText('Pointing Pair: Ausgeschlossen: 4 in E5.');
+    await expect(page.locator(text).getByRole('link')).toHaveAttribute('href', /^#strategie-\d+$/);
     await expect(page.locator('.raster')).toHaveCount(0);
     // Der nächste Schritt baut darauf auf, auch nach dem Neuladen.
     await page.reload();

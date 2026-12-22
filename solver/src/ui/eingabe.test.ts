@@ -77,6 +77,8 @@ describe('Anzeige', () => {
     expect(hervorgehobeneZiffer(mit({ wahl: 7 }), ALLE_EINSEN)).toBe(7);
     expect(hervorgehobeneZiffer(mit({}), ALLE_EINSEN)).toBe(1);
     expect(hervorgehobeneZiffer(mit({ modus: 'farbe', wahl: 7 }), ALLE_EINSEN)).toBe(1);
+    expect(hervorgehobeneZiffer(mit({}), ALLE_EINSEN, null)).toBe(0);
+    expect(hervorgehobeneZiffer(mit({ wahl: 7 }), ALLE_EINSEN, null)).toBe(7);
   });
   it('erklärt den nächsten Schritt', () => {
     expect(hinweis(mit({ markiert: [1, 2] }), spiel, 'zelle', 'raster')).toBe('2 Zellen markiert, dann Ziffer wählen.');

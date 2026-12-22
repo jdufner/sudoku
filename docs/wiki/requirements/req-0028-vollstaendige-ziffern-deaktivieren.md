@@ -5,7 +5,7 @@ epic: EPIC-02
 komponente: solver
 status: umgesetzt
 quellen: []
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-22
 ---
 
 # REQ-0028: Vollständige Ziffern deaktivieren
@@ -18,6 +18,7 @@ Der Ziffernblock zeigt, welche Ziffern vollständig gesetzt sind: Ihre Tasten si
 - Steht die Ziffer in einem Regelkonflikt, bleibt die Taste aktiv; mit der Lösung wird nicht abgeglichen
 - Gilt in den Modi Ziffer und Kandidat (auch Mittig) und ebenso für die Tasten 1–9 der Tastatur
 - In den Modi Farbe und Kandidatenfarbe bleiben alle Tasten aktiv
+- In den Modi Ziffer und Kandidat (auch Mittig) steht klein unter jeder Ziffer, wie oft sie auf dem Spielfeld steht, z. B. „3/9“; gezählt wird wie oben, also Vorgaben und eigene Ziffern ohne Abgleich mit der Lösung. Immer sichtbar, nicht abschaltbar ([OPL-0088](../../ingest/3_processed/opl/opl-0088-anzahl-auf-den-zifferntasten.md))
 - Wird eine der 9 Ziffern entfernt (Löschen, Rückgängig, Zurücksetzen, Überschreiben), ist die Taste sofort wieder aktiv
 - Eine vollständige Ziffer wird über „Löschen“ oder „Rückgängig“ entfernt, nicht durch erneutes Drücken ihrer Taste
 - Bei „Ziffer → Zelle“ wird die aktive Wahl verworfen, sobald die Ziffer vollständig ist
@@ -29,6 +30,7 @@ Der Ziffernblock zeigt, welche Ziffern vollständig gesetzt sind: Ihre Tasten si
 - [REQ-0023 Mehrere Zellen markieren](req-0023-mehrere-zellen-markieren.md)
 - [REQ-0025 Zellen leeren](req-0025-zellen-leeren.md)
 - [REQ-0026 Aufbau der Spieloberfläche](req-0026-aufbau-der-spieloberflaeche.md)
+- [OPL-0088](../../ingest/3_processed/opl/opl-0088-anzahl-auf-den-zifferntasten.md) Anzahl gesetzter Ziffern auf den Zifferntasten
 
 ## Quellen
 

@@ -113,9 +113,9 @@ export const eingabeziele = (spiel: Spiel, zellen: number[], e: Eingabe, darstel
   e.modus === 'kandidatenfarbe' ? zellen.filter(i => sichtbareKandidaten(spiel, i, darstellung).includes(e.wert)) : zellen;
 
 /** Ziffer, die hervorgehoben wird: die aktive Wahl, sonst die der ausgewählten Zelle; 0 = keine. */
-export function hervorgehobeneZiffer(z: Eingabezustand, werte: Spielfeld): number {
+export function hervorgehobeneZiffer(z: Eingabezustand, werte: Spielfeld, zelle: number | null = ausgewaehlt(z)): number {
   const aktiv = aktiveEingabe(z);
-  return aktiv && aktiv.modus !== 'farbe' ? aktiv.wert : werte[ausgewaehlt(z)];
+  return aktiv && aktiv.modus !== 'farbe' ? aktiv.wert : zelle === null ? 0 : werte[zelle];
 }
 
 /** Erklärt unter dem Ziffernblock den nächsten Schritt (REQ-0022). */

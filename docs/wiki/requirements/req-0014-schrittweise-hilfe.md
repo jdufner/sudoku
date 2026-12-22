@@ -5,7 +5,7 @@ epic: EPIC-02
 komponente: solver
 status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-14
+aktualisiert: 2026-12-22
 ---
 
 # REQ-0014: Schrittweise Lösungshilfe
@@ -18,6 +18,7 @@ Das Spiel hilft schrittweise beim nächsten Lösungsschritt: dem Eliminieren von
 - Stufen und Darstellung werden je Strategie im Strategie-Artikel festgelegt ([REQ-0015](req-0015-loesungsstrategien-implementieren.md))
 - Weicht eine gesetzte Ziffer von der Lösung ab, meldet die Hilfe zuerst diesen Fehler; fehlende Notizen sind kein Fehler
 - Die Hilfe rechnet mit einer eigenen Liste und nicht mit den Notizen des Spielers (siehe unten)
+- Der Schalter „Falsche Ziffern sofort zeigen“ im Bereich Hilfe färbt selbst gesetzte Ziffern rot, die von der Lösung abweichen, solange sie dastehen; richtige Ziffern und Kandidaten bleiben unmarkiert. Er ist anfangs aus und wird je Gerät gespeichert ([OPL-0086](../../ingest/3_processed/opl/opl-0086-richtig-oder-falsch-anzeigen.md))
 
 ## Bedienung
 
@@ -30,7 +31,7 @@ Das Spiel hilft schrittweise beim nächsten Lösungsschritt: dem Eliminieren von
 
 ## Mit Hilfe gelöst
 
-- Ein Rätsel gilt als mit Hilfe gelöst, sobald die Hilfe einen Kandidaten oder Wert genannt hat (Stufe 2b der Strategie-Artikel). Die Strategie (Stufe 1) und der Ort (Stufe 2a) zählen nicht, ebenso wenig der Hinweis auf eine falsche Ziffer und „Kandidaten ermitteln“.
+- Ein Rätsel gilt als mit Hilfe gelöst, sobald die Hilfe einen Kandidaten oder Wert genannt hat (Stufe 2b der Strategie-Artikel). Die Strategie (Stufe 1) und der Ort (Stufe 2a) zählen nicht, ebenso wenig der Hinweis der Hilfe auf eine falsche Ziffer und „Kandidaten ermitteln“. Markiert dagegen „Falsche Ziffern sofort zeigen“ eine Ziffer, zählt das wie Stufe 2b ([OPL-0086](../../ingest/3_processed/opl/opl-0086-richtig-oder-falsch-anzeigen.md)).
 - Gespeichert wird die höchste gesehene Stufe ([REQ-0006](req-0006-spielstand-speichern.md)), nicht das Ergebnis, und zwar sofort und nicht erst mit dem nächsten Zug. Ein noch nicht begonnenes Rätsel gilt damit ab dem ersten Tipp als begonnen; Ausnahme sind unlesbare und ersetzte Stände ([REQ-0006](req-0006-spielstand-speichern.md)). Eine andere Grenze gilt deshalb auch für schon gespeicherte Spiele.
 - „Rückgängig“ und „Zurücksetzen“ ändern den Vermerk nicht
 - Der Vermerk erscheint in der Meldung, z. B. „Mit Hilfe gelöst in 12:34 min!“, und in den Listen ([REQ-0007](req-0007-bisherige-spiele.md), [REQ-0027](req-0027-tagesraetsel-auswaehlen.md))
@@ -57,6 +58,7 @@ Die Notizen des Spielers ([REQ-0011](req-0011-kandidaten-anzeigen.md)) dürfen u
 - [OPL-0018](../../ingest/3_processed/opl/opl-0018-umfang-der-loesungshilfe.md) Umfang der schrittweisen Lösungshilfe
 - [OPL-0048](../../ingest/3_processed/opl/opl-0048-kandidaten-der-loesungshilfe.md) Kandidaten der Lösungshilfe und Notizen des Spielers
 - [OPL-0051](../../ingest/3_processed/opl/opl-0051-mit-hilfe-geloest.md) Mit Hilfe gelöste Rätsel
+- [OPL-0086](../../ingest/3_processed/opl/opl-0086-richtig-oder-falsch-anzeigen.md) Anzeigen, ob eine gesetzte Ziffer richtig ist
 
 ## Quellen
 

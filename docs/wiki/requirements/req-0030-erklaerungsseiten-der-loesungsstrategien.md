@@ -5,7 +5,7 @@ epic: EPIC-02
 komponente: solver
 status: umgesetzt
 quellen: []
-aktualisiert: 2026-12-19
+aktualisiert: 2026-12-22
 ---
 
 # REQ-0030: Erklärungsseiten der Lösungsstrategien
@@ -20,7 +20,7 @@ Jede umgesetzte Lösungsstrategie hat in der App eine Erklärungsseite mit Beisp
 - Jede Erklärungsseite verweist am Ende unter „Mehr dazu“ auf die passenden Seiten von SudokuWiki und Sudopedia; sie stammen aus den Quellen des Artikels, öffnen einen neuen Tab und brauchen eine Internetverbindung
 - Je Strategie mindestens 2 Beispiele, bei mehreren Varianten mindestens eines je Variante; die Beispiele sind die Testfälle aus dem Artikel, in dessen Reihenfolge
 - Ein Beispiel zeigt das Spielfeld mit allen Kandidaten und die Hervorhebung wie in Stufe 2b der Lösungshilfe ([REQ-0014](req-0014-schrittweise-hilfe.md)), dazu deren Text und das Ergebnis
-- In der ersten Stufe des Tipps („Strategie: …“) ist der Name der Strategie ein Link auf ihre Erklärungsseite; die späteren Stufen zeigen keinen Link ([OPL-0061](../../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md))
+- In jeder Stufe des Tipps ist der Name der Strategie ein Link auf ihre Erklärungsseite, in der ersten („Strategie: …“) ebenso wie am Anfang der späteren („X-Wing: …“) ([OPL-0061](../../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md), geändert durch [OPL-0087](../../ingest/3_processed/opl/opl-0087-link-zur-strategie-in-allen-stufen.md))
 - Die Erklärungsseite legt sich über das Spiel; zurück führt ein Knopf oder die Zurück-Funktion des Browsers. Das Spiel bleibt unverändert, die Spielzeit läuft währenddessen nicht
 - Dieselben Erklärungen stehen als eigene Seiten unter `https://jdufner.github.io/sudoku/strategien/`, mit einer Indexseite nach Schwierigkeitsgrad; Links darauf stehen im Bereich „Lösungsstrategien“ und in der README; die Indexseite verweist auf eine Seite mit der Zuordnung der [Strategien bei SudokuWiki und Sudopedia](../articles/strategien-sudokuwiki-und-sudopedia.md) ([OPL-0072](../../ingest/3_processed/opl/opl-0072-hilfe-seiten-mit-eigener-adresse.md))
 
@@ -31,6 +31,7 @@ Jede umgesetzte Lösungsstrategie hat in der App eine Erklärungsseite mit Beisp
 - [REQ-0015 Lösungsstrategien implementieren](req-0015-loesungsstrategien-implementieren.md)
 - [OPL-0060](../../ingest/3_processed/opl/opl-0060-erklaerungsseiten-der-loesungsstrategien.md) Erklärungsseiten der Lösungsstrategien
 - [OPL-0061](../../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md) Link nur auf dem Namen der Strategie
+- [OPL-0087](../../ingest/3_processed/opl/opl-0087-link-zur-strategie-in-allen-stufen.md) Verweis auf die Strategie in allen Stufen der Hilfe
 
 ## Quellen
 

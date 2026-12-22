@@ -8,9 +8,10 @@ export const DARSTELLUNGEN: Record<Darstellung, string> = { raster: '3×3-Raster
 export type Reihenfolge = 'zelle' | 'ziffer';
 export const REIHENFOLGEN: Record<Reihenfolge, string> = { zelle: 'Zelle → Ziffer', ziffer: 'Ziffer → Zelle' };
 
-/** Schaltbare Hervorhebungen (REQ-0009, REQ-0010, REQ-0021). */
+/** Schaltbare Hervorhebungen (REQ-0009, REQ-0010, REQ-0021); festhalten: nur Zellen mit Ziffer verschieben sie (OPL-0089). */
 export const HERVORHEBUNGEN = {
   haus: 'Zeile, Spalte und Block der Auswahl',
+  festhalten: '… nur bei gesetzten Ziffern',
   gleiche: 'Gleiche Ziffern',
   kandidaten: '… auch in den Kandidaten',
   gesperrt: 'Gesperrte Bereiche der Ziffer',
@@ -32,6 +33,8 @@ export interface Einstellungen {
   aufbau: Aufbau | null;
   /** Vergrößerung von Spielfeld und Eingabe, 1 ist normal (OPL-0085). */
   groesse: number;
+  /** Falsche Ziffern sofort zeigen (OPL-0086). */
+  pruefen: boolean;
 }
 
 const SCHLUESSEL = 'sudoku.einstellungen';
@@ -39,10 +42,11 @@ const SCHLUESSEL = 'sudoku.einstellungen';
 const vorgaben = (): Einstellungen => ({
   darstellung: 'raster',
   reihenfolge: 'zelle',
-  hervorhebung: { haus: true, gleiche: true, kandidaten: true, gesperrt: true },
+  hervorhebung: { haus: true, festhalten: false, gleiche: true, kandidaten: true, gesperrt: true },
   aufgeklappt: [],
   aufbau: null,
   groesse: 1,
+  pruefen: false,
 });
 
 export const speichereEinstellungen = (e: Einstellungen) => schreiben(SCHLUESSEL, JSON.stringify(e));
@@ -62,6 +66,7 @@ export function einstellungenAus(json: string | null): Einstellungen {
     if (Array.isArray(e.aufgeklappt)) ergebnis.aufgeklappt = e.aufgeklappt;
     if (e.aufbau === 'desktop' || e.aufbau === 'handy') ergebnis.aufbau = e.aufbau;
     if (e.groesse >= GROESSE.min && e.groesse <= GROESSE.max) ergebnis.groesse = Number(e.groesse);
+    if (typeof e.pruefen === 'boolean') ergebnis.pruefen = e.pruefen;
   } catch {
     // Unlesbare Einstellungen: Es bleibt bei den Vorgaben.
   }

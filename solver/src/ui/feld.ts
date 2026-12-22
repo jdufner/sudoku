@@ -10,6 +10,10 @@ export interface Feldansicht {
   spiel: Spiel;
   /** Markierte Zellen; die letzte ist die ausgewählte. */
   markiert: number[];
+  /** Zelle, deren Zeile, Spalte und Block hervorgehoben sind; null = keine. */
+  hauszelle: number | null;
+  /** Zellen mit Ziffern, die von der Lösung abweichen (OPL-0086). */
+  irrtum: Set<number>;
   /** Ziffer für gleiche Ziffern und gesperrte Bereiche; 0 = keine. */
   ziffer: number;
   darstellung: Darstellung;
@@ -30,11 +34,11 @@ export function baueFeld(feld: HTMLElement): HTMLElement[] {
   return zellen;
 }
 
-export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, ziffer: gewaehlt, darstellung, hervorhebung, hilfe }: Feldansicht) {
+export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, hauszelle, irrtum, ziffer: gewaehlt, darstellung, hervorhebung, hilfe }: Feldansicht) {
   const ziffer = hilfe ? 0 : gewaehlt;
   const { werte, vorgaben, farben } = spiel;
   const fehler = konflikte(werte);
-  const nachbarn = new Set(hervorhebung.haus && !hilfe ? NACHBARN[markiert.at(-1)!] : []);
+  const nachbarn = new Set(hervorhebung.haus && !hilfe && hauszelle !== null ? NACHBARN[hauszelle] : []);
   const inKandidaten = hervorhebung.gleiche && hervorhebung.kandidaten ? ziffer : 0;
   zellen.forEach((z, i) => {
     z.innerHTML = hilfe?.kandidaten && hilfe.zellen.has(i) && !werte[i] ? hilfsinhalt(hilfe, i) : zellinhalt(spiel, i, darstellung, inKandidaten);
@@ -45,6 +49,7 @@ export function zeichneFeld(zellen: HTMLElement[], { spiel, markiert, ziffer: ge
     z.classList.toggle('vorgabe', vorgaben[i] !== 0);
     z.classList.toggle('spieler', vorgaben[i] === 0 && werte[i] !== 0);
     z.classList.toggle('konflikt', fehler.has(i));
+    z.classList.toggle('irrtum', irrtum.has(i));
     z.classList.toggle('auswahl', markiert.includes(i));
     z.classList.toggle('hilfe', hilfe !== null && !hilfe.fehler && hilfe.zellen.has(i));
     z.classList.toggle('falsch', hilfe !== null && hilfe.fehler && hilfe.zellen.has(i));
