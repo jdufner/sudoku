@@ -519,3 +519,12 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: [OPL-0086](../ingest/3_processed/opl/opl-0086-richtig-oder-falsch-anzeigen.md), [OPL-0087](../ingest/3_processed/opl/opl-0087-link-zur-strategie-in-allen-stufen.md) (ändert [OPL-0061](../ingest/3_processed/opl/opl-0061-link-nur-auf-dem-namen-der-strategie.md)), [OPL-0088](../ingest/3_processed/opl/opl-0088-anzahl-auf-den-zifferntasten.md), [OPL-0089](../ingest/3_processed/opl/opl-0089-hervorhebung-nur-bei-gesetzten-ziffern.md)
 - Geändert: [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0014](requirements/req-0014-schrittweise-hilfe.md), [REQ-0021](requirements/req-0021-auswahl-hervorheben.md), [REQ-0028](requirements/req-0028-vollstaendige-ziffern-deaktivieren.md), [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)
+
+## [2026-12-22] opl | Zwei offene Punkte aus der Sicherheitsprüfung
+
+- Neu: [OPL-0090](../ingest/3_processed/opl/opl-0090-github-actions-mit-festen-commit-hashes.md), [OPL-0091](../ingest/3_processed/opl/opl-0091-content-security-policy.md)
+
+## [2026-12-22] opl | Feste Commit-Hashes und Content-Security-Policy umgesetzt
+
+- Geklärt: [OPL-0090](../ingest/3_processed/opl/opl-0090-github-actions-mit-festen-commit-hashes.md), [OPL-0091](../ingest/3_processed/opl/opl-0091-content-security-policy.md)
+- Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md), [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)

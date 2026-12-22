@@ -509,6 +509,22 @@ test.describe('Spiele', () => {
     await expect.poll(stand).toMatchObject({ grad: 'mittel', datum });
   });
 
+  test('blockiert unter der Content-Security-Policy nichts (OPL-0091)', async ({ page }) => {
+    const verstoesse: string[] = [];
+    page.on('console', m => { if (/Content.Security.Policy/i.test(m.text())) verstoesse.push(m.text()); });
+    const feld = page.getByLabel('Rätsel in Kurzschreibweise');
+    await feld.fill(BUG);
+    await feld.press('Enter');
+    await expect(page.locator(raetsel)).toHaveText('Import · Mittel'); // Der Grad kommt aus dem Web Worker.
+    await page.keyboard.press('h');
+    await page.locator('#hilfetext').getByRole('link').click();
+    await expect(page.locator('#erklaerung .beispiel').first()).toBeVisible();
+    await page.goto('./strategien/');
+    await page.getByRole('link').filter({ hasText: 'X-Wing' }).first().click();
+    await expect(page.locator('.beispiel').first()).toBeVisible();
+    expect(verstoesse).toEqual([]);
+  });
+
   test('zeigt auf Wunsch die nötigen Strategien mit Anzahl und Verweis', async ({ page }) => {
     const liste = page.locator('#strategienliste');
     await expect(liste).toBeHidden();

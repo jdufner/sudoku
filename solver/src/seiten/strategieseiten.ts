@@ -35,6 +35,7 @@ function seite(titel: string, beschreibung: string, stil: string, kopf: HTMLElem
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e3a8a">
   <meta name="description" content="${maskiert(beschreibung)}">

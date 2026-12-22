@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [sudoku-projektbeschreibung]
-aktualisiert: 2026-12-19
+aktualisiert: 2026-12-22
 ---
 
 # REQ-0003: Offline-Fähigkeit
@@ -23,6 +23,8 @@ Das Spiel funktioniert ohne Netzwerkverbindung.
 - Startadresse und Symbole funktionieren auch unter einem Unterpfad (GitHub Pages)
 - Hosting auf GitHub Pages; das Repository wird dazu öffentlich auf GitHub gespiegelt, GitHub Actions baut und veröffentlicht die App
 - Erreichbar unter `https://jdufner.github.io/sudoku/`, ohne eigene Domain ([OPL-0063](../../ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md)); jeder Push auf `main` testet, baut und veröffentlicht die App, schlägt ein Test fehl, bleibt die bisherige Version online ([OPL-0062](../../ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md))
+- Der Ablauf bindet die Actions über feste Commit-Hashes ein, die Version steht als Kommentar dahinter; auf neue Hashes wird von Hand umgestellt ([OPL-0090](../../ingest/3_processed/opl/opl-0090-github-actions-mit-festen-commit-hashes.md))
+- Eine Content-Security-Policy als `<meta>`-Tag erlaubt Skripte, Stile, Bilder und Daten nur von der eigenen Adresse; Stilangaben im HTML bleiben erlaubt. Sie gilt für die App und die Erklärungsseiten ([OPL-0091](../../ingest/3_processed/opl/opl-0091-content-security-policy.md))
 
 ## Siehe auch
 
@@ -34,6 +36,8 @@ Das Spiel funktioniert ohne Netzwerkverbindung.
 - [OPL-0039](../../ingest/3_processed/opl/opl-0039-aktualisierung-der-app.md) Aktualisierung der installierten App
 - [OPL-0062](../../ingest/3_processed/opl/opl-0062-adresse-und-veroeffentlichung.md) Adresse und Veröffentlichung
 - [OPL-0063](../../ingest/3_processed/opl/opl-0063-github-pages-ohne-eigene-domain.md) GitHub Pages ohne eigene Domain
+- [OPL-0090](../../ingest/3_processed/opl/opl-0090-github-actions-mit-festen-commit-hashes.md) GitHub Actions mit festen Commit-Hashes
+- [OPL-0091](../../ingest/3_processed/opl/opl-0091-content-security-policy.md) Content-Security-Policy für App und Erklärungsseiten
 
 ## Quellen
 
