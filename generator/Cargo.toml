@@ -1,6 +1,6 @@
 [package]
 name = "generator"
-version = "2026.12.9"
+version = "2026.12.10"
 edition = "2024"
 description = "Erzeugt Sudokurätsel für den solver"
 publish = false
