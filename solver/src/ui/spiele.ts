@@ -1,6 +1,6 @@
 import { mitHilfe } from '../core/hilfe';
 import { GRADE, raetselAus, tage as tageVon, type Grad, type Monatsdatei, type Raetsel } from '../core/raetsel';
-import { formatDauer, fuellgrad, kennung, type Gespeichert } from '../core/spielstand';
+import { formatDauer, fuellgrad, kennung, type Ergebnis, type Gespeichert } from '../core/spielstand';
 import { $, el, knopf } from './dom';
 
 /** Höchstens so viele Einträge zeigen die Listen; der Rest steht in der Detailansicht (OPL-0015). */
@@ -20,23 +20,46 @@ const gradname = ({ grad }: Raetsel) => (grad ? GRADNAMEN[grad] : 'Grad unbekann
 export const bezeichnung = (r: Raetsel) =>
   r.herkunft === 'import' ? `Import · ${gradname(r)}` : `Tagesrätsel ${deutsch(r.tag)} · ${gradname(r)}`;
 
-/** Bei Tagesrätseln der Tag des Rätsels, bei importierten der Tag, an dem zuletzt gespielt wurde. */
-function eintragstitel({ raetsel, datum }: Gespeichert): string {
+/** Bei Tagesrätseln der Tag des Rätsels, bei importierten der Tag des Eintrags. */
+function eintragstitel(raetsel: Raetsel, datum: string): string {
   return raetsel.herkunft === 'import'
     ? `${deutsch(isoTag(new Date(datum)))} · Import · ${gradname(raetsel)}`
     : `${deutsch(raetsel.tag)} · ${gradname(raetsel)}`;
 }
 
-/** Ein Rätsel bleibt gelöst, auch wenn es noch einmal gespielt wird (OPL-0082). */
-const statustext = ({ ergebnis }: Gespeichert) =>
-  (!ergebnis ? 'begonnen' : mitHilfe(ergebnis.hilfestufe ?? null) ? 'gelöst mit Hilfe' : 'gelöst');
+const geloestText = (e: Ergebnis) => (mitHilfe(e.hilfestufe ?? null) ? 'gelöst mit Hilfe' : 'gelöst');
 
-/** Status mit Dauer, bei gelösten Rätseln auch mit dem Tag der Lösung (OPL-0081). */
+/** Lösung mit Tag und Dauer (OPL-0081). */
+function loesungText(e: Ergebnis): string {
+  const [, monat, tag] = isoTag(new Date(e.datum)).split('-').map(Number);
+  return `${geloestText(e)} am ${tag}.${monat}. in ${formatDauer(e.zeit)}`;
+}
+
+/** Status mit Dauer; ein Rätsel bleibt mit seiner besten Lösung gelöst, auch wenn es noch einmal gespielt wird (OPL-0082, OPL-0092). */
 function statusMitDauer(g: Gespeichert): string {
   const bisher = `bisher ${formatDauer(g.zeit)}`;
   if (!g.ergebnis) return `begonnen, ${bisher}`;
-  const [, monat, tag] = isoTag(new Date(g.ergebnis.datum)).split('-').map(Number);
-  return `${statustext(g)} am ${tag}.${monat}. in ${formatDauer(g.ergebnis.zeit)}${g.status === 'begonnen' ? ` · nochmal begonnen, ${bisher}` : ''}`;
+  return `${loesungText(g.ergebnis)}${g.status === 'begonnen' ? ` · nochmal begonnen, ${bisher}` : ''}`;
+}
+
+/** Ein Eintrag in „Bisherige Spiele“: eine Lösung oder das laufende Spiel (OPL-0093). */
+interface Eintrag {
+  g: Gespeichert;
+  loesung: Ergebnis | null;
+  datum: string;
+}
+
+/** Jede Lösung und jedes laufende Spiel, neueste zuerst. */
+const eintraegeVon = (spiele: Gespeichert[]): Eintrag[] => spiele
+  .flatMap(g => [...g.loesungen.map(loesung => ({ g, loesung, datum: loesung.datum })), ...(g.status === 'begonnen' ? [{ g, loesung: null, datum: g.datum }] : [])])
+  .sort((a, b) => b.datum.localeCompare(a.datum));
+
+const kurzerStatus = ({ g, loesung }: Eintrag) => (loesung ? geloestText(loesung) : g.loesungen.length ? 'nochmal begonnen' : 'begonnen');
+
+/** In der Detailansicht mit Dauer; bei mehreren Lösungen trägt die beste den Zusatz „beste Zeit“. */
+function langerStatus({ g, loesung }: Eintrag): string {
+  if (!loesung) return `${kurzerStatus({ g, loesung, datum: '' })}, bisher ${formatDauer(g.zeit)} · ${fuellgrad(g.spiel)} % gefüllt`;
+  return `${loesungText(loesung)}${g.loesungen.length > 1 && loesung === g.ergebnis ? ' · beste Zeit' : ''}`;
 }
 
 export type Liste = 'tagesraetsel' | 'bisherige';
@@ -80,13 +103,13 @@ function zeichneTage({ datei, spiele, detail, zeigeDetail, oeffne }: Spieleansic
 }
 
 function zeichneBisherige({ spiele, unlesbar, detail, zeigeDetail, oeffne }: Spieleansicht) {
+  const alle = eintraegeVon(spiele);
   const eintraege = detail === 'bisherige'
-    ? spiele.map(g => el('div', 'zeile spiel-eintrag',
-      el('div', '', el('b', '', eintragstitel(g)),
-        el('small', '', `${statusMitDauer(g)}${g.status === 'begonnen' ? ` · ${fuellgrad(g.spiel)} % gefüllt` : ''}`)),
-      knopf('', () => oeffne(g.raetsel), g.status === 'geloest' ? 'Ansehen' : 'Fortsetzen')))
-    : spiele.slice(0, KURZ).map(g => knopf('zeile', () => oeffne(g.raetsel), eintragstitel(g), el('span', '', statustext(g))));
-  rahmen('bisherige', 'Bisherige Spiele', spiele.length, detail, zeigeDetail,
+    ? alle.map(e => el('div', 'zeile spiel-eintrag',
+      el('div', '', el('b', '', eintragstitel(e.g.raetsel, e.datum)), el('small', '', langerStatus(e))),
+      knopf('', () => oeffne(e.g.raetsel), e.g.status === 'geloest' ? 'Ansehen' : 'Fortsetzen')))
+    : alle.slice(0, KURZ).map(e => knopf('zeile', () => oeffne(e.g.raetsel), eintragstitel(e.g.raetsel, e.datum), el('span', '', kurzerStatus(e))));
+  rahmen('bisherige', 'Bisherige Spiele', alle.length, detail, zeigeDetail,
     [...(eintraege.length || unlesbar ? eintraege : [el('p', 'hinweis', 'Noch keine Spiele.')]),
       ...(unlesbar ? [el('p', 'hinweis', unlesbar === 1
         ? '1 gespeichertes Spiel ist nicht lesbar.' : `${unlesbar} gespeicherte Spiele sind nicht lesbar.`)] : [])]);

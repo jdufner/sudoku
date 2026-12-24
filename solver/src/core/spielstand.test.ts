@@ -33,23 +33,28 @@ describe('Spielstand', () => {
     expect(laden(json())!.hilfestufe).toBeNull();
     expect(laden(json(undefined, undefined, 'muster'))!.hilfestufe).toBe('muster');
   });
-  it('behält das beste Ergebnis, wenn das Rätsel noch einmal gespielt wird', () => {
+  it('sammelt jede Lösung und nennt die beste, wenn das Rätsel noch einmal gespielt wird', () => {
     const fertig = ein(ein(neuesSpiel(vorgaben), 0, 'ziffer', 3), 80, 'ziffer', 4);
-    const ergebnis = { zeit: 75, hilfestufe: 'muster', datum: '2026-12-13T10:00:00.000Z' };
-    expect(laden(json())!.ergebnis).toBeNull();
-    const erstes = laden(json(fertig, tages, 'muster'))!;
-    expect(erstes.ergebnis).toEqual(ergebnis);
-    const spaeter = new Date('2026-12-20T10:00:00Z');
-    expect(laden(speichern(tages, neuesSpiel(vorgaben), 5, null, spaeter, erstes.ergebnis))).toMatchObject({ status: 'begonnen', zeit: 5, ergebnis });
-    // Ohne Hilfe schlägt mit Hilfe, auch wenn es länger dauert.
-    const ohneHilfe = { zeit: 90, datum: spaeter.toISOString() };
-    const zweites = laden(speichern(tages, fertig, 90, null, spaeter, erstes.ergebnis))!;
-    expect(zweites.ergebnis).toEqual(ohneHilfe);
-    // Eine schnellere Lösung mit Hilfe oder eine langsamere ohne ersetzt es nicht, eine schnellere ohne Hilfe schon.
-    const noch = new Date('2026-12-21T10:00:00Z');
-    expect(laden(speichern(tages, fertig, 9, 'fertig', noch, zweites.ergebnis))!.ergebnis).toEqual(ohneHilfe);
-    expect(laden(speichern(tages, fertig, 90, null, noch, zweites.ergebnis))!.ergebnis).toEqual(ohneHilfe);
-    expect(laden(speichern(tages, fertig, 89, null, noch, zweites.ergebnis))!.ergebnis).toEqual({ zeit: 89, datum: noch.toISOString() });
+    const erstes = { zeit: 75, hilfestufe: 'muster', datum: '2026-12-13T10:00:00.000Z' };
+    expect(laden(json())).toMatchObject({ loesungen: [], ergebnis: null });
+    let g = laden(json(fertig, tages, 'muster'))!;
+    expect(g).toMatchObject({ loesungen: [erstes], ergebnis: erstes });
+    // Erneutes Speichern des gelösten Stands zählt nicht als neue Lösung.
+    expect(laden(speichern(tages, fertig, 75, 'muster', new Date(erstes.datum), g))!.loesungen).toEqual([erstes]);
+    const spiele = (zeit: number, hilfestufe: 'fertig' | null, datum: string) => {
+      g = laden(speichern(tages, neuesSpiel(vorgaben), 0, null, new Date(datum), g))!;
+      expect(g).toMatchObject({ status: 'begonnen', loesungen: g.loesungen });
+      g = laden(speichern(tages, fertig, zeit, hilfestufe, new Date(datum), g))!;
+      return { zeit, ...(hilfestufe && { hilfestufe }), datum: new Date(datum).toISOString() };
+    };
+    // Ohne Hilfe schlägt mit Hilfe, auch wenn es länger dauert; danach zählt nur eine kürzere Dauer ohne Hilfe.
+    const ohneHilfe = spiele(90, null, '2026-12-20T10:00:00Z');
+    expect(g.ergebnis).toEqual(ohneHilfe);
+    const schnellMitHilfe = spiele(9, 'fertig', '2026-12-21T10:00:00Z');
+    const gleich = spiele(90, null, '2026-12-22T10:00:00Z');
+    expect(g.ergebnis).toEqual(ohneHilfe);
+    const schneller = spiele(89, null, '2026-12-23T10:00:00Z');
+    expect(g).toMatchObject({ loesungen: [erstes, ohneHilfe, schnellMitHilfe, gleich, schneller], ergebnis: schneller });
   });
   it('liest das Ergebnis gelöster Stände von vor der Einführung aus dem Stand', () => {
     const { ergebnis: _, ...alt } = JSON.parse(json(ein(ein(neuesSpiel(vorgaben), 0, 'ziffer', 3), 80, 'ziffer', 4)));
@@ -83,7 +88,7 @@ describe('Spielstand', () => {
   });
   it('verwirft Unlesbares', () => {
     for (const kaputt of ['kaputt', 'null', mit({ kandidaten: [1] }), mit({ ausgeschlossen: [1] }), mit({ farben: Array(81).fill([1, 2, 3]) }),
-      mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ hilfestufe: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' }), mit({ ergebnis: { zeit: 'x', datum: '2026-12-13' } })]) {
+      mit({ ziffern: '.'.repeat(81) }), mit({ zeit: 'x' }), mit({ hilfestufe: 'x' }), mit({ datum: 'x' }), mit({ tag: '<b>' }), mit({ grad: 'x' }), mit({ herkunft: 'x' }), mit({ ergebnis: { zeit: 'x', datum: '2026-12-13' }, loesungen: undefined }), mit({ loesungen: [null] }), mit({ loesungen: {} })]) {
       expect(laden(kaputt)).toBeNull();
     }
   });

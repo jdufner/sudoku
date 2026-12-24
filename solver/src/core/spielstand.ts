@@ -36,11 +36,13 @@ interface Spielstand {
   status: Status;
   /** Zeitpunkt der letzten Änderung, ISO 8601. */
   datum: string;
-  /** Fehlt, solange das Rätsel nie gelöst war, und in gelösten Ständen von vor der Einführung. */
+  /** Nur noch in älteren Ständen: das erste bzw. beste Ergebnis; fehlt auch in gelösten Ständen von vor seiner Einführung. */
   ergebnis?: Ergebnis;
+  /** Jede Lösung des Rätsels, älteste zuerst; fehlt in älteren Ständen (OPL-0093). */
+  loesungen?: Ergebnis[];
 }
 
-/** Das beste Ergebnis des Rätsels; bleibt erhalten, wenn es noch einmal gespielt wird, bis eine bessere Lösung es ersetzt (OPL-0082, OPL-0092). */
+/** Eine Lösung des Rätsels (OPL-0082, OPL-0093). */
 export interface Ergebnis {
   /** Spielzeit in ganzen Sekunden. */
   zeit: number;
@@ -58,7 +60,9 @@ export interface Gespeichert {
   hilfestufe: Stufe | null;
   status: Status;
   datum: string;
-  /** null, solange das Rätsel nie gelöst war. */
+  /** Jede Lösung, älteste zuerst; ein erneutes Spiel löscht sie nicht (OPL-0093). */
+  loesungen: Ergebnis[];
+  /** Die beste Lösung; null, solange das Rätsel nie gelöst war (OPL-0092). */
   ergebnis: Ergebnis | null;
 }
 
@@ -68,8 +72,9 @@ export const geloest = (werte: Spielfeld) => werte.every(d => d !== 0) && konfli
 /** Kennung, unter der das Spiel gespeichert wird; je Rätsel eine. */
 export const kennung = (r: Raetsel) => (r.herkunft === 'tagesraetsel' ? `${r.tag}.${r.grad}` : `import.${format(r.vorgaben)}`);
 
-/** ergebnis ist das schon gespeicherte; ist das Spiel gelöst und dieser Stand besser oder das erste Ergebnis, gilt er. */
-export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestufe: Stufe | null, datum: Date, ergebnis: Ergebnis | null = null): string {
+/** vorher ist der schon gespeicherte Stand; wird das Spiel mit diesem Stand gelöst, kommt die Lösung zu den bisherigen. */
+export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestufe: Stufe | null, datum: Date,
+  vorher: Pick<Gespeichert, 'status' | 'loesungen'> | null = null): string {
   const { vorgaben, ...herkunft } = raetsel;
   const stand: Spielstand = {
     version: VERSION,
@@ -86,10 +91,14 @@ export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestu
     status: geloest(spiel.werte) ? 'geloest' : 'begonnen',
     datum: datum.toISOString(),
   };
-  const jetzt = ergebnisAus(stand);
-  stand.ergebnis = ergebnis && !(jetzt && besser(jetzt, ergebnis)) ? ergebnis : jetzt;
+  const neu = vorher?.status === 'geloest' ? undefined : ergebnisAus(stand);
+  stand.loesungen = [...(vorher?.loesungen ?? []), ...(neu ? [neu] : [])];
   return JSON.stringify(stand);
 }
+
+/** Die beste Lösung; null, wenn es keine gibt. */
+export const beste = (loesungen: Ergebnis[]): Ergebnis | null =>
+  loesungen.reduce<Ergebnis | null>((b, e) => (!b || besser(e, b) ? e : b), null);
 
 /** Ohne Hilfe schlägt mit Hilfe, sonst zählt die kürzere Dauer (OPL-0092). */
 function besser(a: Ergebnis, b: Ergebnis): boolean {
@@ -120,8 +129,9 @@ export function laden(json: string): Gespeichert | null {
     if (!istFarben(farben) || !Object.values(kandidatenfarben).every(istFarbe)) return null;
     if (!Number.isFinite(zeit) || zeit < 0 || Number.isNaN(Date.parse(stand.datum))) return null;
     const status = geloest(werte) ? 'geloest' : 'begonnen';
-    const ergebnis = stand.ergebnis ?? ergebnisAus({ status, zeit, hilfestufe: hilfestufe ?? undefined, datum: stand.datum }) ?? null;
-    if (ergebnis && !istErgebnis(ergebnis)) return null;
+    const altes = stand.ergebnis ?? ergebnisAus({ status, zeit, hilfestufe: hilfestufe ?? undefined, datum: stand.datum });
+    const loesungen = stand.loesungen ?? (altes ? [altes] : []);
+    if (!Array.isArray(loesungen) || !loesungen.every(istErgebnis)) return null;
     const raetsel = raetselVon(stand, vorgaben);
     return raetsel && {
       raetsel,
@@ -130,7 +140,8 @@ export function laden(json: string): Gespeichert | null {
       hilfestufe,
       status,
       datum: stand.datum,
-      ergebnis,
+      loesungen,
+      ergebnis: beste(loesungen),
     };
   } catch {
     return null;
@@ -161,7 +172,9 @@ export function formatZeit(sekunden: number): string {
 /** Spielzeit mit Einheit, damit sie nicht wie eine Uhrzeit aussieht (OPL-0081). */
 export const formatDauer = (sekunden: number) => `${formatZeit(sekunden)}\u00a0${sekunden < 3600 ? 'min' : 'h'}`;
 
-const istErgebnis = ({ zeit, hilfestufe, datum }: Ergebnis) =>
+const istErgebnis = (e: Ergebnis) => typeof e === 'object' && e !== null && istGueltig(e);
+
+const istGueltig = ({ zeit, hilfestufe, datum }: Ergebnis) =>
   Number.isFinite(zeit) && zeit >= 0 && !Number.isNaN(Date.parse(datum)) && (hilfestufe === undefined || STUFEN.includes(hilfestufe));
 
 const istNotizen = (n: unknown): n is Notizen =>

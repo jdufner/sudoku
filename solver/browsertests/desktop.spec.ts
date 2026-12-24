@@ -450,14 +450,26 @@ test.describe('Spiele', () => {
     await expect(page.locator('.grade .geloest')).toContainText(/✓ gelöst am 14\.12\. in \d\d:\d\d\smin · nochmal begonnen, bisher 00:0\d\smin/);
   });
 
-  test('zeigt nach einer schnelleren Lösung die kürzere Dauer (OPL-0092)', async ({ page }) => {
+  test('zeigt jede Lösung unter „Bisherige Spiele“ und die beste unter „Tagesrätsel“ (OPL-0092, OPL-0093)', async ({ page }) => {
+    const nochmal = async () => {
+      page.once('dialog', d => d.accept());
+      await page.getByRole('button', { name: 'Nochmal spielen' }).click();
+    };
     await page.clock.runFor(120_000);
     await loese(page);
-    page.once('dialog', d => d.accept());
-    await page.getByRole('button', { name: 'Nochmal spielen' }).click();
+    await nochmal();
     await loese(page);
+    await nochmal();
+    const kurz = page.locator('#bisherige .zeile');
+    await expect(kurz).toHaveText(['13.12.2026 · Leichtnochmal begonnen', '13.12.2026 · Leichtgelöst', '13.12.2026 · Leichtgelöst']);
     await page.locator('#bisherige .mehr').click();
-    await expect(page.locator('#bisherige .spiel-eintrag')).toContainText(/gelöst am 14\.12\. in 00:0\d\smin/);
+    await expect(page.locator('#bisherige .spiel-eintrag small')).toHaveText([
+      /^nochmal begonnen, bisher 00:00\smin · 0 % gefüllt$/,
+      /^gelöst am 14\.12\. in 00:0\d\smin · beste Zeit$/,
+      /^gelöst am 14\.12\. in 02:\d\d\smin$/,
+    ]);
+    await page.locator('#tagesraetsel .mehr').click();
+    await expect(page.locator('.grade .geloest')).toContainText(/✓ gelöst am 14\.12\. in 00:0\d\smin · nochmal begonnen/);
   });
 
   test('wechselt zwischen Spielen und behält beide Stände', async ({ page }) => {

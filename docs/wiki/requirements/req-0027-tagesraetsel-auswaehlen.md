@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [handy-prototyp]
-aktualisiert: 2026-12-19
+aktualisiert: 2026-12-24
 ---
 
 # REQ-0027: Tagesrätsel auswählen
@@ -16,7 +16,7 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 
 - Die Liste der Tagesrätsel zeigt höchstens 5 Tage mit der Anzahl gelöster Rätsel je Tag
 - Die Detailansicht zeigt alle Tage des Monats bis heute, künftige Tage weder dort noch in der Liste ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md)); sie öffnet sich über „Alle … anzeigen ›“ unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
-- Die Detailansicht zeigt je Tag und Schwierigkeitsgrad den Status: gelöst mit Tag der Lösung und Dauer, z. B. „gelöst am 19.12. in 12:34 min“, begonnen mit bisheriger Dauer oder offen ([OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md))
+- Die Detailansicht zeigt je Tag und Schwierigkeitsgrad den Status: gelöst mit Tag der Lösung und Dauer, z. B. „gelöst am 19.12. in 12:34 min“, begonnen mit bisheriger Dauer oder offen ([OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md)); bei mehreren Lösungen die beste ([OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md))
 - Ein Tipp auf einen Schwierigkeitsgrad startet bzw. öffnet das Rätsel
 - „‹ Kurze Liste“ unter der Liste, auf dem Handy auch „‹ Titel“, führt zurück zur Liste
 - Beim Start öffnet sich das zuletzt gespielte begonnene Spiel, sonst das neueste ungelöste leichte Tagesrätsel bis heute, sonst das neueste leichte bis heute, sonst das zuletzt gespielte Spiel; mittlere, schwierige und extreme Rätsel öffnet nur der Spieler ([OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md))
@@ -35,6 +35,7 @@ Der Spieler wählt die Rätsel aus dem monatlichen Release nach Tag und Schwieri
 - [OPL-0059](../../ingest/3_processed/opl/opl-0059-tagesraetsel-bis-heute-und-start-mit-leicht.md) Tagesrätsel bis heute und Start mit leicht (ändert OPL-0043)
 - [OPL-0052](../../ingest/3_processed/opl/opl-0052-verhalten-ohne-anforderung.md) Verhalten des solver ohne Anforderung
 - [OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md) Dauer bei gelösten Tagesrätseln
+- [OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md) Beste Zeit bei wiederholt gelösten Rätseln
 - [OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md) Gelöste Tagesrätsel erneut spielen
 
 ## Quellen

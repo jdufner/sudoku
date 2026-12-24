@@ -16,9 +16,10 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 
 - Gespielte Rätsel sind mit Status (gelöst, gelöst mit Hilfe, begonnen) einsehbar
 - Die Liste zeigt höchstens 5 Einträge; die Detailansicht zeigt alle Spiele; sie öffnet sich über „Alle … anzeigen ›“ unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
-- Die Detailansicht zeigt Datum, Schwierigkeitsgrad, Status mit Dauer wie in [REQ-0027](req-0027-tagesraetsel-auswaehlen.md), bei begonnenen Spielen den Füllgrad und bietet „Ansehen“ bzw. „Fortsetzen“
+- Jede Lösung eines Rätsels ist ein eigener Eintrag, ebenso ein laufendes Spiel; neueste zuerst, die kurze Liste zeigt die fünf neuesten ([OPL-0093](../../ingest/3_processed/opl/opl-0093-jede-loesung-in-bisherige-spiele.md))
+- Die Detailansicht zeigt Datum, Schwierigkeitsgrad, bei Lösungen den Tag der Lösung und die Dauer, z. B. „gelöst am 19.12. in 12:34 min“, bei laufenden Spielen die bisherige Dauer und den Füllgrad, und bietet „Ansehen“ bzw. „Fortsetzen“. Ist ein Rätsel mehrmals gelöst, trägt die beste Lösung den Zusatz „beste Zeit“
 - Ein gelöstes Spiel ist gesperrt; „Nochmal spielen“ beginnt es nach einer Rückfrage mit leerem Spielfeld und Zeit 0 ([OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
-- Das beste Ergebnis (Dauer, Tag der Lösung, mit oder ohne Hilfe) bleibt dabei erhalten; das Rätsel gilt weiter als gelöst und steht zusätzlich als „nochmal begonnen“ in der Detailansicht. Eine bessere Lösung ersetzt es: Ohne Hilfe schlägt mit Hilfe, sonst zählt die kürzere Dauer. Wie oft ein Rätsel gelöst wurde, steht nicht da ([OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md))
+- Die bisherigen Lösungen bleiben dabei erhalten; das Rätsel gilt weiter als gelöst, das neue Spiel steht als „nochmal begonnen“ in der Liste. Als beste Lösung gilt eine ohne Hilfe vor jeder mit Hilfe, sonst die kürzere Dauer ([OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md), [OPL-0093](../../ingest/3_processed/opl/opl-0093-jede-loesung-in-bisherige-spiele.md))
 - Gibt es unlesbare Spielstände, nennt ein Hinweis unter der Liste ihre Anzahl
 
 ## Siehe auch
@@ -33,6 +34,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 - [OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md) Dauer bei gelösten Tagesrätseln
 - [OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md) Gelöste Tagesrätsel erneut spielen
 - [OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md) Beste Zeit bei wiederholt gelösten Rätseln
+- [OPL-0093](../../ingest/3_processed/opl/opl-0093-jede-loesung-in-bisherige-spiele.md) Jede Lösung eines Rätsels in „Bisherige Spiele“
 
 ## Quellen
 

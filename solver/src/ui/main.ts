@@ -258,7 +258,7 @@ function gespeichert(r: Raetsel): Gespeichert | null {
 }
 
 const sichern = (r: Raetsel, datum = new Date()) =>
-  schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, hilfestufe, datum, gespeichert(r)?.ergebnis));
+  schreiben(spielSchluessel(kennung(r)), speichern(r, partie.spiel, timer.sekunden, hilfestufe, datum, gespeichert(r)));
 
 /** Speichert ohne Zug des Spielers. Einen unlesbaren Stand oder den eines ersetzten Tagesrätsels ersetzt erst der erste Zug (REQ-0006). */
 function sichereOhneZug(r: Raetsel) {
@@ -499,9 +499,9 @@ function uebernehmen(neu: Partie) {
   zeichnen();
 }
 
-/** Beginnt das gelöste Rätsel von vorn; das beste Ergebnis bleibt gespeichert (OPL-0082, OPL-0092). */
+/** Beginnt das gelöste Rätsel von vorn; die bisherigen Lösungen bleiben gespeichert (OPL-0082, OPL-0093). */
 function nochmalSpielen() {
-  if (!raetsel || !confirm('Das Rätsel von vorn beginnen? Das beste Ergebnis bleibt in der Liste stehen.')) return;
+  if (!raetsel || !confirm('Das Rätsel von vorn beginnen? Die bisherigen Lösungen bleiben in den Listen stehen.')) return;
   ticken(); // Die Zeit seit der Lösung zählt nicht.
   partie = { spiel: neuesSpiel(raetsel.vorgaben), verlauf: [] };
   timer.sekunden = 0;

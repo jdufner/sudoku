@@ -537,3 +537,12 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: [OPL-0092](../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md) (ändert [OPL-0082](../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
 - Geändert: [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md)
+
+## [2026-12-24] opl | Jede Lösung eines Rätsels in „Bisherige Spiele“
+
+- Neu: [OPL-0093](../ingest/3_processed/opl/opl-0093-jede-loesung-in-bisherige-spiele.md)
+
+## [2026-12-24] opl | Jede Lösung in „Bisherige Spiele“ geklärt und umgesetzt
+
+- Geklärt: [OPL-0093](../ingest/3_processed/opl/opl-0093-jede-loesung-in-bisherige-spiele.md) (ändert [OPL-0092](../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md))
+- Geändert: [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md), [REQ-0027](requirements/req-0027-tagesraetsel-auswaehlen.md)

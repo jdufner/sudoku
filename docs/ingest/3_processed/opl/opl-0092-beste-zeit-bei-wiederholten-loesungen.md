@@ -40,3 +40,5 @@ Zu Frage 2:
 ## Entscheidung
 
 1a und 2a; ändert Frage 2 aus [OPL-0082](opl-0082-geloeste-tagesraetsel-erneut-spielen.md). Das Feld `ergebnis` im Spielstand hält jetzt das beste Ergebnis: Eine Lösung ohne Hilfe schlägt jede mit Hilfe, unter gleichen ersetzt nur eine echt kürzere Dauer das gespeicherte Ergebnis, samt ihrem Zeitpunkt. Die Listen zeigen es in der bisherigen Form. Die Rückfrage bei „Nochmal spielen“ sagt jetzt, dass das beste Ergebnis stehen bleibt.
+
+Zu 2a hat der Mensch klargestellt, dass „Bisherige Spiele“ jede Lösung zeigen soll; geändert durch [OPL-0093](opl-0093-jede-loesung-in-bisherige-spiele.md).
