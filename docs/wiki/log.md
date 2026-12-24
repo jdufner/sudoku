@@ -528,3 +528,12 @@ Chronologisches Protokoll des LLM-Wikis. Nur anhängen.
 
 - Geklärt: [OPL-0090](../ingest/3_processed/opl/opl-0090-github-actions-mit-festen-commit-hashes.md), [OPL-0091](../ingest/3_processed/opl/opl-0091-content-security-policy.md)
 - Geändert: [REQ-0003](requirements/req-0003-offline-faehigkeit.md), [REQ-0030](requirements/req-0030-erklaerungsseiten-der-loesungsstrategien.md)
+
+## [2026-12-24] opl | Beste Zeit bei wiederholt gelösten Rätseln
+
+- Neu: [OPL-0092](../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md)
+
+## [2026-12-24] opl | Beste Zeit bei wiederholt gelösten Rätseln geklärt und umgesetzt
+
+- Geklärt: [OPL-0092](../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md) (ändert [OPL-0082](../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
+- Geändert: [REQ-0006](requirements/req-0006-spielstand-speichern.md), [REQ-0007](requirements/req-0007-bisherige-spiele.md)

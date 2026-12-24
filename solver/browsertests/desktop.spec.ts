@@ -450,6 +450,16 @@ test.describe('Spiele', () => {
     await expect(page.locator('.grade .geloest')).toContainText(/✓ gelöst am 14\.12\. in \d\d:\d\d\smin · nochmal begonnen, bisher 00:0\d\smin/);
   });
 
+  test('zeigt nach einer schnelleren Lösung die kürzere Dauer (OPL-0092)', async ({ page }) => {
+    await page.clock.runFor(120_000);
+    await loese(page);
+    page.once('dialog', d => d.accept());
+    await page.getByRole('button', { name: 'Nochmal spielen' }).click();
+    await loese(page);
+    await page.locator('#bisherige .mehr').click();
+    await expect(page.locator('#bisherige .spiel-eintrag')).toContainText(/gelöst am 14\.12\. in 00:0\d\smin/);
+  });
+
   test('wechselt zwischen Spielen und behält beide Stände', async ({ page }) => {
     await zelle(page, 'B1').click();
     await page.keyboard.press('5');

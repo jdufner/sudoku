@@ -1,6 +1,6 @@
 import { format, konflikte, parse, ZELLEN, type Spielfeld } from './spielfeld';
 import { MAX_FARBEN, neuesSpiel, type Notizen, type Spiel } from './spiel';
-import { STUFEN, type Stufe } from './hilfe';
+import { mitHilfe, STUFEN, type Stufe } from './hilfe';
 import { GRADE, type Grad, type Raetsel } from './raetsel';
 
 /**
@@ -40,7 +40,7 @@ interface Spielstand {
   ergebnis?: Ergebnis;
 }
 
-/** Wie das Rätsel zum ersten Mal gelöst wurde; bleibt erhalten, wenn es noch einmal gespielt wird (OPL-0082). */
+/** Das beste Ergebnis des Rätsels; bleibt erhalten, wenn es noch einmal gespielt wird, bis eine bessere Lösung es ersetzt (OPL-0082, OPL-0092). */
 export interface Ergebnis {
   /** Spielzeit in ganzen Sekunden. */
   zeit: number;
@@ -68,7 +68,7 @@ export const geloest = (werte: Spielfeld) => werte.every(d => d !== 0) && konfli
 /** Kennung, unter der das Spiel gespeichert wird; je Rätsel eine. */
 export const kennung = (r: Raetsel) => (r.herkunft === 'tagesraetsel' ? `${r.tag}.${r.grad}` : `import.${format(r.vorgaben)}`);
 
-/** ergebnis ist das schon gespeicherte; fehlt es und ist das Spiel gelöst, gilt dieser Stand. */
+/** ergebnis ist das schon gespeicherte; ist das Spiel gelöst und dieser Stand besser oder das erste Ergebnis, gilt er. */
 export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestufe: Stufe | null, datum: Date, ergebnis: Ergebnis | null = null): string {
   const { vorgaben, ...herkunft } = raetsel;
   const stand: Spielstand = {
@@ -86,8 +86,15 @@ export function speichern(raetsel: Raetsel, spiel: Spiel, zeit: number, hilfestu
     status: geloest(spiel.werte) ? 'geloest' : 'begonnen',
     datum: datum.toISOString(),
   };
-  stand.ergebnis = ergebnis ?? ergebnisAus(stand);
+  const jetzt = ergebnisAus(stand);
+  stand.ergebnis = ergebnis && !(jetzt && besser(jetzt, ergebnis)) ? ergebnis : jetzt;
   return JSON.stringify(stand);
+}
+
+/** Ohne Hilfe schlägt mit Hilfe, sonst zählt die kürzere Dauer (OPL-0092). */
+function besser(a: Ergebnis, b: Ergebnis): boolean {
+  const [ohneA, ohneB] = [a, b].map(e => !mitHilfe(e.hilfestufe ?? null));
+  return ohneA !== ohneB ? ohneA : a.zeit < b.zeit;
 }
 
 const ergebnisAus = ({ status, zeit, hilfestufe, datum }: Pick<Spielstand, 'status' | 'zeit' | 'hilfestufe' | 'datum'>): Ergebnis | undefined =>

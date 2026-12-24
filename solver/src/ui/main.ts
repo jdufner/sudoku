@@ -499,9 +499,9 @@ function uebernehmen(neu: Partie) {
   zeichnen();
 }
 
-/** Beginnt das gelöste Rätsel von vorn; das erste Ergebnis bleibt gespeichert (OPL-0082). */
+/** Beginnt das gelöste Rätsel von vorn; das beste Ergebnis bleibt gespeichert (OPL-0082, OPL-0092). */
 function nochmalSpielen() {
-  if (!raetsel || !confirm('Das Rätsel von vorn beginnen? Das bisherige Ergebnis bleibt in der Liste stehen.')) return;
+  if (!raetsel || !confirm('Das Rätsel von vorn beginnen? Das beste Ergebnis bleibt in der Liste stehen.')) return;
   ticken(); // Die Zeit seit der Lösung zählt nicht.
   partie = { spiel: neuesSpiel(raetsel.vorgaben), verlauf: [] };
   timer.sekunden = 0;

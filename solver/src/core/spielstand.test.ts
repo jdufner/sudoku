@@ -33,7 +33,7 @@ describe('Spielstand', () => {
     expect(laden(json())!.hilfestufe).toBeNull();
     expect(laden(json(undefined, undefined, 'muster'))!.hilfestufe).toBe('muster');
   });
-  it('behält das erste Ergebnis, wenn das Rätsel noch einmal gespielt wird', () => {
+  it('behält das beste Ergebnis, wenn das Rätsel noch einmal gespielt wird', () => {
     const fertig = ein(ein(neuesSpiel(vorgaben), 0, 'ziffer', 3), 80, 'ziffer', 4);
     const ergebnis = { zeit: 75, hilfestufe: 'muster', datum: '2026-12-13T10:00:00.000Z' };
     expect(laden(json())!.ergebnis).toBeNull();
@@ -41,7 +41,15 @@ describe('Spielstand', () => {
     expect(erstes.ergebnis).toEqual(ergebnis);
     const spaeter = new Date('2026-12-20T10:00:00Z');
     expect(laden(speichern(tages, neuesSpiel(vorgaben), 5, null, spaeter, erstes.ergebnis))).toMatchObject({ status: 'begonnen', zeit: 5, ergebnis });
-    expect(laden(speichern(tages, fertig, 9, null, spaeter, erstes.ergebnis))).toMatchObject({ status: 'geloest', zeit: 9, ergebnis });
+    // Ohne Hilfe schlägt mit Hilfe, auch wenn es länger dauert.
+    const ohneHilfe = { zeit: 90, datum: spaeter.toISOString() };
+    const zweites = laden(speichern(tages, fertig, 90, null, spaeter, erstes.ergebnis))!;
+    expect(zweites.ergebnis).toEqual(ohneHilfe);
+    // Eine schnellere Lösung mit Hilfe oder eine langsamere ohne ersetzt es nicht, eine schnellere ohne Hilfe schon.
+    const noch = new Date('2026-12-21T10:00:00Z');
+    expect(laden(speichern(tages, fertig, 9, 'fertig', noch, zweites.ergebnis))!.ergebnis).toEqual(ohneHilfe);
+    expect(laden(speichern(tages, fertig, 90, null, noch, zweites.ergebnis))!.ergebnis).toEqual(ohneHilfe);
+    expect(laden(speichern(tages, fertig, 89, null, noch, zweites.ergebnis))!.ergebnis).toEqual({ zeit: 89, datum: noch.toISOString() });
   });
   it('liest das Ergebnis gelöster Stände von vor der Einführung aus dem Stand', () => {
     const { ergebnis: _, ...alt } = JSON.parse(json(ein(ein(neuesSpiel(vorgaben), 0, 'ziffer', 3), 80, 'ziffer', 4)));

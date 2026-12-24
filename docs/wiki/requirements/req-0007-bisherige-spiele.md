@@ -5,7 +5,7 @@ epic: EPIC-01
 komponente: solver
 status: umgesetzt
 quellen: [sudoku-projektbeschreibung, handy-prototyp]
-aktualisiert: 2026-12-19
+aktualisiert: 2026-12-24
 ---
 
 # REQ-0007: Bisherige Spiele
@@ -18,7 +18,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 - Die Liste zeigt höchstens 5 Einträge; die Detailansicht zeigt alle Spiele; sie öffnet sich über „Alle … anzeigen ›“ unter der Liste ([OPL-0083](../../ingest/3_processed/opl/opl-0083-bereiche-anfangs-eingeklappt.md))
 - Die Detailansicht zeigt Datum, Schwierigkeitsgrad, Status mit Dauer wie in [REQ-0027](req-0027-tagesraetsel-auswaehlen.md), bei begonnenen Spielen den Füllgrad und bietet „Ansehen“ bzw. „Fortsetzen“
 - Ein gelöstes Spiel ist gesperrt; „Nochmal spielen“ beginnt es nach einer Rückfrage mit leerem Spielfeld und Zeit 0 ([OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md))
-- Das erste Ergebnis (Dauer, Tag der Lösung, mit oder ohne Hilfe) bleibt dabei erhalten; das Rätsel gilt weiter als gelöst und steht zusätzlich als „nochmal begonnen“ in der Detailansicht
+- Das beste Ergebnis (Dauer, Tag der Lösung, mit oder ohne Hilfe) bleibt dabei erhalten; das Rätsel gilt weiter als gelöst und steht zusätzlich als „nochmal begonnen“ in der Detailansicht. Eine bessere Lösung ersetzt es: Ohne Hilfe schlägt mit Hilfe, sonst zählt die kürzere Dauer. Wie oft ein Rätsel gelöst wurde, steht nicht da ([OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md))
 - Gibt es unlesbare Spielstände, nennt ein Hinweis unter der Liste ihre Anzahl
 
 ## Siehe auch
@@ -32,6 +32,7 @@ Der Spieler sieht eine Liste seiner bisherigen Spiele.
 - [OPL-0051](../../ingest/3_processed/opl/opl-0051-mit-hilfe-geloest.md) Mit Hilfe gelöste Rätsel
 - [OPL-0081](../../ingest/3_processed/opl/opl-0081-dauer-bei-geloesten-tagesraetseln.md) Dauer bei gelösten Tagesrätseln
 - [OPL-0082](../../ingest/3_processed/opl/opl-0082-geloeste-tagesraetsel-erneut-spielen.md) Gelöste Tagesrätsel erneut spielen
+- [OPL-0092](../../ingest/3_processed/opl/opl-0092-beste-zeit-bei-wiederholten-loesungen.md) Beste Zeit bei wiederholt gelösten Rätseln
 
 ## Quellen
 
